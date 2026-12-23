@@ -7,6 +7,7 @@ Inside the zip, made by others:
 |---|---|---|
 | ProfileStore (`base/vendor/server`) | loleris / MadStudio | Apache 2.0, file next to it |
 | Replica (`base/vendor/replica`) | loleris / MadStudio | Apache 2.0, file next to it |
+| Nunito font (`brand/`) | The Nunito Project Authors | SIL Open Font License 1.1, file next to it |
 
 Downloaded by Wally or the installer, not in the zip: Vide and the other packages in `base/wally.toml`, and everything in `setup/repos.txt`. Each has its own license.
 

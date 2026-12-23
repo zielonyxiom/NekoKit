@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<!-- Text over the rendered tray. brand/build.cjs makes the pictures from it. -->
+<style>
+@font-face{font-family:N;src:url(nunito.woff2);font-weight:200 1000}
+*{margin:0;box-sizing:border-box}
+html{background:linear-gradient(#0000,#0000)}
+body{width:1600px;height:var(--h);position:relative;overflow:hidden;font-family:N,Nunito,sans-serif;background:var(--foam);color:var(--ink)}
+body{--h:640px;--ink:#16181d;--soft:#505a68;--foam:#eceff1}
+body.dark{--ink:#f2f5f8;--soft:#a9b4c2;--foam:#232a34}
+body.social{--h:800px}
+body:not(.social){border-radius:28px}
+.social img{-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+img{position:absolute;left:0;top:calc((var(--h) - 640px)/2);width:1600px;height:640px}
+main{position:absolute;left:76px;top:50%;transform:translateY(-52%);width:480px}
+h1{font-size:138px;line-height:1;font-weight:900;letter-spacing:-6px;margin-left:-6px;white-space:nowrap}
+i{margin:0 5px 0 3px;font-style:normal;position:relative;display:inline-block}
+i::before{content:"";position:absolute;left:50%;top:5px;width:30px;height:30px;margin-left:-18px;border-radius:5px;background:#2da44e}
+i::after{content:"";position:absolute;left:50%;top:12px;width:16px;height:16px;margin-left:-11px;border-radius:50%;background:#6fcf86}
+p{font-size:35px;line-height:1.25;font-weight:700;color:var(--soft);margin-top:22px;text-wrap:balance;letter-spacing:-.3px}
+</style>
+<img id="t"><main><h1>prepk<i>ı</i>t</h1><p>Everything your coding agent needs to build good Roblox games.</p></main>
+<script>
+const q=new URLSearchParams(location.search);document.body.className=(q.get('look')||'light')+' '+(q.get('size')||'');
+t.src=q.get('tray')
+</script>
