@@ -1,0 +1,35 @@
+# 05 · Art direction
+
+## Find the look (before the first real model)
+1. Pick one family: studs, voxel, chunky low-poly, smooth stylized, realistic, anime cel. Know why.
+2. Reference board, 10 to 30 pictures. Mark on each what you take: shape, color, light, mood.
+3. Palette: five colors (ground, main, second, accent, dark). `gamekit palette board/`, then adjust by eye in the game's light.
+4. One light setup. Day and night if needed. Start from `Presets.applyLighting(...)` and tune.
+5. **Style test**: one corner of the world, finished, with player, two props, one shop, the HUD. Owner says yes or no.
+6. Write it into `docs/DESIGN.md` as rules somebody else could follow: edge size, texture yes or no, color list, outline yes or no.
+
+*Example:* one of our games went from "too blocky" to "too smooth, too many polygons" to the version that was right: chunky
+low-poly, one sharp chamfer, flat faces, plain paint, grain only on wood, few but big details. Three rounds on one truck and
+one axe. Doing those rounds on 40 models would have cost a week.
+
+## Composition
+- One focal point per area: the tallest, brightest or most colorful thing. Paths lead to it.
+- Big shapes first, then medium, then a few small. Rule of thumb 70 / 20 / 10.
+- Ground is never one flat plane: height, a second color, edges, a few stones or plants in groups of 3 and 5.
+- Leave empty space. A packed lobby reads as chaos.
+- Background layers: near things detailed, far things simple and bluer.
+
+## Color
+- World calmer than gameplay: things you can use are more saturated than the scenery.
+- Enemies, rewards and buttons have colors the scenery does not use.
+- Never judge a color in the picker. Judge it in a capture under the game's light.
+- Check in greyscale: does the important thing still stand out?
+
+## Light
+- One main light direction. Every lamp has a visible source.
+- Night needs contrast, not blackness: moon rim, warm lights, readable ground.
+- `Lighting.Technology` is set by hand in Studio, scripts can't always change it.
+- Shared Lighting is touched by one person at a time and restored after captures.
+
+## Words in the world
+Plain names, plain verbs. Names that players can read aloud. Same language and tone everywhere.

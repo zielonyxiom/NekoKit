@@ -1,0 +1,12 @@
+[package]
+name = "studio/game"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+# Keep this list short. Every package is code we must trust and update.
+[dependencies]
+Vide = "centau/vide@0.4.1"     # UI: fine-grained reactive, tiny, typed
+Trove = "sleitnick/trove@1.8.0" # cleanup of connections/instances
+Signal = "sleitnick/signal@2.0.3"

@@ -1,0 +1,106 @@
+# 12 · Our mistakes, so you don't repeat them
+
+From three real Roblox projects made with AI agents. Each row: what happened, why, the rule. Your own game keeps its own list
+in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
+
+## Direction and teamwork
+| What happened | Why | Rule |
+|---|---|---|
+| First game was scrapped: the look was called very bad | Systems were built before a style was shown | One finished test scene and an owner's yes before mass production |
+| Second plan was rejected as too complicated | The plan was written for developers, not players | One sentence, one verb, one page |
+| Models went from too blocky to too smooth before they were right | "Low-poly" meant different things to owner and agent | Agree on a picture, not on a word. Try it on one model |
+| Many things were built at once, all half good | Speed looked like progress | One element at a time, polished, then the next |
+| Feedback list came back with the same points again | Points were lost in a long message | Every point gets its own checkbox and a proof |
+| One icon was fixed, twenty others had the same fault | Feedback was read as a single case | Feedback on one is a rule for all of its kind |
+| An agent stopped a playtest the owner was in | It didn't check the state | Check Studio's state before each action |
+| Owner pressed Play while code was half edited | Several edits over minutes | Prepare the edit, then write it in one go |
+| The place was closed and work was nearly lost | Not saved for hours | Remind the owner to save after each batch. Keep code in git or files too |
+| Extra Studio windows made the PC crawl | A second one was opened for a test | One Studio window, unless the owner agrees |
+| Work was built against an old agreement | Shared docs were not read again | Read `DECISIONS.md` and the module right before wiring |
+| The person was asked for things already answered | Answers stayed in the chat | Write each answer down at once |
+
+## Models and world
+| What happened | Why | Rule |
+|---|---|---|
+| 371 props stood inside each other | Placed by number, never looked at | Overlap check after placing, look from four sides |
+| 223 trees and stones were floating | Terrain changed afterwards | `WorldCheck` after every terrain edit |
+| Flickering signs and trims | Faces on the same plane | Offset 0.04 to 0.05, run `Audit` |
+| Invisible walls around caves and huts | Joined shapes had simple collision | `PreciseConvexDecomposition`, and **walk in from outside** |
+| 4,700 tree parts made the game heavy | Every leaf block was its own part | Join by color, copy the same model |
+| Studio crashed while joining shapes | Too many cuts in one call | One or two models per call, save first |
+| All shops looked the same | One template, other sign | Own shape, color, seller and goods each |
+| Weapons looked like sticks | Detail only in the color | Bevels, straps, rivets, bent handles |
+| The best weapon looked like the first one | Only numbers changed | Better = bigger and a new silhouette |
+| Wood looked like bricks | Plank texture on thin parts | Fine grain on thin wood |
+| Carried cargo stuck through the truck cab | Never checked while loaded | Check each state: empty, full, moving, turning |
+| Wolves looked bad however often they were animated | Weak rig and gait | If it can't be made good, take it out |
+| Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
+
+## UI
+| What happened | Why | Rule |
+|---|---|---|
+| Popups, goals, prompts and talk on top of each other | Every feature showed itself | One gate decides (`Stage`) |
+| Icons off center or cut off, many times | Placed by eye | Measure centers, use measured outlines (`Outline`, `Icon`) |
+| Words overlapped in rows | `TextBounds` used for layout | `UIListLayout` with automatic size |
+| Buttons grew sideways on hover | Anchor in the corner | Anchor 0.5, 0.5 |
+| Phone screen was full of huge elements | Same scale as PC | Scale per device, check by picture |
+| PlayStation icons on a PC | Took the last input, even from an idle controller | Ask for the device, show its own pictures |
+| Prompt jumped around with an animated body | Hung on the hand | Fixed place, eye height |
+| Prompt never appeared | Its point was off the screen | Same rule |
+| Same key closed the menu and started something else | Two listeners | The focused screen takes the input alone |
+| Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
+| Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
+| UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
+
+## Play
+| What happened | Why | Rule |
+|---|---|---|
+| Aim missed because the camera shook on every hit | "More juice" | Scripts never move the aim |
+| Tutorial was far too fast | Timers instead of waiting for the player | Each step waits for the action |
+| Players didn't know who a named person was | Name used in a goal before meeting | Introduce, then use |
+| Doing nothing at night was safe | Danger only met active players | Danger comes to everyone |
+| Near the fire the night felt harmless | Safe place had no signs of danger | Eyes, steps and sounds stay near |
+| Built houses had no use | Built for looks | Show the benefit before building |
+| Same swing over and over | One animation | Three or more, shuffled |
+| Monsters slid, or walked through trees | No path check, no step sync | Real paths, speed fits the steps |
+| A tree vanished after the first hit | The cut version was not loaded | Draw the next state before it is needed |
+| Straw dolls started the danger music | Counted as monsters | Tag decoration as decoration |
+
+## Code and data
+| What happened | Why | Rule |
+|---|---|---|
+| Server crashed at start | Line began with `(` | Assign to a local first |
+| A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
+| Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
+| Test runs overwrote the real save | Studio used the live store | Mock store, or copy and put back |
+| Play time was not saved | Written after the session had ended | Write in a hook before the final save |
+| Impact speed was always about 0 | Read inside `Touched` | Compare speed between frames |
+| Edited code didn't run | Module was cached, or Rojo wrote over it | One source of truth, restart the test |
+| A required clone failed | It had no parent | Parent first, then require |
+| Text escapes broke a script | Line breaks changed while writing by script | Write whole files, read back once |
+
+## Tools
+| What happened | Why | Rule |
+|---|---|---|
+| Studio connection dropped | Several screenshots at once | One capture at a time |
+| Screenshots were black | Studio was minimized or covered | Keep the window visible, or use `RayCam` |
+| Playtest ran in the wrong light | A capture changed Lighting | Put back what you touch |
+| Changes went into the wrong place | Two places open | Check the name before writing |
+| `generate_mesh` stopped working | About 15 at once | A few at a time |
+| A tool ran every command twice | Fallback fired on a normal error | Check exit codes on failure too |
+
+## Release and selling
+| What happened | Why | Rule |
+|---|---|---|
+| Second account got "restricted place" on teleport | Game not public, limited roles | Test with another account after publishing. Retry, message, way back |
+| Page promised a setting that didn't exist, and a wrong player count | Text written before the build | Check every claim against the live build |
+| Ad goal could not be changed | It is fixed after publishing | Read the summary twice before paying |
+| Trailer was too large | Limit 100 MB | Export under it, check before uploading |
+| Badges stopped at five | Free limit per day | Plan them over days |
+
+## The five that cost the most
+1. Building before the look and the loop were agreed.
+2. Saying "done" without looking.
+3. UI without one gate that decides what may show.
+4. World and library loading in the wrong order.
+5. Testing on real data.

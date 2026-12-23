@@ -1,0 +1,20 @@
+# Project settings for Codex. Codex reads this file only after you trust the project folder.
+
+[agents]
+# How many helpers may work at the same time. Studio is still one room: one agent uses it at a time.
+max_concurrent_threads_per_session = 4
+
+# Roblox Studio
+# Use ONE way only. Recommended: the official plugin (see docs/playbook/16-STUDIO-MCP-AND-ROJO.md) or Studio's Quick Connect.
+# If neither works, remove the # from these lines. Mac: command = "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP" and no args.
+# [mcp_servers.Roblox_Studio]
+# command = "cmd.exe"
+# args = ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+# startup_timeout_sec = 30
+# tool_timeout_sec = 180
+
+# ModelKit (BlockForge). setup-windows.ps1 adds it for all projects. By hand: put in your own path.
+# [mcp_servers.modelkit]
+# command = "node"
+# args = ["C:\\path\\to\\modelkit\\mcp\\mcp-server.js"]
+# tool_timeout_sec = 300

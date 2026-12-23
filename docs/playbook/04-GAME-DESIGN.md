@@ -1,0 +1,73 @@
+# 04 · Game design
+
+## The sentence test
+A ten year old repeats the game to a friend in one sentence, and the friend asks a question. "You chop trees at day and
+monsters hunt you at night." If the sentence needs "and then also", cut.
+
+## Loop
+verb → reward → upgrade → bigger verb. Write the length in seconds. Then add two slower loops around it:
+- **Moment** (seconds): the verb. Must be fun with the rewards switched off.
+- **Session** (10 to 30 minutes): a goal that finishes, for example a round, a night, a floor.
+- **Weeks**: a collection, a rank, a home, a friend group.
+
+## First five minutes
+| Time | Must happen |
+|---|---|
+| 0 to 5 s | Player sees something worth moving to. No wall of text |
+| 5 to 20 s | First use of the main verb |
+| 20 to 60 s | First reward, seen and heard |
+| 1 to 3 min | First choice or upgrade that changes something you can see |
+| 3 to 5 min | A goal they can't finish yet, but want to |
+
+Tutorial rules: one step at a time. Say the action and the count ("Bring 3 logs 1/3"). Point at the place. Wait for the player,
+never for a timer. Our first tutorial was "way too fast": the text was gone before it was read. A skip button, asked once.
+End it clearly. Test it with somebody who has never seen the game and don't help them.
+
+## Goals and guidance
+- One line, one verb, one number. The marker sits on the thing, with the distance.
+- Every named person or place is introduced before it is used in a goal. "Go to Kate" means nothing if nobody met Kate.
+- The goal list has at most three lines. Finished ones leave.
+- If testers ask "what now?", the fix is in the world or the goal, not in more text.
+
+## Pace and tension
+- Alternate: work, tension, release. Quiet stretches make the loud ones loud.
+- Give time to explore in calm phases. Too many events in a row feel like noise.
+- Announce danger with sound and light first, then show it, then let it act.
+- Escalate by new behavior, not only by bigger numbers.
+- An ending is a scene: what happened, what you reached, what you get, what comes next.
+
+## Things to do between the big moments
+Side places with one clear idea each (a mine, a lake, a maze) beat a bigger empty map. Each place: its own silhouette from
+afar, its own small game, its own reward, a sign that leads there. Hide two or three secrets. Players film secrets.
+
+## Co-op and versus
+- Everybody has something useful to do at every moment.
+- Scale goals and enemies by players present, and handle leaving in the middle.
+- Down is not out: friends can revive. Solo players need another way back.
+- Vehicles, doors and shops work for the full crew at once.
+- Rewards are per player, not first come first served, unless that is the game.
+
+## Economy on one page
+Make a table before writing Config: earnings per minute at minute 1, 10, 60 and day 3, price of each unlock, minutes to reach it.
+- Early unlocks: 1 to 3 minutes. Later ones grow, but the next one is always visible.
+- Name every source and every sink. More sinks than you think you need.
+- Never cut earnings after launch to push sales. Players notice.
+
+## Retention without tricks
+| When | Honest reason to return |
+|---|---|
+| Tomorrow | an unfinished build, the next chapter, a daily gift that doesn't punish a missed day |
+| Next week | an update, a collection, a friend group |
+| Next month | status, seasons, a home worth showing |
+
+Roblox's discovery looks at how many people click, stay past the first minute, come back over 28 days, and play with friends.
+Improve the game for those reasons, not the numbers for themselves.
+
+## Scoring an idea before building (1 to 5 each)
+Hook in 5 seconds (20%) · reasons to return (20%) · trend timing (15%) · what only we can do (15%) · buildable in our time (15%) ·
+fun with friends (10%) · fair way to earn (5%). Below 3.5: change the twist or drop it. Be honest, nobody sees the table.
+
+## Kill or cut
+- Loop not fun after a week of slice: change the twist, not the wallpaper.
+- Late: cut content, never the main verb, never testing.
+- "Million" and meme formats rise in 2 to 4 weeks and lose most of their players soon after. Ship fast or skip them.

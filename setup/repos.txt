@@ -1,0 +1,61 @@
+# folder | repository | license | group | what for
+# groups: tool, code, deep, skills, research, art, reference
+modelkit|zielonyxiom/modelkit|MIT|tool|BlockForge, now ModelKit: picture to block model, MCP server for Codex
+rojo|rojo-rbx/rojo|MPL-2.0|reference|files to Studio sync (installed by Rokit, clone only to read)
+ProfileStore|MadStudioRoblox/ProfileStore|Apache-2.0|code|saving with session lock (already in the starter project)
+Replica|MadStudioRoblox/Replica|Apache-2.0|code|server state to client (already in the starter project)
+vide|centau/vide|MIT|code|UI library used by the starter project
+fusion|dphfox/Fusion|MIT|code|other UI library
+react-lua|jsdotlua/react-lua|MIT|code|React for Roblox
+RbxUtil|Sleitnick/RbxUtil|MIT|code|Trove, Signal, Shake and more small modules
+jecs|Ukendio/jecs|MIT|code|entity component system for thousands of things
+promise|evaera/roblox-lua-promise|MIT|code|promises
+ripple|littensy/ripple|MIT|code|springs and motion
+charm|littensy/charm|MIT|code|state atoms
+ZonePlus|1ForeverHD/ZonePlus|MIT|code|zones the player enters
+TopbarPlus|1ForeverHD/TopbarPlus|MPL-2.0 + credit rule|code|buttons in the top bar
+cmdr|evaera/cmdr|MIT|code|admin command line
+blink|1Axen/blink|MIT|code|typed network code from a schema
+zap|red-blox/zap|MIT|code|typed network code from a schema
+roblox-studio-agent-plugin|Roblox/roblox-studio-agent-plugin|MIT|skills|official Studio plugin for Codex (install as plugin)
+roblox-skills-kogical|kogical/roblox-skills|MIT|skills|Roblox agent skills
+roblox-skills-rodesigner|RoDesignerAI/roblox-skills|MIT|skills|Roblox agent skills, strong on design
+roblox-agent|m4bwav/roblox-agent|MIT|skills|Roblox agent setup
+icon-design|Jaksenc/icon-design|MIT|skills|matching icon sets (install as plugin)
+taste-skill|Leonxlnx/taste-skill|MIT|skills|good taste for web pages, not for game UI
+hallmark|Nutlope/hallmark|MIT|skills|web pages that don't look machine-made
+ibelick-skills|ibelick/skills|MIT|skills|UI review and DESIGN.md skills
+awesome-design-md|VoltAgent/awesome-design-md|MIT|skills|examples of DESIGN.md
+graphify|Graphify-Labs/graphify|Apache-2.0|skills|map of a big code base
+bloxscout|IvanKuria/bloxscout|MIT|research|MCP server with live Roblox game data
+bloxatlas|erastushs/bloxatlas|Apache-2.0|research|momentum rankings
+roblox-trend-tracker|Sirrseals03/roblox-trend-tracker|no license: read only, don't copy|research|hourly player counts with GitHub Actions
+Agent-Reach|Panniantong/Agent-Reach|MIT|research|lets agents read social sites
+voxel-builder|anupamdas2012/voxel-builder|MIT|art|voxel editor in the browser
+Voxel-Lab|harukaappscreate/Voxel-Lab|MIT|art|pictures to voxel experiments
+shaders|shader-effects-inc/shaders|MIT|art|effects for web pages and trailers, not in the game
+honcho|plastic-labs/honcho|AGPL-3.0|reference|memory server, only for self-hosting
+prepkit|nyaridev/prepkit|MIT|tool|PrepKit: Pixel Fix and Audio Convert, Windows app and command line for agents
+creator-docs|Roblox/creator-docs|CC BY 4.0, code MIT|deep|all official Roblox docs as Markdown, Codex can search them offline
+roblox-dev-skill|MSayib/roblox-dev-skill|MIT|skills|current engine facts, 20 guides, checked against a dated Studio version (our first choice for API facts)
+game-design-studio|SaifMHAlrefay/game-design-studio|MIT|skills|deep game design: feel, levels, economy, playtesting, case studies (our first choice for design)
+ro-engineer|excaldev/ro-engineer|MIT|skills|project-aware engineering skill
+awesome-gamedev-agent-skills|gamedev-skills/awesome-gamedev-agent-skills|Apache-2.0|skills|more than 80 game skills for many engines, with a router
+NevermoreEngine|Quenty/NevermoreEngine|MIT|deep|hundreds of modules from a long-running Roblox developer: cameras, ragdolls, animation, math
+spr|Fraktality/spr|MIT|code|spring motion in one line
+Iris|SirMallard/Iris|MIT|code|debug windows and live tuning sliders
+ecr|centau/ecr|MIT|code|entity component system, small and typed
+matter|matter-ecs/matter|MIT|code|entity component system with a debugger
+goodsignal|stravant/goodsignal|MIT|code|the classic signal module
+t|osyrisrblx/t|MIT|code|runtime type checks
+BoatTEST|boatbomber/BoatTEST|MPL-2.0|code|test runner
+FastNoiseLite|Auburn/FastNoiseLite|MIT|deep|noise for terrain, caves, biomes. Read the algorithms, or port with license
+WaveFunctionCollapse|mxgmn/WaveFunctionCollapse|MIT|deep|the source of many level generators
+game-programming-patterns|munificent/game-programming-patterns|mixed, read LICENSE|deep|the book about game code patterns, free to read at gameprogrammingpatterns.com
+EgoMoose-Articles|EgoMoose/Articles|no license: read only|deep|CFrame, rotation and camera math for Roblox
+Open-Source-Roblox-Games|JonahPWR/Open-Source-Roblox-Games|MIT|deep|small complete place files to open and read
+awesome-roblox|awesome-roblox/awesome-roblox|no license: read only|deep|link list for Roblox developers
+magictools|ellisonleao/magictools|MIT|deep|huge link list: art, sound, tools, engines
+KayKit-Dungeon|KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0|CC0|art|free low-poly dungeon models, good to study proportions
+KayKit-Adventurers|KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0|CC0|art|free rigged low-poly characters
+mcp-for-blender|ahujasid/mcp-for-blender|GPL|art|MCP server that lets Codex drive an open Blender

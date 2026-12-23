@@ -1,0 +1,52 @@
+# 16 · Studio MCP and Rojo
+
+## Connect Studio (choose ONE way, not both)
+**A, easiest: Roblox's official plugin**
+```console
+codex plugin marketplace add Roblox/roblox-studio-agent-plugin
+```
+Open `/plugins` in Codex, install **Roblox Studio**, then `/new`, then say "Get me set up with Roblox Studio."
+
+**B, by hand**: Studio → Assistant → … → Settings → MCP Servers → turn on **Enable Studio as MCP server**, and under Quick Connect turn on **ChatGPT (codex)**. Restart Codex.
+If Quick Connect doesn't work: `codex mcp add Roblox_Studio "--" cmd.exe /c "%LOCALAPPDATA%\Roblox\mcp.bat"` (Mac: `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`).
+
+Check: `codex mcp list` shows `Roblox_Studio`. Ask Codex: "list my open Roblox Studio windows".
+
+In the same settings, choose the balanced permission preset. File access for uploads: only this game's folder. Never a Windows system folder.
+
+## Working in Studio
+1. `list_roblox_studios`: is it the right place? `get_studio_state`: Edit or Play? Is the owner playing? Then wait.
+2. Read before writing: `search_game_tree`, `script_read`, `script_grep`.
+3. Edit scripts with `multi_edit`, in one call per change. In Rojo projects edit files instead.
+4. Build with `execute_luau`: small steps, everything in one named folder, printed result. Set one `ChangeHistoryService` recording so the owner can undo it.
+5. Test: `start_stop_play`, `character_navigation`, `user_keyboard_input`, `user_mouse_input`, `get_console_output`.
+6. Look: `screen_capture`, one at a time. Studio must be visible, not minimized.
+7. Clean up: stop play, camera back, tools out.
+
+| Problem | Do |
+|---|---|
+| Picture is black | Bring Studio to the front. Or `RayCam.shoot({{ from = ..., at = ... }}, 320, 200)` draws the scene with rays |
+| Connection gone | Wait, list the Studios again. Don't open a second Studio |
+| Long Luau call ends early | Smaller parts, `task.wait()` in loops, keep progress in an attribute |
+| Script change has no effect | Modules are cached during play. Stop and start again. In a command, require a fresh clone (with a parent) |
+| Settings can't be written | Some properties need the owner's hand, for example `Lighting.Technology` |
+| Studio is slow | Fewer windows, no big joins, save, restart it only after the owner agrees |
+
+Uploads (`upload_image`, meshes), `generate_*`, products and publishing use the owner's account. Ask first.
+
+## Rojo
+Files on disk ↔ scripts in Studio. Good for new projects, git and several agents.
+```console
+rokit install                 (tools from rokit.toml)
+wally install                 (packages)
+rojo plugin install           (once, the Studio plugin)
+rojo serve                    (leave it running, then Connect in Studio's Rojo plugin)
+```
+- With Rojo connected, files win. Script edits made in Studio are lost.
+- Map and models stay in Studio, unless you put them into the project on purpose. The owner saves the place.
+- Another game already on the port? Change `servePort` in `default.project.json`.
+- Existing Studio game: don't move it to Rojo on a whim. Copy the place first, move one folder at a time, test. Rojo has a `syncback` guide.
+
+## git
+Commit after each working step. Private repo until the owner says otherwise. Place files (`.rbxl`) are binary: keep a few dated copies, not each save.
+Everything else about git and GitHub: `23-GITHUB-REPO.md`.

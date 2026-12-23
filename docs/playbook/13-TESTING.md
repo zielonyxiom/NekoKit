@@ -1,0 +1,40 @@
+# 13 · Testing
+
+## Before every test
+Right place open? Edit mode? Nobody playing? Saved? Which store is used, mock or live?
+
+## Short test (after each change, 2 to 3 minutes)
+1. Start play. Console: no red lines from our scripts.
+2. Do the thing as a player would: walk there, look, press. Not only by calling functions.
+3. Take a picture from the player's eyes.
+4. Do it wrong: too far, too poor, hands full, twice quickly.
+5. Stop. Put the camera and light back.
+
+## Full test (before a release, twice)
+**New player**: empty save, from spawn to the third goal without help. Time to first fun?
+**Life**: die, respawn, rejoin, leave in the middle, server closes.
+**People**: two or more players. Studio's local server test, then real accounts.
+**Devices**: all sizes in `08-UI.md`, one real phone, one controller.
+**Money**: every product once in test mode: arrives, once, saved, still there after rejoin, usable. Then every button price against Roblox.
+**Cheats**: wrong types, huge and negative numbers, spam, far away, other player's things.
+**World**: walk every place from outside, all doors, all edges, jump on roofs, try to fall out.
+**Time**: 10 minutes in one server. Parts, memory, connections stable?
+**Truth**: every sentence on the game page is true.
+
+## Watch a real person
+The best test: somebody who has never seen it, no help, you say nothing. Write down each time they stop. Three people find most problems.
+
+## Bugs
+`docs/QA.md`: where, steps, expected, seen, how bad. Order: loses progress or money > can't play on > confusing > ugly.
+Fix the cause, then test the neighbours of the fix. Then run the first steps of the short test again.
+
+## What an agent can't check
+Sound by ear, how it feels in the hand, real phones, real friends, real teleports, real purchases. Name these openly and give the
+owner a list with one line each: what to do, what should happen.
+
+## Test helpers worth building on day one
+- A Studio-only key for money and items, and one to jump to the next phase. Check `RunService:IsStudio()` on the server.
+- Server functions to start each event, enemy and ending by hand.
+- A switch for the device size.
+- One command that prints the state: phase, players, counts.
+Take them out, or make sure they can't run in the live game.

@@ -1,0 +1,50 @@
+{
+	"name": "Game",
+	"servePort": 34872,
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"Shared": {
+				"$path": "src/shared"
+			},
+			"Packages": {
+				"$path": "Packages"
+			},
+			"ReplicaClient": {
+				"$path": "vendor/replica/ReplicaClient.luau"
+			},
+			"ReplicaShared": {
+				"$path": "vendor/replica/ReplicaShared"
+			}
+		},
+		"ServerScriptService": {
+			"Server": {
+				"$path": "src/server"
+			},
+			"Vendor": {
+				"$className": "Folder",
+				"ProfileStore": {
+					"$path": "vendor/server/ProfileStore"
+				}
+			},
+			"ReplicaServer": {
+				"$path": "vendor/replica/ReplicaServer.luau"
+			}
+		},
+		"StarterPlayer": {
+			"StarterPlayerScripts": {
+				"Client": {
+					"$path": "src/client"
+				}
+			}
+		},
+		"ServerStorage": {
+			"Tests": {
+				"$path": "tests"
+			},
+			"BuildTools": {
+				"$path": "tools/studio"
+			}
+		}
+	}
+}

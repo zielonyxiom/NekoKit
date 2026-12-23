@@ -1,0 +1,11 @@
+Packages/
+ServerPackages/
+sourcemap.json
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+.env
+roblox.d.luau
+.honcho/
+.env

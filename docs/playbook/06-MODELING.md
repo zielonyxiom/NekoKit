@@ -1,0 +1,100 @@
+# 06 · Modeling
+
+## Pick the way per model, not per habit
+| Way | Best for | Weak at |
+|---|---|---|
+| **Parts by script** in Studio (`execute_luau`) | stud and block looks, buildings, props, things that must change in game | organic shapes, very high part counts |
+| **Forge** (`tools/studio/Forge`) | chunky cut shapes, rocks, trees, tools, no upload needed | heavy: can crash Studio if you do too much at once |
+| **BlockForge / ModelKit** (`07-BLOCKFORGE.md`) | picture to block model, checked against the picture | smooth or thin shapes |
+| **Blender by script** (`tools/blender/chunky.py`) | hero items, vehicles, one mesh with one texture, thumbnails | needs an upload (owner's yes) |
+| **Studio's own AI tools** (`generate_mesh`, `generate_procedural_model`, `generate_material`) | fast props, first ideas, background things | style drifts, too many triangles, rate limits, uses the owner's account |
+| **Creator Store** | placeholders, sounds, very common props | mixed styles, hidden scripts. Check every script inside, or delete them |
+
+Never mix detail levels. If AI meshes are smooth and your world is blocky, restyle or don't use them.
+
+## Pipeline for every model
+1. **Card**: name, what it is for, how close the player gets, size in studs, palette, two references, budget.
+2. **Silhouette**: only big shapes, one grey color. Shrink the picture to 64 pixels. Still clear? Go on.
+3. **Shapes**: medium forms, bends, tapers, chamfers.
+4. **Story detail**: two or three details that say who made it, who uses it, how old it is. A wrapped grip, a patched roof.
+5. **Color**: main, second, accent. Test in the game's light.
+6. **Check** with numbers: `Audit` for flicker, `WorldCheck` for floating, triangles and parts against the budget.
+7. **Look** at front, right, back, left, three-quarter and top. Fix what you see. Look again.
+8. **In the game**: next to a player, in the hand, at the real distance, on a phone.
+9. Show the owner the picture. Only then the next model.
+
+## Size anchors
+Player about 5 to 5.5 studs. Door 4.5 wide, 7.5 high, more if vehicles or groups pass. Storey 10 to 12. Table 3 high, seat 2.
+Steps up to 2 studs are climbed without jumping. Rooms need more space than real ones: the camera has to fit in.
+Walk through every door with a real avatar.
+
+## Shape rules
+- **Exaggerate the part that matters**: axe head, truck wheels, monster hands.
+- Taper and bend. Straight pipes and equal boxes look dead. A trunk made of three segments with a small turn looks alive.
+- Chamfers catch light. One flat chamfer = chunky and crisp. Many segments = soft plastic toy. Decide once for the whole game.
+- Different sizes: one big, two medium, some small. Same-size pieces read as noise.
+- Nothing thinner than about 0.15 to 0.2 studs. It shimmers.
+- Bevel, strap, rivet, notch on hero items. Plain on background props.
+- Symmetric things get one thing that is not symmetric.
+- Better version of a tool: bigger, new silhouette, richer material, not only another color. It must still not block the view.
+- Build the back too. Players walk around things.
+- Every shop, enemy and zone gets its own silhouette. Test: fill them black. Can you still tell them apart?
+
+## Color and material
+- One hue family with 3 to 5 shades plus one accent.
+- Texture only where it says something: grain on wood, not on metal, paint or snow.
+- Large plank textures on thin parts look like bricks.
+- Lighter on top, darker below makes simple shapes read well.
+- Neon only for things that glow. Glass only where you look through.
+- Transparent layers behind each other sort badly. Use few.
+- A joined part (union) keeps one color only if `UsePartColor` is on. Head and body meshes can ignore Material.
+
+## No flicker, no floating, no crossing
+- Two faces on one plane flicker. Offset by 0.04 to 0.05 studs or cut the overlap away.
+- `Audit.run(model)` shoots rays and lists pairs that fight. `Audit.fix(model)` lifts the smaller part a hair.
+- A part that ends inside another is fine. A part that pokes out at the far side is a bug.
+- After a move, a rescale or a terrain change run `WorldCheck.report(map)`. Once, 223 of our trees were floating after one terrain edit.
+
+## Joining and cutting (CSG)
+- LAW. Save the place first. One or two models per call, then wait. Never during a playtest. Big jobs crashed Studio.
+- Joining by color with `Melt` turned a forest from about 4,700 parts into 420 with the same look.
+- LAW. Joined shapes that players touch need `CollisionFidelity = PreciseConvexDecomposition`, or a cave is one solid block.
+  Small things nobody touches: `CanCollide = false`, `CanQuery = false`, `CanTouch = false`.
+- Moving and glowing pieces stay separate, with clear names.
+- Keep the source: script or uncut parts in `ServerStorage` or a file. A union can't be edited well later.
+
+## Meshes
+- Under 20,000 triangles or Roblox refuses. Hand item about 300 to 3,000, prop 100 to 1,500, vehicle 5,000 to 10,000.
+- One mesh with one baked texture beats twenty meshes. Repeat the same mesh: the engine draws copies cheaply.
+- Pivot at the place it turns around: wheel center, door hinge, grip.
+- Front along one agreed axis. Write it on the card.
+- Import with the 3D Importer, check scale, collision, and that it still looks like the render.
+- `generate_mesh`: ask for a few at a time. After about 15 at once we were blocked for a while.
+
+## Characters and animals
+- Rig before detail: Motor6Ds or bones with names. Joints at hip, knee, shoulder, elbow, neck.
+- They need idle, walk, run, act, hurt. A model that glides is worse than no model.
+- Give weight: body drops on each step, head follows late, feet stay where they stand.
+- Real animal references for how it walks. Bad animation looks worse on a good model. If it can't be made good, replace the creature.
+- Scary: silhouette, stillness, eyes, wrong proportions. No blood and gore, and keep the age rating in mind.
+- Always original designs. No characters from films, games or brands, not "inspired by" with the same outfit either.
+
+## Buildings and places
+- Outside: footprint that is not a rectangle, roof with overhang, foundation that meets the ground, one crooked thing.
+- Openings bigger than you think. Light inside. A reason to enter visible from the door.
+- Modular pieces on one grid (4 or 8 studs), then break the repetition with 3 variants and rotation.
+
+## Pictures of models in menus
+Run `Outline(model)` once so the picture is measured, then `Kit/Icon` centers and fills it. For long lists make finished
+images: they show at once, live 3D views load late and cost phones a lot.
+
+## Budgets (start values, then measure)
+| Thing | Parts | Triangles |
+|---|---|---|
+| Held item | up to 40 | 3,000 |
+| Prop | up to 60 | 1,500 |
+| Pet or enemy | up to 80 | 5,000 |
+| Hero building | up to 400 before joining | 20,000 |
+| What the camera sees at once on a phone | - | about 300,000 to 500,000 |
+
+Stud and voxel games use more parts and fewer triangles. Then stream, join by color and turn off shadows on small parts.

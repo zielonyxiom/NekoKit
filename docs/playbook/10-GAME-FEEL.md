@@ -1,0 +1,68 @@
+# 10 · Game feel: motion, sound, camera, creatures
+
+## One action, step by step
+| Phase | Picture | Sound | Time (start value) |
+|---|---|---|---|
+| Wind-up | tool goes back, body turns | cloth, breath | 0.1 to 0.25 s |
+| Move | fast, with a trail or stretch | whoosh | 0.05 to 0.12 s |
+| Hit | short stop, flash, chips fly **away** from the hit | sharp + deep layer | stop 0.03 to 0.08 s |
+| Follow | tool sticks or bounces, target shakes | debris | 0.15 s |
+| Back | returns, a bit slower | - | 0.2 to 0.35 s |
+
+Client shows it at once, server confirms the result. Never wait for the server to play the swing.
+- At least 3 variants, shuffled, never the same twice. Pitch of sounds 0.94 to 1.06.
+- The hit happens when the tool touches, not when the button is pressed.
+- The target answers: moves, loses a piece, changes state. Show progress on the thing itself.
+- Stronger tool: heavier sound, more pieces, longer trail.
+
+## Camera
+- LAW for games with aiming: scripts never turn the view. A "nice" shake made our aim miss, and players noticed within minutes.
+- Safe ways to add punch: small field of view pulse (1 to 3 degrees), move the held tool, flash the target, sound.
+- Third person and vehicles: smooth follow, no tree or wall in between, no sudden cuts.
+- Cutscenes: check the camera path against houses and trees. Always skippable. Give control back exactly where it was.
+- Held items stay in the lower third and never hide the center.
+
+## Sound
+- Every important event has one. Layer: body, detail, space.
+- Loudness by importance: warning > hit > reward > steps > ambience > music.
+- Normalize files (`gamekit audio`). Loops without a click at the seam.
+- 3D sounds with sensible roll-off. Not twenty at once: limit per kind.
+- Ambience per zone and time of day. Silence is a tool.
+- An agent can't hear. It can measure loudness and length. The owner has to listen.
+- Only sounds you may use: Creator Store, own, or licensed.
+
+## Particles and effects
+- Shape first: a few big readable pieces beat 300 dots.
+- Color from the palette. Alive for 0.3 to 1 s. Gravity on chips.
+- Nothing stays: emit a number, then clean up.
+- Limits on phones: about 200 living particles, few lights.
+- Premium effects are bigger and special, not a white screen.
+
+## Creatures and enemies
+State machine: idle, notice, chase, attack, lose track, return. Write each change down.
+- **Notice** is shown: head turns, sound, then it moves. That second is what makes it scary and fair.
+- Paths: PathfindingService with an agent size that fits the body. Recompute when blocked, not every frame.
+- Never through trees or walls, never sliding, never stuck: if it has not moved for 1.5 s, choose another point. Then teleport out of sight as a last way out.
+- Attack has a tell, a window to escape, and a pause after it.
+- Keeps off the campfire, shop or other safe place, but the player still feels it: eyes, steps, sounds.
+- It also hunts players who do nothing.
+- In groups, take turns and come from different sides.
+- The server decides position and damage. The client makes it smooth and pretty.
+- Decoration figures must not count as enemies for music and warnings.
+
+## People (NPCs)
+Face the player, have an idle, move their arms when they talk, a short name, one job. When hit, they react.
+Lines under 12 words. Each line gives a reason or a goal.
+
+## Vehicles
+- Enter, drive, leave must work the first time. Whoever sits first drives.
+- Keys on screen while driving. Path on the ground to the goal.
+- Tune in this order: grip, brakes, steering at speed, then top speed.
+- Seats for the full crew. Cargo doesn't stick through the cab.
+- What happens when it is upside down, in water, or the driver leaves the game?
+- Impact: measure the change of speed between frames. In `Touched` the speed is often already near zero.
+- Set network ownership to the driver on purpose. The server checks speed and distance.
+
+## Scares, big moments, endings
+Build up, silence, moment, release. Rare and short. Offer a switch for jumpscares. Never flash fast (more than 3 per second).
+Big reward: rays, burst, sound, your number, 1 to 3 seconds, can be skipped.
