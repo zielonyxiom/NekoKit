@@ -96,9 +96,9 @@ In the advanced options an ad can carry a word that arrives with the player: `pl
 Never: bought likes or visits, bots, fake giveaways, "free Robux", other games' names in the title.
 
 ## With an agent
-Codex can read campaigns through the Studio MCP if the owner enables `ad.campaign:read` under MCP permissions. Leave `ad.campaign:write` **off** unless the owner wants it for one named task. Without that, screenshots of the table are enough.
+Your AI can read campaigns through the Studio MCP if the owner enables `ad.campaign:read` under MCP permissions. Leave `ad.campaign:write` **off** unless the owner wants it for one named task. Without that, screenshots of the table are enough.
 
-Prompt: *"Use $roblox-ads. Here is my campaign table and my step counts. Tell me the one place where I lose the most players, whether it is the picture or the game, and what to try next. Don't suggest spending more until the start works."*
+Prompt: *"Use roblox-ads. Here is my campaign table and my step counts. Tell me the one place where I lose the most players, whether it is the picture or the game, and what to try next. Don't suggest spending more until the start works."*
 
 Keep a log in `docs/LAUNCH.md`: date, goal, spent, views, plays, minute 3, came back, what you changed after.
 

@@ -122,6 +122,39 @@ class Scaffold(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             scaffold.new_game(d, "Sky Farm", 34880)
 
+    def test_every_ai_gets_everything(self):
+        import tomllib
+        from gamekit import ai
+        d = self.tmp / "g"
+        scaffold.new_game(d, "Sky Farm", 34880)
+        skills = {p.parent.name for p in d.glob(".agents/skills/*/SKILL.md")}
+        roles = {p.stem for p in d.glob(".agents/agents/*.md")}
+        self.assertEqual(skills, {p.parent.name for p in d.glob(".claude/skills/*/SKILL.md")})
+        for where in (".claude/agents/*.md", ".gemini/agents/*.md", ".opencode/agents/*.md", ".github/agents/*.agent.md"):
+            self.assertEqual(roles, {p.name.split(".")[0] for p in d.glob(where)}, where)
+        self.assertEqual(roles, {tomllib.loads(p.read_text(encoding="utf-8"))["name"] for p in d.glob(".codex/agents/*.toml")})
+        self.assertIn("@AGENTS.md", (d / "CLAUDE.md").read_text(encoding="utf-8"))
+        self.assertEqual(ai.sync(d, ai.pick("all"), check=True)[0], [])
+        # a changed role goes to every tool, a file of the owner stays
+        role = d / ".agents/agents/qa.md"
+        role.write_text(role.read_text(encoding="utf-8").replace("You test.", "You test twice."), encoding="utf-8")
+        (d / ".claude/agents/modeler.md").write_text("mine")
+        changed, _, notes = ai.sync(d, ai.pick("claude,codex"))
+        self.assertEqual(sorted(changed), [".claude/agents/qa.md", ".codex/agents/qa.toml"])
+        self.assertEqual(len(notes), 1)
+        self.assertEqual((d / ".claude/agents/modeler.md").read_text(), "mine")
+        with self.assertRaises(ValueError):
+            ai.pick("skynet")
+
+    def test_only_the_chosen_ai(self):
+        d = self.tmp / "old"
+        d.mkdir()
+        (d / "CLAUDE.md").write_text("my rules")
+        _, _, steps = scaffold.add_to_game(d, "claude")
+        self.assertEqual((d / "CLAUDE.md").read_text(), "my rules")
+        self.assertTrue(any("@AGENTS.md" in s for s in steps))
+        self.assertFalse((d / ".gemini").exists())
+
     def test_add_never_overwrites(self):
         d = self.tmp / "old"
         (d / "docs").mkdir(parents=True)

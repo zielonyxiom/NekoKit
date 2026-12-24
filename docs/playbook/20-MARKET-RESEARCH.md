@@ -18,7 +18,7 @@ Every number with link and date. Player counts jump by hour and by ad: look at s
 Tools: bloxscout (MCP server for live game data), RoMonitor, Rolimons, BloxAtlas, Roblox's own charts. See `18-REPOS.md`.
 
 ## Take one game apart
-Use `$roblox-game-teardown`. Play it yourself for 20 minutes and record it. `gamekit frames` turns the recording into pictures for the agent.
+Use `roblox-game-teardown`. Play it yourself for 20 minutes and record it. `gamekit frames` turns the recording into pictures for the agent.
 First minute second by second, loop, first purchase offer, reasons to return, look, weak spots.
 Read the bad comments: that is your chance.
 

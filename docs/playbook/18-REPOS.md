@@ -9,7 +9,7 @@ Look again before you ship something that contains their code.
 - Take libraries through Wally or as an unchanged copy **with** its license file.
 - Read what a script does before you run it. Prefer the original repo, never a re-upload.
 - MIT and Apache: use freely, keep the license text. MPL: changes to its files stay open. AGPL: fine to run, careful with building on it. No license: read only.
-- Skills from others can contradict this kit. The game's own `AGENTS.md` wins. Don't install five Roblox skill packs at once, Codex only has limited room for skill lists.
+- Skills from others can contradict this kit. The game's own `AGENTS.md` wins. Don't install five Roblox skill packs at once, every AI only has limited room for skill lists.
 
 ## Everyday tools (Rokit and winget install them)
 | Tool | For |
@@ -20,7 +20,7 @@ Look again before you ship something that contains their code.
 | [StyLua](https://github.com/JohnnyMorganz/StyLua) · [selene](https://github.com/Kampfkarren/selene) | format, lint |
 | [luau-lsp](https://github.com/JohnnyMorganz/luau-lsp) | types and checks |
 | [Lune](https://github.com/lune-org/lune) · [Luau](https://github.com/luau-lang/luau) | run Luau outside Studio |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Codex can look at web pages |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | your AI can look at web pages |
 | FFmpeg, Blender, Node.js, Python, git | video and sound, models, servers, this kit, history |
 
 ## PrepKit by nyaridev
@@ -28,7 +28,7 @@ Look again before you ship something that contains their code.
 - **Pixel Fix**: removes the dark or light fringe around transparent pictures. Icons, particles, decals.
 - **Audio Convert**: makes all sounds equally loud and converts them. Needs FFmpeg.
 
-Download `PrepKit.exe` from its Releases page for the window with drag and drop, or let Codex use its command line:
+Download `PrepKit.exe` from its Releases page for the window with drag and drop, or let your AI use its command line:
 ```console
 prepkit.cmd pixel-fix <file or folder> --recursive --output folder --json
 prepkit.cmd audio-convert <file or folder> --convert ogg --json
@@ -46,13 +46,13 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 ## Install and use
 | Repo | License | What for |
 |---|---|---|
-| [zielonyxiom/modelkit](https://github.com/zielonyxiom/modelkit) | MIT | BlockForge, now ModelKit: picture to block model, MCP server for Codex |
+| [zielonyxiom/modelkit](https://github.com/zielonyxiom/modelkit) | MIT | BlockForge, now ModelKit: picture to block model, MCP server for AI agents |
 | [nyaridev/prepkit](https://github.com/nyaridev/prepkit) | MIT | PrepKit: Pixel Fix and Audio Convert, Windows app and command line for agents |
 
-## Skills and plugins for Codex
+## Skills and plugins for your AI
 | Repo | License | What for |
 |---|---|---|
-| [Roblox/roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | MIT | official Studio plugin for Codex (install as plugin) |
+| [Roblox/roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | MIT | official Studio plugin for Claude Code and Codex (install as plugin) |
 | [kogical/roblox-skills](https://github.com/kogical/roblox-skills) | MIT | Roblox agent skills |
 | [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | MIT | Roblox agent skills, strong on design |
 | [m4bwav/roblox-agent](https://github.com/m4bwav/roblox-agent) | MIT | Roblox agent setup |
@@ -72,7 +72,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 ## Deep game dev: read and learn
 | Repo | License | What for |
 |---|---|---|
-| [Roblox/creator-docs](https://github.com/Roblox/creator-docs) | CC BY 4.0, code MIT | all official Roblox docs as Markdown, Codex can search them offline |
+| [Roblox/creator-docs](https://github.com/Roblox/creator-docs) | CC BY 4.0, code MIT | all official Roblox docs as Markdown, your AI can search them offline |
 | [Quenty/NevermoreEngine](https://github.com/Quenty/NevermoreEngine) | MIT | hundreds of modules from a long-running Roblox developer: cameras, ragdolls, animation, math |
 | [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite) | MIT | noise for terrain, caves, biomes. Read the algorithms, or port with license |
 | [mxgmn/WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) | MIT | the source of many level generators |
@@ -124,7 +124,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [shader-effects-inc/shaders](https://github.com/shader-effects-inc/shaders) | MIT | effects for web pages and trailers, not in the game |
 | [KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0) | CC0 | free low-poly dungeon models, good to study proportions |
 | [KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 | free rigged low-poly characters |
-| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | GPL | MCP server that lets Codex drive an open Blender |
+| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | GPL | MCP server that lets an AI drive an open Blender |
 
 ## Video, voice and pictures
 | Repo | License | What for |
@@ -159,7 +159,7 @@ Not in the list: [Remotion](https://github.com/remotion-dev/remotion) makes vide
 | Tune feel while playing | Iris sliders |
 
 ## What we left out on purpose
-Knit and ProfileService (older, replaced by simpler or newer ones), big multi-agent frameworks (Codex has subagents), and every "free full game kit" with unknown origin.
+Knit and ProfileService (older, replaced by simpler or newer ones), big multi-agent frameworks (the AI tools have subagents), and every "free full game kit" with unknown origin.
 
 <!-- nekokit -->
 ```text

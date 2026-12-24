@@ -7,7 +7,7 @@
 # ~ ~ ~
 # folder | repository | license | group | what for
 # groups: tool, code, deep, skills, research, art, video, reference
-modelkit|zielonyxiom/modelkit|MIT|tool|BlockForge, now ModelKit: picture to block model, MCP server for Codex
+modelkit|zielonyxiom/modelkit|MIT|tool|BlockForge, now ModelKit: picture to block model, MCP server for AI agents
 rojo|rojo-rbx/rojo|MPL-2.0|reference|files to Studio sync (installed by Rokit, clone only to read)
 ProfileStore|MadStudioRoblox/ProfileStore|Apache-2.0|code|saving with session lock (already in the starter project)
 Replica|MadStudioRoblox/Replica|Apache-2.0|code|server state to client (already in the starter project)
@@ -24,7 +24,7 @@ TopbarPlus|1ForeverHD/TopbarPlus|MPL-2.0 + credit rule|code|buttons in the top b
 cmdr|evaera/cmdr|MIT|code|admin command line
 blink|1Axen/blink|MIT|code|typed network code from a schema
 zap|red-blox/zap|MIT|code|typed network code from a schema
-roblox-studio-agent-plugin|Roblox/roblox-studio-agent-plugin|MIT|skills|official Studio plugin for Codex (install as plugin)
+roblox-studio-agent-plugin|Roblox/roblox-studio-agent-plugin|MIT|skills|official Studio plugin for Claude Code and Codex (install as plugin)
 roblox-skills-kogical|kogical/roblox-skills|MIT|skills|Roblox agent skills
 roblox-skills-rodesigner|RoDesignerAI/roblox-skills|MIT|skills|Roblox agent skills, strong on design
 roblox-agent|m4bwav/roblox-agent|MIT|skills|Roblox agent setup
@@ -43,7 +43,7 @@ Voxel-Lab|harukaappscreate/Voxel-Lab|MIT|art|pictures to voxel experiments
 shaders|shader-effects-inc/shaders|MIT|art|effects for web pages and trailers, not in the game
 honcho|plastic-labs/honcho|AGPL-3.0|reference|memory server, only for self-hosting
 prepkit|nyaridev/prepkit|MIT|tool|PrepKit: Pixel Fix and Audio Convert, Windows app and command line for agents
-creator-docs|Roblox/creator-docs|CC BY 4.0, code MIT|deep|all official Roblox docs as Markdown, Codex can search them offline
+creator-docs|Roblox/creator-docs|CC BY 4.0, code MIT|deep|all official Roblox docs as Markdown, your AI can search them offline
 roblox-dev-skill|MSayib/roblox-dev-skill|MIT|skills|current engine facts, 20 guides, checked against a dated Studio version (our first choice for API facts)
 game-design-studio|SaifMHAlrefay/game-design-studio|MIT|skills|deep game design: feel, levels, economy, playtesting, case studies (our first choice for design)
 ro-engineer|excaldev/ro-engineer|MIT|skills|project-aware engineering skill
@@ -65,7 +65,7 @@ awesome-roblox|awesome-roblox/awesome-roblox|no license: read only|deep|link lis
 magictools|ellisonleao/magictools|MIT|deep|huge link list: art, sound, tools, engines
 KayKit-Dungeon|KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0|CC0|art|free low-poly dungeon models, good to study proportions
 KayKit-Adventurers|KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0|CC0|art|free rigged low-poly characters
-mcp-for-blender|ahujasid/mcp-for-blender|GPL|art|MCP server that lets Codex drive an open Blender
+mcp-for-blender|ahujasid/mcp-for-blender|GPL|art|MCP server that lets an AI drive an open Blender
 faster-whisper|SYSTRAN/faster-whisper|MIT|video|speech to text with word times, for captions
 stable-ts|jianfch/stable-ts|MIT|video|steadier word times for captions
 kokoro-onnx|thewh1teagle/kokoro-onnx|MIT|video|computer voice on your own PC, check the license of the voice model too

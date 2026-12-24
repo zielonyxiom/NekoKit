@@ -4,14 +4,13 @@
 #   \_=_/  ______  \      NekoKit
 #     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
-"""gamekit doctor: is this machine ready to build a Gamekit game?"""
+"""gamekit doctor: is this machine ready to build a game?"""
 from __future__ import annotations
 
 import shutil
 import subprocess
 
 TOOLS = [
-    ("codex", "the agent", "npm install -g @openai/codex"),
     ("rokit", "toolchain manager", "https://github.com/rojo-rbx/rokit"),
     ("rojo", "Studio sync", "rokit install"),
     ("wally", "packages", "rokit install"),
@@ -25,8 +24,13 @@ TOOLS = [
 ]
 
 
+AGENTS = ["claude", "codex", "cursor-agent", "gemini", "agy", "copilot", "opencode", "cline"]
+
+
 def check() -> list[dict]:
-    rows = []
+    found = [a for a in AGENTS if shutil.which(a)]
+    rows = [{"tool": "AI", "job": "one coding agent is enough", "ok": True, "version": ", ".join(found),
+             "fix": "" if found else "none in this terminal. An app or editor with an agent is fine too: docs/playbook/36-ANY-AI.md"}]
     for exe, job, fix in TOOLS:
         path = shutil.which(exe)
         version = ""

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0 (December 24, 2026)
+Works with every AI, not only Codex. Rules, skills and helper agents exist once, and `new`, `add` and the new command `gamekit ai` write them in the form Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf and Cline read. New guide 36, prompts that work everywhere, and a Windows installer that asks which AI you use.
+
 ## 1.4.0 (December 24, 2026)
 New name: Roblox Prepkit is now **NekoKit**, at github.com/zielonyxiom/NekoKit. New look: an indigo Japanese shop curtain, a lucky cat in ASCII and a small cat for each chapter. The command is still called `gamekit`, so games made with an older version keep working. The cat is our trademark now: at the top of scripts and settings, at the end of guides, and in what the tools print.
 
@@ -30,7 +33,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
- /\_/\
-( o.o )   NekoKit
- > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
 ```

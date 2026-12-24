@@ -5,7 +5,7 @@ description: "Build a block or stud style Roblox model from a picture with Block
 # BlockForge / ModelKit
 Install and tools: `docs/playbook/07-BLOCKFORGE.md`. **First time? Read `docs/playbook/24-BLOCKFORGE-DEEP.md`**: directions, format, worked examples, what the checks miss.
 
-1. Tools there? If not: the app must run (`npm start` in its folder), the browser tab must be open, and `codex mcp list` must show `modelkit`. Tell the owner exactly which of the three is missing.
+1. Tools there? If not: the app must run (`npm start` in its folder), the browser tab must be open, and `modelkit` must be in your list of MCP servers. Tell the owner exactly which of the three is missing.
 2. `get_build_guide` (trees: `tree: true`). `new_project` with the preset that fits `docs/DESIGN.md`.
 3. `list_references`, `view_reference` "all". No picture yet? Ask the owner to drop one in, one object on a plain background.
 4. Depth unclear: `generate_mesh`, then `set_mesh_transform`, `mesh_slices`. The scan uses a free quota, don't repeat it needlessly. For a game that earns money use no non-commercial model (`hunyuan21`).

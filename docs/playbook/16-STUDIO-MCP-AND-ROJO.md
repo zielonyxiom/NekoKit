@@ -1,16 +1,20 @@
 # 16 · Studio MCP and Rojo
 
 ## Connect Studio (choose ONE way, not both)
-**A, easiest: Roblox's official plugin**
-```console
-codex plugin marketplace add Roblox/roblox-studio-agent-plugin
+**A, easiest for Claude Code and Codex: Roblox's official plugin**
+- Claude Code: `/plugin`, search **Roblox Studio**, install.
+- Codex: `codex plugin marketplace add Roblox/roblox-studio-agent-plugin`, then `/plugins`, install **Roblox Studio**.
+
+New session, then say "Get me set up with Roblox Studio."
+
+**B, for every tool**: Studio → Assistant → … → Settings → MCP Servers → turn on **Enable Studio as MCP server**, and under Quick Connect turn on your tool. The list has Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Antigravity and VS Code. Restart the tool.
+Not in the list, or it doesn't work? Put this into the tool's MCP settings:
+```json
+{"mcpServers": {"Roblox_Studio": {"command": "cmd.exe", "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]}}}
 ```
-Open `/plugins` in Codex, install **Roblox Studio**, then `/new`, then say "Get me set up with Roblox Studio."
+Mac: `"command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"`, no args. Source: https://create.roblox.com/docs/studio/mcp
 
-**B, by hand**: Studio → Assistant → … → Settings → MCP Servers → turn on **Enable Studio as MCP server**, and under Quick Connect turn on **ChatGPT (codex)**. Restart Codex.
-If Quick Connect doesn't work: `codex mcp add Roblox_Studio "--" cmd.exe /c "%LOCALAPPDATA%\Roblox\mcp.bat"` (Mac: `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`).
-
-Check: `codex mcp list` shows `Roblox_Studio`. Ask Codex: "list my open Roblox Studio windows".
+Check: `/mcp` in Claude Code, `codex mcp list` for Codex, the MCP page of other tools. Then ask: "list my open Roblox Studio windows".
 
 In the same settings, choose the balanced permission preset. File access for uploads: only this game's folder. Never a Windows system folder.
 

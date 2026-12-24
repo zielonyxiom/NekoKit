@@ -6,7 +6,7 @@
 [![Thumbnail that came back](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/thumbnail-1.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/thumbnail-1.webp)
 [![Game icon that came back](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/game-icon.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/game-icon.webp)
 
-The agent that writes your code is usually not the one that paints best. So Codex makes an **art pack**: a zip with clean pictures of your real models and a text with the rules.
+The agent that writes your code is usually not the one that paints best. So your agent makes an **art pack**: a zip with clean pictures of your real models and a text with the rules.
 You drop it into ChatGPT, Gemini or another picture model. We did it this way for our own game, and the finished art shows the real monsters, tools and places of the game.
 
 ## What Roblox wants (docs, December 2026)

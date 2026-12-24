@@ -117,12 +117,12 @@ Where: https://create.roblox.com/docs and the `creator-docs` clone, the `roblox-
 | Current Roblox API | `roblox-dev-skill`, `creator-docs` |
 | Code structure | `game-programming-patterns`, then read NevermoreEngine for how a big Roblox code base is cut into modules |
 | Rotation, cameras, vehicles | `EgoMoose-Articles` |
-| Whole small games | `Open-Source-Roblox-Games`: open a place in Studio, let Codex explain it, rebuild **one** idea yourself |
+| Whole small games | `Open-Source-Roblox-Games`: open a place in Studio, let your AI explain it, rebuild **one** idea yourself |
 | Low-poly proportions | KayKit packs (CC0): measure them, then make your own |
 | Worlds by rule | `FastNoiseLite`, `WaveFunctionCollapse` |
 | Motion | `spr` with a live slider in `Iris` |
 
-Way to learn from a repo with Codex:
+Way to learn from a repo with your AI:
 > Read `RobloxTools/repos/<name>`. Explain the one idea that would help our game most, in ten lines. Then write our own small version for our structure, with a test. Note the license.
 
 Never paste a whole repo into the game.

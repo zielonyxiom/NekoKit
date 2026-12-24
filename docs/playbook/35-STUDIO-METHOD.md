@@ -1,16 +1,16 @@
 # 35 · Studio method: brief, first playable, keep, cut, gate
 
 How to get from "I want a fishing game" to something you can play, and then change it without losing what was good.
-The ideas come from [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) by Donchitos (MIT). We took what fits, and rewrote it for Roblox and Codex.
+The ideas come from [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) by Donchitos (MIT). We took what fits, and rewrote it for Roblox and for every AI.
 Its 69 genre sheets are in `docs/genre-sheets/`.
 
 | Step | Skill | Result |
 |---|---|---|
-| Ask once, write one page, build a first playable | `$roblox-prototype` | `docs/BRIEF.md` and something to play |
-| Change it after a test | `$roblox-prototype` | one change, accepted or undone |
-| Numbers | `$roblox-balance` | which values are off, against which goal |
-| Finish it | `$roblox-cut` | what to leave out, what to polish |
-| Go to the next stage? | `$roblox-gate` | pass, concerns, fail or **not assessed** |
+| Ask once, write one page, build a first playable | `roblox-prototype` | `docs/BRIEF.md` and something to play |
+| Change it after a test | `roblox-prototype` | one change, accepted or undone |
+| Numbers | `roblox-balance` | which values are off, against which goal |
+| Finish it | `roblox-cut` | what to leave out, what to polish |
+| Go to the next stage? | `roblox-gate` | pass, concerns, fail or **not assessed** |
 
 ## 1. How much process?
 | | Small (start here) | Normal | Big |
@@ -110,8 +110,8 @@ Compare each number with its goal from the brief or GDD. No goal written down: s
 
 ## The original
 It is made for Claude Code, and its best tested part builds browser games. It has 49 agents, 75 skills and 15 scripts that start by themselves on sessions, reads, writes and commits.
-- **You use Codex:** you don't need it, this page is enough. Don't copy its `.claude` folder and expect Codex to run it.
-- **You use Claude Code:** clone it into its **own** folder and try it there. Don't pour it over an existing game: it brings its own `CLAUDE.md`, permissions and rules, and has no Roblox engine. We searched its scripts for risky things: they check files, keep logs, and once a day ask GitHub for a newer version (`updates.check: false` turns that off). We did not read every line and did not run it, so look at them first.
+- **Any AI but Claude Code:** you don't need it, this page is enough. Don't copy its `.claude` folder and expect other tools to run it.
+- **Claude Code:** clone it into its **own** folder and try it there. Don't pour it over an existing game: it brings its own `CLAUDE.md`, permissions and rules, and has no Roblox engine. We searched its scripts for risky things: they check files, keep logs, and once a day ask GitHub for a newer version (`updates.check: false` turns that off). We did not read every line and did not run it, so look at them first.
 
 <!-- nekokit -->
 ```text

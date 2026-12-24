@@ -12,7 +12,7 @@ it does not turn a picture into a finished mesh. It lets an agent **place parts,
 
 ## How the pieces talk
 ```
-Codex ── stdio (JSON-RPC) ── mcp/mcp-server.js ── HTTP ── server (port 5177) ── events ── browser tab
+agent ── stdio (JSON-RPC) ── mcp/mcp-server.js ── HTTP ── server (port 5177) ── events ── browser tab
                                                           owns the model            draws, renders, compares
                                                           saves projects/<name>/    exports .rbxmx and .lua
 ```

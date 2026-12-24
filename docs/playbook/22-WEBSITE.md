@@ -6,7 +6,7 @@ Only when it has a job: a page to link in videos, a press page, a wiki, patch no
 1. **One goal** for the page. Almost always: press Play. Everything else is smaller.
 2. **Who and where from**: mostly phones, mostly from a video. The first screen must work at 390 px wide.
 3. **Real material**: screenshots from the real game, the real logo, the real icon, one short real clip. No invented reviews, player numbers, awards or "as seen on".
-4. **Two or three references** (skill `$roblox-references`), and what exactly you take from each.
+4. **Two or three references** (skill `roblox-references`), and what exactly you take from each.
 
 ## Tool
 Use the design skill [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). It picks a layout, writes text and checks the result in a browser:

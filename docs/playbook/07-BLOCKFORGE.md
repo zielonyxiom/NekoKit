@@ -14,17 +14,19 @@ cd modelkit
 npm install
 npm start
 ```
-Open http://localhost:5177 and leave the tab open. In a second terminal, once:
+Open http://localhost:5177 and leave the tab open. In a second terminal, once, the line for your tool:
 ```console
+claude mcp add --scope user modelkit "--" node "C:\full\path\to\modelkit\mcp\mcp-server.js"
 codex mcp add modelkit "--" node "C:\full\path\to\modelkit\mcp\mcp-server.js"
-codex mcp list
 ```
-Restart Codex. The app **and** the browser tab must be open while Codex works, the pictures are drawn there.
+Other tools, in their MCP settings: `{"mcpServers": {"modelkit": {"command": "node", "args": ["C:/full/path/to/modelkit/mcp/mcp-server.js"]}}}`
+
+Restart the tool. The app **and** the browser tab must be open while the AI works, the pictures are drawn there.
 
 Keys are optional and go into the app's Settings or its `.env`, never into chat:
 - `HF_TOKEN` (free, huggingface.co/settings/tokens): more time for 3D scans and background removal.
 - Scan models: `trellis` fast, `trellis2` more detail, `hunyuan3d`, `hunyuan21` sharp but uses a lot of quota, `sam3d`, `comfyui` on your own GPU.
-- An AI key is only needed for the build button inside the app. When Codex builds through MCP it isn't.
+- An AI key is only needed for the build button inside the app. When your agent builds through MCP it isn't.
 
 License note: BRIA RMBG-2.0 (background removal) and Hunyuan3D-2.1 are for **non-commercial use only**. For a game that earns
 money use `trellis`, `trellis2` or build by hand, and read the current license of the one you pick.

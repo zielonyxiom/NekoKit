@@ -27,7 +27,7 @@ ALSO = {"setup/repos.txt": "#"}
 WHERE = [("base/", "sit"), ("tools/client/", "peek"), ("tools/studio/", "build"), ("tools/blender/", "build"),
          ("tools/", "walk"), ("tests/", "walk"), ("setup/", "sleep"), ("brand/", "sleep"), ("agent/", "sit"), ("", "sit")]
 GUIDES = ["docs/playbook/*.md", "docs/genre-sheets/README.md", "showcase/README.md", "brand/README.md", "brain/Home.md", "START-HERE.md", "CREDITS.md", "CHANGELOG.md"]
-SHORT = ["agent/AGENTS.md", "agent/.agents/skills/*/SKILL.md", "AGENTS.md", "brain/AGENTS.md", "base/assets/*/README.md"]
+SHORT = ["agent/AGENTS.md", "agent/.agents/skills/*/SKILL.md", "agent/.agents/agents/*.md", "AGENTS.md", "brain/AGENTS.md", "base/assets/*/README.md"]
 FOOT = "<!-- nekokit -->"
 SKIP = {"vendor", ".git", "Packages", "ServerPackages", "node_modules", "__pycache__", "licenses", "out"}
 OPEN, CLOSE = "~ nekokit ~", "~ ~ ~"

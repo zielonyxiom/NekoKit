@@ -3,7 +3,7 @@ name: roblox-deep-research
 description: "Find, judge and cheaply test Roblox game ideas: sources with links and dates, teardown of hits and flops, 20 ideas, scores, tests with stop signs, one decision page. Use before building a new game or a big new direction."
 ---
 # Deep research
-Page: `docs/playbook/30-DEEP-RESEARCH.md`. Weekly market look instead: page 20. One single game: `$roblox-game-teardown`.
+Page: `docs/playbook/30-DEEP-RESEARCH.md`. Weekly market look instead: page 20. One single game: `roblox-game-teardown`.
 
 1. **Question** in one line, plus the owner's limits: hours, skills, device, age group, never-wants. Ask only for what the docs don't say.
 2. **Collect** from at least four kinds of sources. Each note: what, link, date, number, why it matters. Player numbers from several days. Mark guesses.

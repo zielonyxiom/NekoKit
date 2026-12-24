@@ -50,7 +50,7 @@ def check(vault: Path) -> list[str]:
                 linked.update(p for p in names[name] if p != f)
             else:
                 said.append(f"{f.relative_to(vault).as_posix()}: [[{target.strip()}]] leads nowhere")
-    free = {"home", "agents", "readme"}
+    free = {"home", "agents", "claude", "readme"}
     for f in notes:
         rel = f.relative_to(vault)
         if f not in linked and f.stem.lower() not in free and rel.parts[0] not in ("Templates", "Inbox"):

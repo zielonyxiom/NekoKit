@@ -132,7 +132,7 @@ def cmd_lint(a: argparse.Namespace) -> int:
 def cmd_new(a: argparse.Namespace) -> int:
     from .scaffold import new_game
     try:
-        steps = new_game(Path(a.dest), a.name, a.port)
+        steps = new_game(Path(a.dest), a.name, a.port, a.ai)
     except (OSError, ValueError) as e:
         print(f"  ✗ {e}")
         return 1
@@ -145,7 +145,7 @@ def cmd_new(a: argparse.Namespace) -> int:
 def cmd_add(a: argparse.Namespace) -> int:
     from .scaffold import add_to_game
     try:
-        made, kept, steps = add_to_game(Path(a.dest))
+        made, kept, steps = add_to_game(Path(a.dest), a.ai)
     except (OSError, ValueError) as e:
         print(f"  ✗ {e}")
         return 1
@@ -266,6 +266,21 @@ def cmd_brain(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_ai(a: argparse.Namespace) -> int:
+    from .ai import pick, sync
+    rep = Report("ai")
+    try:
+        changed, rep.ok, rep.notes = sync(Path(a.folder), pick(a.ai), a.check)
+        if a.check:
+            for c in changed:
+                rep.fail(c, "missing or old. Run it without --check")
+        else:
+            rep.ok += changed
+    except (OSError, ValueError) as e:
+        rep.fail(a.folder, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_keep(a: argparse.Namespace) -> int:
     from .keep import check
     rep = Report("keep")
@@ -354,15 +369,25 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_lint)
 
+    ais = "all, or a list like claude,codex,cursor,gemini,antigravity,copilot,opencode,windsurf,cline"
     s = sub.add_parser("new", help="create a new game folder: code, rules, skills, agents, docs, tools")
     s.add_argument("name")
     s.add_argument("dest")
     s.add_argument("--port", type=int, default=34872)
+    s.add_argument("--ai", default="all", help=ais)
     s.set_defaults(fn=cmd_new)
 
     s = sub.add_parser("add", help="add rules, skills, agents, docs and tools to a game you already have (never overwrites)")
     s.add_argument("dest")
+    s.add_argument("--ai", default="all", help=ais)
     s.set_defaults(fn=cmd_add)
+
+    s = sub.add_parser("ai", help="same rules, skills and helper agents for Claude Code, Codex, Cursor, Gemini and others")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--for", dest="ai", default="all", help=ais)
+    s.add_argument("--check", action="store_true", help="only look")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_ai)
 
     s = sub.add_parser("frames", help="video -> numbered frames + one contact sheet the agent can look at (ffmpeg)")
     s.add_argument("paths", nargs="+")

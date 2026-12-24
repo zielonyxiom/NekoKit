@@ -27,7 +27,7 @@ An agent that doesn't look at the game builds blind. Use all of these:
 | Way | How |
 |---|---|
 | Let it look by itself | Studio MCP connected: "take a screenshot of the shop from the player's eyes" |
-| Paste a screenshot | Codex app or CLI: paste or drag the picture into the message. CLI also: `codex -i shot.png "what is wrong here?"` |
+| Paste a screenshot | Paste or drag the picture into the message. In a terminal the path of the file works too: "look at shot.png, what is wrong here?" |
 | Show motion | Record 5 to 20 seconds (Win + Alt + R), then `gamekit frames clip.mp4`. The agent gets one numbered sheet with times |
 | Show many pictures | `gamekit board folder/`. Then talk about "picture 7" |
 | Show a reference game | Screenshots or a recording of your own play. Say **what** you like: the light, the menu, the speed |
@@ -51,11 +51,11 @@ flashes, what sounds? That list is your spec.
 ## 5. Separate agents, separate models
 One long chat that does everything gets forgetful. Split by **job**, not by habit.
 
-- Ten roles are ready in `.codex/agents/`. Codex starts them when asked: "use the modeler agent for the three tools and the
+- Ten roles are ready in `.agents/agents/`. Ask for them: "use the modeler agent for the three tools and the
   ui_engineer agent for the shop, wait for both, then review".
 - Use a strong model with high effort for architecture, data, security and hard bugs. Use a fast one for searches, lists,
-  renames and first drafts. The files name efforts, not models, because model names change. To pin one, add
-  `model = "..."` to the role's file. Codex's docs list the current names.
+  renames and first drafts. The files name no models, because names change. Most tools let you
+  pin one per role, their docs say how. Different tools and AIs together: `36-ANY-AI.md`.
 - A second pair of eyes is worth more than a second pair of hands: let `reviewer` read what `scripter` wrote.
 - Parallel only when the files don't overlap. Studio is one shared room: one agent plays, builds or captures at a time.
 - Every handoff carries: goal, files it may write, files to read, how to prove it, what is already ruled out.

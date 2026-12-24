@@ -10,7 +10,7 @@ Page: `docs/playbook/14-MONETIZATION.md`. Current policy: look it up in Roblox's
 3. Build and test each effect with a pretend receipt.
 4. Creating products needs the owner's yes. Once each. Ids at once into Config and `docs/PRODUCTS.md`.
 5. Receipts: one handler, loaded data, remembered `PurchaseId`, save, then `PurchaseGranted`.
-6. Shop: `$roblox-ui`. Price from `GetProductInfoAsync`, too poor and owned states, no popup in the middle of play.
+6. Shop: `roblox-ui`. Price from `GetProductInfoAsync`, too poor and owned states, no popup in the middle of play.
 7. Test: each product once, twice quickly, leave while buying, rejoin, already owned.
 8. Let `reviewer` read the receipt code.
 

@@ -12,6 +12,8 @@ import re
 import shutil
 from pathlib import Path
 
+from . import ai
+
 IGNORE = shutil.ignore_patterns("Packages", "ServerPackages", "sourcemap.json", "*.rbxl*", ".git", "__pycache__", "*.pyc")
 KIT = Path(__file__).resolve().parents[3]
 
@@ -49,14 +51,16 @@ def _agent_files(dest: Path) -> tuple[list[str], list[str]]:
     return made, kept
 
 
-def new_game(dest: Path, name: str, port: int) -> list[str]:
+def new_game(dest: Path, name: str, port: int, tools: str = "all") -> list[str]:
     need_kit()
+    chosen = ai.pick(tools)
     if dest.exists() and any(dest.iterdir()):
         raise FileExistsError(f"{dest} exists and is not empty. For a game that already exists use: gamekit add \"{dest}\"")
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9 _-]{1,40}", name):
         raise ValueError("name: letters, digits, space, _ or -, 2-41 chars, starting with a letter")
     shutil.copytree(KIT / "base", dest, ignore=IGNORE, dirs_exist_ok=True)
     _agent_files(dest)
+    ai.sync(dest, chosen)
     shutil.copytree(KIT / "tools/client", dest / "src/client/Kit", ignore=IGNORE, dirs_exist_ok=True)
     proj = dest / "default.project.json"
     data = json.loads(proj.read_text(encoding="utf-8"))
@@ -71,18 +75,21 @@ def new_game(dest: Path, name: str, port: int) -> list[str]:
     store = dest / "src/shared/Config/Game.luau"
     store.write_text(store.read_text(encoding="utf-8").replace('"PlayerData_v1"', f'"{safe}_PlayerData_v1"'), encoding="utf-8")
     return [f'cd "{dest}"', "git init", "rokit install", "wally install", "rojo serve   (then press Connect in Studio's Rojo plugin)",
-            "codex        (then type: $roblox-start-game)"]
+            ai.first_words(chosen, "roblox-start-game")]
 
 
-def add_to_game(dest: Path) -> tuple[list[str], list[str], list[str]]:
+def add_to_game(dest: Path, tools: str = "all") -> tuple[list[str], list[str], list[str]]:
     """Rules, skills, agents, playbook, project docs and tools for a game that already exists. Its code is not touched."""
     need_kit()
+    chosen = ai.pick(tools)
     if not dest.is_dir():
         raise FileNotFoundError(f"{dest} is not a folder")
     if dest.resolve() == KIT:
         raise ValueError("that is the kit itself; give the folder of your game")
     own_rules = (dest / "AGENTS.md").exists()
     made, kept = _agent_files(dest)
+    written, _, notes = ai.sync(dest, chosen)
+    made += written
     _copy(KIT / "tools/client", dest / "tools/client", made, kept, dest)
     for f in sorted((KIT / "base/docs").rglob("*.md")):
         out = dest / "docs" / f.relative_to(KIT / "base/docs")
@@ -93,10 +100,10 @@ def add_to_game(dest: Path) -> tuple[list[str], list[str], list[str]]:
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, out)
             made.append(rel)
-    steps = [f'cd "{dest}"', "codex        (then type: $roblox-adopt-game)"]
+    steps = [f'cd "{dest}"', ai.first_words(chosen, "roblox-adopt-game")] + notes
     if own_rules:
         extra = dest / "docs/playbook/AGENTS-TO-MERGE.md"
         shutil.copy2(KIT / "agent/AGENTS.md", extra)
         made.append(extra.relative_to(dest).as_posix())
-        steps.insert(1, "your AGENTS.md was kept; ask Codex to merge docs/playbook/AGENTS-TO-MERGE.md into it")
+        steps.insert(1, "your AGENTS.md was kept; ask your AI to merge docs/playbook/AGENTS-TO-MERGE.md into it")
     return made, kept, steps

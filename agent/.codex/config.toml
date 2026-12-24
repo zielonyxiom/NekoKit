@@ -5,7 +5,7 @@
 #   /|   |\    github.com/zielonyxiom/NekoKit
 #  (_|   |_)
 # ~ ~ ~
-# Project settings for Codex. Codex reads this file only after you trust the project folder.
+# Project settings for Codex only. Codex reads this file after you trust the project folder. Other tools: docs/playbook/36-ANY-AI.md
 
 [agents]
 # How many helpers may work at the same time. Studio is still one room: one agent uses it at a time.

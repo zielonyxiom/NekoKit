@@ -6,7 +6,7 @@ In a **second brain**: a folder of small text notes that link to each other, whi
 | Piece | Job |
 |---|---|
 | **Obsidian** | shows and links the notes. They are normal Markdown files on your PC |
-| **AI** (Codex, ChatGPT, Claude) | finds, sums up, sorts, links and uses them |
+| **AI** (Claude, Codex, Gemini, any other) | finds, sums up, sorts, links and uses them |
 | **Memory** | a few notes the AI reads at every start: preferences, state, log |
 | **Graph** | a picture of all notes and links. Shows what belongs together and what is forgotten |
 
@@ -18,12 +18,15 @@ gamekit.cmd brain "..\Second Brain"
 ```
 3. Obsidian: **Open folder as vault**, choose that folder. Open `Home`.
 4. Fill in `AI Memory/Preferences`. Five lines are enough.
-5. Give Codex the notes: start `codex` inside the vault folder. It finds the vault's `AGENTS.md` by itself.
-6. Recommended: the official Obsidian plugin for Codex, so it writes links, fields and tables the right way:
+5. Give your AI the notes: start it inside the vault folder. It finds the rules (`AGENTS.md`, for Claude `CLAUDE.md`) by itself.
+6. Recommended: the official Obsidian skills, so it writes links, fields and tables the right way:
 ```console
+claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills
 codex plugin marketplace add obsidianmd/obsidian-skills
+npx skills add https://github.com/obsidianmd/obsidian-skills
 ```
-Then install **Obsidian** in Codex under `/plugins`. The repo is MIT: https://github.com/obsidianmd/obsidian-skills
+The first two lines are for Claude Code, the third for Codex (then install **Obsidian** under `/plugins`), the last asks which other tools you have. The repo is MIT: https://github.com/obsidianmd/obsidian-skills
 
 Optional: Obsidian 1.12 and newer has its own command line. Turn it on under Settings, General, **Command line interface**. Then `obsidian search query="lobby"` works, for the AI too. Obsidian must be running. Reading and writing the files works without it.
 
@@ -74,7 +77,7 @@ A few filled examples show how a note looks. Delete them when you have your own.
 **Order of truth:** game docs, then second brain, then Honcho. Start with the game docs. Add the second brain with the second game or the tenth idea. Add Honcho if you are tired of repeating yourself.
 Never write one fact into two places. In the brain, link to the game's folder and say what is there.
 
-Working in the game folder and need the brain? Tell Codex the path: "My notes are in `..\Second Brain`. Read its AGENTS.md first, then Lessons. Read only." Put this line into the game's `docs/STATE.md`, not into a public repo.
+Working in the game folder and need the brain? Tell your AI the path: "My notes are in `..\Second Brain`. Read its AGENTS.md first, then Lessons. Read only." Put this line into the game's `docs/STATE.md`, not into a public repo.
 
 ## Safe
 - The notes are yours: private git repo, Obsidian Sync or a normal backup. **Never** inside a public game repo.
@@ -91,7 +94,7 @@ Working in the game folder and need the brain? Tell Codex the path: "My notes ar
 | You build the system instead of the game | no new folders for a month |
 | The AI tells old things as new | old decision needs `status: replaced`, `Current State` must be renewed |
 
-Not tested by us: the Obsidian plugin inside Codex. The vault is made of plain files, and its links and fields were checked with our tool.
+Not tested by us: the Obsidian skills inside the AI tools. The vault is made of plain files, and its links and fields were checked with our tool.
 
 <!-- nekokit -->
 ```text

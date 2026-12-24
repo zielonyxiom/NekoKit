@@ -6,7 +6,7 @@ description: "Make 3D models for Roblox: props, tools, weapons, vehicles, creatu
 Page: `docs/playbook/06-MODELING.md`. Style: `docs/DESIGN.md`. No style there yet? Do a style test with two models first.
 
 1. **Card** (`assets/models/<kind>/<name>/card.md`): use, distance, size in studs, palette, references, budget, front axis, moving parts.
-2. **Way.** Blocks or studs: Luau script. Chunky cut shapes: `tools/studio/Forge`. Picture to blocks: `$blockforge-model`. Hero item or vehicle as one mesh: `tools/blender/chunky.py`, start from `example_axe.py`. Rare item with a swirl finish or aura: `docs/playbook/34-RARE-ITEMS.md` and `example_swirl_axe.py`. Fast background prop: `generate_mesh` or `generate_procedural_model`, then make it fit the style.
+2. **Way.** Blocks or studs: Luau script. Chunky cut shapes: `tools/studio/Forge`. Picture to blocks: `blockforge-model`. Hero item or vehicle as one mesh: `tools/blender/chunky.py`, start from `example_axe.py`. Rare item with a swirl finish or aura: `docs/playbook/34-RARE-ITEMS.md` and `example_swirl_axe.py`. Fast background prop: `generate_mesh` or `generate_procedural_model`, then make it fit the style.
 3. **Silhouette** first, in one color. Exaggerate the important part. Taper, bend, vary sizes.
 4. Shapes, then two or three story details, then color. Texture only where it means something.
 5. **Look yourself** at front, right, back, left, three-quarter, top. Write down three weaknesses, fix them, look again. At least one such round.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/banner.webp" width="100%" alt="NekoKit. Good Roblox games, built with Codex. An indigo Japanese shop curtain with a lucky cat drawn in letters, holding a red brick.">
+  <img src="brand/banner.webp" width="100%" alt="NekoKit. Good Roblox games, built with any AI. An indigo Japanese shop curtain with a lucky cat drawn in letters, holding a red brick.">
 </p>
 
 <p align="center">
@@ -9,11 +9,12 @@
   <a href="#the-guides">Guides</a> &nbsp;·&nbsp;
   <a href="#the-skills">Skills</a> &nbsp;·&nbsp;
   <a href="#the-tools">Tools</a> &nbsp;·&nbsp;
+  <a href="docs/playbook/36-ANY-AI.md">Your AI</a> &nbsp;·&nbsp;
   <a href="#what-it-cannot-do">Limits</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
-NekoKit turns **Codex** into a careful Roblox teammate. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
+NekoKit turns **your AI** into a careful Roblox teammate. It works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf, Cline, and any other tool that can read files. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
@@ -39,7 +40,7 @@ One real example for each kind of work. All of it is from our own game, built by
   </tr>
 </table>
 
-Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) · `$roblox-video` · `gamekit video`
+Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) · `roblox-video` · `gamekit video`
 
 ### Thumbnails and game icon
 
@@ -54,14 +55,14 @@ Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.
   </tr>
 </table>
 
-Make yours: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · `$roblox-thumbnail-pack` · `gamekit pack` · [what an art pack looks like](showcase/art-pack.webp)
+Make yours: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · `roblox-thumbnail-pack` · `gamekit pack` · [what an art pack looks like](showcase/art-pack.webp)
 
 ### Models and rare items
 
 <img src="showcase/aurora-axes.webp" width="100%" alt="Four low-poly axes with swirling blue, red, green and purple blades and shards circling around them">
 <img src="showcase/epic-axes.webp" width="100%" alt="Eight epic axes: a beehive, a scorpion tail, a ghost lantern, gears, a wave, a living tree, a star and a rainbow crystal">
 
-Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbook/34-RARE-ITEMS.md) · `$roblox-modeling` · `gamekit swirl`
+Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbook/34-RARE-ITEMS.md) · `roblox-modeling` · `gamekit swirl`
 
 ### Creatures and vehicles
 
@@ -76,7 +77,7 @@ Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbo
   </tr>
 </table>
 
-Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playbook/10-GAME-FEEL.md) · `$roblox-game-feel`
+Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playbook/10-GAME-FEEL.md) · `roblox-game-feel`
 
 ### Worlds and light
 
@@ -92,7 +93,7 @@ Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playboo
   </tr>
 </table>
 
-Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md) · `$roblox-world`
+Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md) · `roblox-world`
 
 ### Menus
 
@@ -107,14 +108,14 @@ Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style
   </tr>
 </table>
 
-Make yours: [UI](docs/playbook/08-UI.md) · `$roblox-ui`
+Make yours: [UI](docs/playbook/08-UI.md) · `roblox-ui`
 
 ### Icons and badges
 
 <img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">
 <img src="showcase/badges.webp" width="100%" alt="Ten round game badges">
 
-Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md) · `$roblox-asset-prep` · `gamekit icon`
+Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md) · `roblox-asset-prep` · `gamekit icon`
 
 [How each picture was made, and who may use it](showcase/README.md)
 
@@ -125,7 +126,7 @@ Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-AD
 
 ## Start
 
-You need Windows, Roblox Studio and Codex. [START-HERE.md](START-HERE.md) goes through the setup step by step.
+You need Windows, Roblox Studio and one AI coding tool. [START-HERE.md](START-HERE.md) goes through the setup step by step.
 
 **New game**
 ```console
@@ -135,7 +136,7 @@ gamekit.cmd new "My Game" ..\MyGame
 ```console
 gamekit.cmd add ..\MyGame
 ```
-Open `codex` in that folder and type `$roblox-start-game` or `$roblox-adopt-game`. On Mac and Linux the command is `./gamekit.sh`.
+Start your AI in that folder and write "Use the roblox-start-game skill" or "Use the roblox-adopt-game skill". On Mac and Linux the command is `./gamekit.sh`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-flow-dark.webp">
@@ -144,7 +145,7 @@ Open `codex` in that folder and type `$roblox-start-game` or `$roblox-adopt-game
 
 ## What happens then
 
-1. **Ask.** Codex asks about the idea, the players and games you like.
+1. **Ask.** Your AI asks about the idea, the players and games you like.
 2. **Write.** Design, state and decisions go into `docs/` of your game. The next session reads them and goes on from there.
 3. **Show.** You get pictures of the look and a small playable piece before the big work starts.
 4. **Build.** One feature at a time. Big jobs can be split between helper agents.
@@ -162,12 +163,12 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b>36 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b>37 guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-models.webp" width="72" alt=""><br><b>3D models</b><br>By script, in Blender, in Studio, or from a picture with BlockForge.<br><a href="docs/playbook/06-MODELING.md">Modeling</a></td>
-    <td width="50%" valign="top"><img src="brand/tile-film.webp" width="72" alt=""><br><b>Eyes and film</b><br>Screenshots and videos become sheets Codex can read. Gameplay becomes trailers and Shorts.<br><a href="docs/playbook/32-TRAILERS-SHORTS-CLIPS.md">Videos</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-film.webp" width="72" alt=""><br><b>Eyes and film</b><br>Screenshots and videos become sheets your AI can read. Gameplay becomes trailers and Shorts.<br><a href="docs/playbook/32-TRAILERS-SHORTS-CLIPS.md">Videos</a></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-bugs.webp" width="72" alt=""><br><b>Bug hunting</b><br>Find the cause, fix it, prove it, write the lesson down.<br><a href="docs/playbook/12-MISTAKES.md">Our mistakes</a></td>
@@ -244,7 +245,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-36 short pages. Read what you need, in any order.
+37 short pages. Read what you need, in any order.
 
 **Begin here**
 
@@ -255,6 +256,7 @@ gamekit.cmd brain "..\Second Brain"
 | [02 Anti-rules](docs/playbook/02-ANTIRULES.md) | What an agent must never do, and what to do instead |
 | [03 Workflow: from idea to live game](docs/playbook/03-WORKFLOW.md) | From idea to live game, step by step, with a stop after each |
 | [35 Studio method](docs/playbook/35-STUDIO-METHOD.md) | One round of questions, one-page brief, first playable, keep, cut, gates |
+| [36 Works with every AI](docs/playbook/36-ANY-AI.md) | What Claude Code, Codex, Cursor, Gemini, Copilot and others read, and two AIs on one game |
 | [12 Our mistakes](docs/playbook/12-MISTAKES.md) | What went wrong for us: what happened, cause, rule |
 | [19 Prompts to paste](docs/playbook/19-PROMPTS.md) | Prompts to copy for every kind of work |
 
@@ -291,7 +293,7 @@ gamekit.cmd brain "..\Second Brain"
 | [11 Code, data, security](docs/playbook/11-CODE-DATA-SECURITY.md) | Structure, saving, network messages, receipts |
 | [28 Security](docs/playbook/28-SECURITY.md) | Attacks and defenses, from remotes to free models to your own account |
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
-| [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Codex sees and drives Studio, files sync into it |
+| [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |
 
 **Release and grow**
 
@@ -320,41 +322,41 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The skills
 
-Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19-PROMPTS.md) show how.
+Write "Use the roblox-ui skill" and say what you want. Shorter: `/roblox-ui` in Claude Code, Cursor, Copilot and Cline, `$roblox-ui` in Codex. [Ready prompts](docs/playbook/19-PROMPTS.md) show how.
 
 | | Skill | What it does |
 |---|---|---|
-| **Plan** | [`$roblox-start-game`](agent/.agents/skills/roblox-start-game/SKILL.md) | asks a few questions, sets the direction, writes the first docs |
-|  | [`$roblox-prototype`](agent/.agents/skills/roblox-prototype/SKILL.md) | from an idea to a first playable, then safe changes |
-|  | [`$roblox-adopt-game`](agent/.agents/skills/roblox-adopt-game/SKILL.md) | learns a game you already have, before it changes anything |
-|  | [`$roblox-deep-research`](agent/.agents/skills/roblox-deep-research/SKILL.md) | finds and tests ideas, ends with one decision page |
-|  | [`$roblox-game-teardown`](agent/.agents/skills/roblox-game-teardown/SKILL.md) | takes one game or genre apart |
-|  | [`$roblox-references`](agent/.agents/skills/roblox-references/SKILL.md) | turns pictures and videos into rules for your game |
-|  | [`$roblox-project-docs`](agent/.agents/skills/roblox-project-docs/SKILL.md) | writes and cleans up the game's docs |
-| **Make** | [`$roblox-style-lab`](agent/.agents/skills/roblox-style-lab/SKILL.md) | finds a look of your own, with three versions to compare |
-|  | [`$roblox-modeling`](agent/.agents/skills/roblox-modeling/SKILL.md) | props, vehicles, creatures, buildings |
-|  | [`$blockforge-model`](agent/.agents/skills/blockforge-model/SKILL.md) | block models from a picture |
-|  | [`$roblox-world`](agent/.agents/skills/roblox-world/SKILL.md) | maps, lobby, terrain, light |
-|  | [`$roblox-ui`](agent/.agents/skills/roblox-ui/SKILL.md) | screens for phone, PC and controller |
-|  | [`$roblox-system`](agent/.agents/skills/roblox-system/SKILL.md) | a feature with saving, checks and a cheat test |
-|  | [`$roblox-game-feel`](agent/.agents/skills/roblox-game-feel/SKILL.md) | hits, sound, camera, animation |
-|  | [`$roblox-asset-prep`](agent/.agents/skills/roblox-asset-prep/SKILL.md) | pictures and sounds ready for upload |
-| **Check** | [`$roblox-bug-hunt`](agent/.agents/skills/roblox-bug-hunt/SKILL.md) | finds the cause first, then fixes it |
-|  | [`$roblox-playtest`](agent/.agents/skills/roblox-playtest/SKILL.md) | plays it and brings proof |
-|  | [`$roblox-performance`](agent/.agents/skills/roblox-performance/SKILL.md) | frame rate, memory, loading |
-|  | [`$roblox-balance`](agent/.agents/skills/roblox-balance/SKILL.md) | damage, prices, progress against their goals |
-|  | [`$roblox-gate`](agent/.agents/skills/roblox-gate/SKILL.md) | ready for the next stage? Names one next step |
-|  | [`$roblox-security-review`](agent/.agents/skills/roblox-security-review/SKILL.md) | attacks your own game |
-|  | [`$roblox-polish`](agent/.agents/skills/roblox-polish/SKILL.md) | finds what looks cheap, fixes the worst first |
-| **Release** | [`$roblox-cut`](agent/.agents/skills/roblox-cut/SKILL.md) | what to leave out, what to polish |
-|  | [`$roblox-monetization`](agent/.agents/skills/roblox-monetization/SKILL.md) | fair shop and safe receipts |
-|  | [`$roblox-release`](agent/.agents/skills/roblox-release/SKILL.md) | everything before you press Publish |
-|  | [`$roblox-thumbnail-pack`](agent/.agents/skills/roblox-thumbnail-pack/SKILL.md) | art pack and prompts for picture models |
-|  | [`$roblox-video`](agent/.agents/skills/roblox-video/SKILL.md) | trailer, Short or clip from real gameplay |
-|  | [`$roblox-ads`](agent/.agents/skills/roblox-ads/SKILL.md) | plans and reads campaigns |
-| **Around it** | [`$second-brain`](agent/.agents/skills/second-brain/SKILL.md) | works with your Obsidian notes |
-|  | [`$game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
-|  | [`$github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
+| **Plan** | [`roblox-start-game`](agent/.agents/skills/roblox-start-game/SKILL.md) | asks a few questions, sets the direction, writes the first docs |
+|  | [`roblox-prototype`](agent/.agents/skills/roblox-prototype/SKILL.md) | from an idea to a first playable, then safe changes |
+|  | [`roblox-adopt-game`](agent/.agents/skills/roblox-adopt-game/SKILL.md) | learns a game you already have, before it changes anything |
+|  | [`roblox-deep-research`](agent/.agents/skills/roblox-deep-research/SKILL.md) | finds and tests ideas, ends with one decision page |
+|  | [`roblox-game-teardown`](agent/.agents/skills/roblox-game-teardown/SKILL.md) | takes one game or genre apart |
+|  | [`roblox-references`](agent/.agents/skills/roblox-references/SKILL.md) | turns pictures and videos into rules for your game |
+|  | [`roblox-project-docs`](agent/.agents/skills/roblox-project-docs/SKILL.md) | writes and cleans up the game's docs |
+| **Make** | [`roblox-style-lab`](agent/.agents/skills/roblox-style-lab/SKILL.md) | finds a look of your own, with three versions to compare |
+|  | [`roblox-modeling`](agent/.agents/skills/roblox-modeling/SKILL.md) | props, vehicles, creatures, buildings |
+|  | [`blockforge-model`](agent/.agents/skills/blockforge-model/SKILL.md) | block models from a picture |
+|  | [`roblox-world`](agent/.agents/skills/roblox-world/SKILL.md) | maps, lobby, terrain, light |
+|  | [`roblox-ui`](agent/.agents/skills/roblox-ui/SKILL.md) | screens for phone, PC and controller |
+|  | [`roblox-system`](agent/.agents/skills/roblox-system/SKILL.md) | a feature with saving, checks and a cheat test |
+|  | [`roblox-game-feel`](agent/.agents/skills/roblox-game-feel/SKILL.md) | hits, sound, camera, animation |
+|  | [`roblox-asset-prep`](agent/.agents/skills/roblox-asset-prep/SKILL.md) | pictures and sounds ready for upload |
+| **Check** | [`roblox-bug-hunt`](agent/.agents/skills/roblox-bug-hunt/SKILL.md) | finds the cause first, then fixes it |
+|  | [`roblox-playtest`](agent/.agents/skills/roblox-playtest/SKILL.md) | plays it and brings proof |
+|  | [`roblox-performance`](agent/.agents/skills/roblox-performance/SKILL.md) | frame rate, memory, loading |
+|  | [`roblox-balance`](agent/.agents/skills/roblox-balance/SKILL.md) | damage, prices, progress against their goals |
+|  | [`roblox-gate`](agent/.agents/skills/roblox-gate/SKILL.md) | ready for the next stage? Names one next step |
+|  | [`roblox-security-review`](agent/.agents/skills/roblox-security-review/SKILL.md) | attacks your own game |
+|  | [`roblox-polish`](agent/.agents/skills/roblox-polish/SKILL.md) | finds what looks cheap, fixes the worst first |
+| **Release** | [`roblox-cut`](agent/.agents/skills/roblox-cut/SKILL.md) | what to leave out, what to polish |
+|  | [`roblox-monetization`](agent/.agents/skills/roblox-monetization/SKILL.md) | fair shop and safe receipts |
+|  | [`roblox-release`](agent/.agents/skills/roblox-release/SKILL.md) | everything before you press Publish |
+|  | [`roblox-thumbnail-pack`](agent/.agents/skills/roblox-thumbnail-pack/SKILL.md) | art pack and prompts for picture models |
+|  | [`roblox-video`](agent/.agents/skills/roblox-video/SKILL.md) | trailer, Short or clip from real gameplay |
+|  | [`roblox-ads`](agent/.agents/skills/roblox-ads/SKILL.md) | plans and reads campaigns |
+| **Around it** | [`second-brain`](agent/.agents/skills/second-brain/SKILL.md) | works with your Obsidian notes |
+|  | [`game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
+|  | [`github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-agents-dark.webp">
@@ -363,7 +365,7 @@ Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19
 
 ## The helper agents
 
-For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then reviewer and qa." It is faster and uses more of your Codex limit.
+For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then reviewer and qa." It is faster and uses more of your limit. A tool without helper agents does the roles one after another.
 
 | Agent | Job |
 |---|---|
@@ -390,7 +392,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | Command | What it does |
 |---|---|
 | `new` · `add` | new game folder, or the kit for a game you have |
-| `frames` · `board` | video or screenshots become one sheet Codex can read |
+| `frames` · `board` | video or screenshots become one sheet your AI can read |
 | `icon` · `thumb` | right size for Roblox, small preview, safe areas, checks |
 | `pack` | art pack zip of your models for a picture model |
 | `video` | a cut list becomes a Short or trailer with captions, voice and music |
@@ -399,6 +401,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `pixel-fix` · `sheet` · `audio` | no dark fringes, sprite sheets, equal loudness |
 | `lint` | Roblox mistakes in Luau code |
 | `brain` | second brain: copy the vault, find dead links |
+| `ai` | rules, skills and agents in the form each AI tool reads |
 | `keep` | warns when a number changed that you love |
 | `doctor` | what is missing on this PC |
 
@@ -436,7 +439,7 @@ With it: a Rojo project, tests, and empty forms for design, state, decisions, mi
 ```text
 docs/playbook/    the guides
 docs/genre-sheets/  what players expect, one page per genre
-agent/            what Codex reads in your game: AGENTS.md, skills, agents
+agent/            what your AI reads in your game: AGENTS.md, skills, agents
 base/             the starter game
 brain/            empty Obsidian vault
 tools/gamekit/    command line
@@ -459,7 +462,7 @@ brand/            pictures of this page
 
 - **It doesn't make a hit.** It saves you known mistakes. Whether the game is fun, only players can tell.
 - **It doesn't replace a real phone and a friend** for testing.
-- **Not tested yet:** a fresh Windows PC, the kit inside Codex itself, the first Play of the starter game in Studio, and Honcho with Codex. We checked it on Linux and use many parts in our own games with another agent. The full list is in [START-HERE.md](START-HERE.md).
+- **Not tested yet:** a fresh Windows PC, the kit inside each AI tool, the first Play of the starter game in Studio, and Honcho outside Claude Code. We checked it on Linux and use many parts in our own games with Claude Code. The full list is in [START-HERE.md](START-HERE.md).
 - **Facts get old.** Roblox rules, ads and prices were read in December 2026. The guides link to the source, so look again.
 
 Something broken? Open an issue with the error and what you typed.

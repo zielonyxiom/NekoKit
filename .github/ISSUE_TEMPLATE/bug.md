@@ -8,4 +8,4 @@ about: Something in the kit doesn't work
 
 **What happened** (red text as copy, not as picture)
 
-**Windows, Python, Studio and Codex version**
+**Windows, Python, Studio version, and which AI tool**

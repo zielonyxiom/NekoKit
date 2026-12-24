@@ -42,7 +42,7 @@ Take 100 to 200 comments of three games. Sort into: want more, stopped because, 
 **Timing**: if five copies exist, you are third in line. If it takes you 8 weeks, the trend must be a genre and not a joke.
 
 ## 3. Take apart
-For three hits, one flop and one strange small game (`$roblox-game-teardown`): one sentence · verb · first minute by seconds · what repeats · what changes from hour 1 to hour 5 · why friends · what is filmed · where it annoys. Then one table with all five. **What do the hits share that the flop lacks?**
+For three hits, one flop and one strange small game (`roblox-game-teardown`): one sentence · verb · first minute by seconds · what repeats · what changes from hour 1 to hour 5 · why friends · what is filmed · where it annoys. Then one table with all five. **What do the hits share that the flop lacks?**
 Always study a flop. Hits alone tell you what everybody does, also the ones who failed.
 
 ## 4. Invent
@@ -106,7 +106,7 @@ ChatGPT, Gemini and others have a deep research mode. It reads much, and it beli
 
 Then a second model or a new chat gets the result: *"Try to prove this wrong. Open the links. Which numbers are not in the source? Which conclusion doesn't follow?"* Open the five most important links yourself.
 
-In Codex: `$roblox-deep-research` with the `researcher` agent. For big questions split by source, not by topic: one reads charts, one comments, one videos, then one writes.
+Use the skill `roblox-deep-research` with the `researcher` agent. For big questions split by source, not by topic: one reads charts, one comments, one videos, then one writes.
 
 ## Idea bank
 Keep `docs/research/ideas.md`: sentence, date, where from, score, killed because. Look again every two months. Good ideas come back when a new Roblox feature makes them possible, so read the release notes with the bank open.

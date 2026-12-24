@@ -9,7 +9,7 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 1. Read `docs/STATE.md`, `docs/DECISIONS.md`, the newest 20 rows of `docs/MISTAKES.md`. Building something visible: also `docs/DESIGN.md`.
 2. Find out how code gets into this game. `default.project.json` and a running `rojo serve` = files are the truth. Otherwise the scripts in Studio are the truth. **Never edit both.**
 3. If Studio is connected: `list_roblox_studios`, check the place name, `get_studio_state`. Somebody playing? Don't touch anything until it is over.
-4. If `docs/GDD.md` or `docs/DESIGN.md` is empty: use `$roblox-start-game` (new game) or `$roblox-adopt-game` (existing game) first.
+4. If `docs/GDD.md` or `docs/DESIGN.md` is empty: use `roblox-start-game` (new game) or `roblox-adopt-game` (existing game) first.
 
 ## Laws
 1. Agree on concept, look and references before building big things. One finished style test, then mass production.
@@ -33,40 +33,42 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 - References are in `docs/references/`. Say what you take from each. Take ideas, never things.
 
 ## Which skill
+Skills are files: `.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them? Open the file and follow it.
+
 | Task | Skill | Page |
 |---|---|---|
-| New game, no docs yet | `$roblox-start-game` | 00, 03, 04 |
-| Idea to first playable, changes after a test | `$roblox-prototype` | 35, genre sheets |
-| Game exists, learn it | `$roblox-adopt-game` | 00, 03 |
-| GDD, state, decisions, design docs | `$roblox-project-docs` | 03 |
-| Pictures and videos as source | `$roblox-references` | 03, 05 |
-| Gameplay system, remote, saving | `$roblox-system` | 11 |
-| 3D model, prop, tool, creature | `$roblox-modeling` | 06, rare items 34 |
-| Block model from a picture | `$blockforge-model` | 07, 24 |
-| Map, terrain, lobby, light | `$roblox-world` | 05, 09 |
-| Menu, HUD, shop, icons, phone | `$roblox-ui` | 08 |
-| Animation, sound, effects, camera, enemies | `$roblox-game-feel` | 10 |
-| Something is broken | `$roblox-bug-hunt` | 12, 13 |
-| Test | `$roblox-playtest` | 13 |
-| Make it look expensive | `$roblox-polish` | 02, 05, 10 |
-| Slow, laggy, long loading | `$roblox-performance` | 09 |
-| Passes, products, prices | `$roblox-monetization` | 14 |
-| Prices, damage, progress: numbers | `$roblox-balance` | 35, 21 |
-| Ready for the next stage? What next? | `$roblox-gate` | 35 |
-| What to cut, how to finish | `$roblox-cut` | 35 |
-| Publish, page text, after launch | `$roblox-release` | 15 |
-| Study another game, market | `$roblox-game-teardown` | 20 |
-| What should we build? Ideas and tests | `$roblox-deep-research` | 30 |
-| Find a style, colors, gradients | `$roblox-style-lab` | 25, 27 |
-| Thumbnail, icon, logo, art pack zip | `$roblox-thumbnail-pack` | 31 |
-| Trailer, Short, clip | `$roblox-video` | 32 |
-| Can this be cheated? | `$roblox-security-review` | 28 |
-| Ads | `$roblox-ads` | 29 |
-| Obsidian, notes, ideas across games | `$second-brain` | 33, 17 |
+| New game, no docs yet | `roblox-start-game` | 00, 03, 04 |
+| Idea to first playable, changes after a test | `roblox-prototype` | 35, genre sheets |
+| Game exists, learn it | `roblox-adopt-game` | 00, 03 |
+| GDD, state, decisions, design docs | `roblox-project-docs` | 03 |
+| Pictures and videos as source | `roblox-references` | 03, 05 |
+| Gameplay system, remote, saving | `roblox-system` | 11 |
+| 3D model, prop, tool, creature | `roblox-modeling` | 06, rare items 34 |
+| Block model from a picture | `blockforge-model` | 07, 24 |
+| Map, terrain, lobby, light | `roblox-world` | 05, 09 |
+| Menu, HUD, shop, icons, phone | `roblox-ui` | 08 |
+| Animation, sound, effects, camera, enemies | `roblox-game-feel` | 10 |
+| Something is broken | `roblox-bug-hunt` | 12, 13 |
+| Test | `roblox-playtest` | 13 |
+| Make it look expensive | `roblox-polish` | 02, 05, 10 |
+| Slow, laggy, long loading | `roblox-performance` | 09 |
+| Passes, products, prices | `roblox-monetization` | 14 |
+| Prices, damage, progress: numbers | `roblox-balance` | 35, 21 |
+| Ready for the next stage? What next? | `roblox-gate` | 35 |
+| What to cut, how to finish | `roblox-cut` | 35 |
+| Publish, page text, after launch | `roblox-release` | 15 |
+| Study another game, market | `roblox-game-teardown` | 20 |
+| What should we build? Ideas and tests | `roblox-deep-research` | 30 |
+| Find a style, colors, gradients | `roblox-style-lab` | 25, 27 |
+| Thumbnail, icon, logo, art pack zip | `roblox-thumbnail-pack` | 31 |
+| Trailer, Short, clip | `roblox-video` | 32 |
+| Can this be cheated? | `roblox-security-review` | 28 |
+| Ads | `roblox-ads` | 29 |
+| Obsidian, notes, ideas across games | `second-brain` | 33, 17 |
 | Recipe, numbers and twists for a genre | page only | 26 |
-| Pictures and sounds before upload | `$roblox-asset-prep` | 08, 10, 18 |
-| Website for the game | `$game-website` | 22 |
-| GitHub repo, commits, releases | `$github-repo` | 23 |
+| Pictures and sounds before upload | `roblox-asset-prep` | 08, 10, 18 |
+| Website for the game | `game-website` | 22 |
+| GitHub repo, commits, releases | `github-repo` | 23 |
 | Numbers for feel, progress, enemy brains, levels, patterns | page only | 21 |
 
 Check yourself with `docs/playbook/02-ANTIRULES.md` before you show anything. Libraries and tools: `docs/playbook/18-REPOS.md`.
@@ -74,8 +76,9 @@ Check yourself with `docs/playbook/02-ANTIRULES.md` before you show anything. Li
 **Roblox changes every week, your memory doesn't.** Look an API up before you use it: https://create.roblox.com/docs, Studio's own skills through the MCP, or the `roblox-dev-skill` companion if installed.
 
 ## Separate agents
-Roles are in `.codex/agents/`: researcher, designer, scripter, ui_engineer, modeler, world_builder, vfx_audio, qa, reviewer, growth.
+Roles are in `.agents/agents/<name>.md`: researcher, designer, scripter, ui_engineer, modeler, world_builder, vfx_audio, qa, reviewer, growth.
 Use them when the owner asks for a team, or when two or more parts are independent and big enough. For small tasks work alone.
+Your tool can't start agents? Do the roles one after another: open the file, do that job, write the handoff, then the next.
 - One writer per file, claimed on `docs/BOARD.md`. Studio is one room: one agent builds, plays or captures at a time.
 - Give each: goal, files it may write, files to read, how to prove it, what is ruled out.
 - `reviewer` reads code that touches money, saving or remotes. `qa` plays before you say done. You merge and report.

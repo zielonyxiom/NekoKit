@@ -124,7 +124,7 @@ Everything a player writes and others see goes through `TextService:FilterString
 - [ ] A normal player calls every admin action
 - [ ] The live store can't be reached from Studio
 
-Prompt: *"Use $roblox-security-review. List all ways a client can reach the server, then try to cheat each. Report: way in, attack, result, fix. Change nothing until I say so."*
+Prompt: *"Use roblox-security-review. List all ways a client can reach the server, then try to cheat each. Report: way in, attack, result, fix. Change nothing until I say so."*
 
 <!-- nekokit -->
 ```text
