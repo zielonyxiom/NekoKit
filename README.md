@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a careful Roblox teammate. It works with Claude C
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 1.6.0** · changed December 24, 2026 · 38 guides · 31 skills · 10 agents · 20 commands · 69 genre sheets
+**Version 1.6.1** · changed December 24, 2026 · 38 guides · 31 skills · 10 agents · 20 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **1.6.1** More lessons from the live game: a short first day, and pop-ups you can click in first person.
 - **1.6.0** Lessons from a live game: faster loading, vehicles that stay calm at low frame rates, and the first ten minutes.
 - **1.5.1** The front page updates itself.
-- **1.5.0** Works with every AI, not only Codex.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
