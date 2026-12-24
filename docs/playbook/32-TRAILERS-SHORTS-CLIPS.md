@@ -1,11 +1,16 @@
 # 32 · Trailers, Shorts and clips
 
+**Example from our game** (click for the whole video. Our trailer is 59 s, a shorter cut is easier to watch to the end):
+
+[![Trailer preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/trailer-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/trailer.mp4)
+[![Short preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/short-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/short.mp4)
+
 Three different things. A **page video** shows the true game. A **Short** tells one story to someone who doesn't know you. A **clip** is one moment, raw and fast.
 
 | | Page video on Roblox | Short, TikTok, Reel | Clip |
 |---|---|---|---|
 | Shape | 16:9 | 9:16, 1080x1920 | what you have, mostly 9:16 |
-| Length | up to 30 s | 15 to 45 s, YouTube allows up to 3 min | 5 to 15 s |
+| Length | aim for 30 s, the upload page shows the limit | 15 to 45 s, YouTube allows up to 3 min | 5 to 15 s |
 | Sound | music from Roblox's catalog, game sound. **No voice-over, no lyrics** | voice, captions, music you may use | original sound |
 | First second | best true moment | something wrong or moving | the moment itself |
 | Goal | "I want to do that" | watch to the end, again | send to a friend |

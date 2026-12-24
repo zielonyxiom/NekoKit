@@ -15,7 +15,7 @@ The rules for games are in `agent/AGENTS.md`, not here.
 - Short, simple English. No em-dashes. `agent/AGENTS.md` stays under 12 KB.
 - A new lesson goes to `docs/playbook/12-MISTAKES.md` as: what happened, cause, rule.
 - Our own scripts carry the cat signature: run `python tools/sign.py` after adding one. Name and cats live in `tools/gamekit/gamekit/cats.py`. Files by others keep their own header.
-- `showcase/` holds pictures only, with their own license. Never the game's models.
+- `showcase/` holds pictures and small videos only, with their own license. Never the game's models.
 - `brain/` is an empty template. Nobody's real notes go in there.
 - A new repository: read it first, check the license file, then add a row to `setup/repos.txt` and `docs/playbook/18-REPOS.md`.
 - New skill: folder in `agent/.agents/skills/`, a row in the table of `agent/AGENTS.md`.

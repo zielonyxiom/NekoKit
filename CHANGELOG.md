@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 (December 24, 2026)
+A real example for every kind of work: trailer and Short with moving previews, thumbnails and the art pack behind them, creatures, worlds, menus, icons and badges. The guides show them too.
+
 ## 1.2.0 (December 24, 2026)
 Showcase of what we made. New guide for rare items, `gamekit swirl`, `Aura.luau`, and a second example axe with a swirl finish.
 

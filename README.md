@@ -22,24 +22,99 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 
 ## What it can make
 
-Built for our own game by an AI agent, with the methods in this kit.
+One real example for each kind of work. All of it is from our own game, built by an AI agent with the methods in this kit. Only the thumbnails and the game icon were drawn by ChatGPT, from an art pack like the one this kit makes.
+
+### Videos
+
+<table>
+  <tr>
+    <td width="76%"><a href="showcase/trailer.mp4"><img src="showcase/trailer-preview.webp" width="100%" alt="Moving preview of the trailer: snowy camp, chopping, night, monsters, logo"></a></td>
+    <td width="24%"><a href="showcase/short.mp4"><img src="showcase/short-preview.webp" width="100%" alt="Moving preview of the vertical Short with captions"></a></td>
+  </tr>
+  <tr>
+    <td><b>Trailer</b>, 59 seconds. Click for the whole video with sound</td>
+    <td><b>Short</b>, 39 seconds, computer voice</td>
+  </tr>
+</table>
+
+Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) · `$roblox-video` · `gamekit video`
+
+### Thumbnails and game icon
+
+<table>
+  <tr>
+    <td width="50%"><img src="showcase/thumbnail-1.webp" width="100%" alt="Thumbnail: a lumberjack lifts the axe, a pale monster looks from behind the tree"></td>
+    <td width="50%"><img src="showcase/thumbnail-2.webp" width="100%" alt="Thumbnail: scared lumberjack at the campfire, a werewolf behind him"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="showcase/thumbnail-3.webp" width="100%" alt="Thumbnail: the axe hits the tree, wood flies, the monster waits"></td>
+    <td width="50%"><p align="center"><img src="showcase/game-icon.webp" width="56%" alt="Game icon: first person view of the axe and the monster"></p></td>
+  </tr>
+</table>
+
+Make yours: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · `$roblox-thumbnail-pack` · `gamekit pack` · [what an art pack looks like](showcase/art-pack.webp)
+
+### Models and rare items
 
 <img src="showcase/aurora-axes.webp" width="100%" alt="Four low-poly axes with swirling blue, red, green and purple blades and shards circling around them">
 <img src="showcase/epic-axes.webp" width="100%" alt="Eight epic axes: a beehive, a scorpion tail, a ghost lantern, gears, a wave, a living tree, a star and a rainbow crystal">
+
+Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbook/34-RARE-ITEMS.md) · `$roblox-modeling` · `gamekit swirl`
+
+### Creatures and vehicles
+
 <table>
   <tr>
-    <td width="50%"><img src="showcase/forest-day.webp" width="100%" alt="Low-poly forest by day with a red log truck and a campfire"></td>
-    <td width="50%"><img src="showcase/forest-night.webp" width="100%" alt="The same forest at night, lit by the fire and the truck"></td>
+    <td width="50%"><img src="showcase/vampire.webp" width="100%" alt="A vampire with a red and black coat and long claws"></td>
+    <td width="50%"><img src="showcase/truck.webp" width="100%" alt="A red log truck from four sides"></td>
   </tr>
   <tr>
-    <td><img src="showcase/truck.webp" width="100%" alt="The red log truck from four sides"></td>
-    <td><img src="showcase/vampire.webp" width="100%" alt="A vampire with a red and black coat and long claws, in Roblox Studio"></td>
+    <td width="50%"><img src="showcase/werewolf.webp" width="100%" alt="A werewolf comes up the road at night"></td>
+    <td width="50%"><img src="showcase/scarecrow.webp" width="100%" alt="A tall scarecrow with a glowing eye in the fog"></td>
   </tr>
 </table>
-<img src="showcase/lobby.webp" width="100%" alt="A snowy lobby in Roblox Studio with shops, leaderboards and a big 3D logo">
-<img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">
 
-The axes, forest and truck are Blender renders. The vampire and the lobby are Roblox Studio. [How each was made](showcase/README.md), and [how to make your own rare items](docs/playbook/34-RARE-ITEMS.md).
+Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playbook/10-GAME-FEEL.md) · `$roblox-game-feel`
+
+### Worlds and light
+
+<img src="showcase/lobby.webp" width="100%" alt="A snowy lobby with shops, leaderboards and a big 3D logo">
+<table>
+  <tr>
+    <td width="50%"><img src="showcase/camp-day.webp" width="100%" alt="The camp by day with a big wooden house, snowman and candy canes"></td>
+    <td width="50%"><img src="showcase/camp-night.webp" width="100%" alt="The same camp at night, lit by lamps and fire"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="showcase/mine.webp" width="100%" alt="An ice cave with glowing blue crystals"></td>
+    <td width="50%"><img src="showcase/ufo.webp" width="100%" alt="A green beam lifts a player over a frozen lake"></td>
+  </tr>
+</table>
+
+Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md) · `$roblox-world`
+
+### Menus
+
+<table>
+  <tr>
+    <td width="50%"><img src="showcase/menu-axes.webp" width="100%" alt="Axe shop with five axes, power bars and prices"></td>
+    <td width="50%"><img src="showcase/menu-sell.webp" width="100%" alt="Lumber yard menu with one big sell button"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="showcase/menu-skins.webp" width="100%" alt="Skin menu with a big preview"></td>
+    <td width="50%"><img src="showcase/menu-robots.webp" width="100%" alt="Robot menu with levels"></td>
+  </tr>
+</table>
+
+Make yours: [UI](docs/playbook/08-UI.md) · `$roblox-ui`
+
+### Icons and badges
+
+<img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">
+<img src="showcase/badges.webp" width="100%" alt="Ten round game badges">
+
+Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md) · `$roblox-asset-prep` · `gamekit icon`
+
+[How each picture was made, and who may use it](showcase/README.md)
 
 ## Start
 
@@ -331,4 +406,4 @@ cd base && luau tests/run.luau
 
 </details>
 
-MIT, except the pictures in [`showcase/`](showcase/README.md), which show our own game. Work by others is listed in [CREDITS.md](CREDITS.md), changes in [CHANGELOG.md](CHANGELOG.md). Not made by or connected with Roblox or OpenAI.
+MIT, except the pictures and videos in [`showcase/`](showcase/README.md), which show our own game. Work by others is listed in [CREDITS.md](CREDITS.md), changes in [CHANGELOG.md](CHANGELOG.md). Not made by or connected with Roblox or OpenAI.

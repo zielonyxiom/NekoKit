@@ -1,5 +1,10 @@
 # 09 · World, performance and loading
 
+**Example from our game** (the lobby from the spawn point, and light that leads to the houses):
+
+[![Lobby](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/lobby.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/lobby.webp)
+[![Camp at night](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/camp-night.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/camp-night.webp)
+
 ## Layout
 1. Draw it from above first: spawn, first action, goals, dangers, borders, distances in seconds of walking (16 studs per second).
 2. First action in sight from spawn.

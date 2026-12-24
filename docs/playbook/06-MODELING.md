@@ -1,5 +1,10 @@
 # 06 · Modeling
 
+**Example from our game** (one vehicle and one creature in the same style):
+
+[![Truck from four sides](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/truck.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/truck.webp)
+[![Vampire](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/vampire.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/vampire.webp)
+
 ## Pick the way per model, not per habit
 | Way | Best for | Weak at |
 |---|---|---|
