@@ -83,7 +83,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Edited code didn't run | Module was cached, or Rojo wrote over it | One source of truth, restart the test |
 | A required clone failed | It had no parent | Parent first, then require |
 | Text escapes broke a script | Line breaks changed while writing by script | Write whole files, read back once |
-| Parked truck shook on phones, fine on the PC | Springs pushed with the force from the start of the frame | Solve for the end of the frame, test at 15 to 30 FPS |
+| Parked truck shook on phones, fine on the PC | Springs pushed with the force from the start of the frame | Solve for the end of the frame, test at 15 to 30 FPS (measured in Studio) |
 | Players flew when they got out of the car | Only the server moved them, the seat let go later | The player's own device does it, test with network lag |
 | An admin button did the wrong thing | Two functions with the same name in one table, the second replaced the first | Unique names, a check at the start |
 | A second script never got the first message | Messages waiting in a RemoteEvent go only to the first listener | What a client must know when joining belongs in attributes |

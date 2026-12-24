@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.6.0 (December 24, 2026)
-Lessons from a live game: faster loading, vehicles that don't shake on phones, and the first ten minutes. New guide 37 on where new players leave, what to fix first and how to update. Loading, vehicles, testing and Shorts rewritten after real players, 13 new rows in our mistakes. Rules marked KIT in a game's docs now find their way back into the kit.
+Lessons from a live game: faster loading, vehicles that stay calm at low frame rates, and the first ten minutes. New guide 37 on where new players leave, what to fix first and how to update. Loading, vehicles, testing and Shorts rewritten after real players, 13 new rows in our mistakes. Rules marked KIT in a game's docs now find their way back into the kit.
 
 ## 1.5.1 (December 24, 2026)
 The front page updates itself. After every change GitHub counts the guides, skills, agents and commands again, and writes the version, the date, the news and new entries into it (`tools/readme.py`).
