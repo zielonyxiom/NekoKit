@@ -15,3 +15,6 @@ Page: `docs/playbook/10-GAME-FEEL.md`.
 8. Show before and after. Ask the owner to **listen**, you can't.
 
 More effect is not more feel. If the owner says "too much", take away the last two things.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

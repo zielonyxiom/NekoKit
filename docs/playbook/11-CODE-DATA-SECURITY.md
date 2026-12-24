@@ -77,3 +77,10 @@ List of user ids on the server, checked at **every** action. Log what was done. 
 
 ## Before "done"
 `stylua src` · `python tools/gamekit/run.py lint src` · `luau-lsp analyze` · `luau tests/run.luau` · playtest. Run what the project has.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

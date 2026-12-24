@@ -16,3 +16,10 @@ Save the results as webp. `figures.cjs` reads the palettes of the starter game a
 
 `social.jpg` is the preview for shared links: repo Settings, Social preview, Upload.
 Fonts: Dela Gothic One, Zen Kaku Gothic New, M PLUS 1 Code, all SIL Open Font License. They are not in this repo.
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

@@ -21,3 +21,6 @@ Page: `docs/playbook/35-STUDIO-METHOD.md` sections 2 to 6. Genre: `docs/genre-sh
 4. Show `Changed`, `Errors`, `Not checked`. Keep or undo? Kept: commit, if the owner lets you commit.
 
 Never: copy a named game, judge fun from a screenshot, build menus and a shop before the hook works.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

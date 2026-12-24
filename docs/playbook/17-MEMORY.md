@@ -30,3 +30,10 @@ Decisions and why. What the owner likes and hates. Names and places of things. T
 Not: what git or the code already says, long logs, secrets, private things about people.
 
 End of session, ask Codex: "Update docs/STATE.md and add new rows to DECISIONS and MISTAKES."
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

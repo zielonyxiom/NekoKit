@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "researcher"
 description = "Finds facts: market, other games, Roblox docs, API details, references. Writes only to docs/research and docs/references. Use before a decision, not after."
 model_reasoning_effort = "medium"

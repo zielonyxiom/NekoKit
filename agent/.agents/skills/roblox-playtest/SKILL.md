@@ -17,3 +17,6 @@ Tools: `start_stop_play`, `character_navigation`, `user_keyboard_input`, `user_m
 - Stop your test when finished. Put save, camera and light back.
 
 Report: tested (list) / broken / confusing / ugly / **not tested** (sound, real phones, real friends, real purchases, teleports). Bugs go into `docs/QA.md`, worst first.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

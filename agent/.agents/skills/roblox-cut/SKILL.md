@@ -12,3 +12,6 @@ Page: `docs/playbook/35-STUDIO-METHOD.md` section 7.
 5. Release date known? Suggest a freeze at 70% of the time left.
 6. **Stop.** The owner picks. Then move each cut to **Not now** with reason and date, update the board.
 7. Taking built things out of the game is its own task. Sold items: say what buyers keep.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

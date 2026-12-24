@@ -110,3 +110,10 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 3. UI without one gate that decides what may show.
 4. World and library loading in the wrong order.
 5. Testing on real data.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

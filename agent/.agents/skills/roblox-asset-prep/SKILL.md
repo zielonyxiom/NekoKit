@@ -17,3 +17,6 @@ Originals stay untouched. Work on copies.
 
 **Rights**: write source and license of every file into `assets/<kind>/README.md`. Unknown source means it isn't used.
 **Upload** needs the owner's yes. Uploads are checked by Roblox and can't be fully taken back. Write the new id into Config and `docs/PRODUCTS.md` or `docs/STATE.md`.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "ui_engineer"
 description = "Screens: HUD, menus, shops, prompts, icons, phone and controller layout. Use for everything the player reads or taps."
 model_reasoning_effort = "high"

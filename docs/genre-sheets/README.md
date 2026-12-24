@@ -30,3 +30,10 @@ These lines are the author's reading of good games, not measurements. The sheets
 | "one-shot", "grow it", "change it after play" | first playable, later version, small change after a test |
 | `starter`, `config.js` | `src/shared/Config`, and `docs/playbook/10-GAME-FEEL.md` for hits |
 | Zombies, blood, gambling, scary themes | Check the age rating questions before you build it |
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

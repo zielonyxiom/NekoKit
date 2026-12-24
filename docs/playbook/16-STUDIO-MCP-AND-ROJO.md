@@ -50,3 +50,10 @@ rojo serve                    (leave it running, then Connect in Studio's Rojo p
 ## git
 Commit after each working step. Private repo until the owner says otherwise. Place files (`.rbxl`) are binary: keep a few dated copies, not each save.
 Everything else about git and GitHub: `23-GITHUB-REPO.md`.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```

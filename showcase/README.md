@@ -16,3 +16,10 @@ Everything here is from our own game. An AI agent built it with the methods in t
 | `items`, `badges` | icons from real 3D models | [08](../docs/playbook/08-UI.md) |
 
 **License:** the pictures and videos in this folder are **not** under the MIT license. They show our game. All rights reserved by zielonyxiom: look at them and link to this page, but don't use them, the logo or the designs in your game or ads. The models themselves are not in this repo. Your own designs, made with the kit, are yours.
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

@@ -35,3 +35,10 @@ one axe. Doing those rounds on 40 models would have cost a week.
 
 ## Words in the world
 Plain names, plain verbs. Names that players can read aloud. Same language and tone everywhere.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "modeler"
 description = "3D models: props, tools, vehicles, creatures, buildings. One model or one small set per task. Use with references and the style from DESIGN.md."
 model_reasoning_effort = "high"

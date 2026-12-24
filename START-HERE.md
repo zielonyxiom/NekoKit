@@ -103,3 +103,10 @@ Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 - Honcho runs for us with another agent, not with Codex.
 
 If something doesn't work, show Codex this folder and the error. It has its own `AGENTS.md` and can fix the kit.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```

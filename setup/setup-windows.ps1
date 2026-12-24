@@ -27,6 +27,13 @@ $failed = New-Object System.Collections.Generic.List[string]
 # "a,b" arrives as one text when the script is started with -File
 $Skip = @($Skip | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
 
+Write-Host @'
+
+   /\_/\
+  ( o.o )/    NekoKit setup
+_/  >  <
+'@ -ForegroundColor Cyan
+
 function Have([string]$name) { return [bool](Get-Command $name -ErrorAction SilentlyContinue) }
 
 function RefreshPath {
@@ -171,6 +178,13 @@ if ($failed.Count -gt 0) {
     Write-Host "Did not work:" -ForegroundColor Yellow
     foreach ($f in $failed) { Write-Host "  - $f" }
     Write-Host "Close this window, open a new one and start the script again. What is there already is skipped."
+}
+if ($failed.Count -eq 0) {
+    Write-Host @'
+ /\_/\
+( ^.^ )   done
+ > ^ <
+'@ -ForegroundColor Cyan
 }
 Write-Host "Next: open a new terminal, then"
 Write-Host "  .\gamekit.cmd doctor                       check the tools"

@@ -14,3 +14,6 @@ Change nothing in this skill, except files in `docs/`.
 7. Give the owner one page: what is good (keep it), the three things to fix first and why. Wait for their choice.
 
 Don't move the game to the kit's framework. Take over single ideas when they solve a real problem.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

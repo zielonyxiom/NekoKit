@@ -57,3 +57,10 @@ Before you apply anything from this playbook, ask:
 3. What does it cost on a phone?
 
 If the answer to 1 is no, leave it out and write one line in `docs/DECISIONS.md`.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

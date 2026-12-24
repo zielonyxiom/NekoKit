@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 # Toolchain pinned per repo. `rokit install` once after clone.
 [tools]
 rojo = "rojo-rbx/rojo@7.7.1"

@@ -59,6 +59,39 @@ CATS = {
 """,
 }
 
+# at the end of a guide, one after the other
+SMALL = [r"""
+ /\_/\
+( o.o )   {name}
+ > ^ <    {repo}
+""", r"""
+ /\_/\ ________
+( ^.^ )        \_/   {name}
+ |_|_|----|_|_|      {repo}
+""", r"""
+          z Z
+ /\_/\___
+( -.- )__)___)~   {name}, {repo}
+""", r"""
+   /\_/\
+ _( o.o )_    {name}
+|__u___u__|   {repo}
+""", r"""
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   {name}
+ > ^ < > ^ < > ^ <    {repo}
+""", r"""
+ /\_/\   *
+( ^.^ ) /   {name}
+ > # </     {repo}
+"""]
+# one line, for pages an agent reads often
+LINE = r"/\_/\ ( o.o ) NekoKit, " + REPO
+
+
+def small(number: int) -> list[str]:
+    return SMALL[number % len(SMALL)].strip("\n").format(name="NekoKit", repo=REPO).split("\n")
+
 
 def cat(kind: str) -> list[str]:
     return [line.rstrip() for line in CATS[kind].strip("\n").format(HANDLE, REPO).split("\n")]

@@ -112,3 +112,10 @@ Compare each number with its goal from the brief or GDD. No goal written down: s
 It is made for Claude Code, and its best tested part builds browser games. It has 49 agents, 75 skills and 15 scripts that start by themselves on sessions, reads, writes and commits.
 - **You use Codex:** you don't need it, this page is enough. Don't copy its `.claude` folder and expect Codex to run it.
 - **You use Claude Code:** clone it into its **own** folder and try it there. Don't pour it over an existing game: it brings its own `CLAUDE.md`, permissions and rules, and has no Roblox engine. We searched its scripts for risky things: they check files, keep logs, and once a day ask GitHub for a newer version (`updates.check: false` turns that off). We did not read every line and did not run it, so look at them first.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

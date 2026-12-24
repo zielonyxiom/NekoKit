@@ -97,3 +97,6 @@ Use them when the owner asks for a team, or when two or more parts are independe
 Never start a Luau line with `(`. Remotes lose non-string keys. Joined shapes need `PreciseConvexDecomposition` or they are invisible walls. Join one or
 two models per call and save first. After terrain changes check for floating things. Never look for a world object once at start, it may arrive later.
 "Loaded" is not "drawn". Icons are centered by numbers. Product ids are created once and written down at once. The full list: `docs/playbook/12-MISTAKES.md`.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -15,3 +15,6 @@ Page: `docs/playbook/15-LAUNCH-ADS-MARKETING.md`. Fees, limits and rules: read t
 8. **Ads** only when the game keeps its players. Plan with shares, dates and a stop rule. Details: `$roblox-ads`.
 
 You publish, pay and post nothing.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

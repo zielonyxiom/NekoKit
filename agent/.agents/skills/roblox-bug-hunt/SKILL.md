@@ -13,3 +13,6 @@ description: "Find the real cause of a Roblox bug and fix it: errors, things not
 8. Remove the logs. Add a row to `docs/MISTAKES.md` with a rule you can check.
 
 After three failed fixes: stop. List what you know for certain, throw away the theory, look from the other end or ask `reviewer`.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

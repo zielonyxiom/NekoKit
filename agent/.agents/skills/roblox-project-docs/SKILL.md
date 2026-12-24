@@ -14,3 +14,6 @@ Table of files and their purpose: `docs/playbook/03-WORKFLOW.md`, section 8.
 - `PRODUCTS.md`: id, name, price, effect, one-time or repeat, created on, tested on.
 - No keys, passwords or private data of players.
 - Contradictions between docs and game: find out what is true, ask only if you can't.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

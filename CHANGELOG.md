@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.4.0 (December 24, 2026)
-New name: Roblox Prepkit is now **NekoKit**, at github.com/zielonyxiom/NekoKit. New look: an indigo Japanese shop curtain, a lucky cat in ASCII and a small cat for each chapter. The command is still called `gamekit`, so games made with an older version keep working.
+New name: Roblox Prepkit is now **NekoKit**, at github.com/zielonyxiom/NekoKit. New look: an indigo Japanese shop curtain, a lucky cat in ASCII and a small cat for each chapter. The command is still called `gamekit`, so games made with an older version keep working. The cat is our trademark now: at the top of scripts and settings, at the end of guides, and in what the tools print.
 
 ## 1.3.0 (December 24, 2026)
 Studio method: one-page brief, first playable, keep, cut, gates and balance, adapted from Claude Code Game Studios by Donchitos (MIT). Its 69 genre sheets with a key for Roblox. Four new skills (prototype, cut, gate, balance) and `gamekit keep`.
@@ -27,3 +27,10 @@ New page design: banner for light and dark, pictures made with the kit's own mod
 
 ## 1.0.0 (December 23, 2026)
 First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, model and Studio tools, Windows installer, list of checked repositories.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

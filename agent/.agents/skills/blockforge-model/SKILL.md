@@ -15,3 +15,6 @@ Install and tools: `docs/playbook/07-BLOCKFORGE.md`. **First time? Read `docs/pl
 8. `polish_model`, `colors_from_picture`, `scale_model` to the size on the card.
 9. `export_roblox`. In Studio: insert, compare with a player, `Audit`, four sides, game light.
 10. Show the picture beside the reference.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

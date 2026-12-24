@@ -105,3 +105,10 @@ images: they show at once, live 3D views load late and cost phones a lot.
 | What the camera sees at once on a phone | - | about 300,000 to 500,000 |
 
 Stud and voxel games use more parts and fewer triangles. Then stream, join by color and turn off shadows on small parts.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

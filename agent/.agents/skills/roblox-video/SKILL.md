@@ -13,3 +13,6 @@ Page: `docs/playbook/32-TRAILERS-SHORTS-CLIPS.md`. Limits change: read Roblox's 
 6. Look at the finished video through `gamekit frames`: first frame, captions, names, chat, black pictures.
 7. Say plainly: you can't hear. You measured loudness, a person has to listen.
 8. Hand over: file, title, first comment, and what to look at after 48 hours. The owner uploads.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

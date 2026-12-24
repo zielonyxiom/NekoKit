@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "scripter"
 description = "Luau for server and shared code: systems, remotes, saving, enemies, rounds, purchases. Use for a feature with a clear goal."
 model_reasoning_effort = "high"

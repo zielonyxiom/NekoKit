@@ -17,3 +17,6 @@ Page: `docs/playbook/06-MODELING.md`. Style: `docs/DESIGN.md`. No style there ye
 A set (five tools, four shops): design all silhouettes side by side first, so that no two look alike and better looks better.
 
 Studio joins: place saved, one or two models per call, nobody playing, keep the uncut source, `PreciseConvexDecomposition` if players touch it.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

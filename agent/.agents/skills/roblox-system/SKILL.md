@@ -18,3 +18,6 @@ Page: `docs/playbook/11-CODE-DATA-SECURITY.md`.
 In the kit's starter project: a service in `src/server/Services`, messages in `src/shared/Net/Channels.luau` with `Guard`, money only through `EconomyService`, data only through `DataService`, pure math in `src/shared/Util` with a case in `tests/run.luau`.
 
 `docs/DECISIONS.md` gets a line for each new library or pattern.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

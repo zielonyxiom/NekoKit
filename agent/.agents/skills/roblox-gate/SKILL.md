@@ -12,3 +12,6 @@ Page: `docs/playbook/35-STUDIO-METHOD.md` sections 8 and 9. Read only.
 5. Then **one** next step, the smallest that moves the game on, and the skill for it. No list of ten.
 
 Nobody but the builder has played it? Then fun is not assessed, and the next step is a test with a person: `docs/playbook/13-TESTING.md`.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "world_builder"
 description = "Maps, terrain, lobby, places, light, signs, paths. Use for layout and for the look of an area."
 model_reasoning_effort = "high"

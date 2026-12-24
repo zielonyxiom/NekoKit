@@ -41,3 +41,10 @@ Open it with the browser tool (Playwright MCP). Look at 390, 768 and 1440 px, to
 
 ## Put it online
 GitHub Pages, Cloudflare Pages or Netlify are enough. Going online is public: **ask the owner before the first publish** and for a paid domain. Keep the site in its own folder `website/` or its own repo, never inside the folder that Rojo syncs.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```

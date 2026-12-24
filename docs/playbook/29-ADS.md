@@ -101,3 +101,10 @@ Codex can read campaigns through the Studio MCP if the owner enables `ad.campaig
 Prompt: *"Use $roblox-ads. Here is my campaign table and my step counts. Tell me the one place where I lose the most players, whether it is the picture or the game, and what to try next. Don't suggest spending more until the start works."*
 
 Keep a log in `docs/LAUNCH.md`: date, goal, spent, views, plays, minute 3, came back, what you changed after.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

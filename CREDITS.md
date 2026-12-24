@@ -15,3 +15,10 @@ Downloaded by Wally or the installer, not in the zip: Vide and the other package
 The commands `pixel-fix` and `audio` do the same jobs as [PrepKit by nyaridev](https://github.com/nyaridev/prepkit) (MIT). That is a separate program with a similar name, and we recommend it.
 
 Not made by or connected with Roblox or OpenAI.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```

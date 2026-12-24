@@ -24,3 +24,6 @@ This folder is a second brain: Markdown notes that belong to the person. You hel
 - Touch `.obsidian`.
 
 `School` and `Personal Goals` are private. Read them only when asked about exactly that.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -13,3 +13,6 @@ Read `docs/playbook/23-GITHUB-REPO.md`.
 6. Never force-push, reset, clean or delete branches without a yes.
 
 Report: link, visibility, what is in it, what was left out and why.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#            z  z
+#    /\_/\  z _____
+#   ( -.- )__/     \   @Zielonyziomek
+#    \_________)_)__)  NekoKit
+#                      github.com/zielonyxiom/NekoKit
+# ~ ~ ~
 # folder | repository | license | group | what for
 # groups: tool, code, deep, skills, research, art, video, reference
 modelkit|zielonyxiom/modelkit|MIT|tool|BlockForge, now ModelKit: picture to block model, MCP server for Codex

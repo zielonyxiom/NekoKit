@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+<!-- ~ nekokit ~
+           z  z
+   /\_/\  z _____
+  ( -.- )__/     \   @Zielonyziomek
+   \_________)_)__)  NekoKit
+                     github.com/zielonyxiom/NekoKit
+~ ~ ~ -->
 <!-- The lucky cat behind the ASCII art. White and red become characters, black stays cloth. -->
 <rect width="800" height="900" fill="#000"/>
 <g fill="#fff">

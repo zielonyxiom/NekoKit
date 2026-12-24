@@ -14,3 +14,6 @@ Page: `docs/playbook/29-ADS.md`. Read Roblox's current Ads Manager page first, n
 7. Next step: one change. Log in `docs/LAUNCH.md`.
 
 You never create, change, pause, pay for or publish a campaign unless the owner asks for exactly that one action. If the game breaks: tell the owner to **pause**, not cancel.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

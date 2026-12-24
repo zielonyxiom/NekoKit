@@ -160,3 +160,10 @@ Not in the list: [Remotion](https://github.com/remotion-dev/remotion) makes vide
 
 ## What we left out on purpose
 Knit and ProfileService (older, replaced by simpler or newer ones), big multi-agent frameworks (Codex has subagents), and every "free full game kit" with unknown origin.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

@@ -16,3 +16,6 @@ Pages: `docs/playbook/05-ART-DIRECTION.md`, `09-WORLD-AND-LOADING.md`.
 9. Pictures from spawn, from the path, from above.
 
 Work in your own folder. Take a copy or save before changing terrain. Then check everything that stands on it.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

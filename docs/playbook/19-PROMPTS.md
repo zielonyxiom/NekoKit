@@ -112,3 +112,10 @@
 | "like <big game>" | "I like how in <game> every hit throws chips and the number jumps" |
 | "make a map" | "a harbor, 3 minutes to walk around, 4 places, lighthouse visible from everywhere, foggy morning" |
 | "fix everything" | "fix what stops a new player first. Show me the list before you start" |
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

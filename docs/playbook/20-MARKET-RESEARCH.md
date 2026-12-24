@@ -26,3 +26,10 @@ Read the bad comments: that is your chance.
 Allowed: genre, loop, layout ideas, pacing, camera, how clear something is.
 Not allowed: names, characters, icons, maps, music, texts, models, logos.
 Question for each idea: would a player call it a copy? Then change the core.
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "reviewer"
 description = "Reads code and finds real bugs, cheats and data loss. Read only. Use for money, saving, remotes and before a release."
 model_reasoning_effort = "high"

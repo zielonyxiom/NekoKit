@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "qa"
 description = "Plays the game and reports problems with proof. Use after a feature, before a release. Fixes nothing."
 model_reasoning_effort = "medium"

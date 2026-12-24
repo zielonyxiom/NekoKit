@@ -89,3 +89,10 @@ Show the exact item, from every side, with its aura. Say what it does. Nothing r
 - [ ] Icon made from the real model
 
 Tested by us: the swirl tool, the example axe with its baked export, and the pictures. `Aura.luau` passed the type check, and was not played in Studio yet.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```

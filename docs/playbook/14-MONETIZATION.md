@@ -35,3 +35,10 @@ Membership benefits: check the current name and API in the docs, they were chang
 
 ## Watch after launch
 Share of players who buy, first item bought, where they stop, refunds, complaints. Complaints beat charts.
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

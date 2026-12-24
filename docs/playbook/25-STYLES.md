@@ -134,3 +134,10 @@ Swap the middle sentence for the look: *studs*: "built from toy bricks with visi
 *Retro*: "about 300 polygons, 64-pixel texture with visible pixels, muddy colors, thick fog". *Paper*: "layers of cut paper with thickness and small shadows, ink lines, three washes of color".
 
 Don't write the name of a living artist or of another game. Describe what you like about it. You get a better picture and no trouble.
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

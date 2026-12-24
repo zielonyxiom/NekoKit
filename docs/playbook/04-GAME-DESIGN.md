@@ -73,3 +73,10 @@ fun with friends (10%) · fair way to earn (5%). Below 3.5: change the twist or 
 - Loop not fun after a week of slice: change the twist, not the wallpaper.
 - Late: cut content, never the main verb, never testing.
 - "Million" and meme formats rise in 2 to 4 weeks and lose most of their players soon after. Ship fast or skip them.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```

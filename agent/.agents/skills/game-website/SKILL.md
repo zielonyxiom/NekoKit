@@ -13,3 +13,6 @@ Read `docs/playbook/22-WEBSITE.md` and `docs/DESIGN.md`.
 6. Show the owner pictures. Publishing needs their yes.
 
 Done when: every link works, no console errors, no invented facts, the Play button is on the first phone screen.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -14,3 +14,6 @@ Pages: `docs/playbook/25-STYLES.md` (looks), `27-COLOR-AND-GRADIENTS.md`, `05-AR
 7. The owner picks. Write the rules into `docs/DESIGN.md` so somebody else could follow them, with the picture.
 
 Don't take over the look of the games this kit came from. Don't name artists or other games in prompts, describe the quality.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -92,3 +92,10 @@ Working in the game folder and need the brain? Tell Codex the path: "My notes ar
 | The AI tells old things as new | old decision needs `status: replaced`, `Current State` must be renewed |
 
 Not tested by us: the Obsidian plugin inside Codex. The vault is made of plain files, and its links and fields were checked with our tool.
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

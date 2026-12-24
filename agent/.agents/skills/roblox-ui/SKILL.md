@@ -17,3 +17,6 @@ Page: `docs/playbook/08-UI.md`. Look: `docs/DESIGN.md`.
 10. The same fault elsewhere? Search and fix all.
 
 The UI never computes a price or reward, it shows what the server says.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

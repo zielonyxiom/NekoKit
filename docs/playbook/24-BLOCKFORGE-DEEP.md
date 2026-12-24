@@ -192,3 +192,10 @@ BlockForge is best for block, stud and simple low-poly things with a picture to 
 ## Not tried
 The scan services, `polish_model` and `colors_from_picture` with a real scan, the ComfyUI route, and the import in Studio were read in the code, not run for this page.
 Classic stud surfaces are written into the file. Check in your Studio whether they are drawn; if not, use a stud material variant.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

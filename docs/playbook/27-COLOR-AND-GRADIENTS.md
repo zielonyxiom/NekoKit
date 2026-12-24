@@ -87,3 +87,10 @@ It prints a line for `Presets/Gradients.luau` and draws the plain mix above the 
 - [ ] Text contrast measured on the worst spot
 - [ ] Works without telling red from green
 - [ ] The banned color is nowhere
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

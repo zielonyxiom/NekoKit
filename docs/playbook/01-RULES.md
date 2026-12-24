@@ -79,3 +79,10 @@ Every rule below was paid for with a real mistake or a real complaint from a pla
 - [ ] Checked on the phone size
 - [ ] Docs updated: `STATE.md`, and `MISTAKES.md` if something went wrong
 - [ ] What was not tested is said out loud
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

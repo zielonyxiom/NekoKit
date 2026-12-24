@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 name = "vfx_audio"
 description = "Animation, effects, sound, camera feel. Use when an action feels weak, silent or stiff."
 model_reasoning_effort = "medium"

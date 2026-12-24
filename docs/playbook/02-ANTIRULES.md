@@ -66,3 +66,10 @@ Short list to check yourself against. Left: the habit. Right: what to do.
 - Never interrupt play with a purchase window the player didn't ask for.
 - Never buy ads for a game that doesn't keep the players it has.
 - Never promise a feature on the page that is not in the build.
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

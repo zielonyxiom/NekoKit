@@ -92,3 +92,10 @@ and lighting as they were, tools removed.
 | `docs/references/` | pictures and what we take from them | while designing |
 
 A doc nobody reads is waste. One page each. If code and doc disagree, find out which is right and fix the other at once.
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

@@ -13,3 +13,6 @@ Page: `docs/playbook/35-STUDIO-METHOD.md` sections 9 and 10. Growth formulas: 21
 6. The owner decides. Then change Config, note it in `docs/DECISIONS.md`, run `python tools/gamekit/run.py keep`.
 
 Real players beat the simulation. Look again after a day of real data.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

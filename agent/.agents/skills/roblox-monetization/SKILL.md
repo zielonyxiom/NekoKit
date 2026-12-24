@@ -15,3 +15,6 @@ Page: `docs/playbook/14-MONETIZATION.md`. Current policy: look it up in Roblox's
 8. Let `reviewer` read the receipt code.
 
 Never: fake discount, fake timer, hidden odds, pay to escape an annoyance we built in, sale of random items without checking the policy and asking the owner.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

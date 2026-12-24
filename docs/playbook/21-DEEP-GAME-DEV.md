@@ -126,3 +126,10 @@ Way to learn from a repo with Codex:
 > Read `RobloxTools/repos/<name>`. Explain the one idea that would help our game most, in ten lines. Then write our own small version for our structure, with a test. Note the license.
 
 Never paste a whole repo into the game.
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

@@ -14,3 +14,6 @@ Page with compositions, prompts and Roblox rules: `docs/playbook/31-THUMBNAILS-A
 7. `gamekit thumb` and `gamekit icon`. Look at 300 and at 100 pixels, and in grey.
 
 Never show what the game doesn't have. You upload nothing.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

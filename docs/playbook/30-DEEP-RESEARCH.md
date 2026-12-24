@@ -110,3 +110,10 @@ In Codex: `$roblox-deep-research` with the `researcher` agent. For big questions
 
 ## Idea bank
 Keep `docs/research/ideas.md`: sentence, date, where from, score, killed because. Look again every two months. Good ideas come back when a new Roblox feature makes them possible, so read the release notes with the bank open.
+
+<!-- nekokit -->
+```text
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
+```

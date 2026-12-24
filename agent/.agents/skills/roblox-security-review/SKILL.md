@@ -14,3 +14,6 @@ Page: `docs/playbook/28-SECURITY.md`. You look and test in Studio only. No code 
 7. **Secrets**: keys, ids, unreleased things on the client side or in git history. Never print a found key, say where it is.
 8. **Report** by damage: way in, attack, what happened, smallest fix, sure or suspected. Then what you did not test.
 9. After the yes: fix one, run the same attack again, then an honest player's normal case.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

@@ -20,3 +20,10 @@ New and unsorted things go into `Inbox`. Once a week they get a home or get dele
 - Working on:
 - Next step:
 - Waiting for:
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

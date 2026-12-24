@@ -53,3 +53,10 @@ Measure before and after with the MicroProfiler or `Stats`, otherwise you are gu
 - While the game is private, other accounts can be refused ("restricted place"). Test with a second account after going public.
 - Send ids and choices through teleport data, but trust only what the server saved.
 - Publish **both** places after a change to shared code.
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

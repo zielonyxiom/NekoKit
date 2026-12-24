@@ -64,3 +64,10 @@ Page video: up to 30 s, true game only, no voice-over, three uploads a month and
 Day 1: errors, first screen, where new players leave. Fix the first five minutes first.
 Week 1: small update that answers the most common comment. Then a steady rhythm you can hold.
 Always say what changed, in the players' words.
+
+<!-- nekokit -->
+```text
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
+```

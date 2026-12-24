@@ -41,7 +41,8 @@ class Report:
                 print(f"  ✗ {f['path']}: {f['error']}", file=sys.stderr)
             for n in self.notes:
                 print(f"  ! {n}")
-            print(f"{self.tool}: {len(self.ok)} ok, {len(self.skipped)} skipped, {len(self.failed)} failed")
+            face = "(=x.x=)" if self.failed else "(=^.^=)"
+            print(f"{face} {self.tool}: {len(self.ok)} ok, {len(self.skipped)} skipped, {len(self.failed)} failed")
         return 1 if self.failed else 0
 
 

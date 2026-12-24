@@ -11,3 +11,6 @@ description: "Turn reference pictures, screenshots or gameplay videos into concr
 6. Copy check: names, characters, icons, maps, texts are ours. A player must not call it a copy.
 
 Can't open a link or video? Say so and ask for screenshots or a recording. Never pretend to have watched it.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

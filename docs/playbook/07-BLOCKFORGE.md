@@ -63,3 +63,10 @@ Project: `new_project` `set_style_preset` `list_references` `view_reference` `ge
 - Only use pictures you made, may use, or generated. Don't rebuild other games' characters.
 
 If the tool answers "ModelKit app is not running": start it with `npm start` and open the tab.
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

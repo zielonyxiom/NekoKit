@@ -15,3 +15,6 @@ Page: `docs/playbook/09-WORLD-AND-LOADING.md`.
 8. One change, measure again, same place. Keep what helps, take back what doesn't.
 
 Report before and after numbers and on which device. Studio on a PC is not a phone, say so.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

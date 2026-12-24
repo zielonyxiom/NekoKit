@@ -149,3 +149,10 @@ One evening of filming gives 5 to 10 Shorts: same material, other first shot, ot
 - [ ] Everything shown exists in the game
 - [ ] Loud enough, not distorted, checked on a phone speaker by a person
 - [ ] Page video: length, size, no voice, music allowed
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

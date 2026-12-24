@@ -124,3 +124,10 @@ Genre says what you do. Mood says how it feels. The interesting games choose an 
 | Mysterious | normal, one thing off | normal, one thing off | frames doors | no answers | a new question |
 
 A cozy shooter, a competitive café, an epic obby, a melancholic racing game: each is one sentence and already sounds like nobody else's.
+
+<!-- nekokit -->
+```text
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+```

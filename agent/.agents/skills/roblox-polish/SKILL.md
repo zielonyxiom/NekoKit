@@ -12,3 +12,6 @@ description: "Raise the quality of a Roblox game or area that already works: fin
 7. Show the owner. Write what they liked and disliked into `docs/DESIGN.md` as rules.
 
 First five minutes first. Never add new features in a polish round.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

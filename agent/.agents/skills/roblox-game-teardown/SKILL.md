@@ -15,3 +15,6 @@ Page: `docs/playbook/20-MARKET-RESEARCH.md`. Write `docs/research/<game>-<date>.
 8. **What players complain about.** Our chance.
 9. **We take** (ideas), **we don't take** (names, art, maps, characters).
 10. **Three things to try** in our game, each small enough for a day.
+
+<!-- nekokit -->
+<!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

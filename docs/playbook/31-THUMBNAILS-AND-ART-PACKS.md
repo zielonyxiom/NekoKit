@@ -143,3 +143,10 @@ A picture that is better than the game costs players: they come, look around, an
 
 ## Without AI
 A real screenshot is often stronger. Build the scene in Studio: pose the characters, one light behind, one on the face, field of view 35 to 50, fog behind, `ThumbnailPop` light. Capture large, then raise contrast a little and paint the outline light by hand.
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

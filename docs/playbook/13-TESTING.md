@@ -38,3 +38,10 @@ owner a list with one line each: what to do, what should happen.
 - A switch for the device size.
 - One command that prints the state: phase, players, counts.
 Take them out, or make sure they can't run in the live game.
+
+<!-- nekokit -->
+```text
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+```

@@ -66,3 +66,10 @@ Lines under 12 words. Each line gives a reason or a goal.
 ## Scares, big moments, endings
 Build up, silence, moment, release. Rare and short. Offer a switch for jumpscares. Never flash fast (more than 3 per second).
 Big reward: rays, burst, sound, your number, 1 to 3 seconds, can be skipped.
+
+<!-- nekokit -->
+```text
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+```
