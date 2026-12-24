@@ -17,7 +17,7 @@ KIT = Path(__file__).resolve().parents[3]
 
 
 def need_kit() -> None:
-    for part in ("base", "agent", "docs/playbook", "tools"):
+    for part in ("base", "agent", "docs/playbook", "docs/genre-sheets", "tools"):
         if not (KIT / part).exists():
             raise FileNotFoundError(f"{KIT / part} is missing. Run this from the full Roblox Prepkit folder, not from inside a game.")
 
@@ -42,6 +42,7 @@ def _agent_files(dest: Path) -> tuple[list[str], list[str]]:
     kept: list[str] = []
     _copy(KIT / "agent", dest, made, kept, dest)
     _copy(KIT / "docs/playbook", dest / "docs/playbook", made, kept, dest)
+    _copy(KIT / "docs/genre-sheets", dest / "docs/genre-sheets", made, kept, dest)
     _copy(KIT / "licenses", dest / "docs/playbook/licenses", made, kept, dest)
     for part in ("gamekit", "studio", "blender"):
         _copy(KIT / "tools" / part, dest / "tools" / part, made, kept, dest)

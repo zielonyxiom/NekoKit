@@ -17,4 +17,6 @@ Read `docs/playbook/00-ADAPT-TO-THIS-GAME.md`, `03-WORKFLOW.md`, `04-GAME-DESIGN
 9. **Slice.** Board with tasks: spawn, verb, reward, one upgrade, saving, goal line. Owner plays it.
 10. Write `docs/STATE.md`.
 
+Small or first game: `$roblox-prototype` is the shorter way. What players of the genre expect: `docs/genre-sheets/README.md`.
+
 Don't: build menus, shops, lobbies or a big map before the verb is fun.

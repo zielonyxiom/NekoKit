@@ -160,7 +160,7 @@ if (AskFor "blender" "Blender" "For models built by script and for renders. Abou
     InstallApp "blender" "BlenderFoundation.Blender"
 }
 
-if (AskFor "repos" "All other repositories" "Clones 63 repositories to $ToolsFolder\repos, to read and learn from. Your game doesn't need them.") {
+if (AskFor "repos" "All other repositories" "Clones 64 repositories to $ToolsFolder\repos, to read and learn from. Your game doesn't need them.") {
     $clone = Join-Path $PSScriptRoot "clone-repos.ps1"
     if ($DryRun) { & $clone -Folder (Join-Path $ToolsFolder "repos") -DryRun }
     else { & $clone -Folder (Join-Path $ToolsFolder "repos") }

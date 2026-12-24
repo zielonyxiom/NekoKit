@@ -204,6 +204,25 @@ class Swirl(unittest.TestCase):
             swirl(["#101040"])
 
 
+class Keep(unittest.TestCase):
+    def test_pins(self):
+        from gamekit.keep import check
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "docs").mkdir()
+            (tmp / "src/shared/Config").mkdir(parents=True)
+            (tmp / "src/shared/Config/Move.luau").write_text(
+                "return {\n\t-- DashSpeed = 1\n\tDashSpeed = 60,\n\tJump = 7.5,\n\tAxe = { Price = 5 },\n\tHat = { Price = 9 },\n}\n", encoding="utf-8")
+            (tmp / "docs/BRIEF.md").write_text(
+                "## Keep\n`- example · pins: Move.Nope 1`\n- dash *(owner)* · pins: Move.DashSpeed 60, Move.Jump 7.50\n- cheap · pins: Move.Axe.Price 5, Move.Hat.Price 8\n"
+                "- x · pins: Move.Gone 1, Move.Price 5\n## Avoid\n- y · pins: Move.Other 3\n", encoding="utf-8")
+            fine, moved = check(tmp)
+            self.assertEqual(fine, ["Move.DashSpeed 60", "Move.Jump 7.50", "Move.Axe.Price 5"])
+            self.assertEqual(len(moved), 3, moved)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class Brain(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

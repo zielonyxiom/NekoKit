@@ -36,6 +36,7 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 | Task | Skill | Page |
 |---|---|---|
 | New game, no docs yet | `$roblox-start-game` | 00, 03, 04 |
+| Idea to first playable, changes after a test | `$roblox-prototype` | 35, genre sheets |
 | Game exists, learn it | `$roblox-adopt-game` | 00, 03 |
 | GDD, state, decisions, design docs | `$roblox-project-docs` | 03 |
 | Pictures and videos as source | `$roblox-references` | 03, 05 |
@@ -50,6 +51,9 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 | Make it look expensive | `$roblox-polish` | 02, 05, 10 |
 | Slow, laggy, long loading | `$roblox-performance` | 09 |
 | Passes, products, prices | `$roblox-monetization` | 14 |
+| Prices, damage, progress: numbers | `$roblox-balance` | 35, 21 |
+| Ready for the next stage? What next? | `$roblox-gate` | 35 |
+| What to cut, how to finish | `$roblox-cut` | 35 |
 | Publish, page text, after launch | `$roblox-release` | 15 |
 | Study another game, market | `$roblox-game-teardown` | 20 |
 | What should we build? Ideas and tests | `$roblox-deep-research` | 30 |

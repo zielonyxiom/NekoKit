@@ -62,6 +62,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [ibelick/skills](https://github.com/ibelick/skills) | MIT | UI review and DESIGN.md skills |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | MIT | examples of DESIGN.md |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Apache-2.0 | map of a big code base |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | MIT | studio method and genre sheets for Claude Code. What fits Roblox is in `35-STUDIO-METHOD.md` and `docs/genre-sheets/` |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT | official Obsidian skills: links, fields, tables, command line (install as plugin) |
 | [MSayib/roblox-dev-skill](https://github.com/MSayib/roblox-dev-skill) | MIT | current engine facts, 20 guides, checked against a dated Studio version (our first choice for API facts) |
 | [SaifMHAlrefay/game-design-studio](https://github.com/SaifMHAlrefay/game-design-studio) | MIT | deep game design: feel, levels, economy, playtesting, case studies (our first choice for design) |

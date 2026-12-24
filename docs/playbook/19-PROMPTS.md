@@ -86,6 +86,18 @@
 **A rare item**
 > $roblox-modeling Make a rare <axe> for our game. Story: <a frozen lake at night>. Read guide 34. Show me six black silhouettes first, I pick one. Then swirl finish, all six sides, and an idea for the aura.
 
+**First playable**
+> $roblox-prototype I want <a game where the rare fish only bite in a storm>. Ask me your questions once, show me the brief, then build the first minute.
+
+**After playing**
+> $roblox-prototype Best moment: <...>. Worst: <...>. I love <...>, never change that. Change <...>.
+
+**Finish it**
+> $roblox-cut I want to release on <date>. What do we leave out?
+
+**Are we ready?**
+> $roblox-gate Where are we, and what is the one next step?
+
 **Ask my notes**
 > $second-brain My vault is in <folder>. What do I already know about <lobbies>? Name the notes, then say what is missing.
 

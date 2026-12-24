@@ -65,3 +65,4 @@ kokoro-onnx|thewh1teagle/kokoro-onnx|MIT|video|computer voice on your own PC, ch
 auto-editor|WyattBlue/auto-editor|Unlicense|video|cuts silent parts out of long recordings
 rembg|danielgatis/rembg|MIT|video|removes picture backgrounds, each of its models has its own license
 obsidian-skills|obsidianmd/obsidian-skills|MIT|skills|official Obsidian skills: links, fields, tables, command line (install as plugin)
+game-studios|Donchitos/Claude-Code-Game-Studios|MIT|skills|studio method and genre sheets for Claude Code and browser games (clone to read, don't pour it over a game)

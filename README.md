@@ -145,7 +145,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/book.webp" width="88" alt=""><br><b>35 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/things/book.webp" width="88" alt=""><br><b>36 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/things/brick.webp" width="88" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -158,7 +158,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/things/brush.webp" width="88" alt=""><br><b>Looks and screens</b><br>14 styles, 20 palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
-    <td width="50%" valign="top"><img src="brand/things/wrench.webp" width="88" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and 65 checked repositories.<br><a href="START-HERE.md">Start here</a></td>
+    <td width="50%" valign="top"><img src="brand/things/wrench.webp" width="88" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and 66 checked repositories.<br><a href="START-HERE.md">Start here</a></td>
   </tr>
 </table>
 
@@ -202,7 +202,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-35 short pages. Read what you need, in any order.
+36 short pages. Read what you need, in any order.
 
 **Begin here**
 
@@ -212,6 +212,7 @@ gamekit.cmd brain "..\Second Brain"
 | [01 Rules](docs/playbook/01-RULES.md) | What always holds, with the reason |
 | [02 Anti-rules](docs/playbook/02-ANTIRULES.md) | What an agent must never do, and what to do instead |
 | [03 Workflow: from idea to live game](docs/playbook/03-WORKFLOW.md) | From idea to live game, step by step, with a stop after each |
+| [35 Studio method](docs/playbook/35-STUDIO-METHOD.md) | One round of questions, one-page brief, first playable, keep, cut, gates |
 | [12 Our mistakes](docs/playbook/12-MISTAKES.md) | What went wrong for us: what happened, cause, rule |
 | [19 Prompts to paste](docs/playbook/19-PROMPTS.md) | Prompts to copy for every kind of work |
 
@@ -223,6 +224,7 @@ gamekit.cmd brain "..\Second Brain"
 | [20 Market and other games](docs/playbook/20-MARKET-RESEARCH.md) | Read charts and take other games apart without copying them |
 | [04 Game design](docs/playbook/04-GAME-DESIGN.md) | Loop, first minutes, goals, difficulty, playing together |
 | [26 Genre recipes](docs/playbook/26-GENRE-RECIPES.md) | 15 groups of genres: what carries each one and what kills it |
+| [Genre sheets](docs/genre-sheets/README.md) | 69 genres in detail, by [Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT), with a key for reading them on Roblox |
 | [21 Deep game dev](docs/playbook/21-DEEP-GAME-DEV.md) | Numbers for jumps, hits, cameras, enemies, progress, generated worlds |
 
 **Look and sound**
@@ -266,7 +268,7 @@ gamekit.cmd brain "..\Second Brain"
 |---|---|
 | [17 Memory between sessions](docs/playbook/17-MEMORY.md) | What a new session must know, and where it is written |
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
-| [18 Repositories and tools](docs/playbook/18-REPOS.md) | 65 checked repositories with license and purpose |
+| [18 Repositories and tools](docs/playbook/18-REPOS.md) | 66 checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 
 ## The skills
@@ -276,6 +278,7 @@ Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19
 | | Skill | What it does |
 |---|---|---|
 | **Plan** | [`$roblox-start-game`](agent/.agents/skills/roblox-start-game/SKILL.md) | asks a few questions, sets the direction, writes the first docs |
+|  | [`$roblox-prototype`](agent/.agents/skills/roblox-prototype/SKILL.md) | from an idea to a first playable, then safe changes |
 |  | [`$roblox-adopt-game`](agent/.agents/skills/roblox-adopt-game/SKILL.md) | learns a game you already have, before it changes anything |
 |  | [`$roblox-deep-research`](agent/.agents/skills/roblox-deep-research/SKILL.md) | finds and tests ideas, ends with one decision page |
 |  | [`$roblox-game-teardown`](agent/.agents/skills/roblox-game-teardown/SKILL.md) | takes one game or genre apart |
@@ -292,9 +295,12 @@ Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19
 | **Check** | [`$roblox-bug-hunt`](agent/.agents/skills/roblox-bug-hunt/SKILL.md) | finds the cause first, then fixes it |
 |  | [`$roblox-playtest`](agent/.agents/skills/roblox-playtest/SKILL.md) | plays it and brings proof |
 |  | [`$roblox-performance`](agent/.agents/skills/roblox-performance/SKILL.md) | frame rate, memory, loading |
+|  | [`$roblox-balance`](agent/.agents/skills/roblox-balance/SKILL.md) | damage, prices, progress against their goals |
+|  | [`$roblox-gate`](agent/.agents/skills/roblox-gate/SKILL.md) | ready for the next stage? Names one next step |
 |  | [`$roblox-security-review`](agent/.agents/skills/roblox-security-review/SKILL.md) | attacks your own game |
 |  | [`$roblox-polish`](agent/.agents/skills/roblox-polish/SKILL.md) | finds what looks cheap, fixes the worst first |
-| **Release** | [`$roblox-monetization`](agent/.agents/skills/roblox-monetization/SKILL.md) | fair shop and safe receipts |
+| **Release** | [`$roblox-cut`](agent/.agents/skills/roblox-cut/SKILL.md) | what to leave out, what to polish |
+|  | [`$roblox-monetization`](agent/.agents/skills/roblox-monetization/SKILL.md) | fair shop and safe receipts |
 |  | [`$roblox-release`](agent/.agents/skills/roblox-release/SKILL.md) | everything before you press Publish |
 |  | [`$roblox-thumbnail-pack`](agent/.agents/skills/roblox-thumbnail-pack/SKILL.md) | art pack and prompts for picture models |
 |  | [`$roblox-video`](agent/.agents/skills/roblox-video/SKILL.md) | trailer, Short or clip from real gameplay |
@@ -336,6 +342,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `pixel-fix` · `sheet` · `audio` | no dark fringes, sprite sheets, equal loudness |
 | `lint` | Roblox mistakes in Luau code |
 | `brain` | second brain: copy the vault, find dead links |
+| `keep` | warns when a number changed that you love |
 | `doctor` | what is missing on this PC |
 
 <details>
@@ -371,6 +378,7 @@ With it: a Rojo project, tests, and empty forms for design, state, decisions, mi
 
 ```text
 docs/playbook/    the guides
+docs/genre-sheets/  what players expect, one page per genre
 agent/            what Codex reads in your game: AGENTS.md, skills, agents
 base/             the starter game
 brain/            empty Obsidian vault

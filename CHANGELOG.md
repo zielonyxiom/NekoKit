@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 (December 24, 2026)
+Studio method: one-page brief, first playable, keep, cut, gates and balance, adapted from Claude Code Game Studios by Donchitos (MIT). Its 69 genre sheets with a key for Roblox. Four new skills (prototype, cut, gate, balance) and `gamekit keep`.
+
 ## 1.2.1 (December 24, 2026)
 A real example for every kind of work: trailer and Short with moving previews, thumbnails and the art pack behind them, creatures, worlds, menus, icons and badges. The guides show them too.
 

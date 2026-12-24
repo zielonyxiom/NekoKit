@@ -15,6 +15,8 @@
 Two of our projects were thrown away because step 1 and 2 were rushed: one looked wrong, one was too complicated. A page of
 text and ten pictures would have shown that on day one.
 
+Shorter way for a first or small game, and rules for changes, cuts and gates: `35-STUDIO-METHOD.md`.
+
 ## 2. Plan it as the player
 Write the first ten minutes as a player's diary before building: "I spawn. I see ... I think ... I press ... I get ...".
 Each line where the player thinks "what now?" is a bug in the design. Do it again for minute 30 and for day 2.

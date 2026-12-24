@@ -5,6 +5,8 @@ kills it, and a **twist** list to get away from the standard version. Numbers ar
 
 How to use one: take the recipe, change **two** rows on purpose, write them into `docs/GDD.md`. A recipe with no changed row is a clone.
 
+**More detail:** 69 sheets, one per genre from rhythm to extraction, are in `docs/genre-sheets/`. Read its README first, then only the one you need.
+
 ## Simulator, incremental, idle
 **Loop** act → number → better tool → new area, 5 to 15 s. **First minute** five rewards, one upgrade you can see.
 **Server** currency, multipliers, offline time with a cap. **Return** next area, collection, something that finished while you were away.

@@ -266,6 +266,21 @@ def cmd_brain(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_keep(a: argparse.Namespace) -> int:
+    from .keep import check
+    rep = Report("keep")
+    try:
+        fine, moved = check(Path(a.folder))
+        rep.ok = fine
+        for m in moved:
+            rep.fail("moved", m)
+        if not fine and not moved:
+            rep.notes.append("no pins under ## Keep in docs/BRIEF.md, so nothing was checked")
+    except OSError as e:
+        rep.fail(a.folder, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_doctor(a: argparse.Namespace) -> int:
     from .doctor import check
     rows = check()
@@ -413,6 +428,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--check", action="store_true", help="only look: broken links, lonely notes, double names")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_brain)
+
+    s = sub.add_parser("keep", help="did a number change that the owner loves? docs/BRIEF.md against src/shared/Config")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_keep)
 
     s = sub.add_parser("doctor", help="check the toolchain on this machine")
     s.add_argument("--json", action="store_true")
