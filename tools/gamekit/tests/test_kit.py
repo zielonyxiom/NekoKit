@@ -7,6 +7,7 @@
 """Run: python -m unittest discover -s tools/gamekit/tests   (needs Pillow, numpy; ffmpeg for the audio test)."""
 from __future__ import annotations
 
+import importlib.util
 import math
 import shutil
 import struct
@@ -341,7 +342,8 @@ class Video(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def plan(self, **more):
-        import json
+        import importlib.util
+import json
         p = {"size": [180, 320], "shots": [
             {"file": "clip.mp4", "start": 0.5, "length": 0.7, "x": [0.2, 0.8], "zoom": [1, 1.2], "effect": "punch", "sound_db": -6},
             {"file": "still.png", "length": 0.35, "effect": "shake"}, {"file": "clip.mp4", "length": 0.35, "effect": "flash"}],
@@ -368,6 +370,26 @@ class Video(unittest.TestCase):
             video.load(self.plan(shots=[{"file": "nope.mp4", "length": 1}, {"file": "clip.mp4", "start": 1.5, "length": 3}]))
         self.assertIn("shot 1", str(e.exception))
         self.assertIn("shot 2", str(e.exception))
+
+
+class FrontPage(unittest.TestCase):
+    """tools/readme.py, only in the kit itself: games don't get it"""
+
+    def test_new_entries_show_up_and_a_second_run_changes_nothing(self):
+        path = Path(__file__).resolve().parents[3] / "tools/readme.py"
+        if not path.exists():
+            self.skipTest("not the kit")
+        spec = importlib.util.spec_from_file_location("readme", path)
+        readme = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(readme)
+        readme._last_change = lambda: "January 1, 2027"
+        page = (path.parent.parent / "README.md").read_text(encoding="utf-8")
+        page = "\n".join(line for line in page.split("\n") if "36-ANY-AI.md) |" not in line and not line.startswith("| `qa` |"))
+        page = page.replace("| `keep` |", "| x |")
+        fresh = readme.build(page)
+        for text in ("changed January 1, 2027", "| [36 ", "| `qa` | ", "| `keep` | "):
+            self.assertIn(text, fresh)
+        self.assertEqual(readme.build(fresh), fresh)
 
 
 if __name__ == "__main__":

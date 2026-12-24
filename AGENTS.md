@@ -20,7 +20,8 @@ The rules for games are in `agent/AGENTS.md`, not here.
 - A new repository: read it first, check the license file, then add a row to `setup/repos.txt` and `docs/playbook/18-REPOS.md`.
 - New skill: folder in `agent/.agents/skills/`, a row in the table of `agent/AGENTS.md`. New role: file in `agent/.agents/agents/`, only `name` and `description` on top.
 - Before you say done: the tests from `README.md`, `stylua --check base/src tools`, then `new` and `add` into a temporary folder.
-- Write the change into `CHANGELOG.md`.
+- Write the change into `CHANGELOG.md`. Its first sentence shows up on the front page.
+- Counts, version, date and news in `README.md` stand between `<!-- auto:... -->` marks. GitHub fills them after every push with `tools/readme.py`, so never edit them by hand. A new guide, skill, agent or command appears there by itself until you give it its own row.
 
 <!-- nekokit -->
 <!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

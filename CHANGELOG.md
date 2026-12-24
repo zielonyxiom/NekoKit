@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.1 (December 24, 2026)
+The front page updates itself. After every change GitHub counts the guides, skills, agents and commands again, and writes the version, the date, the news and new entries into it (`tools/readme.py`).
+
 ## 1.5.0 (December 24, 2026)
 Works with every AI, not only Codex. Rules, skills and helper agents exist once, and `new`, `add` and the new command `gamekit ai` write them in the form Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf and Cline read. New guide 36, prompts that work everywhere, and a Windows installer that asks which AI you use.
 

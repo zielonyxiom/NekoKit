@@ -18,6 +18,19 @@ NekoKit turns **your AI** into a careful Roblox teammate. It works with Claude C
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
+<!-- auto:status -->
+**Version 1.5.0** · changed December 24, 2026 · 37 guides · 31 skills · 10 agents · 20 commands · 69 genre sheets
+<!-- /auto -->
+
+**What is new**
+<!-- auto:news -->
+- **1.5.0** Works with every AI, not only Codex.
+- **1.4.0** New name: Roblox Prepkit is now **NekoKit**, at github.com/zielonyxiom/NekoKit.
+- **1.3.0** Studio method: one-page brief, first playable, keep, cut, gates and balance, adapted from Claude Code Game Studios by Donchitos (MIT).
+<!-- /auto -->
+
+[All changes](CHANGELOG.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-showcase-dark.webp">
   <img src="brand/line-showcase-light.webp" width="100%" alt="">
@@ -163,7 +176,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b>37 guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->37<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -175,8 +188,8 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
     <td width="50%" valign="top"><img src="brand/tile-feel.webp" width="72" alt=""><br><b>Game feel</b><br>Numbers for jumps, hits, cameras, enemies and progress.<br><a href="docs/playbook/21-DEEP-GAME-DEV.md">Deep game dev</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-looks.webp" width="72" alt=""><br><b>Looks and screens</b><br>14 styles, 20 palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
-    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and 66 checked repositories.<br><a href="START-HERE.md">Start here</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-looks.webp" width="72" alt=""><br><b>Looks and screens</b><br>14 styles, <!-- auto:palettes -->20<!-- /auto --> palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and <!-- auto:repos -->66<!-- /auto --> checked repositories.<br><a href="START-HERE.md">Start here</a></td>
   </tr>
 </table>
 
@@ -187,11 +200,11 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 ## Your game, your look
 
-A horror game and a cafe shouldn't share one style. The starter game has these 20 palettes, 16 light setups and matching gradients. The [style lab](docs/playbook/25-STYLES.md) describes 14 looks, how to mix them, and how to find one that nobody else has. [Genre recipes](docs/playbook/26-GENRE-RECIPES.md) do the same for how a game plays.
+A horror game and a cafe shouldn't share one style. The starter game has these <!-- auto:palettes -->20<!-- /auto --> palettes, <!-- auto:lights -->16<!-- /auto --> light setups and matching gradients. The [style lab](docs/playbook/25-STYLES.md) describes 14 looks, how to mix them, and how to find one that nobody else has. [Genre recipes](docs/playbook/26-GENRE-RECIPES.md) do the same for how a game plays.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/looks-dark.webp">
-  <img src="brand/looks-light.webp" width="100%" alt="The 20 color palettes of the kit with names and moods, from Clean White to Clash. Each shows its main, second, accent, dark and light color.">
+  <img src="brand/looks-light.webp" width="100%" alt="The color palettes of the kit with names and moods, from Clean White to Clash. Each shows its main, second, accent, dark and light color.">
 </picture>
 
 <picture>
@@ -245,7 +258,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-37 short pages. Read what you need, in any order.
+There are <!-- auto:guides -->37<!-- /auto --> short pages. Read what you need, in any order.
 
 **Begin here**
 
@@ -268,7 +281,7 @@ gamekit.cmd brain "..\Second Brain"
 | [20 Market and other games](docs/playbook/20-MARKET-RESEARCH.md) | Read charts and take other games apart without copying them |
 | [04 Game design](docs/playbook/04-GAME-DESIGN.md) | Loop, first minutes, goals, difficulty, playing together |
 | [26 Genre recipes](docs/playbook/26-GENRE-RECIPES.md) | 15 groups of genres: what carries each one and what kills it |
-| [Genre sheets](docs/genre-sheets/README.md) | 69 genres in detail, by [Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT), with a key for reading them on Roblox |
+| [Genre sheets](docs/genre-sheets/README.md) | <!-- auto:sheets -->69<!-- /auto --> genres in detail, by [Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT), with a key for reading them on Roblox |
 | [21 Deep game dev](docs/playbook/21-DEEP-GAME-DEV.md) | Numbers for jumps, hits, cameras, enemies, progress, generated worlds |
 
 **Look and sound**
@@ -314,6 +327,7 @@ gamekit.cmd brain "..\Second Brain"
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
 | [18 Repositories and tools](docs/playbook/18-REPOS.md) | 66 checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
+<!-- auto:new-guides --><!-- /auto -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-skills-dark.webp">
@@ -357,6 +371,7 @@ Write "Use the roblox-ui skill" and say what you want. Shorter: `/roblox-ui` in 
 | **Around it** | [`second-brain`](agent/.agents/skills/second-brain/SKILL.md) | works with your Obsidian notes |
 |  | [`game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
 |  | [`github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
+<!-- auto:new-skills --><!-- /auto -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-agents-dark.webp">
@@ -379,6 +394,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `qa` | plays and reports with proof, fixes nothing |
 | `reviewer` | finds bugs, cheats and data loss, read only |
 | `growth` | page text, pictures, videos, ad plans, publishes nothing |
+<!-- auto:new-agents --><!-- /auto -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-tools-dark.webp">
@@ -404,6 +420,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `ai` | rules, skills and agents in the form each AI tool reads |
 | `keep` | warns when a number changed that you love |
 | `doctor` | what is missing on this PC |
+<!-- auto:new-commands --><!-- /auto -->
 
 <details>
 <summary><b>Tools inside Studio and inside your game</b></summary>
@@ -473,6 +490,7 @@ Something broken? Open an issue with the error and what you typed.
 ```console
 python -m unittest discover -s tools/gamekit/tests
 python tools/sign.py --check
+python tools/readme.py --check
 luau tests/icon.luau
 cd base && luau tests/run.luau
 ```
