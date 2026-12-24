@@ -92,12 +92,12 @@ def facts(page: str) -> dict[str, str]:
     new_guides, new_skills, new_agents = [], [], []
     for p in guides:
         rel = p.relative_to(ROOT).as_posix()
-        if rel not in hand:
+        if f"]({rel}) |" not in hand:
             title = p.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").replace(" · ", " ", 1)
             new_guides.append(f"| [{title}]({rel}) | new |")
     for p in skills:
         rel = p.relative_to(ROOT).as_posix()
-        if rel not in hand:
+        if f"]({rel}) |" not in hand:
             name, about = _front(p)
             new_skills.append(f"| [`{name}`]({rel}) | {_short(about)} |")
     for p in agents:

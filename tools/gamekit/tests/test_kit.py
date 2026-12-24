@@ -342,8 +342,7 @@ class Video(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def plan(self, **more):
-        import importlib.util
-import json
+        import json
         p = {"size": [180, 320], "shots": [
             {"file": "clip.mp4", "start": 0.5, "length": 0.7, "x": [0.2, 0.8], "zoom": [1, 1.2], "effect": "punch", "sound_db": -6},
             {"file": "still.png", "length": 0.35, "effect": "shake"}, {"file": "clip.mp4", "length": 0.35, "effect": "flash"}],

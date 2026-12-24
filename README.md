@@ -325,7 +325,7 @@ There are <!-- auto:guides -->37<!-- /auto --> short pages. Read what you need, 
 |---|---|
 | [17 Memory between sessions](docs/playbook/17-MEMORY.md) | What a new session must know, and where it is written |
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
-| [18 Repositories and tools](docs/playbook/18-REPOS.md) | 66 checked repositories with license and purpose |
+| [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->66<!-- /auto --> checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 <!-- auto:new-guides --><!-- /auto -->
 
