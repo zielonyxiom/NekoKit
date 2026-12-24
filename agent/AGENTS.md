@@ -40,7 +40,7 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 | GDD, state, decisions, design docs | `$roblox-project-docs` | 03 |
 | Pictures and videos as source | `$roblox-references` | 03, 05 |
 | Gameplay system, remote, saving | `$roblox-system` | 11 |
-| 3D model, prop, tool, creature | `$roblox-modeling` | 06 |
+| 3D model, prop, tool, creature | `$roblox-modeling` | 06, rare items 34 |
 | Block model from a picture | `$blockforge-model` | 07, 24 |
 | Map, terrain, lobby, light | `$roblox-world` | 05, 09 |
 | Menu, HUD, shop, icons, phone | `$roblox-ui` | 08 |

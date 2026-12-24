@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="#what-it-can-make"><b>Showcase</b></a> &nbsp;·&nbsp;
   <a href="#start"><b>Start</b></a> &nbsp;·&nbsp;
   <a href="#what-is-in-the-tray">What is in it</a> &nbsp;·&nbsp;
   <a href="#the-guides">Guides</a> &nbsp;·&nbsp;
@@ -18,6 +19,27 @@
 Prepkit turns **Codex** into a careful Roblox teammate. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
+
+## What it can make
+
+Built for our own game by an AI agent, with the methods in this kit.
+
+<img src="showcase/aurora-axes.webp" width="100%" alt="Four low-poly axes with swirling blue, red, green and purple blades and shards circling around them">
+<img src="showcase/epic-axes.webp" width="100%" alt="Eight epic axes: a beehive, a scorpion tail, a ghost lantern, gears, a wave, a living tree, a star and a rainbow crystal">
+<table>
+  <tr>
+    <td width="50%"><img src="showcase/forest-day.webp" width="100%" alt="Low-poly forest by day with a red log truck and a campfire"></td>
+    <td width="50%"><img src="showcase/forest-night.webp" width="100%" alt="The same forest at night, lit by the fire and the truck"></td>
+  </tr>
+  <tr>
+    <td><img src="showcase/truck.webp" width="100%" alt="The red log truck from four sides"></td>
+    <td><img src="showcase/vampire.webp" width="100%" alt="A vampire with a red and black coat and long claws, in Roblox Studio"></td>
+  </tr>
+</table>
+<img src="showcase/lobby.webp" width="100%" alt="A snowy lobby in Roblox Studio with shops, leaderboards and a big 3D logo">
+<img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">
+
+The axes, forest and truck are Blender renders. The vampire and the lobby are Roblox Studio. [How each was made](showcase/README.md), and [how to make your own rare items](docs/playbook/34-RARE-ITEMS.md).
 
 ## Start
 
@@ -48,7 +70,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/book.webp" width="88" alt=""><br><b>34 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/things/book.webp" width="88" alt=""><br><b>35 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/things/brick.webp" width="88" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -87,9 +109,13 @@ A horror game and a cafe shouldn't share one style. The starter game has these 2
 
 ## Models from code
 
-This axe is [a short Python script](tools/blender/example_axe.py) and 384 triangles. The tool shows it from every side before it goes into a game. The things in the banner were [made the same way](brand/render.py).
+The kit contains two complete examples. This rare axe is [a short Python script](tools/blender/example_swirl_axe.py), 692 triangles, and its finish comes from four colors and one command:
+```console
+gamekit.cmd swirl "#07132E" "#0B4F8C" "#12A5C9" "#7CF5D8" --seed 7 --out swirl.png
+```
+<img src="tools/blender/example_swirl_turnaround.jpg" width="100%" alt="The example axe with a blue swirl blade from the front, right, back, left, three-quarter and top">
 
-<img src="tools/blender/example_turnaround.jpg" width="100%" alt="The example axe from the front, right, back, left, three-quarter and top">
+The [simple axe](tools/blender/example_axe.py) shows the same method for everyday things. The tool pictures every model from six sides before it goes into a game.
 
 ## A second brain
 
@@ -101,7 +127,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-34 short pages. Read what you need, in any order.
+35 short pages. Read what you need, in any order.
 
 **Begin here**
 
@@ -132,6 +158,7 @@ gamekit.cmd brain "..\Second Brain"
 | [05 Art direction](docs/playbook/05-ART-DIRECTION.md) | One look, written down, so every model fits |
 | [27 Color, palettes and gradients](docs/playbook/27-COLOR-AND-GRADIENTS.md) | Palettes, contrast, gradients that don't turn grey in the middle |
 | [06 Modeling](docs/playbook/06-MODELING.md) | Shapes, joints, triangles, checks from every side |
+| [34 Rare items](docs/playbook/34-RARE-ITEMS.md) | Shapes, swirl finishes and auras for the items everybody wants |
 | [07 BlockForge](docs/playbook/07-BLOCKFORGE.md) | Set up BlockForge and build a model from a picture |
 | [24 BlockForge from the inside](docs/playbook/24-BLOCKFORGE-DEEP.md) | How BlockForge works inside: data, tools, worked examples, its blind spots |
 | [08 UI](docs/playbook/08-UI.md) | HUD, menus, shops and icons that fit a phone |
@@ -230,6 +257,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `pack` | art pack zip of your models for a picture model |
 | `video` | a cut list becomes a Short or trailer with captions, voice and music |
 | `palette` · `gradient` · `contrast` | colors from a picture, clean gradients, readable text |
+| `swirl` | your colors become a seamless swirl finish |
 | `pixel-fix` · `sheet` · `audio` | no dark fringes, sprite sheets, equal loudness |
 | `lint` | Roblox mistakes in Luau code |
 | `brain` | second brain: copy the vault, find dead links |
@@ -249,6 +277,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | [`client/Device`](tools/client/Device.luau) · [`Ui`](tools/client/Ui.luau) | phone, PC and console layout |
 | [`client/Drawn`](tools/client/Drawn.luau) | knows when a model is really visible |
 | [`client/Safe`](tools/client/Safe.luau) | one broken effect doesn't stop the others |
+| [`client/Aura`](tools/client/Aura.luau) | things that circle around a rare item, with trails |
 | [`client/Film`](tools/client/Film.luau) | camera moves for trailers, written as data |
 | [`blender/chunky.py`](tools/blender/chunky.py) | low-poly models by script |
 
@@ -274,6 +303,7 @@ tools/gamekit/    command line
 tools/studio/     for Studio, while you build
 tools/client/     for your game, while it runs
 tools/blender/    models by script
+showcase/         pictures of what we made with it
 setup/            installer and repo list
 brand/            pictures of this page
 ```
@@ -301,4 +331,4 @@ cd base && luau tests/run.luau
 
 </details>
 
-MIT. Work by others is listed in [CREDITS.md](CREDITS.md), changes in [CHANGELOG.md](CHANGELOG.md). Not made by or connected with Roblox or OpenAI.
+MIT, except the pictures in [`showcase/`](showcase/README.md), which show our own game. Work by others is listed in [CREDITS.md](CREDITS.md), changes in [CHANGELOG.md](CHANGELOG.md). Not made by or connected with Roblox or OpenAI.

@@ -83,6 +83,9 @@
 **Explain BlockForge to me**
 > Read docs/playbook/24-BLOCKFORGE-DEEP.md and explain in ten sentences how it works. Then build the potion stand from example 1 and change it so it fits our style.
 
+**A rare item**
+> $roblox-modeling Make a rare <axe> for our game. Story: <a frozen lake at night>. Read guide 34. Show me six black silhouettes first, I pick one. Then swirl finish, all six sides, and an idea for the aura.
+
 **Ask my notes**
 > $second-brain My vault is in <folder>. What do I already know about <lobbies>? Name the notes, then say what is missing.
 

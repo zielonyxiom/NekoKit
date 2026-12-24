@@ -191,6 +191,19 @@ class Color(unittest.TestCase):
             color.ramp("#000000", "#FFFFFF", 21, "lab")
 
 
+class Swirl(unittest.TestCase):
+    def test_seamless_and_repeatable(self):
+        import numpy as np
+        from gamekit.swirl import swirl
+        a = np.asarray(swirl(["#101040", "#2040C0", "#80E0FF"], 256, 3), float)
+        self.assertTrue((a == np.asarray(swirl(["#101040", "#2040C0", "#80E0FF"], 256, 3), float)).all())
+        inside = np.abs(np.diff(a, axis=1)).mean()
+        self.assertLess(np.abs(a[:, 0] - a[:, -1]).mean(), inside * 2)
+        self.assertLess(np.abs(a[0] - a[-1]).mean(), np.abs(np.diff(a, axis=0)).mean() * 2)
+        with self.assertRaises(ValueError):
+            swirl(["#101040"])
+
+
 class Brain(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

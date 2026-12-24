@@ -71,6 +71,8 @@ Walk through every door with a real avatar.
 - Import with the 3D Importer, check scale, collision, and that it still looks like the render.
 - `generate_mesh`: ask for a few at a time. After about 15 at once we were blocked for a while.
 
+**Swords, axes, pets and other things that should look rare:** shapes, a swirl finish and auras are in `34-RARE-ITEMS.md`.
+
 ## Characters and animals
 - Rig before detail: Motor6Ds or bones with names. Joints at hip, knee, shoulder, elbow, neck.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.

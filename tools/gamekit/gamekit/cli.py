@@ -201,6 +201,16 @@ def cmd_gradient(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_swirl(a: argparse.Namespace) -> int:
+    from .swirl import make
+    rep = Report("swirl")
+    try:
+        rep.ok.append(str(make(a.colors, Path(a.out), a.size, a.seed, a.fold)))
+    except (OSError, ValueError) as e:
+        rep.fail(a.out, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_contrast(a: argparse.Namespace) -> int:
     from .color import contrast
     rep = Report("contrast")
@@ -367,6 +377,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--out", help="write a comparison PNG here (top: plain mix, bottom: this one)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_gradient)
+
+    s = sub.add_parser("swirl", help="your colors -> a seamless swirl finish for blades, pets, cars, gems")
+    s.add_argument("colors", nargs="+", help="2 to 6, dark to light, like \"#020A3A\"")
+    s.add_argument("--out", required=True, help="PNG to write")
+    s.add_argument("--size", type=int, default=1024)
+    s.add_argument("--seed", type=int, default=1, help="another number, another pattern")
+    s.add_argument("--fold", type=float, default=1.0, help="0 clouds, 1 swirls, 2 wild")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_swirl)
 
     s = sub.add_parser("contrast", help="can this text be read on this background? (give both ends of a gradient)")
     s.add_argument("text")

@@ -92,7 +92,7 @@ Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 - The kit was checked on Linux: installer flow with stand-in programs, starter project build, tools and tests. **Not** on a fresh Windows PC.
 - The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
 - The skills and agents follow the current Codex docs, but we use another agent every day, not Codex.
-- The film camera (`Film.luau`) and the newest light setups were checked as code, but not played in Studio.
+- The film camera (`Film.luau`), auras (`Aura.luau`) and the newest light setups were checked as code, but not played in Studio.
 - The Obsidian plugin inside Codex. The vault itself is plain text files.
 - Honcho runs for us with another agent, not with Codex.
 

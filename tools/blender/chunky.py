@@ -70,6 +70,30 @@ def paint(name: str, hexa: str, grain: tuple[float, float, float] | None = None,
     return m
 
 
+def picture(name: str, path: str | Path, studs: float = 4, gloss: float = 0.8, glow: float = 0.2) -> bpy.types.Material:
+    """A picture laid on from the side (x, z), for example from `gamekit swirl`. studs = how much of the model one picture covers.
+    gloss and glow only show in the preview. In Studio the shine comes from the material or a SurfaceAppearance."""
+    if name in MATS:
+        return MATS[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    bsdf, tex = nodes["Principled BSDF"], nodes.new("ShaderNodeTexImage")
+    coord, mapping = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeMapping")
+    tex.image = bpy.data.images.load(str(Path(path).resolve()))
+    mapping.inputs["Rotation"].default_value = (math.pi / 2, 0, 0)
+    mapping.inputs["Scale"].default_value = (1 / studs,) * 3
+    links.new(coord.outputs["Object"], mapping.inputs[0])
+    links.new(mapping.outputs[0], tex.inputs[0])
+    links.new(tex.outputs[0], bsdf.inputs["Base Color"])
+    links.new(tex.outputs[0], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = glow
+    bsdf.inputs["Metallic"].default_value = 0.35
+    bsdf.inputs["Roughness"].default_value = 1 - gloss
+    MATS[name] = m
+    return m
+
+
 def _mesh(name: str, verts, faces, mat) -> bpy.types.Object:
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in verts], [], faces)

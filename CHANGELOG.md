@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 (December 24, 2026)
+Showcase of what we made. New guide for rare items, `gamekit swirl`, `Aura.luau`, and a second example axe with a swirl finish.
+
 ## 1.1.0 (December 24, 2026)
 Deeper, and for every style of game.
 - Ten new guides: BlockForge from the inside, style lab with 14 looks, genre recipes, color and gradients, security, ads, deep research, thumbnails and art packs, trailers and Shorts, second brain with Obsidian.

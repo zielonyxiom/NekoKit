@@ -1,6 +1,6 @@
 # Credits
 
-The kit is MIT (`licenses/LICENSE-MIT.txt`).
+The kit is MIT (`licenses/LICENSE-MIT.txt`). The pictures in `showcase/` are not: all rights reserved, see `showcase/README.md`.
 
 Inside the zip, made by others:
 | What | By | License |

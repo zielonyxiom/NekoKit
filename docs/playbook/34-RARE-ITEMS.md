@@ -1,0 +1,86 @@
+# 34 · Rare items: shapes, finishes and auras
+
+How to make an item that players notice across the map: a sword, axe, pet, car, hat or tool. Pictures of what comes out: `showcase/` in the kit's repo.
+
+## The ladder
+Every step up changes the **shape** first. A recolored common item with sparkles is still a common item.
+
+| Step | Shape | Surface | Moves |
+|---|---|---|---|
+| Starter | simple, honest, a bit worn | 2 or 3 flat colors | nothing |
+| Better | one bold idea (curved edge, two blades) | one better material | nothing |
+| Rare | a silhouette nobody else has | one glowing detail | sparkles now and then |
+| Epic | the item tells a story (honey, gears, tide) | story materials | the story circles around it |
+| Top | breaks one rule of the others | a finish only this one has | aura, trail and its own hit |
+
+Your game may have three steps or none. A realistic or scary game can show rarity by engraving, wear and sound instead of light.
+
+## 1. Shape
+1. Write one sentence: "a hammer that is a beehive". No sentence, no epic item.
+2. Draw six black silhouettes. Shrink them to 64 pixels. Keep the one you recognize.
+3. Big head, slim handle. The important part is 40 to 60% of the item. On screen it is small.
+4. Quiet parts next to loud parts: a dark, plain handle makes the blade look expensive.
+5. Put all items of one kind side by side. Two that look alike in black: change one.
+6. Look from the front too. Many blades are a paper sheet from there. Three thicknesses (flat, bevel, edge) fix it.
+
+## 2. A blade that looks sharp
+Build it as strips between two lines, the **inner** line at the handle and the **outer** line at the edge:
+
+| Strip | From to | Half thickness |
+|---|---|---|
+| Flat | 0 to 60% | 0.20 to 0.17 |
+| Bevel | 60 to 94% | 0.17 to 0.05 |
+| Bright edge | 94 to 100% | 0.05 to 0.01, lighter color |
+
+The thin bright line does most of the work. Runs in `tools/blender/example_swirl_axe.py`, 692 triangles.
+
+## 3. The swirl finish
+```console
+gamekit.cmd swirl "#07132E" "#0B4F8C" "#12A5C9" "#7CF5D8" --seed 7 --out assets\swirl.png
+```
+- 2 to 6 colors from dark to light. Stay in one family and let the last one be the surprise. At least a third should be dark, otherwise it looks like marble cake.
+- `--seed` gives another pattern, `--fold` goes from clouds (0) to wild (2). Make nine, look at them on the model, take one.
+- The picture has no seams, so it can repeat.
+- **How it works:** smooth noise is pushed around by other smooth noise three times, finer each time. That folds it like smoke. Then the brightness picks a color, and thin light folds are added.
+
+**Put it on the model**
+- *Blender:* `c.picture("Swirl", "swirl.png", studs=4)` lays it on from the side. `deliver` bakes it into the one texture of the mesh.
+- *Studio:* a picture laid on like this needs a **mesh** with a texture. Joined cut shapes (unions) can't carry it. Keep blade, body and glowing parts as separate meshes: the blade can shine, the glow can be Neon.
+- The shine is not in the picture. In Studio give the blade a `SurfaceAppearance` with low roughness, or try the Metal material. Judge it in the game's own light.
+- Uploading meshes and pictures needs the owner's yes.
+
+Swirl patterns are known from other games' weapon skins. Making your own is fine. **Don't use their names, textures or exact designs.**
+
+## 4. The aura
+`tools/client/Aura.luau` lets small models circle around an item, with trails, sparkles and a light.
+```lua
+local stop = Aura.attach(axe, {
+	Bits = { Assets.Bee }, Count = 5, Around = 2.9, High = 1.5,
+	Color = Color3.fromHex("FFD95A"), Face = true, Pace = 0.32,
+})
+```
+| What flies | Settings |
+|---|---|
+| Bees, birds, ghosts, fish | `Face = true`, few (4 or 5), a big `Wave` |
+| Shards, gears, coins | `Spin` 0.4 to 0.6, small `Wave` |
+| Leaves, snow | many (8 or 9), slow `Pace` 0.18 |
+
+- What flies belongs to the story. Give each item its **own** thing, number, lean and pace. Only another color looks cheap.
+- `Own = true` for the item in the player's hands in first person. Fewer, closer, never over the middle of the screen.
+- A hit throws the same bits outward for half a second. That ties the look to the action.
+- It must never tell the server anything. Damage and reach are decided there.
+- Only while the item is held, eight at once at most, off when far away. The tool does the last two.
+
+## 5. Selling them
+Show the exact item, from every side, with its aura. Say what it does. Nothing random, unless you follow Roblox's rules for random items and show the odds. A strong paid item in a competitive game makes everybody else leave: sell looks there. More: `14-MONETIZATION.md`.
+
+## Check
+- [ ] Known from its shadow at 64 pixels
+- [ ] Different from its neighbors without color
+- [ ] Six sides looked at, the front is not paper
+- [ ] In the hand it hides neither the aim nor the enemy
+- [ ] Phone with eight players and eight auras still runs well
+- [ ] Aura gone after putting it away, dying and leaving
+- [ ] Icon made from the real model
+
+Tested by us: the swirl tool, the example axe with its baked export, and the pictures. `Aura.luau` passed the type check, and was not played in Studio yet.
