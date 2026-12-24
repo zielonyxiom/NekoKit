@@ -32,6 +32,8 @@ Too much for a one-room obby? Then use less. A small game may be five scripts. T
 - `WaitForChild` without a time limit hides bugs. Give it one and handle nil.
 
 ## Security
+Deep version with attacks, tests and account safety: `28-SECURITY.md`.
+
 | The client may send | The client may never send |
 |---|---|
 | "I want to buy axe_2" | the price |

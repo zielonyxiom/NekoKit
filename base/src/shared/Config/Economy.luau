@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 local freeze = require(script.Parent.Freeze)
 
 export type CurrencyId = "Coins" | "Gems"

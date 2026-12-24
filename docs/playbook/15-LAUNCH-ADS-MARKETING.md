@@ -34,8 +34,7 @@ Lead the eye with light. Big shapes, two main colors against each other. Bottom 
 Check at 300 pixels wide: is the story clear in one second? `gamekit icon`, `gamekit thumb`.
 Never a scary close-up for a young audience. Test two or three, change one thing at a time.
 
-Giving a picture AI a job: send the real models as reference pictures from several sides, describe one scene, fix the look ("keep shapes, colors and
-number of eyes"), say what must not be in it, ask for room for a title. Compare the result with the model before using it.
+Keep 2 to 5 thumbnails active, so Roblox can show each player the one that fits. Compositions, prompts for picture models and the art pack zip: **`31-THUMBNAILS-AND-ART-PACKS.md`**.
 
 ## Before paying for ads
 | Check | Start value |
@@ -46,26 +45,22 @@ number of eyes"), say what must not be in it, ask for room for a title. Compare 
 | Come back next day | 8% or more |
 | Error-free sessions | 99% |
 
-Ads bring people. They don't make them stay. Developers reported in 2026 that ad traffic stayed shorter and pulled their averages down
-([DevForum](https://devforum.roblox.com/t/sponsored-ads-traffic-degrades-the-engagement-metrics-used-for-discovery-causing-paid-acquisition-to-harm-organic-ranking/4838351)).
-
-Spending plan as shares of the budget: 15% test (2 pictures, 2 audiences), 25% learn, 45% on the winner around an update, 15% kept back.
-Facts from the Ads Manager docs: Robux to ad credit can't be turned back, the campaign goal is fixed after publishing. **Pause**, don't cancel, if the game breaks.
+Ads bring people. They don't make them stay. Goals, budgets, traps and how to read the numbers: **`29-ADS.md`**.
+Three things that hurt most: Robux to ad credit can't be turned back, the goal is fixed after publishing, and a broken game means **pause**, not cancel.
 The owner sets up and pays. The agent prepares texts, pictures, settings and a reading guide.
 
-## Trailer
-20 to 40 s. 0 to 3 s: the best moment. Then what you do, what threatens you, with friends, name. Real gameplay only.
-Cut on movement. Camera paths checked for clipping. Hide UI, admin names and chat. File under 100 MB for Roblox.
-Recording in Studio by tool is shaky: wait 3 to 5 seconds after start, run nothing else meanwhile, check the file afterwards.
-
-## Shorts and TikTok
-- First frame already moves. First line is a hook: a rule, a question, a mistake ("Never chop after dark").
-- 15 to 40 s, a cut every 1 to 1.5 s, 1 to 3 words of caption at a time, big, white with dark outline, in the middle third.
-- One story, not a feature list. The last line leads back into the first.
-- Real gameplay of this game. Voice: own, or a licensed AI voice. Music: licensed.
-- Make several from one session. Look after 48 hours at how long people watch, not at likes.
+## Trailer, Shorts, clips
+Stories, shot lists, filming, editing, captions, sound and upload rules: **`32-TRAILERS-SHORTS-CLIPS.md`**.
+Page video: up to 30 s, true game only, no voice-over, three uploads a month and rejected ones count.
 
 ## After release
+**First evening, from our own launch**
+- Look at the step counts first: how many joined, found the way in, did the main thing once, reached minute 5. Fix the first big drop.
+- Many never left the lobby. The way in must be the biggest thing they see, work alone, and need no text.
+- Unfinished parts of the next update must not be in the place you may have to publish again tonight.
+- Asking for a like: once, after a good moment, never with a reward.
+- A sale has a true end date and ends by itself. The label disappears with it.
+
 Day 1: errors, first screen, where new players leave. Fix the first five minutes first.
 Week 1: small update that answers the most common comment. Then a steady rhythm you can hold.
 Always say what changed, in the players' words.

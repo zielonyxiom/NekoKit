@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
 	Developer products and passes. Ids are filled in after the owner creates them on the Creator Hub.
 	Id 0 = not created yet: the purchase prompt is hidden and the receipt handler rejects it.

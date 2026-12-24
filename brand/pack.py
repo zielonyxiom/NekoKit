@@ -1,3 +1,10 @@
+# ~ prepkit ~
+#            z  z
+#    /\_/\  z _____
+#   ( -.- )__/     \   @Zielonyziomek
+#    \_________)_)__)  Roblox Prepkit
+#                      github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Step 3: small files for the page.   python brand/pack.py <folder with the pictures>     needs: pip install Pillow"""
 import sys
 from pathlib import Path

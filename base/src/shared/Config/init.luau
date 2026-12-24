@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
 	Config: every tunable number lives under here. Services never hold magic numbers.
 	Each child module returns a deep-frozen table. Designers change numbers here, nowhere else.

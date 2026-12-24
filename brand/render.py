@@ -1,3 +1,10 @@
+# ~ prepkit ~
+#            z  z
+#    /\_/\  z _____
+#   ( -.- )__/     \   @Zielonyziomek
+#    \_________)_)__)  Roblox Prepkit
+#                      github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """
 Step 1: the pictures of this repo, built with the kit's own Blender tool (tools/blender/chunky.py).
 

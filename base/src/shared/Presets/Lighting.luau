@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
   ┌─ ✦ ───────────────────────────────┐
   │  Lighting                         │
@@ -6,8 +13,8 @@
   └───────────────────────────────────┘
   A rig sets Lighting, Atmosphere and post effects (Bloom, ColorCorrection, SunRays, DepthOfField).
   Colors are hex; Presets.applyLighting converts and creates/updates the effect instances it owns
-  (tagged "GamekitPreset") and never touches anything else. Technology must be Future: set it by hand
-  (plugins cannot always write it).
+  (tagged "GamekitPreset") and never touches anything else. LightingStyle is "Realistic" or "Soft"
+  (flat, retro). A rig that doesn't name one leaves yours alone. ShadowSoftness only works in Realistic.
 ]]
 export type Rig = {
 	mood: string,
@@ -210,6 +217,96 @@ local Rigs: { [string]: Rig } = {
 		color = { Brightness = 0.04, Contrast = 0.18, Saturation = 0.35, TintColor = "#FFFFFF" },
 		sunRays = { Intensity = 0.08, Spread = 0.7 },
 		dof = { FarIntensity = 0.25, FocusDistance = 40, InFocusRadius = 30, NearIntensity = 0 },
+	},
+	CelNoon = {
+		mood = "anime: flat light, clean colors, strong sky",
+		lighting = {
+			LightingStyle = "Soft",
+			ClockTime = 13,
+			Brightness = 2.6,
+			ExposureCompensation = 0.1,
+			EnvironmentDiffuseScale = 1,
+			EnvironmentSpecularScale = 0.2,
+			Ambient = "#7A7F9A",
+			OutdoorAmbient = "#A8B4D8",
+			ShadowSoftness = 0.1,
+			GlobalShadows = true,
+		},
+		atmosphere = { Density = 0.2, Offset = 0.1, Color = "#CFE6FF", Decay = "#8FB2F0", Glare = 0.1, Haze = 0.6 },
+		bloom = { Intensity = 0.4, Size = 18, Threshold = 1.8 },
+		color = { Brightness = 0.02, Contrast = 0.12, Saturation = 0.2, TintColor = "#FFFFFF" },
+	},
+	Overcast = {
+		mood = "realistic grey day, wet streets, serious",
+		lighting = {
+			LightingStyle = "Realistic",
+			ClockTime = 12.5,
+			Brightness = 1.4,
+			ExposureCompensation = 0.1,
+			EnvironmentDiffuseScale = 1,
+			EnvironmentSpecularScale = 0.9,
+			Ambient = "#5B6066",
+			OutdoorAmbient = "#8C949B",
+			ShadowSoftness = 0.8,
+			GlobalShadows = true,
+		},
+		atmosphere = { Density = 0.36, Offset = 0.05, Color = "#C4CACF", Decay = "#7F8A92", Glare = 0, Haze = 1.8 },
+		bloom = { Intensity = 0.25, Size = 20, Threshold = 2 },
+		color = { Brightness = 0, Contrast = 0.06, Saturation = -0.12, TintColor = "#F4F7FA" },
+	},
+	PhotoTable = {
+		mood = "clay, toys, paper: small set under one big soft lamp",
+		lighting = {
+			LightingStyle = "Realistic",
+			ClockTime = 15,
+			Brightness = 2.2,
+			ExposureCompensation = 0.1,
+			EnvironmentDiffuseScale = 0.9,
+			EnvironmentSpecularScale = 0.3,
+			Ambient = "#7A6E66",
+			OutdoorAmbient = "#B0A296",
+			ShadowSoftness = 0.7,
+			GlobalShadows = true,
+		},
+		atmosphere = { Density = 0.15, Offset = 0, Color = "#FFF3E2", Decay = "#E2C7A8", Glare = 0, Haze = 0.4 },
+		bloom = { Intensity = 0.3, Size = 16, Threshold = 2 },
+		color = { Brightness = 0.01, Contrast = 0.05, Saturation = 0.04, TintColor = "#FFF8EE" },
+	},
+	SickFog = {
+		mood = "retro 32-bit: near fog, ill green, no shine",
+		lighting = {
+			LightingStyle = "Soft",
+			ClockTime = 16.5,
+			Brightness = 1.2,
+			ExposureCompensation = 0,
+			EnvironmentDiffuseScale = 0.7,
+			EnvironmentSpecularScale = 0,
+			Ambient = "#4A4F3A",
+			OutdoorAmbient = "#6C7252",
+			ShadowSoftness = 0.2,
+			GlobalShadows = true,
+		},
+		atmosphere = { Density = 0.52, Offset = 0, Color = "#8A8F66", Decay = "#4B4A2E", Glare = 0, Haze = 2.6 },
+		bloom = { Intensity = 0, Size = 10, Threshold = 4 },
+		color = { Brightness = -0.02, Contrast = 0.1, Saturation = -0.25, TintColor = "#EEF0D2" },
+	},
+	PaperWhite = {
+		mood = "minimal and abstract: bright, nearly no shadow",
+		lighting = {
+			LightingStyle = "Soft",
+			ClockTime = 12,
+			Brightness = 2.8,
+			ExposureCompensation = 0.2,
+			EnvironmentDiffuseScale = 1,
+			EnvironmentSpecularScale = 0.1,
+			Ambient = "#B8B8C0",
+			OutdoorAmbient = "#D8D8E0",
+			ShadowSoftness = 0.5,
+			GlobalShadows = true,
+		},
+		atmosphere = { Density = 0.1, Offset = 0.3, Color = "#FFFFFF", Decay = "#EEF0F7", Glare = 0, Haze = 0.2 },
+		bloom = { Intensity = 0.2, Size = 20, Threshold = 2 },
+		color = { Brightness = 0.03, Contrast = 0.02, Saturation = 0, TintColor = "#FFFFFF" },
 	},
 }
 

@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--       /\_____/\
+--      (  o   o  )    @Zielonyziomek
+--      (   =^=   )    Roblox Prepkit
+--  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- Is the world in front of the camera really on the screen? The shape of a cut part arrives long after the part itself, and nothing
 -- in Roblox says so. But the engine counts the triangles it draws, and every part knows how many it has: when both agree, it is there.
 local ContentProvider = game:GetService("ContentProvider")

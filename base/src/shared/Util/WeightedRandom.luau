@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
 	Weighted picks with optional luck and pity. Server only for anything that pays out.
 

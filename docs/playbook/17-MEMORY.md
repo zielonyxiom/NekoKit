@@ -6,6 +6,8 @@ A new session knows only what is written down.
 2. **AGENTS.md** holds rules, not news. Codex reads it at the start of a session. Keep it under 32 KiB, otherwise the end is cut off. Restart Codex after changing it.
 3. **Honcho** remembers across sessions and projects: preferences, how the owner likes to work, what was tried.
 
+4. **Second brain** in Obsidian holds what goes beyond one game: ideas, lessons, scripts, preferences. Guide, empty vault and a table which memory to use when: `33-SECOND-BRAIN.md`.
+
 ## Honcho with Codex
 From Honcho's guide (December 2026): Codex 0.136 or newer, Node.js 22 and an account at https://app.honcho.dev.
 ```console

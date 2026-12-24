@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """gamekit: command line entry point."""
 from __future__ import annotations
 
@@ -7,9 +13,8 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .cats import banner
 from .common import AUDIO_EXT, IMAGE_EXT, Report, collect, out_path
-
-BANNER = "\n  ROBLOX PREPKIT\n"
 
 
 def _out_mode(a: argparse.Namespace) -> str:
@@ -178,6 +183,79 @@ def cmd_board(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_gradient(a: argparse.Namespace) -> int:
+    from .color import draw, luau_gradient, ramp
+    rep = Report("gradient")
+    try:
+        colors = ramp(a.start, a.end, a.steps, a.mode)
+        rep.data["colors"] = colors
+        if a.out:
+            draw(colors, Path(a.out))
+            rep.ok.append(a.out)
+        if not a.json:
+            print("  " + "  ".join(colors))
+            print("\n  -- paste into src/shared/Presets/Gradients.luau")
+            print("  " + luau_gradient(a.name, colors, a.rotation))
+    except (OSError, ValueError) as e:
+        rep.fail(f"{a.start} {a.end}", str(e))
+    return rep.emit(a.json)
+
+
+def cmd_contrast(a: argparse.Namespace) -> int:
+    from .color import contrast
+    rep = Report("contrast")
+    try:
+        ratio = min(contrast(a.text, b) for b in a.behind)
+        rep.data["ratio"] = round(ratio, 2)
+        rep.notes.append(f"{ratio:.1f} to 1: " + ("good for all text" if ratio >= 4.5 else "only for large titles" if ratio >= 3 else "too weak, use another color or an outline"))
+        rep.ok.append(a.text)
+    except ValueError as e:
+        rep.fail(a.text, str(e))
+    return rep.emit(a.json)
+
+
+def cmd_pack(a: argparse.Namespace) -> int:
+    from .pack import pack
+    rep = Report("pack")
+    try:
+        info = pack(Path(a.folder), a.name, Path(a.out), a.cols)
+        rep.data = info
+        rep.notes = info["notes"]
+        rep.ok += [info["folder"], info["zip"]]
+    except (OSError, ValueError) as e:
+        rep.fail(a.folder, str(e))
+    return rep.emit(a.json)
+
+
+def cmd_video(a: argparse.Namespace) -> int:
+    from .video import render
+    rep = Report("video")
+    try:
+        info = render(Path(a.plan), Path(a.out), a.stills)
+        rep.data = info
+        rep.notes = info["notes"]
+        rep.ok.append(info["file"])
+    except (OSError, ValueError, KeyError, RuntimeError) as e:
+        rep.fail(a.plan, f"{e!r}" if isinstance(e, KeyError) else str(e))
+    return rep.emit(a.json)
+
+
+def cmd_brain(a: argparse.Namespace) -> int:
+    from .brain import check, make
+    rep = Report("brain")
+    try:
+        if a.check:
+            rep.notes = check(Path(a.folder))
+            rep.ok.append(a.folder)
+        else:
+            made, kept = make(Path(a.folder))
+            rep.ok.append(f"{a.folder}: {len(made)} new files, {len(kept)} were already there")
+            rep.notes.append("Obsidian: Open folder as vault, then choose this folder")
+    except (OSError, ValueError) as e:
+        rep.fail(a.folder, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_doctor(a: argparse.Namespace) -> int:
     from .doctor import check
     rows = check()
@@ -279,6 +357,44 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--wide", type=int, default=480)
     s.set_defaults(fn=cmd_board)
 
+    s = sub.add_parser("gradient", help="two colors -> steps that don't turn grey in the middle (OKLab), as a Luau line")
+    s.add_argument("start")
+    s.add_argument("end")
+    s.add_argument("--steps", type=int, default=5)
+    s.add_argument("--mode", choices=["lab", "wheel"], default="lab", help="lab: calm, no new hues; wheel: around the color wheel")
+    s.add_argument("--rotation", type=int, default=90)
+    s.add_argument("--name", default="NewGradient")
+    s.add_argument("--out", help="write a comparison PNG here (top: plain mix, bottom: this one)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_gradient)
+
+    s = sub.add_parser("contrast", help="can this text be read on this background? (give both ends of a gradient)")
+    s.add_argument("text")
+    s.add_argument("behind", nargs="+")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_contrast)
+
+    s = sub.add_parser("pack", help="folders of model pictures -> art pack for a picture model: overview, readme, zip")
+    s.add_argument("folder")
+    s.add_argument("--name", required=True, help="name of the game")
+    s.add_argument("--out", default="export/art-pack")
+    s.add_argument("--cols", type=int, default=5)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_pack)
+
+    s = sub.add_parser("video", help="cut list (json) -> Short or trailer with captions, voice and music (ffmpeg)")
+    s.add_argument("plan")
+    s.add_argument("--out", default="export/video.mp4")
+    s.add_argument("--stills", action="store_true", help="only one picture per cut and a contact sheet, to check first")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_video)
+
+    s = sub.add_parser("brain", help="second brain for Obsidian: copy the empty vault, or --check the links of yours")
+    s.add_argument("folder")
+    s.add_argument("--check", action="store_true", help="only look: broken links, lonely notes, double names")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_brain)
+
     s = sub.add_parser("doctor", help="check the toolchain on this machine")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_doctor)
@@ -290,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")  # box-drawing and ✓ on Windows consoles
     args = build_parser().parse_args(argv)
     if not getattr(args, "json", False) and args.cmd not in ("lint",):
-        print(BANNER)
+        print(banner())
     return args.fn(args)
 
 

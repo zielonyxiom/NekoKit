@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Gamekit lint: Roblox-specific mistakes that StyLua/selene/luau-lsp don't catch.
 
 Every rule here came from a real bug in one of our games (see docs/playbook/12-MISTAKES.md).

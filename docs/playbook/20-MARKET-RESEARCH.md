@@ -1,5 +1,7 @@
 # 20 · Market and other games
 
+**Looking for the idea itself? `30-DEEP-RESEARCH.md`: sources, inventing, scoring, cheap tests, when to stop.**
+
 ## What Roblox's discovery looks at
 Click to play, staying past the first minute, coming back (day 1, days 2 to 7, days 8 to 28), play time, playing with friends, spending. Your own
 numbers and the weight of each signal are in Creator Analytics.

@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
 	Theme tokens. Every UI color, size and timing lives here; components never hardcode them.
 	House style "Clean White": soft white surfaces, one accent, rounded corners, thick outlines on

@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--       /\_____/\
+--      (  o   o  )    @Zielonyziomek
+--      (   =^=   )    Roblox Prepkit
+--  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- What the player sits at: a phone, a computer or a console. Everything that shows a button asks here.
 -- Controller pictures appear on a console only (Roblox picks PlayStation or Xbox by itself), never on a phone
 -- or a computer, not even while a controller is plugged in. The controller still works there.

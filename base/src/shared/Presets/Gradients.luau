@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
   ┌─ ✦ ───────────────────────────────┐
   │  Gradients                        │
@@ -49,6 +56,15 @@ local Gradients: { [string]: Gradient } = {
 	Holo = g(30, true, { 0, "#FFD6F5" }, { 0.33, "#D6F0FF" }, { 0.66, "#E6FFD6" }, { 1, "#FFF3D6" }),
 	Sunset = g(90, false, { 0, "#FFD29D" }, { 0.5, "#FF8FA3" }, { 1, "#7B5CFF" }),
 	Ocean = g(90, false, { 0, "#B8FFF7" }, { 1, "#2EC4B6" }),
+	Steel = g(90, false, { 0, "#F4F7FA" }, { 0.48, "#AEB8C4" }, { 0.52, "#E3E9EF" }, { 1, "#7C8896" }),
+	Copper = g(60, false, { 0, "#FFD9B8" }, { 0.45, "#C87941" }, { 0.55, "#F0AE7C" }, { 1, "#7A3E1D" }),
+	Parchment = g(90, false, { 0, "#FFFBF0" }, { 1, "#E3D2AE" }),
+	Clay = g(90, false, { 0, "#EBAE95" }, { 1, "#C97A60" }),
+	Moss = g(90, false, { 0, "#A9C36B" }, { 1, "#4F6B34" }),
+	Blood = g(90, false, { 0, "#C2413B" }, { 1, "#4A0F16" }),
+	Synth = g(0, false, { 0, "#FF2E93" }, { 0.5, "#A24DFF" }, { 1, "#2FD9FF" }),
+	Dawn = g(90, false, { 0, "#8FB8E8" }, { 0.5, "#E8C3CF" }, { 1, "#FFD9A0" }),
+	Dusk = g(90, false, { 0, "#1E2A55" }, { 0.55, "#7A4A86" }, { 1, "#F08A5D" }),
 	-- buttons
 	ButtonGood = g(90, false, { 0, "#8CF0B0" }, { 1, "#38C172" }),
 	ButtonBuy = g(90, false, { 0, "#FFE08A" }, { 1, "#FFB703" }),

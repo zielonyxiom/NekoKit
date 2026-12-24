@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--       /\_____/\
+--      (  o   o  )    @Zielonyziomek
+--      (   =^=   )    Roblox Prepkit
+--  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 --[[
 	Icon: shows a real 3D model as a picture that always fills its frame and sits exactly in the middle.
 	Never place a model picture by eye: it will hang out of its badge on the next screen size.

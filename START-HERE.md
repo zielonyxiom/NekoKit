@@ -77,10 +77,23 @@ Problems: `docs/playbook/16-STUDIO-MCP-AND-ROJO.md`.
 
 Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 
+## 7. When the basics work
+| You want | Type or open |
+|---|---|
+| an idea that is worth building | `$roblox-deep-research` |
+| a look that isn't like every other game | `$roblox-style-lab` |
+| thumbnails from ChatGPT or another picture model | `$roblox-thumbnail-pack` |
+| a trailer or a Short | `$roblox-video` |
+| to know if cheaters can get in | `$roblox-security-review` |
+| ads | `$roblox-ads` |
+| one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then `docs/playbook/33-SECOND-BRAIN.md` |
+
 ## Honest list: what we have not tested
 - The kit was checked on Linux: installer flow with stand-in programs, starter project build, tools and tests. **Not** on a fresh Windows PC.
 - The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
 - The skills and agents follow the current Codex docs, but we use another agent every day, not Codex.
+- The film camera (`Film.luau`) and the newest light setups were checked as code, but not played in Studio.
+- The Obsidian plugin inside Codex. The vault itself is plain text files.
 - Honcho runs for us with another agent, not with Codex.
 
 If something doesn't work, show Codex this folder and the error. It has its own `AGENTS.md` and can fix the kit.

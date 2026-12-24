@@ -1,4 +1,11 @@
 @echo off
+:: ~ prepkit ~
+::     /\_/\
+::    ( o.o )
+::   _(__u__)_    @Zielonyziomek
+::  |         |   Roblox Prepkit
+::  |_________|   github.com/zielonyxiom/roblox-prepkit
+:: ~ ~ ~
 rem Roblox Prepkit:  gamekit.cmd new "My Game" ..\MyGame     gamekit.cmd add ..\ExistingGame     gamekit.cmd doctor
 setlocal
 set "HERE=%~dp0"

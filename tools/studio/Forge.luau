@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\     _n__n_
+--   ( ^.^ )   |      |   @Zielonyziomek
+--   /  _  \o--|______|   Roblox Prepkit
+--  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- Forge: builds chunky low-poly shapes in Studio from point clouds.
 -- Every shape is the convex hull of its points, cut out of a block, so nothing has to be uploaded.
 -- Edit-time tool only. The game never requires this module.

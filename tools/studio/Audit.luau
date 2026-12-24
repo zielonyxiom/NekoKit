@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\     _n__n_
+--   ( ^.^ )   |      |   @Zielonyziomek
+--   /  _  \o--|______|   Roblox Prepkit
+--  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- Audit: finds surfaces that flicker. It shoots rays at a model from many sides; when two parts of a
 -- different color answer at the same depth with the same normal, those faces fight for the same pixels.
 local Audit = {}

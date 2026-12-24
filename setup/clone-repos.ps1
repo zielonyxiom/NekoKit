@@ -1,3 +1,10 @@
+# ~ prepkit ~
+#            z  z
+#    /\_/\  z _____
+#   ( -.- )__/     \   @Zielonyziomek
+#    \_________)_)__)  Roblox Prepkit
+#                      github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 <#
   Clones the repositories from repos.txt, to read and learn from.
     powershell -ExecutionPolicy Bypass -File setup\clone-repos.ps1 [-Folder C:\path] [-Groups code,skills] [-DryRun]

@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Audio prep with FFmpeg: loudness-normalize and convert for Roblox (.ogg / .mp3).
 
 Two passes: measure (volumedetect: mean ≈ RMS dBFS, max = peak), then apply one gain so RMS hits the

@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--       /\_____/\
+--      (  o   o  )    @Zielonyziomek
+--      (   =^=   )    Roblox Prepkit
+--  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 --[[
 	Ui: small helpers for screens built from plain Instances. If the game already uses Vide, Fusion or React, keep that
 	library and copy only the ideas: one scale per device, buttons that grow from the middle, rows laid out by UIListLayout.

@@ -1,2 +1,8 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Gamekit: prep tools for Roblox games."""
-__version__ = "0.1.0"
+__version__ = "1.1.0"

@@ -3,6 +3,8 @@
 Picture to block model, on your own PC, for free. BlockForge was renamed ModelKit; the old address
 https://github.com/zielonyxiom/blockforge and the new one https://github.com/zielonyxiom/modelkit both open. MIT license.
 
+**How it works inside, the format, worked examples and its blind spots: `24-BLOCKFORGE-DEEP.md`.** Read that once before the first model.
+
 What it does: reference picture → optional 3D scan → parts → check against the picture → polish → Roblox file.
 
 ## Install (Node.js 20 or newer)
@@ -52,6 +54,8 @@ Project: `new_project` `set_style_preset` `list_references` `view_reference` `ge
 ## What we learned with it
 - The picture is the truth, the scan only helps with depth.
 - Good input: one object, plain background, three-quarter view, nothing cut off. A bad picture can't be fixed by more polishing.
+- `check_geometry` with `fix: true` deletes things inside glass, like the liquid in a bottle. It also ignores the rotation of groups.
+- `tree_template` and `style_check` need data that is not in the public repo.
 - `roblox_snap` is for the classic stud look. In tilted styles it destroys the model.
 - `blockify_mesh` is a guide to build on. Delete the blockout group before you finish.
 - 30 to 200 parts is normal. If it needs more, the style is wrong for this tool.

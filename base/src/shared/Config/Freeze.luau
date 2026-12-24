@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 -- Deep freeze for config tables, so a stray write errors instead of silently changing game balance.
 local function deepFreeze<T>(t: T): T
 	local tbl = t :: any

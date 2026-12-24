@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Run: python -m unittest discover -s tools/gamekit/tests   (needs Pillow, numpy; ffmpeg for the audio test)."""
 from __future__ import annotations
 
@@ -16,7 +22,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gamekit import audio, frames, images, lint, pixelfix, scaffold  # noqa: E402
+from gamekit import audio, brain, color, frames, images, lint, pack, pixelfix, scaffold, video  # noqa: E402
 
 
 class PixelFix(unittest.TestCase):
@@ -160,6 +166,143 @@ class Audio(unittest.TestCase):
         self.assertLessEqual(peak, -0.5)
         self.assertGreater(info["gain_db"], 0)
         shutil.rmtree(tmp)
+
+
+class Color(unittest.TestCase):
+    def test_round_trip_and_ends(self):
+        for c in ("#000000", "#FFFFFF", "#2F7DF6", "#FFD23F", "#7A4A2B"):
+            self.assertEqual(color.to_hex(color.from_oklab(color.to_oklab(color.parse(c)))), c)
+        r = color.ramp("#2F7DF6", "#FFD23F", 6, "wheel")
+        self.assertEqual((r[0], r[-1], len(r)), ("#2F7DF6", "#FFD23F", 6))
+
+    def test_wheel_keeps_the_middle_colorful(self):
+        def strength(h):
+            _, a, b = color.to_oklab(color.parse(h))
+            return math.hypot(a, b)
+        plain = color.to_hex(tuple((x + y) / 2 for x, y in zip(color.parse("#2F7DF6"), color.parse("#FFD23F"))))
+        self.assertGreater(strength(color.ramp("#2F7DF6", "#FFD23F", 3, "wheel")[1]), 2 * strength(plain))
+
+    def test_contrast_and_bad_input(self):
+        self.assertAlmostEqual(color.contrast("#FFFFFF", "#000000"), 21, places=1)
+        self.assertLess(color.contrast("#FFFFFF", "#FFD23F"), 3)
+        with self.assertRaises(ValueError):
+            color.ramp("red", "#000000", 5, "lab")
+        with self.assertRaises(ValueError):
+            color.ramp("#000000", "#FFFFFF", 21, "lab")
+
+
+class Brain(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_copy_keeps_own_notes_and_the_empty_vault_is_clean(self):
+        vault = self.tmp / "Second Brain"
+        vault.mkdir()
+        (vault / "Home.md").write_text("mine", encoding="utf-8")
+        _, kept = brain.make(vault)
+        self.assertEqual(kept, ["Home.md"])
+        self.assertEqual((vault / "Home.md").read_text(encoding="utf-8"), "mine")
+        self.assertTrue((vault / ".obsidian/graph.json").exists())
+        fresh = self.tmp / "fresh"
+        brain.make(fresh)
+        self.assertEqual(brain.check(fresh), [])
+
+    def test_check_finds_what_is_wrong(self):
+        for name, text in (("A.md", "[[B|see]] [[Nowhere#x]] `[[code]]` [[#here]]"), ("B.md", "[[A]]"), ("Alone.md", ""), ("x/B.md", "")):
+            (self.tmp / name).parent.mkdir(exist_ok=True)
+            (self.tmp / name).write_text(text, encoding="utf-8")
+        said = brain.check(self.tmp)
+        self.assertEqual(len(said), 3, said)
+
+
+class Pack(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.src = self.tmp / "art"
+        for folder, box in (("2-monsters", (300, 300, 700, 700)), ("places", (0, 0, 1024, 1024))):
+            (self.src / folder).mkdir(parents=True)
+            im = Image.new("RGB", (1024, 1024), (130, 130, 130))
+            im.paste((200, 60, 40), box)
+            im.save(self.src / folder / "One Thing.png")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_folder_zip_and_readme(self):
+        import zipfile
+        out = self.tmp / "export/pack"
+        info = pack.pack(self.src, "My Game", out)
+        names = zipfile.ZipFile(info["zip"]).namelist()
+        self.assertEqual(sorted(names), ["pack/0-overview.png", "pack/1-monsters/one-thing.png", "pack/2-places/one-thing.png", "pack/READ-ME-FIRST.md"])
+        self.assertIn("`1-monsters/one-thing.png`", (out / "READ-ME-FIRST.md").read_text(encoding="utf-8"))
+
+    def test_never_overwrites_a_filled_readme(self):
+        out = self.tmp / "pack"
+        pack.pack(self.src, "My Game", out)
+        (out / "READ-ME-FIRST.md").write_text("mine `1-monsters/one-thing.png`", encoding="utf-8")
+        info = pack.pack(self.src, "My Game", out)
+        self.assertTrue((out / "READ-ME-FIRST.md").read_text(encoding="utf-8").startswith("mine"))
+        self.assertTrue(any("2-places/one-thing.png: new" in n for n in info["notes"]))
+
+    def test_warns_about_bad_pictures(self):
+        bad = self.src / "2-monsters/bad.png"
+        im = Image.new("RGB", (300, 300), (12, 12, 14))
+        im.save(bad)
+        self.assertEqual(len(pack.look(bad)), 2, pack.look(bad))
+        cut = self.src / "2-monsters/cut.png"
+        im = Image.new("RGB", (1024, 1024), (130, 130, 130))
+        im.paste((250, 220, 40), (300, 600, 700, 1024))
+        im.save(cut)
+        self.assertTrue(any("border" in n for n in pack.look(cut)))
+
+    def test_refuses_to_write_into_the_source(self):
+        with self.assertRaises(ValueError):
+            pack.pack(self.src, "My Game", self.src / "out")
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+class Video(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:r=30:d=2", "-f", "lavfi", "-i", "sine=440:d=2",
+                        "-shortest", str(self.tmp / "clip.mp4")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=220:d=1", str(self.tmp / "music.wav")], check=True)
+        Image.new("RGB", (400, 300), (200, 40, 40)).save(self.tmp / "still.png")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def plan(self, **more):
+        import json
+        p = {"size": [180, 320], "shots": [
+            {"file": "clip.mp4", "start": 0.5, "length": 0.7, "x": [0.2, 0.8], "zoom": [1, 1.2], "effect": "punch", "sound_db": -6},
+            {"file": "still.png", "length": 0.35, "effect": "shake"}, {"file": "clip.mp4", "length": 0.35, "effect": "flash"}],
+            "captions": [{"at": 0.1, "end": 0.6, "text": "NEVER open", "key": "never"}], "music": "music.wav", "voice": "music.wav", **more}
+        f = self.tmp / "cut.json"
+        f.write_text(json.dumps(p), encoding="utf-8")
+        return f
+
+    def test_length_size_and_sound(self):
+        out = self.tmp / "o.mp4"
+        info = video.render(self.plan(), out)
+        self.assertAlmostEqual(frames._duration(out), 1.4, delta=0.08)
+        self.assertTrue(video._streams_audio(out))
+        self.assertEqual(info["notes"], [])
+
+    def test_stills_and_roblox_rules(self):
+        info = video.render(self.plan(**{"for": "roblox"}), self.tmp / "s.mp4", stills=True)
+        self.assertTrue((self.tmp / "s/board.png").exists())
+        self.assertFalse((self.tmp / "s.mp4").exists())
+        self.assertEqual(len([n for n in info["notes"] if "Roblox" in n]), 2, info["notes"])
+
+    def test_all_faults_at_once(self):
+        with self.assertRaises(ValueError) as e:
+            video.load(self.plan(shots=[{"file": "nope.mp4", "length": 1}, {"file": "clip.mp4", "start": 1.5, "length": 3}]))
+        self.assertIn("shot 1", str(e.exception))
+        self.assertIn("shot 2", str(e.exception))
 
 
 if __name__ == "__main__":

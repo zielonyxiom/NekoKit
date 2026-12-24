@@ -97,6 +97,12 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Ad goal could not be changed | It is fixed after publishing | Read the summary twice before paying |
 | Trailer was too large | Limit 100 MB | Export under it, check before uploading |
 | Badges stopped at five | Free limit per day | Plan them over days |
+| Many new players never left the lobby | Several things to look at, start needed waiting | One huge way in, a start button, works alone |
+| Players did half of a job and walked away | The second step was never shown | Do it for them, or show it on the thing itself |
+| Leaderboards missed many players | Counted only when they came back to the lobby | Count and save on leaving, in every place |
+| A vehicle jumped to the player who got in | It was loose while the seat moved it | Anchor, wait until the client is ready, then let go |
+| Update could not be published at night | Half of the next one was already in the place | Unfinished parts live in a copy or switched off outside the place |
+| Two-place game stood still for some | Teleport refused | Retry, then a fallback on the same server, and a message |
 
 ## The five that cost the most
 1. Building before the look and the loop were agreed.

@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#    /\_/\     _n__n_
+#   ( ^.^ )   |      |   @Zielonyziomek
+#   /  _  \o--|______|   Roblox Prepkit
+#  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Example: one tool, built from code.
 
     python tools/blender/example_axe.py [output folder]                  with the bpy package

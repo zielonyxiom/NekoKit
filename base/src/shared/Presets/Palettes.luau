@@ -1,4 +1,11 @@
 --!strict
+-- ~ prepkit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     Roblox Prepkit
+--   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--  (_|   |_)
+-- ~ ~ ~
 --[[
   ┌─ ✦ ───────────────────────────────┐
   │  Palettes                         │
@@ -69,6 +76,46 @@ local Palettes: { [string]: Palette } = {
 		name = "Mask",
 		mood = "monochrome, anonymous",
 		hex = { "#16161D", "#2A2A35", "#FF7AA8", "#0B0B0F", "#FAFAFC" },
+	},
+	Bricks = {
+		name = "Bricks",
+		mood = "classic studs, toy box",
+		hex = { "#4B974B", "#F5CD30", "#C4281C", "#1B2A35", "#F2F3F3" },
+	},
+	Concrete = {
+		name = "Concrete",
+		mood = "realistic city, serious",
+		hex = { "#8A8F92", "#5E6A6E", "#D9822B", "#1F2426", "#E8E6E1" },
+	},
+	Clay = {
+		name = "Clay",
+		mood = "hand-made, warm, matte",
+		hex = { "#D98E73", "#8FB3A5", "#F2C14E", "#4A3A36", "#FBF1E6" },
+	},
+	Dither = {
+		name = "Dither",
+		mood = "retro 32-bit, dirty, uneasy",
+		hex = { "#4F5A3C", "#6B4A38", "#C9B458", "#17140F", "#C8C4A9" },
+	},
+	Storybook = {
+		name = "Storybook",
+		mood = "ink and paper, three washes",
+		hex = { "#E8DCC2", "#7C9EA6", "#B5533C", "#2B2A33", "#FFFBF0" },
+	},
+	Synth = {
+		name = "Synth",
+		mood = "neon at night, rhythm, racing",
+		hex = { "#12101F", "#2B1B4D", "#FF2E93", "#07060D", "#7DF9FF" },
+	},
+	Latte = {
+		name = "Latte",
+		mood = "cafe, cozy, low contrast",
+		hex = { "#E6D3BA", "#B99B7C", "#7E9C76", "#4B3A30", "#FFF9F0" },
+	},
+	Clash = {
+		name = "Clash",
+		mood = "silly and wrong on purpose",
+		hex = { "#C6F24E", "#FF7F50", "#7B2FF7", "#2A1A3A", "#FDFDEB" },
 	},
 }
 

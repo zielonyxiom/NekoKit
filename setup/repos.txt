@@ -1,5 +1,5 @@
 # folder | repository | license | group | what for
-# groups: tool, code, deep, skills, research, art, reference
+# groups: tool, code, deep, skills, research, art, video, reference
 modelkit|zielonyxiom/modelkit|MIT|tool|BlockForge, now ModelKit: picture to block model, MCP server for Codex
 rojo|rojo-rbx/rojo|MPL-2.0|reference|files to Studio sync (installed by Rokit, clone only to read)
 ProfileStore|MadStudioRoblox/ProfileStore|Apache-2.0|code|saving with session lock (already in the starter project)
@@ -59,3 +59,9 @@ magictools|ellisonleao/magictools|MIT|deep|huge link list: art, sound, tools, en
 KayKit-Dungeon|KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0|CC0|art|free low-poly dungeon models, good to study proportions
 KayKit-Adventurers|KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0|CC0|art|free rigged low-poly characters
 mcp-for-blender|ahujasid/mcp-for-blender|GPL|art|MCP server that lets Codex drive an open Blender
+faster-whisper|SYSTRAN/faster-whisper|MIT|video|speech to text with word times, for captions
+stable-ts|jianfch/stable-ts|MIT|video|steadier word times for captions
+kokoro-onnx|thewh1teagle/kokoro-onnx|MIT|video|computer voice on your own PC, check the license of the voice model too
+auto-editor|WyattBlue/auto-editor|Unlicense|video|cuts silent parts out of long recordings
+rembg|danielgatis/rembg|MIT|video|removes picture backgrounds, each of its models has its own license
+obsidian-skills|obsidianmd/obsidian-skills|MIT|skills|official Obsidian skills: links, fields, tables, command line (install as plugin)

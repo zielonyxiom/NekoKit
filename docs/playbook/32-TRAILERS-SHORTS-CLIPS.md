@@ -1,0 +1,146 @@
+# 32 · Trailers, Shorts and clips
+
+Three different things. A **page video** shows the true game. A **Short** tells one story to someone who doesn't know you. A **clip** is one moment, raw and fast.
+
+| | Page video on Roblox | Short, TikTok, Reel | Clip |
+|---|---|---|---|
+| Shape | 16:9 | 9:16, 1080x1920 | what you have, mostly 9:16 |
+| Length | up to 30 s | 15 to 45 s, YouTube allows up to 3 min | 5 to 15 s |
+| Sound | music from Roblox's catalog, game sound. **No voice-over, no lyrics** | voice, captions, music you may use | original sound |
+| First second | best true moment | something wrong or moving | the moment itself |
+| Goal | "I want to do that" | watch to the end, again | send to a friend |
+
+**Roblox's rules for page videos** (docs and help page, December 2026): only real content of the game, no features that don't exist, no better graphics than the game, no filmed people, no "free" promises, no ads for other things.
+Text from your UI, logo, cuts, camera moves and light color work are fine. Three uploads a month are free and **rejected ones count**. We also hit a limit of 100 MB. Some devices show the picture instead. Check the page before you render: https://create.roblox.com/docs/production/publishing/thumbnails
+
+# Plan
+
+## Stories that work for any genre
+| Name | Shape | Example line |
+|---|---|---|
+| The rule | rule → somebody breaks it → result | "In this village nobody opens the door after nine." |
+| The number | 1 → 10 → 100 → too much | "Level 1 bridge. Level 100 bridge." |
+| The mistake | "I thought ... " → it goes wrong → worse | "I thought the small car was the slow one." |
+| The question | question → two wrong tries → answer half shown | "Can four people carry a piano up this?" |
+| Two players | one says, the other does the opposite | "I said LEFT." |
+| Secret | normal place → tiny detail → what is behind it | "Nobody asks why this shop has no back wall." |
+| Build | empty → fast → finished → something destroys it | |
+| Developer | "a player asked for ..., so I made it" → test → chaos | |
+| Nothing happens | calm, calm, calm, small wrong thing | good for cozy and horror |
+
+The last line leads back to the first, so the video loops without a visible end. One story. No list of features. End on the moment, not on "play now".
+
+## Page video by genre, about 25 s
+| Genre | 0 to 3 s | then | end |
+|---|---|---|---|
+| Horror, survival | safe light, one sound | one glimpse, run, door shuts | name on black, one last sound |
+| Simulator, tycoon | tiny start | speed up through 5 stages, each to a beat | the ridiculous end |
+| Obby, racing | mid-jump, mid-crash | 6 best places, one near miss | the finish just out of reach |
+| Fighting, shooter | first hit | three styles, one big move | two players face each other |
+| Cozy, roleplay | a morning, a door opens | small tasks, friends arrive | lights go on in the evening |
+| Puzzle | the thing that shouldn't work | it works | the next, stranger one |
+| Party | chaos | four rounds, four fails | everybody falls |
+
+## Shot list
+```
+#  Length  Picture                                   Camera              Sound       Why
+1  1.2 s   cup slides off the table by itself        still, low          cup, hum    hook
+2  1.8 s   player turns round                        push in, slow       steps       who
+```
+Every shot has a **why**. No why, no shot. Change size between shots: far, middle, close. Never two the same after each other.
+
+# Film
+
+## In Studio, by script
+`tools/client/Film.luau` (in a game made with `gamekit new`: `src/client/Kit/Film.luau`) moves the camera along paths you write as data, hides the UI and leaves the game alone. Only use it in Studio or for the owner.
+```luau
+local Film = require(path.to.Film)
+Film.play({
+	{ time = 3, from = { Vector3.new(0, 4, 40), Vector3.new(0, 6, 0), 40 }, to = { Vector3.new(6, 3, 22), Vector3.new(0, 7, 0), 32 } },
+	{ time = 2, frame = workspace.Boss, side = Vector3.new(1, 0.2, 1), fill = 0.7, drift = 2 },
+})
+```
+A shot is position, look point, field of view. `frame` measures the thing itself and fills the picture with it, so a giant and a mouse both fit.
+
+## With the free camera
+`Left Shift + P` in a playtest, also in the live game for the owner and editors. WASD to fly, E and Q for up and down, wheel for zoom, Z and C to tilt, Shift for slow. `Ctrl+Shift+G`, `C`, `B`, `N` hide the different kinds of UI and names.
+
+## Camera grammar
+- Long lens (field of view 20 to 35): big things look big, calm, film-like. Wide (80 to 100): speed, narrow rooms, comedy.
+- Eye height or lower for heroes. From above for plans and loneliness.
+- One movement per shot: push, slide, circle, rise or still. Start before the cut and end after it, so it never begins from zero.
+- Something close, something middle, something far in the picture gives depth.
+- Move the camera **past** things. Check the path for walls and leaves.
+- Follow with a small delay. Perfect tracking looks like a machine.
+- Stay on one side of two people, or they seem to change places.
+
+## Recording
+- Real players or friends look alive, scripted figures don't. Give them a task, not a pose.
+- Record far more than you need: 5 to 10 tries per moment. Keep 2 s before and after.
+- OBS on the PC: 1920x1080, 60 pictures per second, quality before file size. For vertical film with room left and right.
+- Studio recording by tool gave us 1456x816 at 30 fps. Wait 3 to 5 s after the start, run nothing else, look at the file afterwards.
+- Highest graphics setting, no names, no chat, no admin buttons, no error text.
+- Record game sound alone as a second pass. It saves the mix.
+
+# Edit
+
+## With gamekit
+Write the cut list as data, then one command:
+```json
+{ "size": [1080, 1920], "fps": 30, "music": "music.wav", "music_db": -20, "voice": "voice.wav",
+  "shots": [
+    { "file": "clips/door.mp4", "start": 3.2, "length": 1.4, "x": 0.4, "zoom": [1.0, 1.12] },
+    { "file": "clips/run.mp4", "start": 0.5, "length": 1.1, "x": [0.3, 0.6], "effect": "punch" } ],
+  "captions": [ { "at": 0.1, "end": 0.9, "text": "NEVER open", "color": "#FF5A4F", "key": "NEVER" } ] }
+```
+```console
+python tools/gamekit/run.py video cut.json --out export/short.mp4 --stills
+```
+`x` is where the crop looks in a wide picture, 0 left and 1 right. Two values pan. `zoom` moves in. Effects: `punch`, `flash`, `shake`, `fade`. The music gets quieter under the voice, loudness lands near −14 LUFS.
+`--stills` writes one picture per cut and a contact sheet. **Look at that before you render the whole thing.** For hand work: DaVinci Resolve (free) or CapCut, check the license of its music and effects.
+
+## Rhythm
+- Short: a cut each 1 to 1.5 s, faster toward the end, then one long shot. Calm games: 2 to 4 s are fine, and stand out.
+- Page video: cut on the beat. At 96 beats per minute a bar is 2.5 s. Big things on the first beat.
+- Cut **on movement**: from a swing to a hit, from a turn to what is seen.
+- Leave a gap of silence before the biggest moment. 0.3 to 0.5 s.
+- Transitions: 95% straight cuts. One whip or flash where it means something.
+
+## Captions
+1 to 3 words at once, in time with the voice. Heavy rounded font, about 95 pixels high at 1080 wide, white, black outline 10 to 12, soft shadow, **one** colored key word. Middle to two thirds down: the lowest fifth and the right edge are covered by buttons. Small pop of 0.08 s.
+Word times: `faster-whisper` or `stable-ts` (page 18) give a start and end per word. Read them once, names come out wrong.
+
+## Voice
+Own voice beats all others, also with an accent. Computer voice: `kokoro-onnx` runs on your PC, check the license of the voice too. Short sentences. A pause before the word that counts. Speed 1.05 to 1.15.
+Never copy the voice of a real person.
+
+## Sound
+Order of loudness: voice, one hit per cut, music, room. Music 12 to 18 dB below the voice.
+A low hit under big cuts, a rise before them, the real sound of the thing you see. Music only with rights: Roblox's catalog **for Roblox**, YouTube's audio library for YouTube, or your own. A song from Roblox's catalog is not automatically allowed on TikTok.
+
+# Upload
+
+| | Title | Rest |
+|---|---|---|
+| Short | says the start of the story, not the game's name: "Never open this door" | name of the game in the first comment and in the description, 2 or 3 tags |
+| Page video | none | first picture must also work as a still |
+
+- AI pictures or voices that look or sound like something real must be marked on YouTube. Clearly unreal game scenes don't. Read the rule on upload.
+- **AI video** (Veo, Sora and others) is **not** allowed as the page video, since it isn't your game. For socials it can make a hook, but people who come and find another game are gone in a minute. Better: use it to plan a shot, then film it for real.
+- A prompt for that: *camera + who + what they do + where + look and light + sound*, one action per clip of 4 to 8 s, your real screenshot as the first frame.
+
+## Look at the numbers after 48 hours
+- **Kept watching vs swiped away**: the first second. Below about 65% kept: new first shot, same video.
+- **Average watched**: below 80% in a Short of 20 s: where does the curve drop? Cut that part.
+- Views count starts and repeats, so they say little.
+- Visits to the game that day compared with a normal day. That is what counts.
+
+One evening of filming gives 5 to 10 Shorts: same material, other first shot, other story. Post them over two weeks. Keep the shape that worked and change the content.
+
+## Final check
+- [ ] First frame is not black, not a logo
+- [ ] Makes sense without sound, and with closed eyes
+- [ ] No names, chat, other games or brands
+- [ ] Everything shown exists in the game
+- [ ] Loud enough, not distorted, checked on a phone speaker by a person
+- [ ] Page video: length, size, no voice, music allowed

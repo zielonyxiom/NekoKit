@@ -1,0 +1,48 @@
+{
+  "search": "-path:Templates -path:Inbox -file:AGENTS",
+  "showOrphans": true,
+  "colorGroups": [
+    {
+      "query": "path:\"AI Memory\"",
+      "color": {
+        "a": 1,
+        "rgb": 15773742
+      }
+    },
+    {
+      "query": "path:\"Game Ideas\"",
+      "color": {
+        "a": 1,
+        "rgb": 15029067
+      }
+    },
+    {
+      "query": "path:\"Lessons\"",
+      "color": {
+        "a": 1,
+        "rgb": 9072593
+      }
+    },
+    {
+      "query": "path:\"Roblox Development\"",
+      "color": {
+        "a": 1,
+        "rgb": 2991182
+      }
+    },
+    {
+      "query": "path:\"Programming\"",
+      "color": {
+        "a": 1,
+        "rgb": 5479413
+      }
+    },
+    {
+      "query": "path:\"Personal Goals\" OR path:\"School\"",
+      "color": {
+        "a": 1,
+        "rgb": 7766928
+      }
+    }
+  ]
+}

@@ -1,3 +1,10 @@
+// ~ prepkit ~
+//            z  z
+//    /\_/\  z _____
+//   ( -.- )__/     \   @Zielonyziomek
+//    \_________)_)__)  Roblox Prepkit
+//                      github.com/zielonyxiom/roblox-prepkit
+// ~ ~ ~
 // Step 2: text over the tray.   node brand/build.cjs <folder with the pictures from render.py>     needs: npm install playwright
 const { chromium } = require("playwright")
 const path = require("path")

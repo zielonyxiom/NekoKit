@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#    /\_/\     _n__n_
+#   ( ^.^ )   |      |   @Zielonyziomek
+#   /  _  \o--|______|   Roblox Prepkit
+#  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """
 chunky.py: build chunky low-poly game models in Blender from code, look at them from every side, bake and export them.
 

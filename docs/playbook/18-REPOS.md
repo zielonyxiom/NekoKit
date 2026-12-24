@@ -62,6 +62,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [ibelick/skills](https://github.com/ibelick/skills) | MIT | UI review and DESIGN.md skills |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | MIT | examples of DESIGN.md |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Apache-2.0 | map of a big code base |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT | official Obsidian skills: links, fields, tables, command line (install as plugin) |
 | [MSayib/roblox-dev-skill](https://github.com/MSayib/roblox-dev-skill) | MIT | current engine facts, 20 guides, checked against a dated Studio version (our first choice for API facts) |
 | [SaifMHAlrefay/game-design-studio](https://github.com/SaifMHAlrefay/game-design-studio) | MIT | deep game design: feel, levels, economy, playtesting, case studies (our first choice for design) |
 | [excaldev/ro-engineer](https://github.com/excaldev/ro-engineer) | MIT | project-aware engineering skill |
@@ -123,6 +124,17 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0) | CC0 | free low-poly dungeon models, good to study proportions |
 | [KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 | free rigged low-poly characters |
 | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | GPL | MCP server that lets Codex drive an open Blender |
+
+## Video, voice and pictures
+| Repo | License | What for |
+|---|---|---|
+| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | MIT | speech to text with word times, for captions |
+| [jianfch/stable-ts](https://github.com/jianfch/stable-ts) | MIT | steadier word times for captions |
+| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | MIT | computer voice on your own PC, check the license of the voice model too |
+| [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense | cuts silent parts out of long recordings |
+| [danielgatis/rembg](https://github.com/danielgatis/rembg) | MIT | removes picture backgrounds, each of its models has its own license |
+
+Not in the list: [Remotion](https://github.com/remotion-dev/remotion) makes videos from code, but has its own license that is not free for every company.
 
 ## Only to read or self-host
 | Repo | License | What for |

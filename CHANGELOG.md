@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (December 24, 2026)
+Deeper, and for every style of game.
+- Ten new guides: BlockForge from the inside, style lab with 14 looks, genre recipes, color and gradients, security, ads, deep research, thumbnails and art packs, trailers and Shorts, second brain with Obsidian.
+- Seven new skills: deep research, style lab, thumbnail pack, video, security review, ads, second brain.
+- `gamekit`: `gradient`, `contrast`, `pack`, `video`, `brain`.
+- `brain/`: an empty Obsidian vault to copy. `tools/client/Film.luau`: camera moves for trailers.
+- 8 more palettes, 9 gradients, 5 light setups. New prompts, 6 more checked repositories.
+- Lessons from a real launch: players lost in the lobby, a step nobody understood, leaderboards that missed people.
+- New page with everything in it described. Cats in our scripts.
+
 ## 1.0.1 (December 23, 2026)
 New page design: banner for light and dark, pictures made with the kit's own model tool, shorter README.
 

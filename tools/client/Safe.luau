@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--       /\_____/\
+--      (  o   o  )    @Zielonyziomek
+--      (   =^=   )    Roblox Prepkit
+--  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- One thing that goes wrong or comes late must never take the rest of the screen with it.
 local Safe = {}
 

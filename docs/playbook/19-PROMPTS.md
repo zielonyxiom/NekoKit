@@ -56,6 +56,36 @@
 **Research**
 > $roblox-game-teardown <game>. What keeps players, what annoys them, what could we do better? Nothing to copy.
 
+**What should we build?**
+> $roblox-deep-research We are <two people, 10 hours a week, good at building, bad at code>. Which <co-op> ideas could work in the next three months? Three ideas, the best reason against each, and a test I can do this week.
+
+**A style of our own**
+> $roblox-style-lab Our game is about <verb>, it should feel <word> and <word>. Show me three really different directions. One of them must surprise me. No code yet.
+
+**Recipe for the genre**
+> Read docs/playbook/26-GENRE-RECIPES.md. Take <racing>, change two rows on purpose so nobody confuses us with other games, and write our column into docs/GDD.md.
+
+**Colors**
+> Build a palette for <night market in the rain>: five colors, meanings, one banned color. Make gradients for button, panel and the three rarest items with gamekit, and check all text contrast.
+
+**Art pack for ChatGPT or Gemini**
+> $roblox-thumbnail-pack Make the zip from <folder>. Fill in the whole readme by looking at the pictures. Then give me the prompts to paste.
+
+**A Short**
+> $roblox-video One Short from <these recordings>. Give me three first lines, I pick one. Then stills of each cut, then the video.
+
+**Try to cheat our game**
+> $roblox-security-review Attack everything that gives money or items. Report first, fix nothing.
+
+**Ads**
+> $roblox-ads Here are my campaign table and my step counts: <screenshots>. Is it the picture or the game? One next step.
+
+**Explain BlockForge to me**
+> Read docs/playbook/24-BLOCKFORGE-DEEP.md and explain in ten sentences how it works. Then build the potion stand from example 1 and change it so it fits our style.
+
+**Ask my notes**
+> $second-brain My vault is in <folder>. What do I already know about <lobbies>? Name the notes, then say what is missing.
+
 **End of day**
 > Update STATE, DECISIONS, MISTAKES and BOARD. Then tell me in five lines: works, broken, not tested, next, what you need from me.
 

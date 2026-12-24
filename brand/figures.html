@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<!-- The two figures of the README. brand/figures.cjs fills in the palettes from base/ and the BlockForge renders. -->
+<style>
+@font-face{font-family:N;src:url(nunito.woff2);font-weight:200 1000}
+*{margin:0;box-sizing:border-box}
+body{--ink:#16181d;--soft:#505a68;--foam:#eceff1;--card:#fff;width:1600px;font-family:N,sans-serif;color:var(--ink)}
+body.dark{--ink:#f2f5f8;--soft:#a9b4c2;--foam:#232a34;--card:#2d3641}
+section{background:var(--foam);border-radius:28px;padding:48px;display:none}
+body.looks #looks{display:grid;grid-template-columns:repeat(5,1fr);gap:30px 26px}
+body.blockforge #blockforge{display:grid;grid-template-columns:640px 1fr;gap:48px;align-items:center}
+.pal div{height:150px;border-radius:16px;overflow:hidden;display:grid;grid-template:1fr 34px/6fr 3fr}
+.pal div b:nth-child(1){grid-row:1/3}
+.pal span{display:flex}.pal span b{flex:1}
+.pal h3{font-size:27px;font-weight:800;margin:12px 0 0;letter-spacing:-.3px}
+.pal p{font-size:20px;line-height:1.25;font-weight:600;color:var(--soft)}
+pre{font:600 21px/1.6 "DejaVu Sans Mono",monospace;white-space:pre;color:var(--soft)}
+pre em{font-style:normal;color:var(--ink)}pre i{font-style:normal;color:#2da44e}
+.dark pre i{color:#6fcf86}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shots figure:first-child{grid-column:1/4}
+.shots img{width:100%;display:block;border-radius:14px;object-fit:cover;height:210px}
+.shots figure:first-child img{height:440px}
+figcaption{font-size:20px;font-weight:700;color:var(--soft);margin-top:8px}
+</style>
+<section id="looks"></section>
+<section id="blockforge"><pre><em>add_parts</em>
+{ name: <i>"LeftPost"</i>, kind: <i>"group"</i>,
+  pivot: [3.5, 3.4, -1.5] }
+{ name: <i>"LeftPost_Beam"</i>,
+  parent: <i>"LeftPost"</i>,
+  position: [3.5, 5.7, -1.5],
+  size: [0.6, 4.6, 0.6],
+  color: <i>"#7a4a2b"</i> }
+
+<em>mirror_part</em>
+{ id: <i>"LeftPost"</i> }
+
+<em>add_parts</em>
+{ name: <i>"Roof"</i>, kind: <i>"group"</i>,
+  pivot: [0, 8, -0.5],
+  rotation: [12, 0, 0] }
+
+<em>check_geometry</em>
+<em>export_roblox</em></pre><div class="shots"></div></section>

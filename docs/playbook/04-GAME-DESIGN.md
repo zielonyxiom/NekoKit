@@ -1,5 +1,7 @@
 # 04 · Game design
 
+Recipes, numbers and twists for 15 genre groups, and moods: `26-GENRE-RECIPES.md`.
+
 ## The sentence test
 A ten year old repeats the game to a friend in one sentence, and the friend asks a question. "You chop trees at day and
 monsters hunt you at night." If the sentence needs "and then also", cut.

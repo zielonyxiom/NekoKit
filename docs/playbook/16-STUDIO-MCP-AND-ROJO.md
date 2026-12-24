@@ -29,7 +29,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Connection gone | Wait, list the Studios again. Don't open a second Studio |
 | Long Luau call ends early | Smaller parts, `task.wait()` in loops, keep progress in an attribute |
 | Script change has no effect | Modules are cached during play. Stop and start again. In a command, require a fresh clone (with a parent) |
-| Settings can't be written | Some properties need the owner's hand, for example `Lighting.Technology` |
+| Settings can't be written | Some properties need the owner's hand. Ask for exactly that one click |
 | Studio is slow | Fewer windows, no big joins, save, restart it only after the owner agrees |
 
 Uploads (`upload_image`, meshes), `generate_*`, products and publishing use the owner's account. Ask first.

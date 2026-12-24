@@ -1,5 +1,7 @@
 # 05 · Art direction
 
+**Fourteen complete looks, mixing them, and a test against looking like everybody else: `25-STYLES.md`. Palettes and gradients: `27-COLOR-AND-GRADIENTS.md`.**
+
 ## Find the look (before the first real model)
 1. Pick one family: studs, voxel, chunky low-poly, smooth stylized, realistic, anime cel. Know why.
 2. Reference board, 10 to 30 pictures. Mark on each what you take: shape, color, light, mood.
@@ -28,7 +30,7 @@ one axe. Doing those rounds on 40 models would have cost a week.
 ## Light
 - One main light direction. Every lamp has a visible source.
 - Night needs contrast, not blackness: moon rim, warm lights, readable ground.
-- `Lighting.Technology` is set by hand in Studio, scripts can't always change it.
+- `Lighting.LightingStyle` decides the base: **Realistic**, or **Soft** for a flat, retro Roblox look. `ShadowSoftness` only works in Realistic. Choose first, then tune.
 - Shared Lighting is touched by one person at a time and restored after captures.
 
 ## Words in the world

@@ -23,7 +23,7 @@ Ask the owner only what you can't find out. Fill in the rest yourself, mark it "
 | Camera | first person, third person, top down, fixed, vehicle | model detail, UI space, motion comfort |
 | Tempo | calm, steady, frantic | tutorial speed, music, event spacing |
 | Mood | cozy, funny, epic, scary, competitive | light, sound, words, content rating |
-| Look | studs, voxel, chunky low-poly, smooth stylized, realistic, anime | whole model pipeline (`06-MODELING.md`) |
+| Look | 14 looks in `25-STYLES.md`, a mix, or your own | whole model pipeline (`06-MODELING.md`), light, UI, sound |
 | Outlines | none, on pictures only, on everything | UI and icon style |
 | World size | one room, hub + zones, open map, generated | streaming, travel time, loading |
 | Main device | phone, PC, console | UI scale, part budget, control scheme |
@@ -43,6 +43,8 @@ Ask the owner only what you can't find out. Fill in the rest yourself, mark it "
 | Server owns | currency, multipliers | round state, votes | health, items, world state | stage number, times | income, owned buttons | hits, damage | monster, objectives | items, trades | lap times, checkpoints |
 | Biggest cheat | faked clicks, faked currency | leaving, teleporting | item duplication | teleport to the end | faked income | aim and speed cheats | seeing through walls | trade scams, duplication | teleporting between checkpoints |
 | Comes back for | next unlock, collection | friends, rank | next night, base, class | next stage | next floor, rebirth | rank, skins | next chapter | friends, house | best time, cars |
+
+Deeper recipes with numbers and twists: `26-GENRE-RECIPES.md`.
 
 Two genres mixed? Take the column of the main verb and borrow single cells from the other. Not in the table? Write your
 own column into `docs/DESIGN.md` before you build.

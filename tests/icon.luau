@@ -1,4 +1,10 @@
 --!strict
+-- ~ prepkit ~
+--   /\_/\ ________
+--  ( o.o )        \_/     @Zielonyziomek
+--   \_=_/  ______  \      Roblox Prepkit
+--     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+-- ~ ~ ~
 -- Run from the kit folder: luau tests/icon.luau
 -- Icon.fit must center every shape and fill the frame, whatever the shape and the frame.
 local Icon = require("../tools/client/Icon")

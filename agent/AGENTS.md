@@ -41,7 +41,7 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 | Pictures and videos as source | `$roblox-references` | 03, 05 |
 | Gameplay system, remote, saving | `$roblox-system` | 11 |
 | 3D model, prop, tool, creature | `$roblox-modeling` | 06 |
-| Block model from a picture | `$blockforge-model` | 07 |
+| Block model from a picture | `$blockforge-model` | 07, 24 |
 | Map, terrain, lobby, light | `$roblox-world` | 05, 09 |
 | Menu, HUD, shop, icons, phone | `$roblox-ui` | 08 |
 | Animation, sound, effects, camera, enemies | `$roblox-game-feel` | 10 |
@@ -50,8 +50,16 @@ Order of authority: the owner's words > this game's `docs/` > this file > `docs/
 | Make it look expensive | `$roblox-polish` | 02, 05, 10 |
 | Slow, laggy, long loading | `$roblox-performance` | 09 |
 | Passes, products, prices | `$roblox-monetization` | 14 |
-| Publish, page, icon, ads, videos | `$roblox-release` | 15 |
+| Publish, page text, after launch | `$roblox-release` | 15 |
 | Study another game, market | `$roblox-game-teardown` | 20 |
+| What should we build? Ideas and tests | `$roblox-deep-research` | 30 |
+| Find a style, colors, gradients | `$roblox-style-lab` | 25, 27 |
+| Thumbnail, icon, logo, art pack zip | `$roblox-thumbnail-pack` | 31 |
+| Trailer, Short, clip | `$roblox-video` | 32 |
+| Can this be cheated? | `$roblox-security-review` | 28 |
+| Ads | `$roblox-ads` | 29 |
+| Obsidian, notes, ideas across games | `$second-brain` | 33, 17 |
+| Recipe, numbers and twists for a genre | page only | 26 |
 | Pictures and sounds before upload | `$roblox-asset-prep` | 08, 10, 18 |
 | Website for the game | `$game-website` | 22 |
 | GitHub repo, commits, releases | `$github-repo` | 23 |

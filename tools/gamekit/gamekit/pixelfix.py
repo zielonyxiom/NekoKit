@@ -1,3 +1,9 @@
+# ~ prepkit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      Roblox Prepkit
+#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+# ~ ~ ~
 """Pixel Fix: give fully transparent pixels the color of the nearest visible pixel.
 
 Why: Roblox (like every GPU) filters textures, so transparent pixels' hidden RGB bleeds into edges when a
