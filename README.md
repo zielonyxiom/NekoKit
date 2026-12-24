@@ -24,7 +24,7 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 
 **What is new**
 <!-- auto:news -->
-- **1.6.0** Lessons from a live game: faster loading, vehicles that don't shake on phones, and the first ten minutes.
+- **1.6.0** Lessons from a live game: faster loading, vehicles that stay calm at low frame rates, and the first ten minutes.
 - **1.5.1** The front page updates itself.
 - **1.5.0** Works with every AI, not only Codex.
 <!-- /auto -->
