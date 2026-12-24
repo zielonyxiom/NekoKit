@@ -1,6 +1,6 @@
 # AGENTS.md: this folder is the kit, not a game
 
-Someone opened the Roblox Prepkit itself. Don't build a game in here.
+Someone opened the NekoKit itself. Don't build a game in here.
 
 **The user wants to make a game:** ask for the name and whether a game already exists, then run
 `gamekit.cmd new "Name" ..\Name` or `gamekit.cmd add ..\Folder` (Mac, Linux: `./gamekit.sh`). Tell them to open the game's folder and start Codex there.
@@ -14,7 +14,7 @@ The rules for games are in `agent/AGENTS.md`, not here.
 - No names, ids, keys, local paths or private links. No code from others without its license and a line in `CREDITS.md`.
 - Short, simple English. No em-dashes. `agent/AGENTS.md` stays under 12 KB.
 - A new lesson goes to `docs/playbook/12-MISTAKES.md` as: what happened, cause, rule.
-- Our own scripts carry the cat signature: run `python tools/sign.py` after adding one. Name and cats live in `tools/gamekit/gamekit/cats.py`. Files by others keep their own header.
+- Our own scripts carry the cat signature: run `python tools/sign.py` after adding one. Name and cats live in `tools/gamekit/gamekit/cats.py`. How the pages look: `brand/README.md`. Files by others keep their own header.
 - `showcase/` holds pictures and small videos only, with their own license. Never the game's models.
 - `brain/` is an empty template. Nobody's real notes go in there.
 - A new repository: read it first, check the license file, then add a row to `setup/repos.txt` and `docs/playbook/18-REPOS.md`.

@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit swirl: a seamless, glossy looking swirl finish from your own colors, for blades, pets, cars, gems."""
 from __future__ import annotations

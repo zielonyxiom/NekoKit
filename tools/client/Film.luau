@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --       /\_____/\
 --      (  o   o  )    @Zielonyziomek
---      (   =^=   )    Roblox Prepkit
---  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+--      (   =^=   )    NekoKit
+--  -----uu-----uu---- github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 --[[
 	Film: camera moves written as data, for trailers, Shorts and thumbnails. Runs on the client.

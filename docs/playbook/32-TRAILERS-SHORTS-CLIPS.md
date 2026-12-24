@@ -2,8 +2,8 @@
 
 **Example from our game** (click, then download, for the whole video with sound. Our trailer is 59 s, a shorter cut is easier to watch to the end):
 
-[![Trailer preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/trailer-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/trailer.mp4)
-[![Short preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/short-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/short.mp4)
+[![Trailer preview](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/trailer-preview.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/trailer.mp4)
+[![Short preview](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/short-preview.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/short.mp4)
 
 Three different things. A **page video** shows the true game. A **Short** tells one story to someone who doesn't know you. A **clip** is one moment, raw and fast.
 

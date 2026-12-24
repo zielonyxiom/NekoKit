@@ -1,12 +1,12 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #            z  z
 #    /\_/\  z _____
 #   ( -.- )__/     \   @Zielonyziomek
-#    \_________)_)__)  Roblox Prepkit
-#                      github.com/zielonyxiom/roblox-prepkit
+#    \_________)_)__)  NekoKit
+#                      github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 <#
-  Roblox Prepkit setup for Windows.
+  NekoKit setup for Windows.
 
   Look first, changes nothing:   powershell -ExecutionPolicy Bypass -File setup\setup-windows.ps1 -DryRun
   Install:                       powershell -ExecutionPolicy Bypass -File setup\setup-windows.ps1

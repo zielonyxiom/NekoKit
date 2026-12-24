@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit pack: turn folders of model pictures into an art pack (folder + overview + readme + zip) for a picture model."""
 from __future__ import annotations

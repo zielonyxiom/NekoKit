@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit brain: a second brain for Obsidian. Copies the empty vault, or checks the links of yours."""
 from __future__ import annotations
@@ -18,7 +18,7 @@ LINK = re.compile(r"!?\[\[([^\]|#^]*)[^\]]*\]\]")
 def make(dest: Path) -> tuple[list[str], list[str]]:
     src = KIT / "brain"
     if not src.is_dir():
-        raise FileNotFoundError(f"{src} is missing. Run this from the full Roblox Prepkit folder, not from inside a game.")
+        raise FileNotFoundError(f"{src} is missing. Run this from the full NekoKit folder, not from inside a game.")
     if dest.resolve() == KIT or KIT in dest.resolve().parents:
         raise ValueError("choose a folder outside the kit, your notes are private")
     dest.mkdir(parents=True, exist_ok=True)

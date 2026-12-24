@@ -1,11 +1,11 @@
-// ~ prepkit ~
+// ~ nekokit ~
 //            z  z
 //    /\_/\  z _____
 //   ( -.- )__/     \   @Zielonyziomek
-//    \_________)_)__)  Roblox Prepkit
-//                      github.com/zielonyxiom/roblox-prepkit
+//    \_________)_)__)  NekoKit
+//                      github.com/zielonyxiom/NekoKit
 // ~ ~ ~
-// The README's figures.   node brand/figures.cjs <folder with bf-*.png>     needs: npm install playwright
+// The README's figures.   node brand/figures.cjs <folder with bf-*.png>     needs the same packages as build.cjs
 const { chromium } = require("playwright")
 const fs = require("fs")
 const path = require("path")
@@ -25,6 +25,7 @@ const palettes = [...source.matchAll(/name = "(.+?)",\s+mood = "(.+?)",\s+hex = 
 		for (const look of ["light", "dark"]) {
 			const tab = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.25 })
 			await tab.goto(pathToFileURL(path.join(__dirname, "figures.html")).href)
+			for (const css of ["zen-kaku-gothic-new/700.css", "m-plus-1-code/600.css"]) await tab.addStyleTag({ url: pathToFileURL(require.resolve(`@fontsource/${css}`)).href })
 			await tab.evaluate(
 				([figure, look, palettes, folder]) => {
 					document.body.className = `${figure} ${look}`

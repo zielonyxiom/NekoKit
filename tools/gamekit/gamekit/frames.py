@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit frames / board: turn a video or a folder of screenshots into one picture an agent can read."""
 from __future__ import annotations

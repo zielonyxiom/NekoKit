@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """Gamekit lint: Roblox-specific mistakes that StyLua/selene/luau-lsp don't catch.
 

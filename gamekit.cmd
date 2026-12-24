@@ -1,12 +1,12 @@
 @echo off
-:: ~ prepkit ~
+:: ~ nekokit ~
 ::     /\_/\
 ::    ( o.o )
 ::   _(__u__)_    @Zielonyziomek
-::  |         |   Roblox Prepkit
-::  |_________|   github.com/zielonyxiom/roblox-prepkit
+::  |         |   NekoKit
+::  |_________|   github.com/zielonyxiom/NekoKit
 :: ~ ~ ~
-rem Roblox Prepkit:  gamekit.cmd new "My Game" ..\MyGame     gamekit.cmd add ..\ExistingGame     gamekit.cmd doctor
+rem NekoKit:  gamekit.cmd new "My Game" ..\MyGame     gamekit.cmd add ..\ExistingGame     gamekit.cmd doctor
 setlocal
 set "HERE=%~dp0"
 where python >nul 2>nul

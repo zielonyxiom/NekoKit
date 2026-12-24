@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --    /\_/\
 --   ( o.o )    @Zielonyziomek
---    > ^ <     Roblox Prepkit
---   /|   |\    github.com/zielonyxiom/roblox-prepkit
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
 --  (_|   |_)
 -- ~ ~ ~
 -- Number and time formatting for UI. Pure Luau.

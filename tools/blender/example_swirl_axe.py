@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #    /\_/\     _n__n_
 #   ( ^.^ )   |      |   @Zielonyziomek
-#   /  _  \o--|______|   Roblox Prepkit
-#  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+#   /  _  \o--|______|   NekoKit
+#  (__/ \__)             github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """Example: a rare item. Same method as example_axe.py, plus a swirl finish and a bright edge.
 

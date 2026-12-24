@@ -1,24 +1,26 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/banner-dark.webp">
-    <img src="brand/banner-light.webp" width="100%" alt="prepkit. Everything your coding agent needs to build good Roblox games. A tray with eight low-poly tools: brick, book, camera, axe, controller, magnifier, brush and wrench.">
-  </picture>
+  <img src="brand/banner.webp" width="100%" alt="NekoKit. Good Roblox games, built with Codex. An indigo Japanese shop curtain with a lucky cat drawn in letters, holding a red brick.">
 </p>
 
 <p align="center">
   <a href="#what-it-can-make"><b>Showcase</b></a> &nbsp;·&nbsp;
   <a href="#start"><b>Start</b></a> &nbsp;·&nbsp;
-  <a href="#what-is-in-the-tray">What is in it</a> &nbsp;·&nbsp;
+  <a href="#what-is-in-the-kit">What is in it</a> &nbsp;·&nbsp;
   <a href="#the-guides">Guides</a> &nbsp;·&nbsp;
   <a href="#the-skills">Skills</a> &nbsp;·&nbsp;
-  <a href="#blockforge-explained">BlockForge</a> &nbsp;·&nbsp;
+  <a href="#the-tools">Tools</a> &nbsp;·&nbsp;
   <a href="#what-it-cannot-do">Limits</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
-Prepkit turns **Codex** into a careful Roblox teammate. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
+NekoKit turns **Codex** into a careful Roblox teammate. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-showcase-dark.webp">
+  <img src="brand/line-showcase-light.webp" width="100%" alt="">
+</picture>
 
 ## What it can make
 
@@ -116,6 +118,11 @@ Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-AD
 
 [How each picture was made, and who may use it](showcase/README.md)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-start-dark.webp">
+  <img src="brand/line-start-light.webp" width="100%" alt="">
+</picture>
+
 ## Start
 
 You need Windows, Roblox Studio and Codex. [START-HERE.md](START-HERE.md) goes through the setup step by step.
@@ -130,6 +137,11 @@ gamekit.cmd add ..\MyGame
 ```
 Open `codex` in that folder and type `$roblox-start-game` or `$roblox-adopt-game`. On Mac and Linux the command is `./gamekit.sh`.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-flow-dark.webp">
+  <img src="brand/line-flow-light.webp" width="100%" alt="">
+</picture>
+
 ## What happens then
 
 1. **Ask.** Codex asks about the idea, the players and games you like.
@@ -141,26 +153,36 @@ Open `codex` in that folder and type `$roblox-start-game` or `$roblox-adopt-game
 
 You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
-## What is in the tray
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-contents-dark.webp">
+  <img src="brand/line-contents-light.webp" width="100%" alt="">
+</picture>
+
+## What is in the kit
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/book.webp" width="88" alt=""><br><b>36 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
-    <td width="50%" valign="top"><img src="brand/things/brick.webp" width="88" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b>36 guides</b><br>Rules, design, looks, security, ads, videos. Codex reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/axe.webp" width="88" alt=""><br><b>3D models</b><br>By script, in Blender, in Studio, or from a picture with BlockForge.<br><a href="docs/playbook/06-MODELING.md">Modeling</a></td>
-    <td width="50%" valign="top"><img src="brand/things/camera.webp" width="88" alt=""><br><b>Eyes and film</b><br>Screenshots and videos become sheets Codex can read. Gameplay becomes trailers and Shorts.<br><a href="docs/playbook/32-TRAILERS-SHORTS-CLIPS.md">Videos</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-models.webp" width="72" alt=""><br><b>3D models</b><br>By script, in Blender, in Studio, or from a picture with BlockForge.<br><a href="docs/playbook/06-MODELING.md">Modeling</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-film.webp" width="72" alt=""><br><b>Eyes and film</b><br>Screenshots and videos become sheets Codex can read. Gameplay becomes trailers and Shorts.<br><a href="docs/playbook/32-TRAILERS-SHORTS-CLIPS.md">Videos</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/lens.webp" width="88" alt=""><br><b>Bug hunting</b><br>Find the cause, fix it, prove it, write the lesson down.<br><a href="docs/playbook/12-MISTAKES.md">Our mistakes</a></td>
-    <td width="50%" valign="top"><img src="brand/things/pad.webp" width="88" alt=""><br><b>Game feel</b><br>Numbers for jumps, hits, cameras, enemies and progress.<br><a href="docs/playbook/21-DEEP-GAME-DEV.md">Deep game dev</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-bugs.webp" width="72" alt=""><br><b>Bug hunting</b><br>Find the cause, fix it, prove it, write the lesson down.<br><a href="docs/playbook/12-MISTAKES.md">Our mistakes</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-feel.webp" width="72" alt=""><br><b>Game feel</b><br>Numbers for jumps, hits, cameras, enemies and progress.<br><a href="docs/playbook/21-DEEP-GAME-DEV.md">Deep game dev</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="brand/things/brush.webp" width="88" alt=""><br><b>Looks and screens</b><br>14 styles, 20 palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
-    <td width="50%" valign="top"><img src="brand/things/wrench.webp" width="88" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and 66 checked repositories.<br><a href="START-HERE.md">Start here</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-looks.webp" width="72" alt=""><br><b>Looks and screens</b><br>14 styles, 20 palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and 66 checked repositories.<br><a href="START-HERE.md">Start here</a></td>
   </tr>
 </table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-looks-dark.webp">
+  <img src="brand/line-looks-light.webp" width="100%" alt="">
+</picture>
 
 ## Your game, your look
 
@@ -169,6 +191,11 @@ A horror game and a cafe shouldn't share one style. The starter game has these 2
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/looks-dark.webp">
   <img src="brand/looks-light.webp" width="100%" alt="The 20 color palettes of the kit with names and moods, from Clean White to Clash. Each shows its main, second, accent, dark and light color.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-blocks-dark.webp">
+  <img src="brand/line-blocks-light.webp" width="100%" alt="">
 </picture>
 
 ## BlockForge, explained
@@ -182,6 +209,11 @@ A horror game and a cafe shouldn't share one style. The starter game has these 2
 
 [Set it up](docs/playbook/07-BLOCKFORGE.md) · [How it works inside](docs/playbook/24-BLOCKFORGE-DEEP.md)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-models-dark.webp">
+  <img src="brand/line-models-light.webp" width="100%" alt="">
+</picture>
+
 ## Models from code
 
 The kit contains two complete examples. This rare axe is [a short Python script](tools/blender/example_swirl_axe.py), 692 triangles, and its finish comes from four colors and one command:
@@ -192,6 +224,11 @@ gamekit.cmd swirl "#07132E" "#0B4F8C" "#12A5C9" "#7CF5D8" --seed 7 --out swirl.p
 
 The [simple axe](tools/blender/example_axe.py) shows the same method for everyday things. The tool pictures every model from six sides before it goes into a game.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-memory-dark.webp">
+  <img src="brand/line-memory-light.webp" width="100%" alt="">
+</picture>
+
 ## A second brain
 
 Ideas, lessons and scripts that belong to no single game need a home too. [`brain/`](brain) is an empty Obsidian vault with templates, a colored graph and rules for any AI that opens it.
@@ -199,6 +236,11 @@ Ideas, lessons and scripts that belong to no single game need a home too. [`brai
 gamekit.cmd brain "..\Second Brain"
 ```
 [The guide](docs/playbook/33-SECOND-BRAIN.md) shows how to use it, and when game docs, Obsidian or Honcho is the right memory.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-guides-dark.webp">
+  <img src="brand/line-guides-light.webp" width="100%" alt="">
+</picture>
 
 ## The guides
 
@@ -271,6 +313,11 @@ gamekit.cmd brain "..\Second Brain"
 | [18 Repositories and tools](docs/playbook/18-REPOS.md) | 66 checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-skills-dark.webp">
+  <img src="brand/line-skills-light.webp" width="100%" alt="">
+</picture>
+
 ## The skills
 
 Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19-PROMPTS.md) show how.
@@ -309,6 +356,11 @@ Type the name in Codex, then say what you want. [Ready prompts](docs/playbook/19
 |  | [`$game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
 |  | [`$github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-agents-dark.webp">
+  <img src="brand/line-agents-light.webp" width="100%" alt="">
+</picture>
+
 ## The helper agents
 
 For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then reviewer and qa." It is faster and uses more of your Codex limit.
@@ -325,6 +377,11 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `qa` | plays and reports with proof, fixes nothing |
 | `reviewer` | finds bugs, cheats and data loss, read only |
 | `growth` | page text, pictures, videos, ad plans, publishes nothing |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-tools-dark.webp">
+  <img src="brand/line-tools-light.webp" width="100%" alt="">
+</picture>
 
 ## The tools
 
@@ -393,6 +450,11 @@ brand/            pictures of this page
 
 </details>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-limits-dark.webp">
+  <img src="brand/line-limits-light.webp" width="100%" alt="">
+</picture>
+
 ## What it cannot do
 
 - **It doesn't make a hit.** It saves you known mistakes. Whether the game is fun, only players can tell.
@@ -413,5 +475,12 @@ cd base && luau tests/run.luau
 ```
 
 </details>
+
+```text
+           z  z
+   /\_/\  z _____
+  ( -.- )__/     \
+   \_________)_)__)   NekoKit
+```
 
 MIT, except the pictures and videos in [`showcase/`](showcase/README.md), which show our own game. Work by others is listed in [CREDITS.md](CREDITS.md), changes in [CHANGELOG.md](CHANGELOG.md). Not made by or connected with Roblox or OpenAI.

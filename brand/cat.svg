@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+<!-- The lucky cat behind the ASCII art. White and red become characters, black stays cloth. -->
+<rect width="800" height="900" fill="#000"/>
+<g fill="#fff">
+<path d="M600 800 C760 812 790 668 716 632 C680 616 652 646 676 672 C706 706 664 742 600 730Z"/>
+<path d="M400 430 C560 430 650 560 650 720 C650 830 600 872 400 872 C200 872 150 830 150 720 C150 560 240 430 400 430Z"/>
+</g>
+<path d="M556 610 C612 520 650 400 640 270 C632 178 762 172 766 270 C772 420 730 570 640 690Z" fill="#fff"/>
+<path d="M684 208 L684 252 M724 208 L724 252" stroke="#000" stroke-width="15" stroke-linecap="round"/>
+<path d="M172 74 C166 34 196 26 220 48 L306 124 C365 104 435 104 494 124 L580 48 C604 26 634 34 628 74 L614 200 C650 330 570 448 400 448 C230 448 150 330 186 200Z" fill="#fff" stroke="#000" stroke-width="26"/>
+<path d="M208 92 L276 146 L218 186Z M592 92 L524 146 L582 186Z" fill="#000"/>
+<g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round">
+<path d="M246 278 Q290 222 334 278 M466 278 Q510 222 554 278"/>
+<path d="M400 330 Q400 372 352 368 M400 330 Q400 372 448 368" stroke-width="18"/>
+<path d="M196 322 L236 326 M206 362 L244 356 M604 322 L564 326 M594 362 L556 356" stroke-width="13"/>
+</g>
+<path d="M372 302 Q400 290 428 302 Q422 332 400 336 Q378 332 372 302Z" fill="#000"/>
+<path d="M250 468 Q400 536 550 468" fill="none" stroke="#000" stroke-width="66"/>
+<path d="M256 470 Q400 534 544 470" fill="none" stroke="#f00" stroke-width="34"/>
+<circle cx="400" cy="532" r="44" fill="#000"/><circle cx="400" cy="532" r="32" fill="#f00"/>
+<!-- the brick it guards -->
+<path d="M262 660 h52 v-34 h64 v34 h44 v-34 h64 v34 h52 v140 h-276z" fill="#f00" stroke="#000" stroke-width="20"/>
+<path d="M226 690 q66 -6 66 38 q0 44 -66 38z M574 690 q-66 -6 -66 38 q0 44 66 38z" fill="#fff" stroke="#000" stroke-width="16"/>
+<path d="M212 682 h26 v92 h-26z M562 682 h26 v92 h-26z" fill="#fff"/>
+</svg>

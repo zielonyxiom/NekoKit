@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """Puts the cat and the name at the top of the kit's own scripts.
 
@@ -25,7 +25,7 @@ MARK = {".luau": "--", ".py": "#", ".ps1": "#", ".sh": "#", ".cmd": "::", ".cjs"
 WHERE = [("base/", "sit"), ("tools/client/", "peek"), ("tools/studio/", "build"), ("tools/blender/", "build"),
          ("tools/", "walk"), ("tests/", "walk"), ("setup/", "sleep"), ("brand/", "sleep"), ("", "sit")]
 SKIP = {"vendor", ".git", "Packages", "ServerPackages", "node_modules", "__pycache__", "licenses", "out"}
-OPEN, CLOSE = "~ prepkit ~", "~ ~ ~"
+OPEN, CLOSE = "~ nekokit ~", "~ ~ ~"
 
 
 def signed(path: Path) -> str:

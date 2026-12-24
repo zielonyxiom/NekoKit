@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --       /\_____/\
 --      (  o   o  )    @Zielonyziomek
---      (   =^=   )    Roblox Prepkit
---  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+--      (   =^=   )    NekoKit
+--  -----uu-----uu---- github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 --[[
 	Icon: shows a real 3D model as a picture that always fills its frame and sits exactly in the middle.

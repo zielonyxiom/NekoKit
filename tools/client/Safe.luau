@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --       /\_____/\
 --      (  o   o  )    @Zielonyziomek
---      (   =^=   )    Roblox Prepkit
---  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+--      (   =^=   )    NekoKit
+--  -----uu-----uu---- github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 -- One thing that goes wrong or comes late must never take the rest of the screen with it.
 local Safe = {}

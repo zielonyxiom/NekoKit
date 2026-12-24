@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --       /\_____/\
 --      (  o   o  )    @Zielonyziomek
---      (   =^=   )    Roblox Prepkit
---  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+--      (   =^=   )    NekoKit
+--  -----uu-----uu---- github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 --[[
 	Ui: small helpers for screens built from plain Instances. If the game already uses Vide, Fusion or React, keep that

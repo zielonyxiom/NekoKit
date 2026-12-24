@@ -1,9 +1,9 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #            z  z
 #    /\_/\  z _____
 #   ( -.- )__/     \   @Zielonyziomek
-#    \_________)_)__)  Roblox Prepkit
-#                      github.com/zielonyxiom/roblox-prepkit
+#    \_________)_)__)  NekoKit
+#                      github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 <#
   Clones the repositories from repos.txt, to read and learn from.

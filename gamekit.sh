@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# ~ prepkit ~
+# ~ nekokit ~
 #    /\_/\
 #   ( o.o )    @Zielonyziomek
-#    > ^ <     Roblox Prepkit
-#   /|   |\    github.com/zielonyxiom/roblox-prepkit
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
 #  (_|   |_)
 # ~ ~ ~
 exec python3 "$(cd "$(dirname "$0")" && pwd)/tools/gamekit/run.py" "$@"

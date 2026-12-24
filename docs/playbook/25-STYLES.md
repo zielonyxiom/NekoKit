@@ -2,8 +2,8 @@
 
 **Example from our game** (a style test, made before the game was built. Yours should look different):
 
-[![Style test by day](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/forest-day.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/forest-day.webp)
-[![Style test at night](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/forest-night.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/forest-night.webp)
+[![Style test by day](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/forest-day.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/forest-day.webp)
+[![Style test at night](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/forest-night.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/forest-night.webp)
 
 Two games with the same loop can feel like different worlds. That comes from rules that are **kept**, not from more detail. Pick a look here, bend it, and write the
 result into `docs/DESIGN.md`. Our own games were chunky low-poly. **That is not the default of this kit.**

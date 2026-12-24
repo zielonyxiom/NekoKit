@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit new / gamekit add: start a game from this kit, or give an existing game its rules, skills and tools."""
 from __future__ import annotations
@@ -19,7 +19,7 @@ KIT = Path(__file__).resolve().parents[3]
 def need_kit() -> None:
     for part in ("base", "agent", "docs/playbook", "docs/genre-sheets", "tools"):
         if not (KIT / part).exists():
-            raise FileNotFoundError(f"{KIT / part} is missing. Run this from the full Roblox Prepkit folder, not from inside a game.")
+            raise FileNotFoundError(f"{KIT / part} is missing. Run this from the full NekoKit folder, not from inside a game.")
 
 
 def _copy(src: Path, dst: Path, made: list[str], kept: list[str], root: Path) -> None:

@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --    /\_/\     _n__n_
 --   ( ^.^ )   |      |   @Zielonyziomek
---   /  _  \o--|______|   Roblox Prepkit
---  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+--   /  _  \o--|______|   NekoKit
+--  (__/ \__)             github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 -- RayCam: draws the real scene by casting rays, for checking shapes when Studio's own capture is blank.
 -- Edit-time tool only.

@@ -1,9 +1,9 @@
 --!nocheck
--- ~ prepkit ~
+-- ~ nekokit ~
 --    /\_/\     _n__n_
 --   ( ^.^ )   |      |   @Zielonyziomek
---   /  _  \o--|______|   Roblox Prepkit
---  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+--   /  _  \o--|______|   NekoKit
+--  (__/ \__)             github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 -- Melt: joins everything of one color and material in a model (fewer parts, same look).
 -- Joining cut shapes is heavy: one or two models per call, never while a playtest runs, save the place first.

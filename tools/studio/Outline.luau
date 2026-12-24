@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --    /\_/\     _n__n_
 --   ( ^.^ )   |      |   @Zielonyziomek
---   /  _  \o--|______|   Roblox Prepkit
---  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+--   /  _  \o--|______|   NekoKit
+--  (__/ \__)             github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 -- Measures the real outline of a model that is shown as a picture: the points on its surface that stick out the farthest.
 -- Written into the attribute Hull. tools/client/Icon reads it, so every picture fills its frame and sits in the middle. Edit-time only.

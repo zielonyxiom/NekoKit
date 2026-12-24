@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --       /\_____/\
 --      (  o   o  )    @Zielonyziomek
---      (   =^=   )    Roblox Prepkit
---  -----uu-----uu---- github.com/zielonyxiom/roblox-prepkit
+--      (   =^=   )    NekoKit
+--  -----uu-----uu---- github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 --[[
 	Aura: small things that circle around an item, pet or player, with trails, sparkles and a light. Only a picture, runs on the client.

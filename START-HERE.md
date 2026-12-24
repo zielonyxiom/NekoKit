@@ -1,12 +1,18 @@
 # Start here
 
+```text
+   /\_/\
+  ( o.o )/    NekoKit
+_/  >  <
+```
+
 This kit teaches Codex how to make good Roblox games with you. It has rules, guides, skills, helper agents, a starter project and tools.
 It fits any game. Our own games were a car crash game, a tree clicker and a co-op survival game. Your game can be completely different.
 
 You need: Windows, Roblox Studio, a ChatGPT plan or API key that includes Codex. About 15 minutes.
 
 ## 1. Unpack
-Unpack the zip to a simple place, for example `Documents\roblox-prepkit`. Open that folder, click into the address bar, type `powershell`, press Enter.
+Unpack the zip to a simple place, for example `Documents\NekoKit`. Open that folder, click into the address bar, type `powershell`, press Enter.
 
 ## 2. Install the tools
 First only look. This changes nothing:

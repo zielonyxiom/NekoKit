@@ -1,8 +1,8 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """gamekit: command line entry point."""
 from __future__ import annotations
@@ -295,7 +295,7 @@ def cmd_doctor(a: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="gamekit", description="Prep kit for Roblox games.")
-    p.add_argument("--version", action="version", version=f"gamekit {__version__}")
+    p.add_argument("--version", action="version", version=f"NekoKit, gamekit {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def files(sp: argparse.ArgumentParser, out: bool = True) -> None:

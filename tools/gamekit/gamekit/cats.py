@@ -1,14 +1,14 @@
-# ~ prepkit ~
+# ~ nekokit ~
 #   /\_/\ ________
 #  ( o.o )        \_/     @Zielonyziomek
-#   \_=_/  ______  \      Roblox Prepkit
-#     |_|_|     |_|_|     github.com/zielonyxiom/roblox-prepkit
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """Who made this kit, and the cats that say so. Change HANDLE here, then run: python tools/sign.py"""
 from __future__ import annotations
 
 HANDLE = "@Zielonyziomek"
-REPO = "github.com/zielonyxiom/roblox-prepkit"
+REPO = "github.com/zielonyxiom/NekoKit"
 
 # {0} = handle, {1} = repo. Plain ASCII only: Windows PowerShell and cmd read these files too.
 CATS = {
@@ -16,7 +16,7 @@ CATS = {
     "sit": r"""
    /\_/\
   ( o.o )    {0}
-   > ^ <     Roblox Prepkit
+   > ^ <     NekoKit
   /|   |\    {1}
  (_|   |_)
 """,
@@ -24,21 +24,21 @@ CATS = {
     "peek": r"""
       /\_____/\
      (  o   o  )    {0}
-     (   =^=   )    Roblox Prepkit
+     (   =^=   )    NekoKit
  -----uu-----uu---- {1}
 """,
     # Studio and Blender: builder with a brick
     "build": r"""
    /\_/\     _n__n_
   ( ^.^ )   |      |   {0}
-  /  _  \o--|______|   Roblox Prepkit
+  /  _  \o--|______|   NekoKit
  (__/ \__)             {1}
 """,
     # command line
     "walk": r"""
   /\_/\ ________
  ( o.o )        \_/     {0}
-  \_=_/  ______  \      Roblox Prepkit
+  \_=_/  ______  \      NekoKit
     |_|_|     |_|_|     {1}
 """,
     # setup and brand
@@ -46,7 +46,7 @@ CATS = {
            z  z
    /\_/\  z _____
   ( -.- )__/     \   {0}
-   \_________)_)__)  Roblox Prepkit
+   \_________)_)__)  NekoKit
                      {1}
 """,
     # cmd files: no redirect characters
@@ -54,7 +54,7 @@ CATS = {
     /\_/\
    ( o.o )
   _(__u__)_    {0}
- |         |   Roblox Prepkit
+ |         |   NekoKit
  |_________|   {1}
 """,
 }

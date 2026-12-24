@@ -1,9 +1,9 @@
 --!strict
--- ~ prepkit ~
+-- ~ nekokit ~
 --    /\_/\     _n__n_
 --   ( ^.^ )   |      |   @Zielonyziomek
---   /  _  \o--|______|   Roblox Prepkit
---  (__/ \__)             github.com/zielonyxiom/roblox-prepkit
+--   /  _  \o--|______|   NekoKit
+--  (__/ \__)             github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
 --[[
 	WorldCheck: finds the world mistakes nobody sees until a player does. Edit-time tool, changes nothing.

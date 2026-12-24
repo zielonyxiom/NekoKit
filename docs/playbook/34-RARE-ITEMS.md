@@ -2,8 +2,8 @@
 
 **Example from our game** (swirl finish, then story and aura):
 
-[![Axes with a swirl finish](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/aurora-axes.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/aurora-axes.webp)
-[![Epic axes with auras](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/epic-axes.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/epic-axes.webp)
+[![Axes with a swirl finish](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/aurora-axes.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/aurora-axes.webp)
+[![Epic axes with auras](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/epic-axes.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/epic-axes.webp)
 
 How to make an item that players notice across the map: a sword, axe, pet, car, hat or tool.
 
