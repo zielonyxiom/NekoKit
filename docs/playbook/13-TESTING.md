@@ -10,6 +10,13 @@ Right place open? Edit mode? Nobody playing? Saved? Which store is used, mock or
 4. Do it wrong: too far, too poor, hands full, twice quickly.
 5. Stop. Put the camera and light back.
 
+**What Studio hides**, so test it on purpose: slow connection, few pictures a second (15 to 30), loading from the network, teleports, real purchases. "Works in Studio" is not "works live".
+```luau
+-- client command bar during a playtest. Back to 0 afterwards
+settings():GetService("NetworkSettings").IncomingReplicationLag = 0.15
+```
+Use it for everything that hands over a body, a tool or a vehicle.
+
 ## Full test (before a release, twice)
 **New player**: empty save, from spawn to the third goal without help. Time to first fun?
 **Life**: die, respawn, rejoin, leave in the middle, server closes.

@@ -35,6 +35,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Carried cargo stuck through the truck cab | Never checked while loaded | Check each state: empty, full, moving, turning |
 | Wolves looked bad however often they were animated | Weak rig and gait | If it can't be made good, take it out |
 | Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
+| 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 
 ## UI
 | What happened | Why | Rule |
@@ -51,6 +52,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
+| A chart showed more than 100% | Tutorial steps were renamed, old players stayed under the old names | New meaning, new number |
 
 ## Play
 | What happened | Why | Rule |
@@ -65,6 +67,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Monsters slid, or walked through trees | No path check, no step sync | Real paths, speed fits the steps |
 | A tree vanished after the first hit | The cut version was not loaded | Draw the next state before it is needed |
 | Straw dolls started the danger music | Counted as monsters | Tag decoration as decoration |
+| New players left on the drive to the first shop | A long way with nothing to do or see | Shorten it, help steering, put something on the way |
+| Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
+| A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
 
 ## Code and data
 | What happened | Why | Rule |
@@ -78,6 +83,11 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Edited code didn't run | Module was cached, or Rojo wrote over it | One source of truth, restart the test |
 | A required clone failed | It had no parent | Parent first, then require |
 | Text escapes broke a script | Line breaks changed while writing by script | Write whole files, read back once |
+| Parked truck shook on phones, fine on the PC | Springs pushed with the force from the start of the frame | Solve for the end of the frame, test at 15 to 30 FPS |
+| Players flew when they got out of the car | Only the server moved them, the seat let go later | The player's own device does it, test with network lag |
+| An admin button did the wrong thing | Two functions with the same name in one table, the second replaced the first | Unique names, a check at the start |
+| A second script never got the first message | Messages waiting in a RemoteEvent go only to the first listener | What a client must know when joining belongs in attributes |
+| Live list was wrong with several servers | A MemoryStore HashMap was listed | Use a SortedMap for lists |
 
 ## Tools
 | What happened | Why | Rule |
@@ -103,13 +113,16 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A vehicle jumped to the player who got in | It was loose while the seat moved it | Anchor, wait until the client is ready, then let go |
 | Update could not be published at night | Half of the next one was already in the place | Unfinished parts live in a copy or switched off outside the place |
 | Two-place game stood still for some | Teleport refused | Retry, then a fallback on the same server, and a message |
+| Loading took close to a minute live, Studio said 10 s | Studio reads from the disk | Measure on players' devices |
+| Two good new players were thrown out | Servers restarted while they played | Look at the live count first |
+| The team stood on top of the leaderboard | Own accounts were counted | Leave the team out of boards and numbers |
 
 ## The five that cost the most
 1. Building before the look and the loop were agreed.
 2. Saying "done" without looking.
 3. UI without one gate that decides what may show.
 4. World and library loading in the wrong order.
-5. Testing on real data.
+5. Testing on real data, and believing Studio about loading, lag and phones.
 
 <!-- nekokit -->
 ```text

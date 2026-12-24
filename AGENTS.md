@@ -14,6 +14,7 @@ The rules for games are in `agent/AGENTS.md`, not here.
 - No names, ids, keys, local paths or private links. No code from others without its license and a line in `CREDITS.md`.
 - Short, simple English. No em-dashes. `agent/AGENTS.md` stays under 12 KB.
 - A new lesson goes to `docs/playbook/12-MISTAKES.md` as: what happened, cause, rule.
+- Standing rule of the owner: whatever makes one of their games better comes in here too, after each update. General words, proven things only, never the game's names, ids, numbers, code or models.
 - Our own scripts, settings and guides carry the cat signature: run `python tools/sign.py` after adding one. Name and cats live in `tools/gamekit/gamekit/cats.py`. How the pages look: `brand/README.md`. Files by others keep their own header.
 - `showcase/` holds pictures and small videos only, with their own license. Never the game's models.
 - `brain/` is an empty template. Nobody's real notes go in there.

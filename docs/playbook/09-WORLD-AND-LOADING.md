@@ -39,14 +39,31 @@ Measure before and after with the MicroProfiler or `Stats`, otherwise you are gu
 - Models that must arrive whole: `ModelStreamingMode = Atomic`. Always needed: `Persistent`, for few things.
 - Teleports: call `RequestStreamAroundAsync` first.
 
-## Loading order (this took one of our games from 36 s to 8 s in Studio)
+## Loading order
+This took one of our games from about 50 s to under 10 s for real players on phones and PCs. Before, Studio had shown us 8 to 11 s and we believed it.
+**Studio has everything on the disk. Only times from the live game count.** Let each device report how many seconds passed until the screen was free:
+```luau
+-- client. The server checks that it is a number from 0 to 300 and takes it once per join
+local began = os.clock()
+-- ... the world is on screen and the player can move:
+Remotes.Loaded:FireServer(os.clock() - began, UserInputService.TouchEnabled)
+```
+
+What costs the time is usually not the size but the **number of different shapes**: each cut shape (union) and mesh is fetched and prepared one by one, in the order it arrives.
+We had needed thousands before the start and got down to a few hundred.
+
 1. The engine prepares cut shapes in the order they arrive, `ReplicatedStorage` first. A big model library there blocks the world the player looks at.
 2. So: world first. Keep the model library in `ServerStorage` and hand out copies after the start, or in sets per phase.
 3. Show finished pictures in the first menus instead of live models.
-4. Preload only what the first minute needs, with `ContentProvider:PreloadAsync` in small groups.
-5. "Loaded" is not "drawn". `Kit/Drawn` compares drawn triangles with what should be there.
-6. Things that swap models (a whole tree to a cut tree) must have the second model drawn before the first hit, or it turns invisible for a moment.
-7. Measure in the real app on a phone, not only in Studio.
+4. Things that are needed later can leave an empty **stand-in** with the same name in `ReplicatedStorage`. One function hands out the real model: it asks the server for it, waits, and keeps it. No script clones from the library directly any more, so nobody gets an empty one by accident.
+5. Join the still parts of a stand or house into few shapes (`Melt`). Keep the original outside the place first, Undo doesn't bring back parts that a script destroyed.
+6. Copies of one shape are cheap, new shapes are expensive. Three tree shapes, turned and scaled, instead of thirty.
+7. Far places stream in by distance: `Atomic` models, a streaming radius you have tested.
+8. Preload only what the first minute needs, with `ContentProvider:PreloadAsync` in small groups.
+9. "Loaded" is not "drawn". `Kit/Drawn` compares drawn triangles with what should be there.
+10. Things that swap models (a whole tree to a cut tree) must have the second model drawn before the first hit, or it turns invisible for a moment.
+11. Every wait has an end, for example 10 s for the map, 30 s for the first models, 4 s for drawing. After that the game starts anyway, and a skip button shows up as soon as playing is possible.
+12. Measure in the live game, per device, and count who leaves while it loads.
 
 ## Several places
 - Lobby and game as two places: teleport with `TeleportAsync` and options, handle `TeleportInitFailed`, retry with growing waits, tell the player, and have a way back.

@@ -23,7 +23,7 @@ New and unsorted things go into `Inbox`. Once a week they get a home or get dele
 
 <!-- nekokit -->
 ```text
- /\_/\ /\_/\ /\_/\
-( o.o | ^.^ | -.- )   NekoKit
- > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
 ```

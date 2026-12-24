@@ -10,7 +10,7 @@ Three different things. A **page video** shows the true game. A **Short** tells 
 | | Page video on Roblox | Short, TikTok, Reel | Clip |
 |---|---|---|---|
 | Shape | 16:9 | 9:16, 1080x1920 | what you have, mostly 9:16 |
-| Length | aim for 30 s, the upload page shows the limit | 15 to 45 s, YouTube allows up to 3 min | 5 to 15 s |
+| Length | aim for 30 s, the upload page shows the limit | start with about 20 s, up to 45 if the story carries it. YouTube allows up to 3 min | 5 to 15 s |
 | Sound | music from Roblox's catalog, game sound. **No voice-over, no lyrics** | voice, captions, music you may use | original sound |
 | First second | best true moment | something wrong or moving | the moment itself |
 | Goal | "I want to do that" | watch to the end, again | send to a friend |
@@ -31,6 +31,7 @@ Text from your UI, logo, cuts, camera moves and light color work are fine. Three
 | Secret | normal place → tiny detail → what is behind it | "Nobody asks why this shop has no back wall." |
 | Build | empty → fast → finished → something destroys it | |
 | Developer | "a player asked for ..., so I made it" → test → chaos | |
+| The wrong friend | a friend next to you, the same friend far away, something is off | "If your friend waves from the trees, count again." |
 | Nothing happens | calm, calm, calm, small wrong thing | good for cozy and horror |
 
 The last line leads back to the first, so the video loops without a visible end. One story. No list of features. End on the moment, not on "play now".
@@ -139,6 +140,10 @@ A low hit under big cuts, a rise before them, the real sound of the thing you se
 - **Average watched**: below 80% in a Short of 20 s: where does the curve drop? Cut that part.
 - Views count starts and repeats, so they say little.
 - Visits to the game that day compared with a normal day. That is what counts.
+
+**What our first Short taught us** (one video, so a hint and no law): 38 s was too long, the average viewer left a little after the middle. The next one got 20 s, a stranger first second and a title that asks a question instead of praising the game. A third of the watch time came from TVs: captions must be readable from the sofa, and the picture must work without touching anything.
+
+A Short can have its own cover: YouTube Studio, Content, Shorts, edit, Thumbnail, 2160x3840. We could only do it with a verified account (December 2026).
 
 One evening of filming gives 5 to 10 Shorts: same material, other first shot, other story. Post them over two weeks. Keep the shape that worked and change the content.
 

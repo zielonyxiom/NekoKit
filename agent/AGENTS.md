@@ -66,6 +66,7 @@ Skills are files: `.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them
 | Ads | `roblox-ads` | 29 |
 | Obsidian, notes, ideas across games | `second-brain` | 33, 17 |
 | Recipe, numbers and twists for a genre | page only | 26 |
+| New players leave, live numbers, plan an update | page only | 37 |
 | Pictures and sounds before upload | `roblox-asset-prep` | 08, 10, 18 |
 | Website for the game | `game-website` | 22 |
 | GitHub repo, commits, releases | `github-repo` | 23 |
@@ -92,7 +93,7 @@ Your tool can't start agents? Do the roles one after another: open the file, do 
 ## End of a task
 - [ ] Seen running, no red lines from our scripts, phone size checked
 - [ ] Checks run that this project has: `stylua src`, `python tools/gamekit/run.py lint src`, `luau-lsp analyze`, `luau tests/run.luau`
-- [ ] `docs/STATE.md` updated, new decisions and mistakes written down
+- [ ] `docs/STATE.md` updated, new decisions and mistakes written down, **KIT** in front of rules that help every game
 - [ ] Studio in Edit, camera and light as before. Remind the owner to save the place
 - [ ] Untested things named
 

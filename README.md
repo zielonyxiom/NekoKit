@@ -317,6 +317,7 @@ There are <!-- auto:guides -->37<!-- /auto --> short pages. Read what you need, 
 | [29 Managing ads](docs/playbook/29-ADS.md) | Ads Manager: goal, audience, budget, when to pause |
 | [31 Thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) | Prompts for picture models, and a zip with your real models for them |
 | [32 Trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) | Film, cut, captions, voice, sound, upload |
+| [37 First ten minutes and updates](docs/playbook/37-FIRST-MINUTES-AND-UPDATES.md) | Where new players leave, what to fix first, how to update a live game |
 | [22 A website for the game](docs/playbook/22-WEBSITE.md) | A page for the game |
 
 **Keep it together**

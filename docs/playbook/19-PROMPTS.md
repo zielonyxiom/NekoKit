@@ -101,6 +101,12 @@ These work in every AI. Shorter: `$name` in Codex, `/name` in Claude Code, Curso
 **Ask my notes**
 > Use the second-brain skill. My vault is in <folder>. What do I already know about <lobbies>? Name the notes, then say what is missing.
 
+**New players leave**
+> New players leave early. Read docs/playbook/37-FIRST-MINUTES-AND-UPDATES.md, find the biggest loss in our numbers, and show me one fix before you build it.
+
+**Bring lessons back**
+> Which rows in docs/MISTAKES.md help every game? Bring them into my NekoKit folder <path>, following its AGENTS.md.
+
 **End of day**
 > Update STATE, DECISIONS, MISTAKES and BOARD. Then tell me in five lines: works, broken, not tested, next, what you need from me.
 

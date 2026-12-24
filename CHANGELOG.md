@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.0 (December 24, 2026)
+Lessons from a live game: faster loading, vehicles that don't shake on phones, and the first ten minutes. New guide 37 on where new players leave, what to fix first and how to update. Loading, vehicles, testing and Shorts rewritten after real players, 13 new rows in our mistakes. Rules marked KIT in a game's docs now find their way back into the kit.
+
 ## 1.5.1 (December 24, 2026)
 The front page updates itself. After every change GitHub counts the guides, skills, agents and commands again, and writes the version, the date, the news and new entries into it (`tools/readme.py`).
 
@@ -36,7 +39,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
- /\_/\ ________
-( ^.^ )        \_/   NekoKit
- |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
 ```

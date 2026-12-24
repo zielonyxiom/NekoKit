@@ -7,7 +7,7 @@ Page: `docs/playbook/09-WORLD-AND-LOADING.md`.
 
 1. **Measure first**: worst place, weakest device, numbers for frame time, memory, parts, triangles, network, heartbeat, seconds until the world is drawn. Write them down.
 2. Client or server? Drawing or scripts? MicroProfiler, `Stats`, developer console. No guess fixes.
-3. **Loading**: what arrives first? The world before the model library, pictures instead of live models in the first menu, library in `ServerStorage`, `Kit/Drawn` for the end of the loading screen.
+3. **Loading**: what arrives first? The world before the model library, pictures instead of live models in the first menu, library in `ServerStorage`, few different shapes, times from real devices in the live game, `Kit/Drawn` for the end of the loading screen.
 4. **Drawing**: fewer different meshes, join by color (`tools/studio/Melt`), no shadows on small things, fewer transparent layers, fewer ViewportFrames.
 5. **Scripts**: signals instead of loops, one Heartbeat per system, no new tables per frame, far things update rarely.
 6. **Leaks**: same numbers after ten minutes? Connections, particles, clones.

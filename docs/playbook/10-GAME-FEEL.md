@@ -52,6 +52,31 @@ State machine: idle, notice, chase, attack, lose track, return. Write each chang
 
 ## People (NPCs)
 Face the player, have an idle, move their arms when they talk, a short name, one job. When hit, they react.
+Avatars and their copies hang on `Motor6D` **or** on `AnimationConstraint`. Code that turns joints must know both, or the figure stands stiff:
+```luau
+local function joint(model: Model, name: string): ((turn: CFrame) -> ())?
+	for _, j in model:GetDescendants() do
+		if j.Name ~= name then
+			continue
+		end
+		if j:IsA("Motor6D") then
+			local rest = j.C0
+			return function(turn: CFrame)
+				j.C0 = rest * turn
+			end
+		elseif j:IsA("AnimationConstraint") and j.Attachment0 then
+			local hinge = j.Attachment0
+			local rest = hinge.CFrame
+			return function(turn: CFrame)
+				hinge.CFrame = rest * turn
+			end
+		end
+	end
+	return nil
+end
+```
+Read the angle over time in a playtest. One screenshot doesn't prove that something moves.
+
 Lines under 12 words. Each line gives a reason or a goal.
 
 ## Vehicles
@@ -62,6 +87,15 @@ Lines under 12 words. Each line gives a reason or a goal.
 - What happens when it is upside down, in water, or the driver leaves the game?
 - Impact: measure the change of speed between frames. In `Touched` the speed is often already near zero.
 - Set network ownership to the driver on purpose. The server checks speed and distance.
+- **It shakes on phones?** Then the springs push with the force from the **start** of the frame. With few pictures a second that force is far too big and the car jumps. Work out the speed for the **end** of the frame instead:
+```luau
+-- press: how far the spring is pushed in. up: speed upward. k, c: spring and damping, per mass
+up = (up + dt * (k * press - gravity)) / (1 + dt * c + dt * dt * k)
+```
+  That is one spring. A car has several on one body, so solve them together, and a spring only pushes, never pulls. Test the **parked** car at 60, 30, 20 and 15 pictures a second: it must stand still. A `VectorForce` that carries the weight while wheels touch the ground takes away the last trembling.
+  We measured this in Studio at low frame rates. Proof from real phones is still open.
+- **Getting out**: the player's own device puts the player beside the door. If only the server does it, the seat still holds them for a moment on slow connections and they fly or fall. Studio hides this: test with a delay (`13-TESTING.md`). Choose the first side of the car that is free.
+- A helper for beginners: the car steers toward the goal while they hold forward. Their own steering always wins.
 
 ## Scares, big moments, endings
 Build up, silence, moment, release. Rare and short. Offer a switch for jumpscares. Never flash fast (more than 3 per second).

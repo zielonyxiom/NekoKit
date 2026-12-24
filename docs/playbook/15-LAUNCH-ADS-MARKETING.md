@@ -22,7 +22,8 @@ Rules and prices on Roblox change often. Facts below were read in December 2026.
 - [ ] A way back: the last good version number is written down
 - [ ] Owner publishes. Then watch the error report for the first hours
 
-Existing games: restart servers after an update so nobody plays the old build, best at a quiet hour.
+Existing games: restart servers after an update so nobody plays the old build, but only when the live count is near zero. A restart throws people out in the middle of a round.
+What to count, how to read it, and the rhythm of updates: `37-FIRST-MINUTES-AND-UPDATES.md`.
 
 ## Page
 **Title**: name first, short. A tag like [Update] only when true. **Description**: what you do in one line, three to five short points, how many
