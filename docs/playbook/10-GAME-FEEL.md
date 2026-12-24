@@ -28,7 +28,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Normalize files (`gamekit audio`). Loops without a click at the seam.
 - 3D sounds with sensible roll-off. Not twenty at once: limit per kind.
 - Ambience per zone and time of day. Silence is a tool.
-- An agent can't hear. It can measure loudness and length. The owner has to listen.
+- An agent can't hear. It can measure loudness and length: an `AudioAnalyzer` wired to the player gives `RmsLevel`, so you see that a sound plays and how loud it is next to the others. If it sounds good, only a person can say.
 - Only sounds you may use: Creator Store, own, or licensed.
 
 ## Particles and effects
@@ -95,6 +95,7 @@ up = (up + dt * (k * press - gravity)) / (1 + dt * c + dt * dt * k)
   That is one spring. A car has several on one body, so solve them together, and a spring only pushes, never pulls. Test the **parked** car at 60, 30, 20 and 15 pictures a second: it must stand still. A `VectorForce` that carries the weight while wheels touch the ground takes away the last trembling.
   We measured this in Studio at low frame rates. Proof from real phones is still open.
 - **Getting out**: the player's own device puts the player beside the door. If only the server does it, the seat still holds them for a moment on slow connections and they fly or fall. Studio hides this: test with a delay (`13-TESTING.md`). Choose the first side of the car that is free.
+- **Engine sound**: one loop sounds like a toy. Three at once: idle, engine under load, tires. Volume and pitch follow a smoothed **engine** speed, not the speed of the car, and a few gears let the pitch fall and climb again. Loop only the clean middle of a recording (`AudioPlayer.LoopRegion`). Measured with meters, nobody has judged it by ear yet.
 - A helper for beginners: the car steers toward the goal while they hold forward. Their own steering always wins.
 
 ## Scares, big moments, endings

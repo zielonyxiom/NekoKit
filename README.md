@@ -436,6 +436,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | [`client/Stage`](tools/client/Stage.luau) | decides what may be on the screen, so popups never pile up |
 | [`client/Device`](tools/client/Device.luau) · [`Ui`](tools/client/Ui.luau) | phone, PC and console layout |
 | [`client/Drawn`](tools/client/Drawn.luau) | knows when a model is really visible |
+| [`client/Mouse`](tools/client/Mouse.luau) | pop-ups can be clicked in first person |
 | [`client/Safe`](tools/client/Safe.luau) | one broken effect doesn't stop the others |
 | [`client/Aura`](tools/client/Aura.luau) | things that circle around a rare item, with trails |
 | [`client/Film`](tools/client/Film.luau) | camera moves for trailers, written as data |

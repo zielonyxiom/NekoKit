@@ -36,6 +36,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Wolves looked bad however often they were animated | Weak rig and gait | If it can't be made good, take it out |
 | Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
+| A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
 
 ## UI
 | What happened | Why | Rule |
@@ -53,6 +54,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
 | A chart showed more than 100% | Tutorial steps were renamed, old players stayed under the old names | New meaning, new number |
+| Pop-ups could not be clicked in first person | The camera script locked the mouse again every frame | `Kit/Mouse` until the answer is there |
+| Taps landed on the wrong button | An invisible touch area lay above its neighbor | Bigger areas go under the neighbors |
 
 ## Play
 | What happened | Why | Rule |
@@ -70,6 +73,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | New players left on the drive to the first shop | A long way with nothing to do or see | Shorten it, help steering, put something on the way |
 | Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
 | A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
+| Most new players left before the first danger | Too many errands on the first day | Teach the loop only, the rest on day two |
+| The guided car raced past its goal into a tree | Help ended with the text, not with the movement | Help until it stands still |
 
 ## Code and data
 | What happened | Why | Rule |
@@ -88,6 +93,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | An admin button did the wrong thing | Two functions with the same name in one table, the second replaced the first | Unique names, a check at the start |
 | A second script never got the first message | Messages waiting in a RemoteEvent go only to the first listener | What a client must know when joining belongs in attributes |
 | Live list was wrong with several servers | A MemoryStore HashMap was listed | Use a SortedMap for lists |
+| An hour lost on a shop bug that wasn't one | A test value had the wrong type, `true` instead of a number | Set test values with the real data type |
 
 ## Tools
 | What happened | Why | Rule |

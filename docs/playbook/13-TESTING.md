@@ -15,7 +15,8 @@ Right place open? Edit mode? Nobody playing? Saved? Which store is used, mock or
 -- client command bar during a playtest. Back to 0 afterwards
 settings():GetService("NetworkSettings").IncomingReplicationLag = 0.15
 ```
-Use it for everything that hands over a body, a tool or a vehicle.
+Simulated input doesn't reach everything either. Write down what only a real phone, controller or friend can prove.
+Use the delay for everything that hands over a body, a tool or a vehicle.
 
 ## Full test (before a release, twice)
 **New player**: empty save, from spawn to the third goal without help. Time to first fun?

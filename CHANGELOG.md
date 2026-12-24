@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1 (December 24, 2026)
+More lessons from the live game: a short first day, and pop-ups you can click in first person. New `tools/client/Mouse.luau`. Engine sound in layers, touch areas, help that ends too early, six more rows in our mistakes.
+
 ## 1.6.0 (December 24, 2026)
 Lessons from a live game: faster loading, vehicles that stay calm at low frame rates, and the first ten minutes. New guide 37 on where new players leave, what to fix first and how to update. Loading, vehicles, testing and Shorts rewritten after real players, 13 new rows in our mistakes. Rules marked KIT in a game's docs now find their way back into the kit.
 
