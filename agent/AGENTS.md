@@ -67,6 +67,7 @@ Skills are files: `.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them
 | Obsidian, notes, ideas across games | `second-brain` | 33, 17 |
 | Recipe, numbers and twists for a genre | page only | 26 |
 | New players leave, live numbers, plan an update | page only | 37 |
+| Long rounds that survive a restart or a lost connection | page only | 38 |
 | Pictures and sounds before upload | `roblox-asset-prep` | 08, 10, 18 |
 | Website for the game | `game-website` | 22 |
 | GitHub repo, commits, releases | `github-repo` | 23 |

@@ -59,7 +59,7 @@ Joining a group that already plays beats waiting for a new one: show groups with
 - Small and often, one topic each, and one sentence that says it.
 - Write a short note in the game: what is new, newest on top.
 - Every place of the game gets the same build. Check both version numbers afterwards.
-- **Don't restart servers while people play.** We threw out our two best new players that way. Look at the live count first. Publishing alone throws nobody out.
+- **Don't restart servers while people play.** We threw out our two best new players that way. Look at the live count first. Publishing alone throws nobody out. Long rounds can go on after a restart: `38-CONTINUE-A-RUN.md`.
 - Data from the old version must load in the new one. Test with a copy of an old save.
 - Unfinished parts of the next update stay switched off or outside the place.
 - After it is live: error report after an hour, the numbers from part 2 after a day.

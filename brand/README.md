@@ -19,7 +19,7 @@ Fonts: Dela Gothic One, Zen Kaku Gothic New, M PLUS 1 Code, all SIL Open Font Li
 
 <!-- nekokit -->
 ```text
- /\_/\ /\_/\ /\_/\
-( o.o | ^.^ | -.- )   NekoKit
- > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
 ```

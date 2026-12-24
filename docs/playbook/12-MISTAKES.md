@@ -94,6 +94,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A second script never got the first message | Messages waiting in a RemoteEvent go only to the first listener | What a client must know when joining belongs in attributes |
 | Live list was wrong with several servers | A MemoryStore HashMap was listed | Use a SortedMap for lists |
 | An hour lost on a shop bug that wasn't one | A test value had the wrong type, `true` instead of a number | Set test values with the real data type |
+| A restart or a lost connection ended a long run | The run lived only in the server's memory | Save the run itself, one record per crew |
+| Last save had no player state | Attributes were gone after `PlayerRemoving` | Keep your own list on the server |
+| A write was lost when the server closed | It ran in a `task.spawn` nobody waited for | Count open requests, wait for zero in `BindToClose` |
 
 ## Tools
 | What happened | Why | Rule |

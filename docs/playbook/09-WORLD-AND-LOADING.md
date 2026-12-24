@@ -69,6 +69,7 @@ We had needed thousands before the start and got down to a few hundred.
 - Lobby and game as two places: teleport with `TeleportAsync` and options, handle `TeleportInitFailed`, retry with growing waits, tell the player, and have a way back.
 - While the game is private, other accounts can be refused ("restricted place"). Test with a second account after going public.
 - Send ids and choices through teleport data, but trust only what the server saved.
+- Long rounds that survive a restart or a lost connection: `38-CONTINUE-A-RUN.md`.
 - Publish **both** places after a change to shared code.
 
 <!-- nekokit -->

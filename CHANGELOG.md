@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.0 (December 24, 2026)
+Long rounds can go on after a server restart. New guide 38: one record per crew, a lock against two servers, moving everybody, and the traps. Menu sizes on small laptops, guides that don't compete, three more rows in our mistakes.
+
 ## 1.6.1 (December 24, 2026)
 More lessons from the live game: a short first day, and pop-ups you can click in first person. New `tools/client/Mouse.luau`. Engine sound in layers, touch areas, help that ends too early, six more rows in our mistakes.
 
@@ -42,7 +45,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
-          z Z
- /\_/\___
-( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
 ```
