@@ -1,6 +1,6 @@
 # 32 · Trailers, Shorts and clips
 
-**Example from our game** (click for the whole video. Our trailer is 59 s, a shorter cut is easier to watch to the end):
+**Example from our game** (click, then download, for the whole video with sound. Our trailer is 59 s, a shorter cut is easier to watch to the end):
 
 [![Trailer preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/trailer-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/trailer.mp4)
 [![Short preview](https://raw.githubusercontent.com/zielonyxiom/roblox-prepkit/main/showcase/short-preview.webp)](https://github.com/zielonyxiom/roblox-prepkit/blob/main/showcase/short.mp4)

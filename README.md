@@ -32,7 +32,7 @@ One real example for each kind of work. All of it is from our own game, built by
     <td width="24%"><a href="showcase/short.mp4"><img src="showcase/short-preview.webp" width="100%" alt="Moving preview of the vertical Short with captions"></a></td>
   </tr>
   <tr>
-    <td><b>Trailer</b>, 59 seconds. Click for the whole video with sound</td>
+    <td><b>Trailer</b>, 59 seconds. Click, then download, to watch it whole with sound</td>
     <td><b>Short</b>, 39 seconds, computer voice</td>
   </tr>
 </table>
