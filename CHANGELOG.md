@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.0 (December 25, 2026)
+A third GUI preset: Sunny Patch, black glass windows over a bright garden, comic letters and an upgrade tree of hexagons you can drag. Seven screens (HUD with a day bar, exclusive shop, upgrades, rebirth, index with tabs and milestones, clans, item shop), 61 icons, fruits, gnomes and pets. One call sets the money and every price, the red dot and the rebirth bar follow. The preview tool draws gradients on pictures now.
+
 ## 1.10.0 (December 25, 2026)
 A second GUI preset: Night Harbor, dark glass windows with fish in the header, bright offers and a winter event. Six screens (HUD with quests and slots, daily login, event pass, exclusive store, luck machine, enchant store with index), 62 icons and pets, decorations and light. Rewards count down and unlock the next card, claimed coins fly to the counter. The preview tool draws every preset now, and tabs that jump inside a shop land right on every screen size.
 

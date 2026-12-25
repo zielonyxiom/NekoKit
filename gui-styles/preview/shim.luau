@@ -18,6 +18,9 @@ local Color3 = {
 		return setmetatable({ k = "c", r = r or 0, g = g or 0, b = b or 0 }, C3)
 	end,
 }
+function C3.Lerp(a, b, t)
+	return Color3.new(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t)
+end
 Color3.fromHex = function(h)
 	assert(#h == 6, "hex " .. tostring(h))
 	return Color3.new(tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255)

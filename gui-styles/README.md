@@ -6,6 +6,7 @@ Ready screens, each preset in one complete style: code, icons, patterns and moti
 |---|---|---|
 | [Jelly Pop](jelly-pop/README.md) | simulators, collecting, eggs and pets, tycoons | HUD, shop, collection book, sell, settings, backpack, free gift, 3 side panels |
 | [Night Harbor](night-harbor/README.md) | fishing, adventure, events and seasons, any game with a dark world | HUD with quests and slots, daily login, event pass, exclusive store, luck machine, enchant store with index |
+| [Sunny Patch](sunny-patch/README.md) | farming, tycoons, collecting, bright and simple games | HUD with day bar, menu and slots, exclusive shop, upgrade tree of hexagons, rebirth, index with tabs and milestones, clans, item shop |
 
 **Into Studio:** drag the `.rbxmx` of the preset into ReplicatedStorage and press Play. One folder, nothing else to place.
 **Into a game folder:** `gamekit gui` shows the list, `gamekit gui jelly-pop ../MyGame` copies code and pictures.
