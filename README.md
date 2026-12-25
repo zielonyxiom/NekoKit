@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a careful Roblox teammate. It works with Claude C
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 1.9.0** · changed December 25, 2026 · 40 guides · 31 skills · 10 agents · 21 commands · 69 genre sheets
+**Version 1.10.0** · changed December 25, 2026 · 40 guides · 31 skills · 10 agents · 21 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **1.10.0** A second GUI preset: Night Harbor, dark glass windows with fish in the header, bright offers and a winter event.
 - **1.9.0** GUI presets: `gamekit gui` lists them and puts one into your game.
 - **1.8.0** The first ready GUI style: Jelly Pop, with HUD, shop, collection book, sell, settings, backpack, free gift and side panels, 55 icons and phone sizes.
-- **1.7.0** Long rounds can go on after a server restart.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
