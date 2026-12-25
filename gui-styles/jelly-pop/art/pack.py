@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 # python pack.py   puts src/ into JellyPop.rbxmx, one file to drag into Studio
 import pathlib
 from xml.sax.saxutils import escape

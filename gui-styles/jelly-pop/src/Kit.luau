@@ -1,4 +1,11 @@
 --!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Kit: the building blocks. Every function makes plain Instances and gives them back, so it works in a running
 -- game and in Studio's edit mode. Sizes are pixels on a screen 1040 high, Live scales them to the real one.
 local Images = require(script.Parent.Images)

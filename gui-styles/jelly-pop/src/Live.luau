@@ -1,4 +1,11 @@
 --!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Live: brings the screens to life. It looks for attributes, so a screen you build yourself works the same way.
 -- Nothing here gives money or items: a claim, sale or purchase only calls Live.on, your server decides.
 local GuiService = game:GetService("GuiService")

@@ -1,4 +1,11 @@
 <roblox version="4"><Item class="Folder" referent="R8"><Properties><string name="Name">JellyPop</string></Properties><Item class="ModuleScript" referent="R1"><Properties><string name="Name">Demo</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Demo: what the screens show in the example. Replace it with the data of your game.
 return {
 	Goal = "Hatch the egg",
@@ -125,6 +132,13 @@ return {
 	Growing = { { "EggSpot", "Hen Egg" }, { "Egg", "Duck Egg" } },
 }
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R2"><Properties><string name="Name">Images</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Images: where each picture is. Upload the PNG files of images/ once and write their ids here.
 local Images = {}
 
@@ -187,6 +201,13 @@ end
 
 return Images
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R3"><Properties><string name="Name">Kit</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Kit: the building blocks. Every function makes plain Instances and gives them back, so it works in a running
 -- game and in Studio's edit mode. Sizes are pixels on a screen 1040 high, Live scales them to the real one.
 local Images = require(script.Parent.Images)
@@ -728,6 +749,13 @@ end
 
 return Kit
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R4"><Properties><string name="Name">Live</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Live: brings the screens to life. It looks for attributes, so a screen you build yourself works the same way.
 -- Nothing here gives money or items: a claim, sale or purchase only calls Live.on, your server decides.
 local GuiService = game:GetService("GuiService")
@@ -1215,6 +1243,13 @@ end
 
 return Live
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R5"><Properties><string name="Name">Look</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Look: every color, gradient and font of the style. Change it here and all screens follow.
 -- A gradient is a list of hex colors, top to bottom unless something else is said.
 local Look = {}
@@ -1366,6 +1401,13 @@ Look.Banner = {
 
 return Look
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R6"><Properties><string name="Name">Screens</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Screens: every screen of the style, built from Kit and filled with Demo. Each function gives back one ScreenGui.
 -- Attributes tell Live what a thing does: Open = "Shop", Panel = "Mount", Close, Press, Toggle, Slider, Jump, Spin, Pulse.
 local Demo = require(script.Parent.Demo)
@@ -1642,15 +1684,11 @@ function Screens.Backpack(): any
 	Kit.picture(find, "Lens", { 168, 4, 22, 22 }, { ImageTransparency = 0.3 })
 	local list = Kit.scroll(bag, { 12, 58, 960, 368 }, 0)
 	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	Kit.new(
-		"UIGridLayout",
-		{
-			CellSize = UDim2.fromOffset(142, 136),
-			CellPadding = UDim2.fromOffset(14, 14),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		},
-		list
-	)
+	Kit.new("UIGridLayout", {
+		CellSize = UDim2.fromOffset(142, 136),
+		CellPadding = UDim2.fromOffset(14, 14),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, list)
 	Kit.new(
 		"UIPadding",
 		{ PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) },
@@ -1665,20 +1703,15 @@ function Screens.Backpack(): any
 end
 
 function Screens.Shop(): any
-	local g, win, body = middle(
-		"Shop",
-		1014,
-		676,
-		{
-			Head = "Magenta",
-			High = 88,
-			Center = true,
-			Warm = true,
-			Icon = "Cart",
-			IconBox = { -36, -28, 134, 134 },
-			Size = 72,
-		}
-	)
+	local g, win, body = middle("Shop", 1014, 676, {
+		Head = "Magenta",
+		High = 88,
+		Center = true,
+		Warm = true,
+		Icon = "Cart",
+		IconBox = { -36, -28, 134, 134 },
+		Size = 72,
+	})
 	win.Head.Words.Text = "SHOP"
 	local s = Kit.scroll(body, { 0, 0, 1012, 584 }, 1990)
 	local y = 14
@@ -1917,15 +1950,11 @@ function Screens.Sell(): any
 
 	local s = Kit.scroll(body, { 282, 18, 822, 430 }, 0)
 	s.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	Kit.new(
-		"UIGridLayout",
-		{
-			CellSize = UDim2.fromOffset(148, 142),
-			CellPadding = UDim2.fromOffset(12, 12),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		},
-		s
-	)
+	Kit.new("UIGridLayout", {
+		CellSize = UDim2.fromOffset(148, 142),
+		CellPadding = UDim2.fromOffset(12, 12),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, s)
 	Kit.new(
 		"UIPadding",
 		{ PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) },
@@ -2103,6 +2132,13 @@ Screens.Order = { "Hud", "Backpack", "Panels", "Shop", "Index", "Sell", "Setting
 
 return Screens
 </ProtectedString></Properties></Item></Item><Item class="LocalScript" referent="R7"><Properties><string name="Name">JellyPopStart</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

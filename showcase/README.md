@@ -19,7 +19,7 @@ Everything here is from our own game. An AI agent built it with the methods in t
 
 <!-- nekokit -->
 ```text
- /\_/\ /\_/\ /\_/\
-( o.o | ^.^ | -.- )   NekoKit
- > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
 ```

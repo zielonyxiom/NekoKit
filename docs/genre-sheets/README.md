@@ -33,7 +33,7 @@ These lines are the author's reading of good games, not measurements. The sheets
 
 <!-- nekokit -->
 ```text
-   /\_/\
- _( o.o )_    NekoKit
-|__u___u__|   github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

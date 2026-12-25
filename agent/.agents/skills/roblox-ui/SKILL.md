@@ -3,7 +3,7 @@ name: roblox-ui
 description: "Design or fix Roblox UI: HUD, menus, shop, prompts, icons, dialogs, loading screen, phone, PC and controller layout. Use for overlapping, off-center, too small, cluttered or ugly screens and for every new screen."
 ---
 # Make a screen
-Page: `docs/playbook/08-UI.md`. Look: `docs/DESIGN.md`.
+Page: `docs/playbook/08-UI.md`. Look: `docs/DESIGN.md`. Screenshots to follow, or a ready style: `docs/playbook/39-GUI-STYLES.md`.
 
 1. **Question**: what is the one thing the player does here? Remove what doesn't help it.
 2. **Sketch** as a picture for a new or big screen: a quick mockup in Studio or HTML. Owner's yes. Small fixes: go.

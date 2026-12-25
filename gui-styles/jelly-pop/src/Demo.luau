@@ -1,4 +1,11 @@
 --!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Demo: what the screens show in the example. Replace it with the data of your game.
 return {
 	Goal = "Hatch the egg",

@@ -1,3 +1,10 @@
+# ~ nekokit ~
+#    /\_/\
+#   ( o.o )    @Zielonyziomek
+#    > ^ <     NekoKit
+#   /|   |\    github.com/zielonyxiom/NekoKit
+#  (_|   |_)
+# ~ ~ ~
 # python3 draw.py <out dir> <name,name|all> [px]   inked low-poly icons, one light, thick outline
 import bpy,bmesh,math,sys,random
 import numpy as np

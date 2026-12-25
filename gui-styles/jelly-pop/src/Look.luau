@@ -1,4 +1,11 @@
 --!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Look: every color, gradient and font of the style. Change it here and all screens follow.
 -- A gradient is a list of hex colors, top to bottom unless something else is said.
 local Look = {}

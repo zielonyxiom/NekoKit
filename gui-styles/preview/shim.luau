@@ -1,0 +1,222 @@
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+local function tag(t, k, m)
+	m = m or {}
+	m.__index = m
+	m.k = k
+	return setmetatable(t, m)
+end
+local C3 = {}
+C3.__index = C3
+local Color3 = {
+	new = function(r, g, b)
+		return setmetatable({ k = "c", r = r or 0, g = g or 0, b = b or 0 }, C3)
+	end,
+}
+Color3.fromHex = function(h)
+	assert(#h == 6, "hex " .. tostring(h))
+	return Color3.new(tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255)
+end
+local UDim = {
+	new = function(s, o)
+		return { k = "u", s = s, o = o, Scale = s, Offset = o }
+	end,
+}
+local U2 = {}
+U2.__index = function(s, k)
+	if k == "X" then
+		return UDim.new(s.xs, s.xo)
+	elseif k == "Y" then
+		return UDim.new(s.ys, s.yo)
+	end
+end
+local UDim2 = {
+	new = function(a, b, c, d)
+		return setmetatable({ k = "u2", xs = a, xo = b, ys = c, yo = d }, U2)
+	end,
+}
+UDim2.fromOffset = function(x, y)
+	assert(type(x) == "number" and type(y) == "number")
+	return UDim2.new(0, x, 0, y)
+end
+UDim2.fromScale = function(x, y)
+	return UDim2.new(x, 0, y, 0)
+end
+local Vector2 = {
+	new = function(x, y)
+		return { k = "v", X = x, Y = y, x = x, y = y }
+	end,
+}
+local Rect = {
+	new = function(a, b, c, d)
+		return { k = "r", a = a, b = b, c = c, d = d }
+	end,
+}
+local ColorSequenceKeypoint = {
+	new = function(t, c)
+		return { t = t, c = c }
+	end,
+}
+local NumberSequenceKeypoint = {
+	new = function(t, v)
+		return { t = t, v = v }
+	end,
+}
+local ColorSequence = {
+	new = function(k)
+		assert(#k >= 2 and k[1].t == 0 and k[#k].t == 1)
+		return { k = "cs", keys = k }
+	end,
+}
+local NumberSequence = {
+	new = function(k)
+		assert(#k >= 2)
+		return { k = "ns", keys = k }
+	end,
+}
+local Font = {
+	new = function(f, w, s)
+		return { k = "f", f = f, w = w.Name, s = s.Name }
+	end,
+}
+local Enum = setmetatable({}, {
+	__index = function(_, a)
+		return setmetatable({}, {
+			__index = function(_, b)
+				return { k = "e", Name = b }
+			end,
+		})
+	end,
+})
+local GUI = { Frame = 1, TextLabel = 1, TextButton = 1, ImageLabel = 1, ScrollingFrame = 1, TextBox = 1 }
+local IM = {}
+local M = {}
+function M.IsA(s, c)
+	return s._c == c or (c == "GuiObject" and GUI[s._c] == 1)
+end
+function M.SetAttribute(s, k, v)
+	s._a[k] = v
+end
+function M.GetAttribute(s, k)
+	return s._a[k]
+end
+function M.GetChildren(s)
+	return table.clone(s._ch)
+end
+function M.GetDescendants(s)
+	local o = {}
+	local function g(x)
+		for _, c in x._ch do
+			table.insert(o, c)
+			g(c)
+		end
+	end
+	g(s)
+	return o
+end
+function M.FindFirstChild(s, n)
+	for _, c in s._ch do
+		if c._p.Name == n then
+			return c
+		end
+	end
+end
+function M.Destroy(s)
+	IM.__newindex(s, "Parent", nil)
+end
+IM.__index = function(s, k)
+	if M[k] then
+		return M[k]
+	end
+	local v = s._p[k]
+	if v ~= nil then
+		return v
+	end
+	if k == "Parent" then
+		return nil
+	end
+	local c = M.FindFirstChild(s, k)
+	if c then
+		return c
+	end
+	error(s._c .. "." .. tostring(k) .. " missing")
+end
+IM.__newindex = function(s, k, v)
+	if k == "Parent" then
+		local o = s._p.Parent
+		if o then
+			table.remove(o._ch, table.find(o._ch, s))
+		end
+		s._p.Parent = v
+		if v then
+			table.insert(v._ch, s)
+		end
+	else
+		s._p[k] = v
+	end
+end
+local Instance = {
+	new = function(c)
+		return setmetatable({ _c = c, _p = { Name = c }, _a = {}, _ch = {} }, IM)
+	end,
+}
+local function q(s)
+	return '"' .. s:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '"'
+end
+local function j(v)
+	local t = type(v)
+	if t == "number" then
+		return string.format("%.5g", v)
+	elseif t == "string" then
+		return q(v)
+	elseif t == "boolean" then
+		return tostring(v)
+	end
+	if #v > 0 then
+		local o = {}
+		for _, x in v do
+			table.insert(o, j(x))
+		end
+		return "[" .. table.concat(o, ",") .. "]"
+	end
+	local o = {}
+	for k, x in v do
+		table.insert(o, q(tostring(k)) .. ":" .. j(x))
+	end
+	return "{" .. table.concat(o, ",") .. "}"
+end
+local function dump(i)
+	local p = {}
+	for k, v in i._p do
+		if k ~= "Parent" then
+			table.insert(p, q(k) .. ":" .. j(v))
+		end
+	end
+	local c = {}
+	for _, x in i._ch do
+		table.insert(c, dump(x))
+	end
+	return '{"c":"'
+		.. i._c
+		.. '","a":'
+		.. j(i._a)
+		.. ',"p":{'
+		.. table.concat(p, ",")
+		.. '},"ch":['
+		.. table.concat(c, ",")
+		.. "]}"
+end
+local MODS = {}
+local script = { Parent = setmetatable({}, {
+	__index = function(_, k)
+		return k
+	end,
+}) }
+local function require(n)
+	return MODS[n]
+end

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.0 (December 25, 2026)
+The first ready GUI style: Jelly Pop, with HUD, shop, collection book, sell, settings, backpack, free gift and side panels, 55 icons and phone sizes. New folder `gui-styles/`, new guide 39 on rebuilding a look from screenshots, and a tool that draws Luau screens as pictures without Studio.
+
 ## 1.7.0 (December 24, 2026)
 Long rounds can go on after a server restart. New guide 38: one record per crew, a lock against two servers, moving everybody, and the traps. Menu sizes on small laptops, guides that don't compete, three more rows in our mistakes.
 
@@ -45,7 +48,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
-   /\_/\
- _( o.o )_    NekoKit
-|__u___u__|   github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

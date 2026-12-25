@@ -1,4 +1,11 @@
 --!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
 -- Screens: every screen of the style, built from Kit and filled with Demo. Each function gives back one ScreenGui.
 -- Attributes tell Live what a thing does: Open = "Shop", Panel = "Mount", Close, Press, Toggle, Slider, Jump, Spin, Pulse.
 local Demo = require(script.Parent.Demo)
@@ -275,15 +282,11 @@ function Screens.Backpack(): any
 	Kit.picture(find, "Lens", { 168, 4, 22, 22 }, { ImageTransparency = 0.3 })
 	local list = Kit.scroll(bag, { 12, 58, 960, 368 }, 0)
 	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	Kit.new(
-		"UIGridLayout",
-		{
-			CellSize = UDim2.fromOffset(142, 136),
-			CellPadding = UDim2.fromOffset(14, 14),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		},
-		list
-	)
+	Kit.new("UIGridLayout", {
+		CellSize = UDim2.fromOffset(142, 136),
+		CellPadding = UDim2.fromOffset(14, 14),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, list)
 	Kit.new(
 		"UIPadding",
 		{ PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) },
@@ -298,20 +301,15 @@ function Screens.Backpack(): any
 end
 
 function Screens.Shop(): any
-	local g, win, body = middle(
-		"Shop",
-		1014,
-		676,
-		{
-			Head = "Magenta",
-			High = 88,
-			Center = true,
-			Warm = true,
-			Icon = "Cart",
-			IconBox = { -36, -28, 134, 134 },
-			Size = 72,
-		}
-	)
+	local g, win, body = middle("Shop", 1014, 676, {
+		Head = "Magenta",
+		High = 88,
+		Center = true,
+		Warm = true,
+		Icon = "Cart",
+		IconBox = { -36, -28, 134, 134 },
+		Size = 72,
+	})
 	win.Head.Words.Text = "SHOP"
 	local s = Kit.scroll(body, { 0, 0, 1012, 584 }, 1990)
 	local y = 14
@@ -550,15 +548,11 @@ function Screens.Sell(): any
 
 	local s = Kit.scroll(body, { 282, 18, 822, 430 }, 0)
 	s.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	Kit.new(
-		"UIGridLayout",
-		{
-			CellSize = UDim2.fromOffset(148, 142),
-			CellPadding = UDim2.fromOffset(12, 12),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		},
-		s
-	)
+	Kit.new("UIGridLayout", {
+		CellSize = UDim2.fromOffset(148, 142),
+		CellPadding = UDim2.fromOffset(12, 12),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, s)
 	Kit.new(
 		"UIPadding",
 		{ PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) },
