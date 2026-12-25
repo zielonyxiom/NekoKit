@@ -2597,6 +2597,24 @@ end
 
 Screens.Order = { "Hud", "Backpack", "Panels", "Shop", "Index", "Sell", "Settings", "Gift" }
 
+-- Puts the screens into StarterGui, to move and recolor them by hand. In the command bar of Studio:
+-- require(game.ReplicatedStorage.JellyPop.Screens).edit()
+-- Screens that are there already stay as they are.
+function Screens.edit()
+	local home = game:GetService("StarterGui")
+	local view = (workspace :: any).CurrentCamera.ViewportSize
+	for _, name in Screens.Order do
+		local g = (Screens :: any)[name]()
+		if home:FindFirstChild(g.Name) then
+			g:Destroy()
+			continue
+		end
+		local s = view.Y / 1040
+		g.Root.Fit.Scale, g.Root.Size = s, UDim2.fromScale(1 / s, 1 / s)
+		g.Parent = home
+	end
+end
+
 return Screens
 </ProtectedString></Properties></Item><Item class="ModuleScript" referent="R8"><Properties><string name="Name">World</string><ProtectedString name="Source">--!strict
 -- ~ nekokit ~
@@ -2755,7 +2773,7 @@ function World.start(where: Instance)
 end
 
 return World
-</ProtectedString></Properties></Item></Item><Item class="LocalScript" referent="R9"><Properties><string name="Name">JellyPopStart</string><ProtectedString name="Source">--!strict
+</ProtectedString></Properties></Item><Item class="Script" referent="R9"><Properties><string name="Name">Start</string><ProtectedString name="Source">--!strict
 -- ~ nekokit ~
 --    /\_/\
 --   ( o.o )    @Zielonyziomek
@@ -2764,16 +2782,25 @@ return World
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
+-- Put the whole folder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
+local StarterPlayer = game:GetService("StarterPlayer")
 
-local Pop = ReplicatedStorage:WaitForChild("JellyPop")
+if script:IsDescendantOf(StarterPlayer) or script:IsDescendantOf(StarterGui) then
+	return -- here lies the original, its copy in the player does the work
+end
+
+local Pop = script.Parent
 local Live = require(Pop:WaitForChild("Live"))
 local World = require(Pop:WaitForChild("World"))
 local Screens = require(Pop:WaitForChild("Screens")) :: any
 
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
+if gui:GetAttribute("JellyPop") then
+	return -- the folder is in the place twice
+end
+gui:SetAttribute("JellyPop", true)
 for _, name in Screens.Order do
 	local screen = Screens[name]()
 	if StarterGui:FindFirstChild(screen.Name) then
@@ -2788,4 +2815,4 @@ pcall(function()
 end)
 Live.start(gui)
 World.start(gui)
-</ProtectedString></Properties></Item></roblox>
+</ProtectedString><token name="RunContext">2</token></Properties></Item></Item></roblox>

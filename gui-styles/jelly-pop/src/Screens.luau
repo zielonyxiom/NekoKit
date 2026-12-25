@@ -732,4 +732,22 @@ end
 
 Screens.Order = { "Hud", "Backpack", "Panels", "Shop", "Index", "Sell", "Settings", "Gift" }
 
+-- Puts the screens into StarterGui, to move and recolor them by hand. In the command bar of Studio:
+-- require(game.ReplicatedStorage.JellyPop.Screens).edit()
+-- Screens that are there already stay as they are.
+function Screens.edit()
+	local home = game:GetService("StarterGui")
+	local view = (workspace :: any).CurrentCamera.ViewportSize
+	for _, name in Screens.Order do
+		local g = (Screens :: any)[name]()
+		if home:FindFirstChild(g.Name) then
+			g:Destroy()
+			continue
+		end
+		local s = view.Y / 1040
+		g.Root.Fit.Scale, g.Root.Size = s, UDim2.fromScale(1 / s, 1 / s)
+		g.Parent = home
+	end
+end
+
 return Screens

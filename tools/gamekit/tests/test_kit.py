@@ -371,6 +371,25 @@ class Video(unittest.TestCase):
         self.assertIn("shot 2", str(e.exception))
 
 
+class Gui(unittest.TestCase):
+    def test_presets_are_complete_and_never_overwrite(self):
+        from gamekit import gui
+        if not (gui.KIT / "gui-styles").is_dir():
+            self.skipTest("not the kit")
+        page = (gui.KIT / "gui-styles/README.md").read_text(encoding="utf-8")
+        for name, info in gui.presets().items():
+            self.assertIn(f"]({name}/README.md)", page)
+            self.assertTrue((gui.KIT / "gui-styles" / name / f"{info['folder']}.rbxmx").exists())
+            with tempfile.TemporaryDirectory() as t:
+                made, kept, _ = gui.put(name, Path(t))
+                self.assertIn(f"src/client/{info['folder']}/Start.client.luau", made)
+                self.assertEqual(kept, [])
+                again, kept, _ = gui.put(name, Path(t))
+                self.assertEqual((again, len(kept)), ([], len(made)))
+        with self.assertRaises(ValueError):
+            gui.put("nope", Path("."))
+
+
 class FrontPage(unittest.TestCase):
     """tools/readme.py, only in the kit itself: games don't get it"""
 

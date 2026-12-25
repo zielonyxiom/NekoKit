@@ -266,6 +266,23 @@ def cmd_brain(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_gui(a: argparse.Namespace) -> int:
+    from .gui import presets, put
+    rep = Report("gui")
+    try:
+        if a.preset and not a.dest:
+            raise ValueError("which game? gamekit gui <preset> <folder of your game>")
+        if a.preset:
+            made, kept, rep.notes = put(a.preset, Path(a.dest))
+            rep.ok.append(f"{a.dest}: {len(made)} new files, {len(kept)} were already there")
+        else:
+            rep.data = presets()
+            rep.ok = [f"{k}: {v['name']}, for {v['for']} ({', '.join(v['screens'])})" for k, v in rep.data.items()]
+    except (OSError, ValueError) as e:
+        rep.fail(a.preset or "gui-styles", str(e))
+    return rep.emit(a.json)
+
+
 def cmd_ai(a: argparse.Namespace) -> int:
     from .ai import pick, sync
     rep = Report("ai")
@@ -453,6 +470,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--check", action="store_true", help="only look: broken links, lonely notes, double names")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_brain)
+
+    s = sub.add_parser("gui", help="ready GUI presets: list them, or put one into a game (never overwrites)")
+    s.add_argument("preset", nargs="?", help="for example jelly-pop; without it you get the list")
+    s.add_argument("dest", nargs="?", help="folder of your game")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_gui)
 
     s = sub.add_parser("keep", help="did a number change that the owner loves? docs/BRIEF.md against src/shared/Config")
     s.add_argument("folder", nargs="?", default=".")

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.0 (December 25, 2026)
+GUI presets: `gamekit gui` lists them and puts one into your game. In Studio a preset is now one folder that you drop into ReplicatedStorage and press Play. `Screens.edit()` puts the screens into StarterGui to change them by hand.
+
 ## 1.8.0 (December 25, 2026)
 The first ready GUI style: Jelly Pop, with HUD, shop, collection book, sell, settings, backpack, free gift and side panels, 55 icons and phone sizes. New folder `gui-styles/`, new guide 39 on rebuilding a look from screenshots, and a tool that draws Luau screens as pictures without Studio. The style has real shadows, a full set of TweenService moves, signs and arrows for the world, and was clicked through in Studio.
 

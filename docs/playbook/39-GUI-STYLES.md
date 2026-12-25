@@ -1,6 +1,7 @@
 # 39 · GUI styles: rebuild a look from screenshots
 
 Ready styles with code and pictures are in the kit under `gui-styles/`: https://github.com/zielonyxiom/NekoKit/tree/main/gui-styles
+From the kit, `gamekit gui` lists them and `gamekit gui <preset> <game folder>` puts one in.
 Rules for every screen stay in `08-UI.md`. This page is about taking a look apart and building it again as your own.
 
 ## What you may take

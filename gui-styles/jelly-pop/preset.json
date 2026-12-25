@@ -1,0 +1,15 @@
+{
+  "name": "Jelly Pop",
+  "folder": "JellyPop",
+  "for": "simulators, collecting, eggs and pets, tycoons",
+  "screens": [
+    "HUD",
+    "shop",
+    "collection book",
+    "sell",
+    "settings",
+    "backpack",
+    "free gift",
+    "3 side panels"
+  ]
+}

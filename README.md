@@ -421,6 +421,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `lint` | Roblox mistakes in Luau code |
 | `brain` | second brain: copy the vault, find dead links |
 | `ai` | rules, skills and agents in the form each AI tool reads |
+| `gui` | lists the ready GUI presets, or puts one into your game |
 | `keep` | warns when a number changed that you love |
 | `doctor` | what is missing on this PC |
 <!-- auto:new-commands --><!-- /auto -->

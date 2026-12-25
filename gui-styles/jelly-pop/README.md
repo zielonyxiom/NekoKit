@@ -7,7 +7,7 @@ Pictures from Roblox Studio.
 
 ## Use it
 1. Upload the 8 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
-2. Drag `JellyPop.rbxmx` into Studio. Folder `JellyPop` goes to ReplicatedStorage, `JellyPopStart` to StarterPlayerScripts. With Rojo: take `src/`. Changed something in `src/`? `python art/pack.py` makes the file again.
+2. Drag `JellyPop.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui jelly-pop ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Replace `Demo.luau` with your own data, and set `Live.on.Buy`, `Live.on.Claim`, `Live.on.Sell`, `Live.on.Setting` and `Live.on.Sound`. The screens never give anything themselves. Your server checks and decides.
 
 | File | What it does |
@@ -26,7 +26,7 @@ In the world, tags and attributes do the work:
 - Tag a part `JellyEgg` (attributes `Title`, `State`) for a name and a state above it.
 - A ProximityPrompt with the attribute `Open` = `Sell` opens that window.
 
-To move things by hand in Studio, run the screens once and put the copies into StarterGui. Start uses those and builds only the missing ones.
+To move things by hand, write `require(game.ReplicatedStorage.JellyPop.Screens).edit()` into the command bar of Studio. The screens are in StarterGui then, and Start uses those. Windows are off, turn on `Enabled` to see one.
 
 ## The rules of the style
 Sizes are for a screen 1040 high. Live scales them.
