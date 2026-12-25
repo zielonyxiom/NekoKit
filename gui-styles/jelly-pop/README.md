@@ -2,8 +2,31 @@
 
 Loud, round and shiny. Black lines, one bright head per window, cards that glow, prices that hang over the edge.
 
-![All screens](preview/overview.jpg)
-Pictures from Roblox Studio.
+## The screens
+Pictures from Roblox Studio. Click one to see it big.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/hud.webp"><img src="preview/hud.webp" width="100%" alt="HUD"></a><br>HUD</td>
+    <td width="50%" valign="top"><a href="preview/shop.webp"><img src="preview/shop.webp" width="100%" alt="Shop"></a><br>Shop</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/shop-cash.webp"><img src="preview/shop-cash.webp" width="100%" alt="Shop, cash"></a><br>Shop, cash</td>
+    <td width="50%" valign="top"><a href="preview/collection.webp"><img src="preview/collection.webp" width="100%" alt="Collection book"></a><br>Collection book</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/sell.webp"><img src="preview/sell.webp" width="100%" alt="Sell"></a><br>Sell</td>
+    <td width="50%" valign="top"><a href="preview/gift.webp"><img src="preview/gift.webp" width="100%" alt="Free gift"></a><br>Free gift</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/settings.webp"><img src="preview/settings.webp" width="100%" alt="Settings"></a><br>Settings</td>
+    <td width="50%" valign="top"><a href="preview/backpack.webp"><img src="preview/backpack.webp" width="100%" alt="Backpack"></a><br>Backpack</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/pets.webp"><img src="preview/pets.webp" width="100%" alt="Mount and active pets"></a><br>Mount and active pets</td>
+    <td width="50%" valign="top"><a href="preview/eggs.webp"><img src="preview/eggs.webp" width="100%" alt="Growing eggs"></a><br>Growing eggs</td>
+  </tr>
+</table>
 
 ## Use it
 1. Upload the 8 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.

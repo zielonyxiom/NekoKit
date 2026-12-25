@@ -123,6 +123,16 @@ Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style
 
 Make yours: [UI](docs/playbook/08-UI.md) · `roblox-ui`
 
+### Ready GUI presets
+
+Whole sets of screens you can put into your game: code, icons and motion. Click one to see all its screens.
+
+<a href="gui-styles/jelly-pop/README.md#the-screens"><img src="gui-styles/jelly-pop/preview/cover.webp" width="100%" alt="Jelly Pop: shop, collection book and free gift"></a>
+<a href="gui-styles/night-harbor/README.md#the-screens"><img src="gui-styles/night-harbor/preview/cover.webp" width="100%" alt="Night Harbor: exclusive store, event pass and daily login"></a>
+<a href="gui-styles/sunny-patch/README.md#the-screens"><img src="gui-styles/sunny-patch/preview/cover.webp" width="100%" alt="Sunny Patch: upgrade tree, shop and index"></a>
+
+Take one: [all presets](gui-styles/README.md) · [GUI styles](docs/playbook/39-GUI-STYLES.md) · `gamekit gui`
+
 ### Icons and badges
 
 <img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">

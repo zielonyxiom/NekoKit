@@ -2,7 +2,26 @@
 
 Dark glass windows with waves and fish in the header, loud offers inside, and a golden winter event.
 
-![All screens](preview/overview.jpg)
+## The screens
+Pictures from Roblox Studio. Click one to see it big.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/hud.webp"><img src="preview/hud.webp" width="100%" alt="HUD with quests and slots"></a><br>HUD with quests and slots</td>
+    <td width="50%" valign="top"><a href="preview/login.webp"><img src="preview/login.webp" width="100%" alt="Daily login"></a><br>Daily login</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/event.webp"><img src="preview/event.webp" width="100%" alt="Event pass"></a><br>Event pass</td>
+    <td width="50%" valign="top"><a href="preview/store.webp"><img src="preview/store.webp" width="100%" alt="Exclusive store"></a><br>Exclusive store</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/store-spins.webp"><img src="preview/store-spins.webp" width="100%" alt="Exclusive store, further down"></a><br>Exclusive store, further down</td>
+    <td width="50%" valign="top"><a href="preview/enchants.webp"><img src="preview/enchants.webp" width="100%" alt="Enchant store with index"></a><br>Enchant store with index</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/luck.webp"><img src="preview/luck.webp" width="100%" alt="Luck machine"></a><br>Luck machine</td>
+  </tr>
+</table>
 
 ## Use it
 1. Upload the 9 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.

@@ -2,7 +2,30 @@
 
 Black see-through windows over a bright world, strong flat buttons, rounded comic letters, and an upgrade tree of hexagons.
 
-![All screens](preview/overview.jpg)
+## The screens
+Pictures from Roblox Studio. Click one to see it big.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/hud.webp"><img src="preview/hud.webp" width="100%" alt="HUD with day bar"></a><br>HUD with day bar</td>
+    <td width="50%" valign="top"><a href="preview/upgrades.webp"><img src="preview/upgrades.webp" width="100%" alt="Upgrade tree"></a><br>Upgrade tree</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/shop.webp"><img src="preview/shop.webp" width="100%" alt="Exclusive shop"></a><br>Exclusive shop</td>
+    <td width="50%" valign="top"><a href="preview/shop-offers.webp"><img src="preview/shop-offers.webp" width="100%" alt="Exclusive shop, further down"></a><br>Exclusive shop, further down</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/index.webp"><img src="preview/index.webp" width="100%" alt="Index, fruits"></a><br>Index, fruits</td>
+    <td width="50%" valign="top"><a href="preview/index-pets.webp"><img src="preview/index-pets.webp" width="100%" alt="Index, pets"></a><br>Index, pets</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/rebirth.webp"><img src="preview/rebirth.webp" width="100%" alt="Rebirth"></a><br>Rebirth</td>
+    <td width="50%" valign="top"><a href="preview/clans.webp"><img src="preview/clans.webp" width="100%" alt="Clans"></a><br>Clans</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="preview/items.webp"><img src="preview/items.webp" width="100%" alt="Item shop"></a><br>Item shop</td>
+  </tr>
+</table>
 
 ## Use it
 1. Upload the 5 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.

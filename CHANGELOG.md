@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.2 (December 25, 2026)
+Every GUI preset shows its screens now: a cover in the list and on the front page, and one Studio picture per screen on its own page.
+
 ## 1.11.1 (December 25, 2026)
 Night Harbor and Sunny Patch were played through in Studio with their pictures, and the previews show them as they really look. In Sunny Patch only upgrades you can afford have a light now, and it is softer. The bar in the index follows the tab you open.
 
