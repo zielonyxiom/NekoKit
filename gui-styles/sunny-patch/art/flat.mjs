@@ -1,4 +1,4 @@
-// node flat.mjs <out dir>  painted icons, patterns and the winter decoration as SVG, saved as see-through PNG
+// node flat.mjs <out dir>  painted icons, hexagon, light and patterns as SVG, saved as see-through PNG
 import p from 'puppeteer-core';import fs from 'fs'
 const O=process.argv[2],K='#1c0f0a'
 let n=0
