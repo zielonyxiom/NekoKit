@@ -675,7 +675,8 @@ function Kit.hexagon(parent: Instance?, name: string, x: number, y: number, w: H
 	end
 	if w.Kind == "Buy" then
 		local far = layer("HexLine", 222, 0)
-		far.Name, far.ImageTransparency = "Far", 0.78
+		far.Name, far.ImageTransparency = "Far", 0.88
+		far.Visible = w.Rich == true -- only what you can buy right now has a light
 		far:SetAttribute("Breathe", true)
 	end
 	local edge = layer("Hex", 139, 1)
@@ -954,7 +955,9 @@ local picked: { [string]: (any, string) -&gt; () } = {
 			local found, row = page:GetAttribute("Found"), find(win, "Found")
 			row.Words.Text = `{value} Discovered:  {found}/{all}`
 			row.Percent.Text = `({math.floor(found / all * 100)}%)`
-			to(find(win, "Way").Full, 0.5, { Size = UDim2.new(found / all, 0, 0, 22) }, Ease.Quint)
+			local full, size = find(win, "Way").Full, UDim2.new(found / all, 0, 0, 22)
+			full:SetAttribute("Goal", size)
+			to(full, 0.5, { Size = size }, Ease.Quint)
 		end
 	end,
 	Tab = function(win, value)
@@ -1044,7 +1047,8 @@ function Live.open(name: string, page: string?)
 		Motion.cascade(list, 0.1)
 		local full = find(win, "Full")
 		if full then -- bars fill up
-			local size = if name == "Rebirth" then Live.need() else full.Size
+			local size = if name == "Rebirth" then Live.need() else full:GetAttribute("Goal") or full.Size
+			full:SetAttribute("Goal", size)
 			full.Size = UDim2.new(0, 0, 0, full.Size.Y.Offset)
 			to(full, 0.6, { Size = size }, Ease.Quint, Way.Out, 0.3)
 		end
@@ -1080,7 +1084,8 @@ function Live.money(amount: number)
 		if cost and hex:GetAttribute("Hex") == "Buy" then
 			local rich = cost &lt;= amount
 			can += if rich then 1 else 0
-			(hex :: any).Price.UIGradient.Color = Kit.colors(if rich then Look.Text.Gold else Look.Text.Red)
+			(hex :: any).Price.UIGradient.Color = Kit.colors(if rich then Look.Text.Gold else Look.Text.Red);
+			(hex :: any).Far.Visible = rich
 		end
 	end
 	local badge = holder.Hud.Root.Side.Upgrades.Badge
@@ -1761,7 +1766,7 @@ Motion.Loops = {
 	end,
 	-- a light around a hexagon you can buy
 	Breathe = function(i: any)
-		return endless(i, 0.9, { ImageTransparency = 0.35 }, true)
+		return endless(i, 0.9, { ImageTransparency = 0.6 }, true)
 	end,
 	-- rocks like an egg that wants to open
 	Rock = function(i: any, n: number)

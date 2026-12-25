@@ -407,7 +407,8 @@ function Kit.hexagon(parent: Instance?, name: string, x: number, y: number, w: H
 	end
 	if w.Kind == "Buy" then
 		local far = layer("HexLine", 222, 0)
-		far.Name, far.ImageTransparency = "Far", 0.78
+		far.Name, far.ImageTransparency = "Far", 0.88
+		far.Visible = w.Rich == true -- only what you can buy right now has a light
 		far:SetAttribute("Breathe", true)
 	end
 	local edge = layer("Hex", 139, 1)

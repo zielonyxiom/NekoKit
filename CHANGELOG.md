@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.1 (December 25, 2026)
+Night Harbor and Sunny Patch were played through in Studio with their pictures, and the previews show them as they really look. In Sunny Patch only upgrades you can afford have a light now, and it is softer. The bar in the index follows the tab you open.
+
 ## 1.11.0 (December 25, 2026)
 A third GUI preset: Sunny Patch, black glass windows over a bright garden, comic letters and an upgrade tree of hexagons you can drag. Seven screens (HUD with a day bar, exclusive shop, upgrades, rebirth, index with tabs and milestones, clans, item shop), 61 icons, fruits, gnomes and pets. One call sets the money and every price, the red dot and the rebirth bar follow. The preview tool draws gradients on pictures now.
 

@@ -210,7 +210,9 @@ local picked: { [string]: (any, string) -> () } = {
 			local found, row = page:GetAttribute("Found"), find(win, "Found")
 			row.Words.Text = `{value} Discovered:  {found}/{all}`
 			row.Percent.Text = `({math.floor(found / all * 100)}%)`
-			to(find(win, "Way").Full, 0.5, { Size = UDim2.new(found / all, 0, 0, 22) }, Ease.Quint)
+			local full, size = find(win, "Way").Full, UDim2.new(found / all, 0, 0, 22)
+			full:SetAttribute("Goal", size)
+			to(full, 0.5, { Size = size }, Ease.Quint)
 		end
 	end,
 	Tab = function(win, value)
@@ -300,7 +302,8 @@ function Live.open(name: string, page: string?)
 		Motion.cascade(list, 0.1)
 		local full = find(win, "Full")
 		if full then -- bars fill up
-			local size = if name == "Rebirth" then Live.need() else full.Size
+			local size = if name == "Rebirth" then Live.need() else full:GetAttribute("Goal") or full.Size
+			full:SetAttribute("Goal", size)
 			full.Size = UDim2.new(0, 0, 0, full.Size.Y.Offset)
 			to(full, 0.6, { Size = size }, Ease.Quint, Way.Out, 0.3)
 		end
@@ -336,7 +339,8 @@ function Live.money(amount: number)
 		if cost and hex:GetAttribute("Hex") == "Buy" then
 			local rich = cost <= amount
 			can += if rich then 1 else 0
-			(hex :: any).Price.UIGradient.Color = Kit.colors(if rich then Look.Text.Gold else Look.Text.Red)
+			(hex :: any).Price.UIGradient.Color = Kit.colors(if rich then Look.Text.Gold else Look.Text.Red);
+			(hex :: any).Far.Visible = rich
 		end
 	end
 	local badge = holder.Hud.Root.Side.Upgrades.Badge

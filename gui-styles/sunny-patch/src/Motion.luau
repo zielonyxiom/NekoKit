@@ -208,7 +208,7 @@ Motion.Loops = {
 	end,
 	-- a light around a hexagon you can buy
 	Breathe = function(i: any)
-		return endless(i, 0.9, { ImageTransparency = 0.35 }, true)
+		return endless(i, 0.9, { ImageTransparency = 0.6 }, true)
 	end,
 	-- rocks like an egg that wants to open
 	Rock = function(i: any, n: number)
