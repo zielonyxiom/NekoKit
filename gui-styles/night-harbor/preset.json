@@ -1,0 +1,13 @@
+{
+  "name": "Night Harbor",
+  "folder": "NightHarbor",
+  "for": "fishing, adventure, events and seasons, any game with a dark world",
+  "screens": [
+    "HUD with quests and slots",
+    "daily login",
+    "event pass",
+    "exclusive store",
+    "luck machine",
+    "enchant store with index"
+  ]
+}

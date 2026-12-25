@@ -492,7 +492,7 @@ local function act(b: any)
 		to(
 			(holder :: any).Shop.Root.Window.Content.Scroll,
 			0.35,
-			{ CanvasPosition = Vector2.new(0, get("Jump")) },
+			{ CanvasPosition = Vector2.new(0, get("Jump") * (holder :: any).Shop.Root.Fit.Scale) },
 			Ease.Quint
 		)
 	elseif get("Pick") then

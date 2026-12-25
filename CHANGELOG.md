@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.0 (December 25, 2026)
+A second GUI preset: Night Harbor, dark glass windows with fish in the header, bright offers and a winter event. Six screens (HUD with quests and slots, daily login, event pass, exclusive store, luck machine, enchant store with index), 62 icons and pets, decorations and light. Rewards count down and unlock the next card, claimed coins fly to the counter. The preview tool draws every preset now, and tabs that jump inside a shop land right on every screen size.
+
 ## 1.9.0 (December 25, 2026)
 GUI presets: `gamekit gui` lists them and puts one into your game. In Studio a preset is now one folder that you drop into ReplicatedStorage and press Play. `Screens.edit()` puts the screens into StarterGui to change them by hand.
 
