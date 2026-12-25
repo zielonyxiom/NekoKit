@@ -8,9 +8,9 @@
 ~ ~ ~ -->
 @font-face{font-family:SourceSansPro;font-weight:900;src:url(node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-900-normal.woff2)}
 @font-face{font-family:SourceSansPro;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-900-italic.woff2)}
-@font-face{font-family:Montserrat;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
-@font-face{font-family:Montserrat;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
-@font-face{font-family:BuilderSans;font-weight:900;src:url(node_modules/@fontsource/barlow/files/barlow-latin-800-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:900;src:url(node_modules/@fontsource/barlow/files/barlow-latin-900-normal.woff2)}
+@font-face{font-family:WorkSans;font-weight:900;src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-900-normal.woff2)}
+@font-face{font-family:WorkSans;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-900-italic.woff2)}
 *{margin:0;box-sizing:border-box}body{overflow:hidden;background:#3a7a10}#w{position:absolute;inset:0;background:linear-gradient(#4a9be8 0 26%,#62cd14 26%)}div{position:absolute}</style><div id=w></div><div id=s style="inset:0"></div>
 <script>
 const IMG='../jelly-pop/images/',css=(c,a=1)=>`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${a})`
@@ -19,7 +19,7 @@ let N=0
 // all drawn on one canvas, the way Roblox does: parent first, then children by ZIndex
 async function draw(T,names,opt,W,H){
  for(const n of ['Icons1','Icons2','Icons3','Icons4','Textures','Diamonds','Marks','Hero'])await load(n)
- for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px Montserrat','italic 900 20px Montserrat','900 20px BuilderSans'])await document.fonts.load(f)
+ for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px WorkSans','italic 900 20px WorkSans','900 20px Barlow'])await document.fonts.load(f)
  const im={};for(const n in cache)im[n]=await cache[n]
  let cv=document.querySelector('canvas');if(cv)cv.remove();cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);cv.style.cssText='position:absolute;left:0;top:0';const g=cv.getContext('2d')
  document.getElementById('w').style.filter=names.some(n=>T[n].a.Window)?'blur(7px)':''
@@ -31,7 +31,7 @@ async function draw(T,names,opt,W,H){
   const at=(k,t,f)=>{for(let i=1;i<k.length;i++)if(t<=k[i].t+1e-6){const q=(t-k[i-1].t)/(k[i].t-k[i-1].t);return f(k[i-1],k[i],q)}}
   for(const t of [...new Set([...cs,...ns].map(k=>k.t))].sort((a,b)=>a-b)){const c=at(cs,t,(a,b,q)=>({r:a.c.r+(b.c.r-a.c.r)*q,g:a.c.g+(b.c.g-a.c.g)*q,b:a.c.b+(b.c.b-a.c.b)*q})),v=at(ns,t,(a,b,q)=>a.v+(b.v-a.v)*q);G.addColorStop(t,css({r:c.r*base.r,g:c.g*base.g,b:c.b*base.b},al*(1-v)))}
   return G}
- const font=(p,s)=>{const f=p.FontFace,n=f.f.match(/families\/(\w+)/)[1],K={SourceSansPro:1/1.257,Montserrat:1/1.219,BuilderSans:1/1.2}[n];return {css:`${f.s=='Italic'?'italic ':''}900 ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
+ const font=(p,s)=>{const f=p.FontFace,n=f.f.includes('12187372847')?'Barlow':f.f.includes('12187373327')?'WorkSans':'SourceSansPro',K={SourceSansPro:1/1.257,WorkSans:1/1.173,Barlow:1/1.2}[n];return {css:`${f.s=='Italic'?'italic ':''}900 ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
  const measure=(p,s)=>{g.font=font(p,s).css;return Math.max(...p.Text.split('\n').map(t=>width(t,g,font(p,s).em)))}
  const RB='\ue002',width=(t,ctx,em)=>ctx.measureText(t.replace(RB,'')).width+(t.includes(RB)?em*.8:0)
  const V=(d,k,v)=>d[k]===undefined?v:d[k]
@@ -39,7 +39,12 @@ async function draw(T,names,opt,W,H){
  function node(n,P,s,given){const p=n.p;if(p.Visible===false)return;const B=given||box(n,P,s);let S=s;const us=n.ch.find(c=>c.c=='UIScale');if(us&&us.k)0
   const cr=(get(n,'UICorner')?.p.CornerRadius.o||0)*s,gr=get(n,'UIGradient'),W1={r:1,g:1,b:1};g.save()
   if(p.Rotation){g.translate(B.x+B.w/2,B.y+B.h/2);g.rotate(p.Rotation*Math.PI/180);g.translate(-B.x-B.w/2,-B.y-B.h/2)}
+  const shade=(inside)=>{for(const k of n.ch.filter(c=>c.c=='UIShadow'&&!!c.p.Inset==inside)){const q=k.p,b=q.BlurRadius.o*s,sp=(q.Spread?.xo||0)*s,dy=(q.Offset?.yo||0)*s;g.save();g.shadowColor=css(q.Color,1-q.Transparency);g.shadowBlur=b*1.4;const F=9000;
+   if(inside){g.clip(rr(B.x,B.y,B.w,B.h,cr));g.shadowOffsetY=dy+F;const o=new Path2D;o.rect(B.x-200,B.y-200-F,B.w+400,B.h+400);o.addPath(rr(B.x,B.y-F,B.w,B.h,cr));g.fillStyle='#000';g.fill(o,'evenodd')}
+   else{if(!q.ShowBehindParent){const o=new Path2D;o.rect(-F,-F,2*F+W,2*F+H);o.addPath(rr(B.x,B.y,B.w,B.h,cr));g.clip(o,'evenodd')}g.shadowOffsetY=dy+F;g.fillStyle='#000';g.fill(rr(B.x-sp,B.y-sp-F,B.w+2*sp,B.h+2*sp,cr+sp))}g.restore()}}
+  shade(false)
   const bt=V(p,'BackgroundTransparency',0);if(bt<1){g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.BackgroundColor3||W1,1-bt);g.fill(rr(B.x,B.y,B.w,B.h,cr))}
+  shade(true)
   if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z=p.ImageRectSize||{x:i.width,y:i.height};g.save();g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
    if(t&&(t.r<1||t.g<1||t.b<1)){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='source-in';k.fillStyle=css(t);k.fillRect(0,0,z.x,z.y);ox=oy=0}
    const ty=p.ScaleType?.Name;g.beginPath()
@@ -49,7 +54,7 @@ async function draw(T,names,opt,W,H){
    else g.drawImage(c,ox,oy,z.x,z.y,B.x,B.y,B.w,B.h);g.restore()}
   for(const k of n.ch.filter(c=>c.c=='UIStroke'&&(c.p.ApplyStrokeMode?.Name=='Border'))){const t=k.p.Thickness*s,ins=k.p.BorderStrokePosition?.Name=='Inner',d=ins?-t/2:t/2;g.lineWidth=t;g.strokeStyle=grad(get(k,'UIGradient'),B.x,B.y,B.w,B.h,k.p.Color,1);g.stroke(rr(B.x-d,B.y-d,B.w+2*d,B.h+2*d,Math.max(0,cr+d)))}
   const txt=p.Text||(n.c=='TextBox'?p.PlaceholderText:'');if(txt){const f=font(p,s),st=n.ch.find(c=>c.c=='UIStroke'&&!c.p.ApplyStrokeMode),L=txt.split('\n'),lh=p.TextSize*s;g.font=f.css;g.textBaseline='alphabetic';g.lineJoin='round';g.globalAlpha=1-(p.TextTransparency||0)
-   const M={SourceSansPro:[.984,.273],Montserrat:[.968,.251],BuilderSans:[1,.2]}[f.n],al=p.TextXAlignment?.Name||'Center'
+   const M={SourceSansPro:[.984,.273],WorkSans:[.93,.243],Barlow:[1,.2]}[f.n],al=p.TextXAlignment?.Name||'Center'
    L.forEach((t,i)=>{const w=width(t,g,f.em),x=al=='Left'?B.x:al=='Right'?B.x+B.w-w:B.x+(B.w-w)/2,y=B.y+B.h/2-lh*L.length/2+i*lh+M[0]*f.em,rb=t.includes(RB),tx=t.replace(RB,''),x2=x+(rb?f.em*.8:0)
     const hex=(rad)=>{const h=new Path2D,cx=x+f.em*.36,cy=y-f.em*.35;for(let a=0;a<6;a++)h[a?'lineTo':'moveTo'](cx+Math.sin(a*Math.PI/3)*rad,cy-Math.cos(a*Math.PI/3)*rad);h.closePath();return h}
     if(st&&st.p.Thickness){g.lineWidth=2*st.p.Thickness*s;g.strokeStyle=css(st.p.Color);g.strokeText(tx,x2,y);if(rb)g.stroke(hex(f.em*.4))}

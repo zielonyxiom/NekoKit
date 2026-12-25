@@ -11,7 +11,7 @@ Layout, sizes, order, contrast, the way a button is built: yes. Icons, art, char
 2. **Sizes** of window, head, gap, card, button, corner, line. Read them in pixels, don't guess.
 3. **Read colors down a column of pixels**, not one spot. That shows the gradient, the light rim, the dark foot and the line, layer by layer.
 4. **Zoom 4 times** into one button, one card and one window corner. Most of the look is in the 3 to 8 pixels at the edge.
-5. **Fonts.** Compare letters with the Roblox fonts. Often it is Source Sans or Builder Sans in the heaviest weight with a line around it.
+5. **Fonts.** Compare letters with the Roblox fonts. Often it is Source Sans or Builder Sans in the heaviest weight with a line around it. No match? The Creator Store has many Google fonts as font families, for example Barlow and Work Sans. `Font.new("rbxassetid://...")` takes them.
 
 ## Build it in layers
 A shiny card from back to front: glow, foot, line, face with gradient, darker sides, rays or pattern, rim, picture, words, button. Each layer is one Instance. If it looks flat, a layer is missing.
@@ -20,7 +20,15 @@ A shiny card from back to front: glow, foot, line, face with gradient, darker si
 - `UIStroke` with `BorderStrokePosition` Inner and a `UIGradient` with transparency makes the light rim.
 - Pack icons on sheets of 1024 with `ImageRectOffset`: 16 icons are one upload. Repeating patterns need their own file.
 - Draw icons at the size of the sheet, but look at them at the size of the HUD. At 74 pixels the outline must still be 3 wide.
+- `UIShadow` makes the soft shadow below a window, the colored glow around a card and the dark inside of a well. No blurred pictures needed.
 - The Robux sign is a letter: `utf8.char(0xE002)`.
+
+## Bring it to life
+Put all TweenService moves in one file and use the same few everywhere: open and close, the content one by one, hover, press, tab, toggle, slider, count up, coins flying to the counter.
+- Move a `UIScale`, not the size. AnchorPoint 0.5, 0.5, or it grows from the corner.
+- A window that opens covers the button below the mouse, and the button never hears that the mouse left. Let it go by code, or it stays big.
+- Only one thing open at a time: a window closes the backpack and the panels, and the other way round.
+- Screens in StarterGui are copied a moment later. Wait for the copy before you build your own, or everything is there twice.
 
 ## Check it
 - Your screen and the reference side by side, same crop, same size. Look at one thing at a time: position, then color, then edge.

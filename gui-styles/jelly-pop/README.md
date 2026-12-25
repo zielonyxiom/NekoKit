@@ -3,6 +3,7 @@
 Loud, round and shiny. Black lines, one bright head per window, cards that glow, prices that hang over the edge.
 
 ![All screens](preview/overview.jpg)
+Pictures from Roblox Studio.
 
 ## Use it
 1. Upload the 8 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
@@ -15,8 +16,17 @@ Loud, round and shiny. Black lines, one bright head per window, cards that glow,
 | `Images.luau` | where each picture is on its sheet |
 | `Kit.luau` | window, card, button, price, tile, bar, slider, toggle, badge |
 | `Screens.luau` | all screens, built from Kit |
-| `Live.luau` | opening, hover, press, tabs, sliders, sizes for phones |
+| `Motion.luau` | every TweenService move: pop, bump, cascade, shake, count, fly, loops |
+| `Live.luau` | uses them: opening, closing, hover, press, tabs, sliders, side panels, selling, sizes for phones |
+| `World.luau` | signs over plots and eggs, arrows on the ground |
 | `art/` | draws the icons (Blender from pip) and the patterns (Chrome) again |
+
+In the world, tags and attributes do the work:
+- Tag a part `JellyPlot` (attributes `Owner` = user id, `Title`) and it gets a round sign with a face. The player's own is big and green, and arrows lead to it.
+- Tag a part `JellyEgg` (attributes `Title`, `State`) for a name and a state above it.
+- A ProximityPrompt with the attribute `Open` = `Sell` opens that window.
+
+To move things by hand in Studio, run the screens once and put the copies into StarterGui. Start uses those and builds only the missing ones.
 
 ## The rules of the style
 Sizes are for a screen 1040 high. Live scales them.
@@ -31,8 +41,9 @@ Sizes are for a screen 1040 high. Live scales them.
 | Card | face, 5 wide rim, foot 8 lower in a dark tone, glow of 22 around it, rays behind the picture |
 | Price | sits on the bottom edge of the card, one third outside |
 | Tile | edge gradient by rarity, 5 wide, dark inside of the same color. Not found: black shape and ??? |
-| Words | heavy, white, line about 6% of the letter size. Headings get a gradient |
-| Motion | open 0.28 s with overshoot, hover 1.05, press 0.92, rays turn slowly |
+| Words | Source Sans Pro Heavy for titles, Barlow Heavy on cards, Work Sans Heavy for wide lines. White, line about 5% of the letter size. Headings get a gradient |
+| Shadow | `UIShadow`: soft black below windows, colored glow around cards, dark inside of wells |
+| Motion | open 0.28 s with overshoot, the content follows one by one, world blurred behind it. Hover 1.05, press 0.92, rays turn slowly. Reduced motion in the Roblox settings is respected |
 
 ## Where it breaks
 - More than one loud button on a card. The price is the only one.

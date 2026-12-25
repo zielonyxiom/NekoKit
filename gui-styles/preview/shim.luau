@@ -28,6 +28,9 @@ local UDim = {
 	end,
 }
 local U2 = {}
+U2.__add = function(a, b)
+	return setmetatable({ k = "u2", xs = a.xs + b.xs, xo = a.xo + b.xo, ys = a.ys + b.ys, yo = a.yo + b.yo }, U2)
+end
 U2.__index = function(s, k)
 	if k == "X" then
 		return UDim.new(s.xs, s.xo)
@@ -47,11 +50,17 @@ end
 UDim2.fromScale = function(x, y)
 	return UDim2.new(x, 0, y, 0)
 end
-local Vector2 = {
-	new = function(x, y)
-		return { k = "v", X = x, Y = y, x = x, y = y }
+local V2 = {
+	__eq = function(a, b)
+		return a.x == b.x and a.y == b.y
 	end,
 }
+local Vector2 = {
+	new = function(x, y)
+		return setmetatable({ k = "v", X = x, Y = y, x = x, y = y }, V2)
+	end,
+}
+Vector2.zero = Vector2.new(0, 0)
 local Rect = {
 	new = function(a, b, c, d)
 		return { k = "r", a = a, b = b, c = c, d = d }
@@ -81,7 +90,7 @@ local NumberSequence = {
 }
 local Font = {
 	new = function(f, w, s)
-		return { k = "f", f = f, w = w.Name, s = s.Name }
+		return { k = "f", f = f, w = w.Name, s = s and s.Name or "Normal" }
 	end,
 }
 local Enum = setmetatable({}, {
@@ -139,6 +148,9 @@ IM.__index = function(s, k)
 	end
 	if k == "Parent" then
 		return nil
+	end
+	if k == "AnchorPoint" then
+		return Vector2.zero
 	end
 	local c = M.FindFirstChild(s, k)
 	if c then

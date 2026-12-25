@@ -71,6 +71,30 @@ function Kit.line(parent: Instance, thick: number, hex: string?, inside: boolean
 	}, parent)
 end
 
+export type Shade = {
+	Blur: number,
+	Hex: string?,
+	Clear: number?, -- 0 strong, 1 nothing
+	Down: number?, -- how far it falls
+	Grow: number?, -- how much bigger than its parent
+	Text: boolean?, -- of the letters, not of the box
+	Inside: boolean?,
+}
+
+-- A soft shadow, or a light when the color is bright. Studio draws it, no picture is needed.
+function Kit.shade(parent: Instance, s: Shade): any
+	return new("UIShadow", {
+		BlurRadius = UDim.new(0, s.Blur),
+		Color = Color3.fromHex(s.Hex or Look.Ink),
+		Transparency = s.Clear or 0.5,
+		Offset = UDim2.fromOffset(0, s.Down or 0),
+		Spread = UDim2.fromOffset(s.Grow or 0, s.Grow or 0),
+		Mode = if s.Text then Enum.ApplyShadowMode.Text else Enum.ApplyShadowMode.Shape,
+		Inset = s.Inside or false,
+		ShowBehindParent = false,
+	}, parent)
+end
+
 function Kit.box(parent: Instance?, b: Box, props: Props?): any
 	local p: Props =
 		{ Position = UDim2.fromOffset(b[1], b[2]), Size = UDim2.fromOffset(b[3], b[4]), BackgroundTransparency = 1 }
@@ -78,6 +102,14 @@ function Kit.box(parent: Instance?, b: Box, props: Props?): any
 		p[k] = v
 	end
 	return new("Frame", p, parent)
+end
+
+-- A soft spot of light behind something
+function Kit.glow(parent: Instance?, b: Box, hex: string, clear: number, blur: number): any
+	local g = Kit.box(parent, b, { Name = "Light", ZIndex = 0 })
+	Kit.round(g, math.min(b[3], b[4]) / 2)
+	Kit.shade(g, { Blur = blur, Hex = hex, Clear = clear }).ShowBehindParent = true
+	return g
 end
 
 function Kit.picture(parent: Instance?, name: string, b: Box, props: Props?): any
@@ -146,7 +178,7 @@ function Kit.words(parent: Instance?, text: string, b: Box, w: Words): any
 		Kit.gradient(t, w.Fill, w.Turn)
 	end
 	new("UIStroke", {
-		Thickness = w.Thick or math.clamp(w.Size * 0.062, 1.6, 4.5),
+		Thickness = w.Thick or math.clamp(w.Size * 0.05, 1.8, 3.5),
 		Color = Color3.fromHex(w.Line or Look.Ink),
 		LineJoinMode = Enum.LineJoinMode.Round,
 	}, t)
@@ -197,23 +229,30 @@ function Kit.button(parent: Instance?, kind: string, b: Box, text: string?, size
 	Kit.gradient(hit, k.Fill)
 	Kit.line(hit, 3, k.Line)
 	Kit.rim(hit, 3, k.Rim, 6, { 1, 0.5, 0 })
+	if kind == "Green" then
+		local shine = Kit.box(
+			hit,
+			{ 0, 0, 0, 0 },
+			{ Name = "Shine", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 0, Visible = false, ZIndex = 3 }
+		)
+		Kit.round(shine, 6)
+		Kit.gradient(shine, nil, 20, { 1, 1, 1, 1, 0.35, 1, 1, 1, 1 }).Offset = Vector2.new(-1, 0)
+		shine:SetAttribute("Shine", true)
+	end
 	if text then
 		Kit.words(hit, text, { 0, 0, b[3], b[4] - 2 }, { Size = size or 40, Line = k.Line, Font = font })
 	end
 	return hit
 end
 
--- Gives a button another color, for example grey when there is nothing to claim.
-function Kit.recolor(hit: any, kind: string)
-	local k = (Look.Button :: any)[kind]
-	hit.UIGradient.Color = Kit.colors(k.Fill)
-	hit.UIStroke.Color = Color3.fromHex(k.Line)
-	hit.Rim.UIStroke.Color = Color3.fromHex(k.Rim)
-	for _, d in hit:GetDescendants() do
-		if d:IsA("TextLabel") then
-			(d :: any).UIStroke.Color = Color3.fromHex(k.Line)
-		end
+-- Live lets these pop in one after the other when their window opens. They grow from their middle.
+function Kit.appear(i: any): any
+	i:SetAttribute("Appear", true)
+	if i.AnchorPoint == Vector2.zero then
+		i.AnchorPoint = Vector2.new(0.5, 0.5)
+		i.Position += UDim2.fromOffset(i.Size.X.Offset / 2, i.Size.Y.Offset / 2)
 	end
+	return i
 end
 
 -- Robux price. The sign is a letter that Roblox fonts carry themselves.
@@ -228,14 +267,7 @@ end
 function Kit.card(parent: Instance?, kind: string, b: Box, rays: Box?, tile: string?): any
 	local k = (Look.Card :: any)[kind]
 	local wide, high = b[3], b[4] - 8
-	local card = Kit.box(parent, b, { Name = "Card" })
-	Kit.picture(card, "Soft", { -22, -18, wide + 44, high + 52 }, {
-		ScaleType = Enum.ScaleType.Slice,
-		SliceCenter = Rect.new(48, 48, 78, 78),
-		ImageColor3 = Color3.fromHex(k.Glow),
-		ImageTransparency = 0.5,
-		ZIndex = 0,
-	})
+	local card = Kit.appear(Kit.box(parent, b, { Name = "Card" }))
 	local foot = Kit.box(
 		card,
 		{ 0, 8, wide, high },
@@ -243,6 +275,7 @@ function Kit.card(parent: Instance?, kind: string, b: Box, rays: Box?, tile: str
 	)
 	Kit.round(foot, 9)
 	Kit.line(foot, 3, k.Line)
+	Kit.shade(foot, { Blur = 16, Hex = k.Glow, Clear = 0.45, Down = -3, Grow = 4 })
 	local top = Kit.box(card, { 0, 0, wide, high }, { Name = "Top" })
 	Kit.round(top, 9)
 	Kit.line(top, 3, k.Line)
@@ -277,12 +310,7 @@ end
 -- "• PASSES •" with a soft light behind it
 function Kit.heading(parent: Instance?, text: string, b: Box, fill: { string }): any
 	local h = Kit.box(parent, b, { Name = "Heading" })
-	Kit.picture(
-		h,
-		"Glow",
-		{ b[3] / 2 - 230, b[4] / 2 - 75, 460, 150 },
-		{ ImageColor3 = Color3.fromHex(fill[2]), ImageTransparency = 0.62 }
-	)
+	Kit.glow(h, { b[3] / 2 - 170, b[4] / 2 - 14, 340, 28 }, fill[2], 0.5, 64)
 	Kit.words(h, "• " .. text .. " •", { 0, 0, b[3], b[4] }, { Size = 64, Fill = fill, Font = Look.Font.Card })
 	return h
 end
@@ -306,6 +334,7 @@ function Kit.window(parent: Instance?, title: string, b: Box, w: WindowLook): (a
 	local back = Kit.box(win, { 0, 0, wide, tall }, { Name = "Back", BackgroundTransparency = 0, Active = true })
 	Kit.round(back, 11)
 	Kit.line(back, 3)
+	Kit.shade(back, { Blur = 26, Clear = 0.55, Down = 8, Grow = 2 })
 	if w.Body then
 		local body = (Look.Body :: any)[w.Body]
 		Kit.gradient(back, body.Fill)
@@ -320,6 +349,10 @@ function Kit.window(parent: Instance?, title: string, b: Box, w: WindowLook): (a
 		back.BackgroundColor3, back.BackgroundTransparency = Color3.fromHex("060A08"), 0.16
 	end
 	local h = (Look.Head :: any)[w.Head]
+	if h.Glow then -- the head throws its light on the body
+		local light = Kit.box(win, { 0, high + 3, wide, 44 }, { Name = "Under", ClipsDescendants = true })
+		Kit.glow(light, { wide * 0.24, -14, wide * 0.52, 12 }, h.Glow, 0.1, 26)
+	end
 	local foot = Kit.box(
 		win,
 		{ 0, 0, wide, high },
@@ -345,7 +378,7 @@ function Kit.window(parent: Instance?, title: string, b: Box, w: WindowLook): (a
 		Align = if w.Center then "Center" else "Left",
 	})
 	if w.Icon then
-		Kit.picture(win, w.Icon, w.IconBox or { -33, -20, 84, 84 }, { ZIndex = 8 })
+		Kit.picture(win, w.Icon, w.IconBox or { -33, -20, 84, 84 }, { Name = "Icon", ZIndex = 8 })
 	end
 	if not w.NoClose then
 		local s = math.min(high - 15, 57)
@@ -366,9 +399,15 @@ end
 function Kit.well(parent: Instance?, b: Box, edge: string?, thick: number?): any
 	local w = Kit.box(parent, b, { Name = "Well", BackgroundTransparency = 0 })
 	Kit.round(w, 11)
-	Kit.gradient(w, { "14171A", "101115" })
+	Kit.gradient(w, Look.Well.Fill)
 	Kit.pattern(w, "Marks", 0.72)
-	Kit.line(w, thick or 3, edge or "6A747F", true)
+	Kit.line(w, 3, Look.Well.Line).Name = "Out"
+	local line = Kit.line(w, thick or 3, edge or "FFFFFF", true)
+	line.Name = "Edge"
+	if not edge then
+		Kit.gradient(line, Look.Well.Edge)
+	end
+	Kit.shade(w, { Blur = 14, Clear = 0.45, Down = 2, Inside = true })
 	return w
 end
 
@@ -394,7 +433,7 @@ function Kit.tile(parent: Instance?, b: Box, item: Item): any
 	local r = (Look.Rarity :: any)[item.Rarity]
 	local found = item.Found ~= false
 	local wide, high = b[3], b[4]
-	local hit = Kit.hit(parent, item.Name or item.Picture, b)
+	local hit = Kit.appear(Kit.hit(parent, item.Name or item.Picture, b))
 	local facts: Props =
 		{ Press = true, Item = item.Picture, Rarity = item.Rarity, Rate = item.Rate or "", Found = found }
 	for k, v in facts do
@@ -446,7 +485,7 @@ end
 
 -- A line of the settings
 function Kit.setting(parent: Instance?, b: Box, text: string): any
-	local row = Kit.box(parent, b, { Name = text, BackgroundTransparency = 0 })
+	local row = Kit.appear(Kit.box(parent, b, { Name = text, BackgroundTransparency = 0 }))
 	Kit.round(row, 11)
 	Kit.gradient(row, Look.Row.Fill)
 	Kit.line(row, 3)

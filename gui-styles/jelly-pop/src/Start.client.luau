@@ -13,13 +13,14 @@ local StarterGui = game:GetService("StarterGui")
 
 local Pop = ReplicatedStorage:WaitForChild("JellyPop")
 local Live = require(Pop:WaitForChild("Live"))
+local World = require(Pop:WaitForChild("World"))
 local Screens = require(Pop:WaitForChild("Screens")) :: any
 
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
 for _, name in Screens.Order do
 	local screen = Screens[name]()
-	local old = gui:FindFirstChild(screen.Name)
-	if old then
+	if StarterGui:FindFirstChild(screen.Name) then
+		gui:WaitForChild(screen.Name)
 		screen:Destroy()
 	else
 		screen.Parent = gui
@@ -29,3 +30,4 @@ pcall(function()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
 end)
 Live.start(gui)
+World.start(gui)

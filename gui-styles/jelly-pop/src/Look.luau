@@ -10,20 +10,17 @@
 -- A gradient is a list of hex colors, top to bottom unless something else is said.
 local Look = {}
 
-local function face(family: string, weight: Enum.FontWeight, italic: boolean?): Font
-	return Font.new(
-		"rbxasset://fonts/families/" .. family .. ".json",
-		weight,
-		if italic then Enum.FontStyle.Italic else Enum.FontStyle.Normal
-	)
-end
+local Heavy, Italic = Enum.FontWeight.Heavy, Enum.FontStyle.Italic
+local SOURCE = "rbxasset://fonts/families/SourceSansPro.json"
+-- Barlow and Work Sans are free fonts of the Creator Store, these ids are the same for everyone
+local BARLOW, WORK = "rbxassetid://12187372847", "rbxassetid://12187373327"
 
 Look.Font = {
-	Title = face("SourceSansPro", Enum.FontWeight.Heavy), -- windows, buttons, rows
-	TitleItalic = face("SourceSansPro", Enum.FontWeight.Heavy, true), -- headings, timers
-	Card = face("BuilderSans", Enum.FontWeight.ExtraBold), -- shop cards, prices, counters
-	Wide = face("Montserrat", Enum.FontWeight.Heavy), -- goals, totals
-	WideItalic = face("Montserrat", Enum.FontWeight.Heavy, true), -- money and power on the HUD
+	Title = Font.new(SOURCE, Heavy), -- windows, buttons, rows
+	TitleItalic = Font.new(SOURCE, Heavy, Italic), -- headings, timers
+	Card = Font.new(BARLOW, Heavy), -- shop cards, prices, counters
+	Wide = Font.new(WORK, Heavy), -- goals, totals
+	WideItalic = Font.new(WORK, Enum.FontWeight.ExtraBold, Italic), -- money and power on the HUD
 }
 
 Look.Ink = "000000"
@@ -85,6 +82,7 @@ Look.Head = {
 	Blue = {
 		Fill = { "0BE1FF", "14C4FF", "2384FF" },
 		Shine = "5E9BFF",
+		Glow = "1FB9D8",
 		Foot = "1C4FAE",
 		Line = "0A2A66",
 		Tile = "Diamonds",
@@ -107,6 +105,9 @@ Look.Body = {
 }
 Look.Row = { Fill = { "576B81", "46566A", "303B48" }, Rim = "8191A2" }
 
+-- sunken boxes: line around, edge that fades to the bottom, inside
+Look.Well = { Line = "0A141E", Edge = { "50565A", "34383D", "1B2027" }, Fill = { "14191D", "0E1114" } }
+
 -- edge of a tile (runs along the frame) and its dark inside
 Look.Rarity = {
 	Common = { Edge = { "C6DAFF", "93A7D0" }, Fill = { "373C47", "242932" }, Order = 1 },
@@ -124,7 +125,7 @@ Look.Rarity = {
 
 Look.Text = {
 	White = { "FFFFFF", "FFFFFF" },
-	Gold = { "FFC400", "FF9100" },
+	Gold = { "FF9200", "FFC60A" },
 	Sun = { "FFE11A", "FFAE12" },
 	Ice = { "FFFFFF", "BFE3FF" },
 	Sky = { "7AF6FF", "2FC8FF" },
@@ -133,7 +134,7 @@ Look.Text = {
 	Pink = { "FFC1F5", "FF4DE8" },
 	Coral = { "FFD9D4", "FF7A76" },
 	Silver = { "FFFFFF", "C3CBEA" },
-	Blood = { "F0474A", "B3121C" },
+	Blood = { "FF4A48", "C4141C" },
 	Cloud = { "FFFFFF", "D5E4F2" },
 	Rainbow = { "9B2BFF", "FF3030", "FF9A1E", "FFE01E", "38F04A", "2BC8FF", "9A7BFF" },
 }

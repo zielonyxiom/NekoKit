@@ -7,7 +7,7 @@
 --  (_|   |_)
 -- ~ ~ ~
 -- Screens: every screen of the style, built from Kit and filled with Demo. Each function gives back one ScreenGui.
--- Attributes tell Live what a thing does: Open = "Shop", Panel = "Mount", Close, Press, Toggle, Slider, Jump, Spin, Pulse.
+-- Attributes tell Live what a thing does: Open = "Shop", Panel = "Mount", Close, Press, Toggle, Slider, Jump. Motion.Loops has the endless ones: Spin, Pulse, Bob ...
 local Demo = require(script.Parent.Demo)
 local Kit = require(script.Parent.Kit)
 local Look = require(script.Parent.Look)
@@ -109,21 +109,26 @@ function Screens.Hud(): any
 		"Level"
 
 	local stats = hang(root, "Stats", 0, 1, 10, -8, 300, 134)
-	Kit.picture(stats, "Power", { 0, 0, 62, 62 })
-	Kit.words(stats, Demo.Power, { 72, 0, 220, 62 }, { Size = 52, Fill = T.Blood, Font = F.WideItalic, Align = "Left" }).Name =
+	Kit.picture(stats, "Power", { 0, 0, 62, 62 }, { Name = "Icon Power" })
+	Kit.words(
+		stats,
+		Demo.Power,
+		{ 72, 0, 220, 62 },
+		{ Size = 58, Thick = 4, Fill = T.Blood, Font = F.WideItalic, Align = "Left" }
+	).Name =
 		"Power"
-	Kit.picture(stats, "Cash", { 0, 66, 62, 62 })
+	Kit.picture(stats, "Cash", { 0, 66, 62, 62 }, { Name = "Icon Cash" })
 	Kit.words(
 		stats,
 		Demo.Cash,
 		{ 70, 66, 220, 62 },
-		{ Size = 52, Fill = { "B8FF3A", "39D84B" }, Font = F.WideItalic, Align = "Left", Line = "12330A" }
+		{ Size = 58, Thick = 4, Fill = { "C6FF3A", "4BE84B" }, Font = F.WideItalic, Align = "Left", Line = "12330A" }
 	).Name =
 		"Cash"
 
 	local goal = hang(root, "Goal", 0.5, 0, 0, 208, 640, 62)
 	Kit.strip(goal, { 0, 0, 640, 62 }, 0.78)
-	Kit.words(goal, Demo.Goal, { 0, 0, 640, 62 }, { Size = 56, Font = F.Wide })
+	Kit.words(goal, Demo.Goal, { 0, 0, 640, 62 }, { Size = 58, Font = F.Wide })
 
 	local right = hang(root, "Right", 1, 0.5, -13, 4, 82, 176)
 	local eggs = Kit.hudButton(right, { 0, 0, 82, 82 }, { "C8473F", "E03A34", "F2453C" }, "Egg", nil, { 11, 9, 62, 62 })
@@ -188,6 +193,8 @@ function Screens.Backpack(): any
 	for i = 1, 10 do
 		local s = slot(bar, 0, tostring(i % 10), if i == 1 then Demo.Tool else nil)
 		s.LayoutOrder, s.Visible = i, i == 1 -- empty ones show while the backpack is open
+		s:SetAttribute("Full", i == 1)
+		s:SetAttribute("Press", true)
 	end
 
 	local bag = hang(root, "Bag", 0.5, 1, 0, -112, 980, 436)
@@ -478,12 +485,11 @@ function Screens.Index(): any
 	local show = Kit.well(body, { 725, 15, 344, 312 }, "FFFFFF", 6)
 	show.Name = "Show"
 	show.UIGradient.Color = Kit.colors({ "24272D", "1A1C20" })
-	Kit.gradient(show.UIStroke, Look.Rarity.Common.Edge, 20)
+	Kit.gradient(show.Edge, Look.Rarity.Common.Edge, 20)
 	Kit.words(show, pick.Name, { 18, 12, 310, 52 }, { Size = 56, Align = "Left" }).Name = "Title"
 	Kit.words(show, pick.Rarity, { 18, 60, 310, 36 }, { Size = 37, Fill = Look.Rarity.Common.Edge, Align = "Left" }).Name =
 		"Rarity"
-	Kit.picture(show, "Glow", { 32, 16, 280, 280 }, { ImageTransparency = 0.8, ImageColor3 = Color3.fromHex("C6DAFF") }).Name =
-		"Light"
+	Kit.glow(show, { 122, 118, 100, 100 }, "C6DAFF", 0.72, 70)
 	Kit.picture(show, pick.Picture, { 82, 78, 180, 180 }, { Name = "Picture" }):SetAttribute("Bob", 1)
 	Kit.words(show, pick.Rate .. "/s", { 0, 250, 344, 50 }, { Size = 48, Fill = T.Lime, Font = F.Wide }).Name = "Rate"
 
@@ -569,12 +575,8 @@ function Screens.Sell(): any
 
 	local foot = Kit.well(body, { 21, 470, 1074, 114 })
 	foot.Name = "Total"
-	Kit.picture(
-		foot,
-		"Glow",
-		{ 280, -40, 440, 194 },
-		{ ImageColor3 = Color3.fromHex("3FA516"), ImageTransparency = 0.35 }
-	)
+	foot.ClipsDescendants = true
+	Kit.glow(foot, { 340, 26, 340, 62 }, "3C9A17", 0.1, 60)
 	Kit.words(foot, "Total Value:", { 18, 0, 420, 110 }, { Size = 56, Font = F.Wide, Align = "Left" })
 	local sum = Kit.row(foot, { 380, 0, 280, 110 }, 10)
 	Kit.picture(sum, "Cash", { 0, 0, 62, 62 })
@@ -593,7 +595,7 @@ function Screens.Settings(): any
 		676,
 		{ Head = "Blue", Body = "Slate", High = 70, Icon = "Gear", IconBox = { -28, -22, 78, 78 }, Size = 52 }
 	)
-	Kit.picture(body, "Glow", { 155, 32, 400, 36 }, { ImageTransparency = 0.82 })
+	Kit.glow(body, { 255, 46, 200, 8 }, "FFFFFF", 0.82, 22)
 	Kit.words(body, "General", { 0, 12, 710, 72 }, { Size = 60, Font = F.TitleItalic })
 	for i, name in { "Music", "SFX" } do
 		Kit.slider(Kit.setting(body, { 13, 97 + (i - 1) * 94, 686, 80 }, name), { 344, 26, 332, 28 }, 0.5)
@@ -640,10 +642,12 @@ function Screens.Gift(): any
 			{ "3. Join the community!", "Friends", "Join" },
 		}
 	do
-		local c = Kit.box(
-			body,
-			{ 12 + (i - 1) * 313, 292, 298, 172 },
-			{ Name = "Step" .. i, BackgroundTransparency = 0.45, BackgroundColor3 = Color3.new(0, 0, 0) }
+		local c = Kit.appear(
+			Kit.box(
+				body,
+				{ 12 + (i - 1) * 313, 292, 298, 172 },
+				{ Name = "Step" .. i, BackgroundTransparency = 0.45, BackgroundColor3 = Color3.new(0, 0, 0) }
+			)
 		)
 		Kit.round(c, 11)
 		Kit.line(c, 3)
@@ -657,7 +661,7 @@ function Screens.Gift(): any
 		Kit.line(view, 2.5, "FFFFFF")
 		if i == 3 then
 			Kit.picture(view, step[2], { 10, 8, 52, 52 })
-			Kit.words(view, "Our Community", { 70, 14, 200, 40 }, { Size = 30, Align = "Left", Thick = 0 })
+			Kit.words(view, "Our Community", { 70, 14, 200, 40 }, { Size = 26, Align = "Left", Thick = 0 })
 			local join = Kit.box(
 				view,
 				{ 20, 68, 242, 34 },
@@ -709,10 +713,10 @@ function Screens.Panels(): any
 	local _, win, rows = panel("Eggs", "Growing Eggs", "Orange", true)
 	Kit.button(win, "Green", { 297, 10, 134, 44 }, "Grow All", 34)
 	for i, e in Demo.Growing do
-		local r = Kit.well(rows, { 8, 13 + (i - 1) * 79, 428, 70 }, "7A8398")
+		local r = Kit.appear(Kit.well(rows, { 8, 13 + (i - 1) * 79, 428, 70 }, "7A8398"))
 		Kit.round(Kit.picture(r, "Spark", { 3, 3, 98, 64 }, { ZIndex = 1, ScaleType = Enum.ScaleType.Crop }), 9)
 		r.Spark.ImageTransparency = 0.1
-		Kit.picture(r, e[1], { 16, 6, 58, 58 }, { ZIndex = 5 }):SetAttribute("Bob", i)
+		Kit.picture(r, e[1], { 16, 6, 58, 58 }, { ZIndex = 5 }):SetAttribute("Rock", i)
 		Kit.words(r, e[2], { 108, 0, 150, 66 }, { Size = 30, Fill = T.Ice, Align = "Left" })
 		Kit.button(r, "Green", { 266, 13, 148, 42 }, "Open", 38)
 	end
