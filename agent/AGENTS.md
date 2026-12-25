@@ -60,6 +60,7 @@ Skills are files: `.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them
 | Study another game, market | `roblox-game-teardown` | 20 |
 | What should we build? Ideas and tests | `roblox-deep-research` | 30 |
 | Find a style, colors, gradients | `roblox-style-lab` | 25, 27 |
+| Ready GUI style, or a GUI like on screenshots | `roblox-ui` | 08, 39 |
 | Thumbnail, icon, logo, art pack zip | `roblox-thumbnail-pack` | 31 |
 | Trailer, Short, clip | `roblox-video` | 32 |
 | Can this be cheated? | `roblox-security-review` | 28 |

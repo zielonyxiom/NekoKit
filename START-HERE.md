@@ -110,7 +110,7 @@ If something doesn't work, show your AI this folder and the error. It has its ow
 
 <!-- nekokit -->
 ```text
- /\_/\ ________
-( ^.^ )        \_/   NekoKit
- |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
 ```

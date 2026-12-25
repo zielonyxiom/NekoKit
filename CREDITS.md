@@ -18,7 +18,7 @@ Not made by or connected with Roblox or OpenAI.
 
 <!-- nekokit -->
 ```text
-          z Z
- /\_/\___
-( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
 ```
