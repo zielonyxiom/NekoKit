@@ -11,15 +11,25 @@
 @font-face{font-family:Barlow;font-weight:900;src:url(node_modules/@fontsource/barlow/files/barlow-latin-900-normal.woff2)}
 @font-face{font-family:WorkSans;font-weight:900;src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-900-normal.woff2)}
 @font-face{font-family:WorkSans;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-900-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;font-style:normal;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;font-style:normal;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:800;font-style:normal;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:800;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;font-style:normal;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:FredokaOne;font-weight:100 900;src:url(node_modules/@fontsource/fredoka-one/files/fredoka-one-latin-400-normal.woff2)}
+@font-face{font-family:Arimo;font-weight:700;src:url(node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{overflow:hidden;background:#3a7a10}#w{position:absolute;inset:0;background:linear-gradient(#4a9be8 0 26%,#62cd14 26%)}div{position:absolute}</style><div id=w></div><div id=s style="inset:0"></div>
 <script>
-const IMG='../jelly-pop/images/',css=(c,a=1)=>`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${a})`
-const cache={};const load=n=>cache[n]??=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=IMG+n+'.png'})
+const css=(c,a=1)=>`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${a})`
+const cache={};const load=n=>cache[n]??=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=window.IMG+n+'.png'})
 let N=0
 // all drawn on one canvas, the way Roblox does: parent first, then children by ZIndex
 async function draw(T,names,opt,W,H){
- for(const n of ['Icons1','Icons2','Icons3','Icons4','Textures','Diamonds','Marks','Hero'])await load(n)
- for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px WorkSans','italic 900 20px WorkSans','900 20px Barlow'])await document.fonts.load(f)
+ for(const n of window.SHEETS)await load(n)
+ for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px WorkSans','italic 900 20px WorkSans','900 20px Barlow','600 20px Montserrat','700 20px Montserrat','800 20px Montserrat','900 20px Montserrat','italic 700 20px Montserrat','italic 600 20px Montserrat','400 20px FredokaOne','700 20px Arimo'])await document.fonts.load(f)
  const im={};for(const n in cache)im[n]=await cache[n]
  let cv=document.querySelector('canvas');if(cv)cv.remove();cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);cv.style.cssText='position:absolute;left:0;top:0';const g=cv.getContext('2d')
  document.getElementById('w').style.filter=names.some(n=>T[n].a.Window)?'blur(7px)':''
@@ -31,7 +41,7 @@ async function draw(T,names,opt,W,H){
   const at=(k,t,f)=>{for(let i=1;i<k.length;i++)if(t<=k[i].t+1e-6){const q=(t-k[i-1].t)/(k[i].t-k[i-1].t);return f(k[i-1],k[i],q)}}
   for(const t of [...new Set([...cs,...ns].map(k=>k.t))].sort((a,b)=>a-b)){const c=at(cs,t,(a,b,q)=>({r:a.c.r+(b.c.r-a.c.r)*q,g:a.c.g+(b.c.g-a.c.g)*q,b:a.c.b+(b.c.b-a.c.b)*q})),v=at(ns,t,(a,b,q)=>a.v+(b.v-a.v)*q);G.addColorStop(t,css({r:c.r*base.r,g:c.g*base.g,b:c.b*base.b},al*(1-v)))}
   return G}
- const font=(p,s)=>{const f=p.FontFace,n=f.f.includes('12187372847')?'Barlow':f.f.includes('12187373327')?'WorkSans':'SourceSansPro',K={SourceSansPro:1/1.257,WorkSans:1/1.173,Barlow:1/1.2}[n];return {css:`${f.s=='Italic'?'italic ':''}900 ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
+ const font=(p,s)=>{const f=p.FontFace,n=f.f.includes('12187372847')?'Barlow':f.f.includes('12187373327')?'WorkSans':f.f.match(/families\/(\w+)/)[1],K={SourceSansPro:1/1.257,WorkSans:1/1.173,Barlow:1/1.2,Montserrat:1/1.219,FredokaOne:1/1.21,Arimo:1/1.149}[n],wt=n=='Montserrat'?{SemiBold:600,Bold:700,ExtraBold:800,Heavy:900}[f.w]||500:n=='Arimo'?700:900;return {css:`${f.s=='Italic'?'italic ':''}${wt} ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
  const measure=(p,s)=>{g.font=font(p,s).css;return Math.max(...p.Text.split('\n').map(t=>width(t,g,font(p,s).em)))}
  const RB='\ue002',width=(t,ctx,em)=>ctx.measureText(t.replace(RB,'')).width+(t.includes(RB)?em*.8:0)
  const V=(d,k,v)=>d[k]===undefined?v:d[k]
@@ -45,27 +55,27 @@ async function draw(T,names,opt,W,H){
   shade(false)
   const bt=V(p,'BackgroundTransparency',0);if(bt<1){g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.BackgroundColor3||W1,1-bt);g.fill(rr(B.x,B.y,B.w,B.h,cr))}
   shade(true)
-  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z=p.ImageRectSize||{x:i.width,y:i.height};g.save();g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
+  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z0=p.ImageRectSize||{x:i.width,y:i.height};let z=z0;g.save();g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
    if(t&&(t.r<1||t.g<1||t.b<1)){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='source-in';k.fillStyle=css(t);k.fillRect(0,0,z.x,z.y);ox=oy=0}
-   const ty=p.ScaleType?.Name;g.beginPath()
-   if(ty=='Tile'){g.rect(B.x,B.y,B.w,B.h);g.clip();const tw=p.TileSize.xo*s;for(let y=B.y;y<B.y+B.h;y+=tw)for(let x=B.x;x<B.x+B.w;x+=tw)g.drawImage(c,x,y,tw,tw)}
+   if(z.x<0){const q=document.createElement('canvas');q.width=-z.x;q.height=z.y;const k=q.getContext('2d');k.translate(-z.x,0);k.scale(-1,1);k.drawImage(i,o.x+z.x,o.y,-z.x,z.y,0,0,-z.x,z.y);c=q;ox=oy=0;z={x:-z.x,y:z.y}}const ty=p.ScaleType?.Name;g.beginPath()
+   if(ty=='Tile'){g.rect(B.x,B.y,B.w,B.h);g.clip();const tw=p.TileSize.xo*s,th=p.TileSize.yo*s;for(let y=B.y;y<B.y+B.h;y+=th)for(let x=B.x;x<B.x+B.w;x+=tw)g.drawImage(c,ox,oy,z.x,z.y,x,y,tw,th)}
    else if(ty=='Slice'){const q=p.SliceCenter,xs=[0,q.a,q.c,z.x],ys=[0,q.b,q.d,z.y],X=[0,q.a,B.w-(z.x-q.c),B.w],Y=[0,q.b,B.h-(z.y-q.d),B.h];for(let a=0;a<3;a++)for(let b=0;b<3;b++)g.drawImage(c,ox+xs[a],oy+ys[b],xs[a+1]-xs[a],ys[b+1]-ys[b],B.x+X[a],B.y+Y[b],X[a+1]-X[a],Y[b+1]-Y[b])}
    else if(ty=='Crop'){const k=Math.max(B.w/z.x,B.h/z.y),sw=B.w/k,sh=B.h/k;g.drawImage(c,ox+(z.x-sw)/2,oy+(z.y-sh)/2,sw,sh,B.x,B.y,B.w,B.h)}
    else g.drawImage(c,ox,oy,z.x,z.y,B.x,B.y,B.w,B.h);g.restore()}
-  for(const k of n.ch.filter(c=>c.c=='UIStroke'&&(c.p.ApplyStrokeMode?.Name=='Border'))){const t=k.p.Thickness*s,ins=k.p.BorderStrokePosition?.Name=='Inner',d=ins?-t/2:t/2;g.lineWidth=t;g.strokeStyle=grad(get(k,'UIGradient'),B.x,B.y,B.w,B.h,k.p.Color,1);g.stroke(rr(B.x-d,B.y-d,B.w+2*d,B.h+2*d,Math.max(0,cr+d)))}
+  for(const k of n.ch.filter(c=>c.c=='UIStroke'&&(c.p.ApplyStrokeMode?.Name=='Border'))){const t=k.p.Thickness*s,ins=k.p.BorderStrokePosition?.Name=='Inner',d=ins?-t/2:t/2;g.lineWidth=t;g.strokeStyle=grad(get(k,'UIGradient'),B.x,B.y,B.w,B.h,k.p.Color,1-(k.p.Transparency||0));g.stroke(rr(B.x-d,B.y-d,B.w+2*d,B.h+2*d,Math.max(0,cr+d)))}
   const txt=p.Text||(n.c=='TextBox'?p.PlaceholderText:'');if(txt){const f=font(p,s),st=n.ch.find(c=>c.c=='UIStroke'&&!c.p.ApplyStrokeMode),L=txt.split('\n'),lh=p.TextSize*s;g.font=f.css;g.textBaseline='alphabetic';g.lineJoin='round';g.globalAlpha=1-(p.TextTransparency||0)
-   const M={SourceSansPro:[.984,.273],WorkSans:[.93,.243],Barlow:[1,.2]}[f.n],al=p.TextXAlignment?.Name||'Center'
+   const M={SourceSansPro:[.984,.273],WorkSans:[.93,.243],Barlow:[1,.2],Montserrat:[.968,.251],FredokaOne:[.974,.236],Arimo:[.905,.212]}[f.n],al=p.TextXAlignment?.Name||'Center'
    L.forEach((t,i)=>{const w=width(t,g,f.em),x=al=='Left'?B.x:al=='Right'?B.x+B.w-w:B.x+(B.w-w)/2,y=B.y+B.h/2-lh*L.length/2+i*lh+M[0]*f.em,rb=t.includes(RB),tx=t.replace(RB,''),x2=x+(rb?f.em*.8:0)
     const hex=(rad)=>{const h=new Path2D,cx=x+f.em*.36,cy=y-f.em*.35;for(let a=0;a<6;a++)h[a?'lineTo':'moveTo'](cx+Math.sin(a*Math.PI/3)*rad,cy-Math.cos(a*Math.PI/3)*rad);h.closePath();return h}
-    if(st&&st.p.Thickness){g.lineWidth=2*st.p.Thickness*s;g.strokeStyle=css(st.p.Color);g.strokeText(tx,x2,y);if(rb)g.stroke(hex(f.em*.4))}
+    if(st&&st.p.Thickness){g.lineWidth=2*st.p.Thickness*s;g.strokeStyle=css(st.p.Color,1-(st.p.Transparency||0));g.strokeText(tx,x2,y);if(rb)g.stroke(hex(f.em*.4))}
     g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.PlaceholderText&&!p.Text?p.PlaceholderColor3:p.TextColor3,1);g.fillText(tx,x2,y);if(rb){g.fill(hex(f.em*.4));g.fillStyle='#1d430e';g.fillRect(x+f.em*.27,y-f.em*.44,f.em*.18,f.em*.18);g.lineWidth=f.em*.045;g.strokeStyle='#1d430e';g.stroke(hex(f.em*.29))}});g.globalAlpha=1}
   g.restore();g.save()
   if(p.Rotation&&n.c!='ImageLabel'){g.translate(B.x+B.w/2,B.y+B.h/2);g.rotate(p.Rotation*Math.PI/180);g.translate(-B.x-B.w/2,-B.y-B.h/2)}
   if(p.ClipsDescendants||n.c=='ScrollingFrame'){g.beginPath();g.rect(B.x,B.y,B.w,B.h);g.clip()}
-  let I={...B};const sc=n.a.__scroll||0;if(n.c=='ScrollingFrame'){I.y-=(window.SCROLL||0)*s;const ch=(p.CanvasSize?.yo||0)*s;if(ch>B.h){g.fillStyle='rgba(140,144,152,.65)';g.fill(rr(B.x+B.w-8*s,B.y+B.h*((window.SCROLL||0)*s/ch),8*s,B.h*B.h/ch,4))}}
+  let I={...B};const sc=n.a.__scroll||0;if(n.c=='ScrollingFrame'){if(p.ScrollingDirection?.Name=='X')I.x-=(window.SCROLL||0)*s;else I.y-=(window.SCROLL||0)*s;const ch=(p.CanvasSize?.yo||0)*s;if(ch>B.h){g.fillStyle='rgba(140,144,152,.65)';g.fill(rr(B.x+B.w-8*s,B.y+B.h*((window.SCROLL||0)*s/ch),8*s,B.h*B.h/ch,4))}}
   const kids=n.ch.filter(c=>['Frame','TextLabel','TextButton','ImageLabel','ScrollingFrame','TextBox'].includes(c.c)).map((c,i)=>[c,i]).sort((a,b)=>(V(a[0].p,'ZIndex',1)-V(b[0].p,'ZIndex',1))||a[1]-b[1]).map(a=>a[0])
   const ll=get(n,'UIListLayout'),gl=get(n,'UIGridLayout'),vis=kids.filter(k=>k.p.Visible!==false).sort((a,b)=>V(a.p,'LayoutOrder',0)-V(b.p,'LayoutOrder',0)),G=new Map
-  if(ll){const gap=ll.p.Padding.o*s,bs=vis.map(k=>box(k,I,s)),tot=bs.reduce((a,b)=>a+b.w,0)+gap*(vis.length-1);let x=I.x+(ll.p.HorizontalAlignment.Name=='Center'?(I.w-tot)/2:0);vis.forEach((k,i)=>{G.set(k,{x,y:ll.p.VerticalAlignment?.Name=='Center'?I.y+(I.h-bs[i].h)/2:I.y,w:bs[i].w,h:bs[i].h});x+=bs[i].w+gap})}
+  if(ll){const gap=ll.p.Padding.o*s,bs=vis.map(k=>box(k,I,s)),tot=bs.reduce((a,b)=>a+b.w,0)+gap*(vis.length-1);let x=I.x+({Center:.5,Right:1}[ll.p.HorizontalAlignment.Name]||0)*(I.w-tot);vis.forEach((k,i)=>{G.set(k,{x,y:ll.p.VerticalAlignment?.Name=='Center'?I.y+(I.h-bs[i].h)/2:I.y,w:bs[i].w,h:bs[i].h});x+=bs[i].w+gap})}
   if(gl){const pd=get(n,'UIPadding'),px=(pd?.p.PaddingLeft.o||0)*s,cw=gl.p.CellSize.xo*s,chh=gl.p.CellSize.yo*s,gp=gl.p.CellPadding.xo*s,c=Math.floor((I.w-px+gp)/(cw+gp));vis.forEach((k,i)=>G.set(k,{x:I.x+px+i%c*(cw+gp),y:I.y+px+Math.floor(i/c)*(chh+gp),w:cw,h:chh}))}
   for(const k of kids)node(k,I,s,G.get(k));g.restore()}
  window.SCROLL=0
@@ -73,6 +83,6 @@ async function draw(T,names,opt,W,H){
  for(const o of opt){const [k,v]=o.split('=');if(k=='scroll')window.SCROLL=+v
   if(k=='show')for(const n of names)find(T[n],x=>{if(x.p.Name==v)x.p.Visible=true;if(v=='Bag'&&x.a.Slot)x.p.Visible=true;return false})
   if(k=='hide')for(const n of names)find(T[n],x=>{if(x.p.Name==v)x.p.Visible=false;return false})}
- for(const n of names){const w=T[n].a.Window,s=w?Math.min(H/(H<520?770:1000),W/1330):Math.min(H/(H<520?800:1040),W/1500),full={x:0,y:0,w:W,h:H};for(const c of [...T[n].ch].sort((a,b)=>(a.p.ZIndex??1)-(b.p.ZIndex??1)))node(c,full,c.p.Name=="Root"?s:1)}
+ for(const n of names){const w=T[n].a.Window,A=T[n].a,s=A.Wide?Math.min(W/A.Wide,H/(H<520?A.Tall:A.High||1040)):w?Math.min(H/(H<520?770:1000),W/1330):Math.min(H/(H<520?800:1040),W/1500),full={x:0,y:0,w:W,h:H};for(const c of [...T[n].ch].sort((a,b)=>(a.p.ZIndex??1)-(b.p.ZIndex??1)))node(c,full,c.p.Name=="Root"?s:1)}
 }
 </script>

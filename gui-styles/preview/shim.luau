@@ -60,6 +60,9 @@ local Vector2 = {
 		return setmetatable({ k = "v", X = x, Y = y, x = x, y = y }, V2)
 	end,
 }
+V2.__add = function(a, b)
+	return Vector2.new(a.x + b.x, a.y + b.y)
+end
 Vector2.zero = Vector2.new(0, 0)
 local Rect = {
 	new = function(a, b, c, d)

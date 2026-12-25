@@ -1,0 +1,2752 @@
+<roblox version="4"><Item class="Folder" referent="R10"><Properties><string name="Name">NightHarbor</string></Properties><Item class="ModuleScript" referent="R1"><Properties><string name="Name">Demo</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Demo: what the screens show in the example. Replace it with the data of your game.
+return {
+	Coins = 771,
+	Ornaments = 2600,
+	Place = "Lantern Bay",
+	Clock = "03:23 AM",
+	Toast = "You can now afford the Clover Rod! [2x]",
+	Weather = { { "Moon", "Night" }, { "Cloud", "Cloudy" }, { "Bolt", "Storm" }, { "Spark", "Shiny" } },
+
+	Quest = {
+		Title = "Catch Fish &amp; Upgrade Rod!",
+		{ Text = "Catch 2 fish", Have = 1, Need = 2 },
+		{ Text = "Sell your fish" },
+		{ Text = "Purchase a", Item = "Clover Rod" },
+	},
+	Slots = {
+		{ "Starter\nRod", "Rod" },
+		{ "Rods", "RodCurve", "Rods" },
+		{ "Items", "Backpack", "Items" },
+	},
+
+	Streak = 1,
+	-- picture, amount, color
+	Days = {
+		{ "Coin", "250", "Common" },
+		{ "PotionGreen", "x1", "Lime" },
+		{ "PotionPurple", "x1", "Rare" },
+		{ "Coins", "2,000", "Epic" },
+		{ "FlaskPurple", "x2", "Legendary" },
+		{ "Coins", "4,000", "Mythic" },
+		{ "Boat", "x1", "Secret" },
+	},
+
+	-- name, rarity, picture, price in ornaments
+	Pass = {
+		{ "Luck II Potion", "Rare", "FlaskGreen", 2000 },
+		{ "Jingle Bell Bait", "Epic", "BellBow", 4000 },
+		{ "Present Lantern", "Epic", "Present", 9000 },
+		{ "Snow Globe Float", "Legendary", "Globe", 14000 },
+		{ "Holiday Sleigh", "Mythic", "Sleigh", 25000 },
+	},
+	Skip = 449,
+
+	Luck = { From = "x1", To = "x2", Price = 99 },
+	LuckText = "Receive 280% from your base of 140% to obtain Epic fish. Your fish drops will be from: Common -&gt; Epic",
+
+	Ends = "15D 5H 50M 49S",
+	Bundle = {
+		Left = "6967 LEFT",
+		All = "/ 10,000",
+		Price = 1499,
+		{ "Fishing Pet", "Penguin" },
+		{ "Rod Skin", "IceRod" },
+		{ "Boat", "Sleigh" },
+		{ "Lantern", "Lantern" },
+	},
+	Spins = { Price = 79, "Lights", "Deer", "Cocoa" },
+	Crate = {
+		{ "Imp", "Horns", "FF7A9A" },
+		{ "Royal", "Crown", "FFE27A" },
+		{ "Tidal", "Trident", "7CE8FF" },
+		{ "Blizzard", "Snowball", "D8F2FF" },
+		{ "Toxic", "Skull", "B8FF5C" },
+		{ "Seraph", "Wings", "FFE8C8" },
+		{ "Coral", "Shell", "C8A8FF" },
+	},
+	-- chance, name, picture, color, what it does
+	Egg = {
+		{ "51%", "Snowy Owl", "Owl", "Rare", "BoltGold" },
+		{ "20%", "Happy Cookie", "Cookie", "Epic", "Clover" },
+		{ "15%", "Polar Cub", "Cub", "Epic", "BoltGold" },
+		{ "8%", "Snowman", "Snowman", "Legendary", "FishHook" },
+		{ "5%", "Toy Soldier", "Soldier", "Mythic", "FishHook" },
+		{ "1%", "Ginger Sleigh", "Ginger", "Secret", "FishHook" },
+	},
+	EggPrices = { 109, 327, 545 },
+	EggHelp = { { "Clover", "Luck Boost" }, { "BoltGold", "Increase Reel Speed" }, { "FishHook", "Fishes with you!" } },
+	Coinpacks = {
+		{ "1,000", "Coin", 25, "Rare" },
+		{ "5,000", "Coins", 99, "Epic" },
+		{ "15,000", "Chest", 249, "Legendary" },
+	},
+
+	Stones = {
+		{
+			Name = "Super Enchant Stone",
+			Text = "Supercharge your Fishing Rod!",
+			Picture = "StoneGold",
+			Kind = "Super",
+			Price = 49,
+			{ "Spectral I - 20%", "8CF0C8" },
+			{ "Doomed I - 20%", "FF3A5C" },
+			{ "Mighty I - 20%", "FFB070" },
+			{ "Shape Hunter II - 20%", "8C7CF0" },
+			{ "Lucky Leaf II - 20%", "A8F05C" },
+		},
+		{
+			Name = "Enchant Stone",
+			Text = "Apply a random buff to your Fishing Rod!",
+			Picture = "StoneGrey",
+			Kind = "Stone",
+			Price = 29,
+			{ "Moonlit I - 7.5%", "5C7CF0" },
+			{ "Gleaming I - 7.5%", "B8ECFF" },
+			{ "Storm Rider I - 7.5%", "3CE0C8" },
+			{ "Spectral I - 5%", "FF9CE0" },
+			{ "Scholar I - 7.5%", "38C88C" },
+			{ "Shape Hunter I - 10%", "8C7CF0" },
+			{ "Doomed I - 5%", "FF3A5C" },
+			{ "Giant Hunter I - 7.5%", "7A98F0" },
+			{ "Winder I - 7.5%", "8CF8D0" },
+			{ "Treasure I - 7.5%", "FFC84C" },
+		},
+	},
+	IndexStone = { "Runic Enchant Stone", "StoneRed" },
+	Index = {
+		{ "Secret Hunter II", "FFFFFF", "+500% Secret chance" },
+		{ "Gleaming II", "B8ECFF", "+20% Shiny fish chance" },
+		{ "Scholar II", "38C88C", "x2 XP from all fish catches" },
+		{ "Shark Hunter II", "FF8A2A", "Shark chances up by +275%" },
+		{ "Doomed II", "FF3A5C", "+60% luck, -20% reel speed" },
+		{ "Mighty II", "FFB070", "Reel in 35% faster" },
+		{ "Lucky Leaf III", "A8F05C", "+80% luck" },
+		{ "Treasure II", "FFC84C", "Fish sell for 40% more" },
+	},
+}
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R2"><Properties><string name="Name">Images</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Images: where each picture is. Upload the PNG files of images/ once and write their ids here.
+local Images = {}
+
+Images.Sheets = {
+	Icons1 = "",
+	Icons2 = "",
+	Icons3 = "",
+	Icons4 = "",
+	Deco = "",
+	Light = "",
+	Fish = "",
+	Rocks = "",
+	Dots = "",
+}
+
+-- 16 icons on each sheet, 4 in a row, 256 pixels each, in this order
+local ICONS = [[
+Coin Coins PotionGreen PotionPurple FlaskPurple FlaskGreen Clover Candy Ornament OrnamentGold OrnamentX Star StarSmall Holly BellBow Present
+Gift Wheel Basket Moon Cloud Bolt Spark SparkThin BoltGold Ship Chest Clock ArrowRight ArrowDown Eye FishHook
+Check Cross Backpack Rod RodCurve Horns Crown Trident Snowball Skull Wings Shell Lights Globe Lantern Cocoa
+Boat Penguin Owl Cookie Cub Snowman Soldier Deer Sleigh Ginger IceRod StoneGold StoneGrey StoneRed
+]]
+-- x, y, wide, high
+local DECO = {
+	Crest = { 0, 0, 1024, 140 },
+	CornerL = { 0, 140, 256, 256 },
+	CornerR = { 256, 140, 256, 256 },
+	Poinsettia = { 512, 140, 256, 256 },
+	Sign = { 768, 140, 256, 150 },
+	Medal = { 768, 292, 256, 64 },
+	Curtain = { 0, 400, 160, 384 },
+	Branch = { 416, 400, 384, 160 },
+	Garland = { 416, 562, 512, 110 },
+	Stage = { 416, 674, 384, 128 },
+}
+local LIGHT = {
+	Rays = { 0, 0, 512, 512 },
+	Shine = { 512, 0, 512, 256 },
+	Glow = { 512, 256, 256, 256 },
+	Beam = { 768, 256, 256, 384 },
+}
+
+type Place = { Sheet: string, Offset: Vector2, Size: Vector2 }
+local places: { [string]: Place } = {}
+local i = 0
+for name in string.gmatch(ICONS, "%S+") do
+	places[name] = {
+		Sheet = "Icons" .. (i // 16 + 1),
+		Offset = Vector2.new(i % 4 * 256 + 2, i % 16 // 4 * 256 + 2),
+		Size = Vector2.new(252, 252),
+	}
+	i += 1
+end
+for sheet, list in { Deco = DECO, Light = LIGHT } :: { [string]: { [string]: { number } } } do
+	for name, r in list do
+		places[name] =
+			{ Sheet = sheet, Offset = Vector2.new(r[1] + 2, r[2] + 2), Size = Vector2.new(r[3] - 4, r[4] - 4) }
+	end
+end
+
+-- Puts a picture on an ImageLabel or ImageButton, mirror turns left and right around. Whole files (Fish, Rocks, Dots) have no place on a sheet.
+function Images.set(label: any, name: string, mirror: boolean?)
+	local at = places[name]
+	label:SetAttribute("Picture", name)
+	label.Image = Images.Sheets[if at then at.Sheet else name] or ""
+	if at then
+		label.ImageRectOffset, label.ImageRectSize = at.Offset, at.Size
+		if mirror then -- a negative width turns the picture around
+			label.ImageRectOffset += Vector2.new(at.Size.X, 0)
+			label.ImageRectSize = Vector2.new(-at.Size.X, at.Size.Y)
+		end
+	end
+end
+
+return Images
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R3"><Properties><string name="Name">Kit</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Kit: the building blocks. Every function makes plain Instances and gives them back, so it works in a running
+-- game and in Studio's edit mode. Sizes are pixels on the screen the window was made for, Live scales them to the real one.
+local Images = require(script.Parent.Images)
+local Look = require(script.Parent.Look)
+
+local Kit = {}
+
+type Props = { [string]: any }
+export type Box = { number } -- x, y, wide, high
+
+function Kit.new(class: string, props: Props, parent: Instance?): any
+	local i = Instance.new(class :: any) :: any
+	if i:IsA("GuiObject") then
+		i.BorderSizePixel = 0
+		i.BackgroundColor3 = Color3.new(1, 1, 1)
+	end
+	for k, v in props do
+		i[k] = v
+	end
+	i.Parent = parent
+	return i
+end
+local new = Kit.new
+
+function Kit.colors(list: { string }): ColorSequence
+	local keys = {}
+	for i, hex in list do
+		table.insert(keys, ColorSequenceKeypoint.new((i - 1) / (#list - 1), Color3.fromHex(hex)))
+	end
+	return ColorSequence.new(keys)
+end
+
+function Kit.fade(list: { number }): NumberSequence
+	local keys = {}
+	for i, v in list do
+		table.insert(keys, NumberSequenceKeypoint.new((i - 1) / (#list - 1), v))
+	end
+	return NumberSequence.new(keys)
+end
+
+function Kit.gradient(parent: Instance, list: { string }?, turn: number?, clear: { number }?): UIGradient
+	local g = new("UIGradient", { Rotation = turn or 90 })
+	if list then
+		g.Color = Kit.colors(list)
+	end
+	if clear then
+		g.Transparency = Kit.fade(clear)
+	end
+	g.Parent = parent
+	return g
+end
+
+function Kit.round(parent: Instance, radius: number)
+	new("UICorner", { CornerRadius = UDim.new(0, radius) }, parent)
+end
+
+function Kit.line(parent: Instance, thick: number, hex: string?, inside: boolean?): UIStroke
+	return new("UIStroke", {
+		Thickness = thick,
+		Color = Color3.fromHex(hex or Look.Ink),
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		BorderStrokePosition = if inside then Enum.BorderStrokePosition.Inner else Enum.BorderStrokePosition.Outer,
+	}, parent)
+end
+
+export type Shade = {
+	Blur: number,
+	Hex: string?,
+	Clear: number?, -- 0 strong, 1 nothing
+	Down: number?, -- how far it falls
+	Grow: number?, -- how much bigger than its parent
+	Text: boolean?, -- of the letters, not of the box
+	Inside: boolean?,
+}
+
+-- A soft shadow, or a light when the color is bright. Studio draws it, no picture is needed.
+function Kit.shade(parent: Instance, s: Shade): any
+	return new("UIShadow", {
+		BlurRadius = UDim.new(0, s.Blur),
+		Color = Color3.fromHex(s.Hex or Look.Ink),
+		Transparency = s.Clear or 0.5,
+		Offset = UDim2.fromOffset(0, s.Down or 0),
+		Spread = UDim2.fromOffset(s.Grow or 0, s.Grow or 0),
+		Mode = if s.Text then Enum.ApplyShadowMode.Text else Enum.ApplyShadowMode.Shape,
+		Inset = s.Inside or false,
+		ShowBehindParent = false,
+	}, parent)
+end
+
+function Kit.box(parent: Instance?, b: Box, props: Props?): any
+	local p: Props =
+		{ Position = UDim2.fromOffset(b[1], b[2]), Size = UDim2.fromOffset(b[3], b[4]), BackgroundTransparency = 1 }
+	for k, v in props or {} do
+		p[k] = v
+	end
+	return new("Frame", p, parent)
+end
+
+-- A soft spot of light behind something
+function Kit.glow(parent: Instance?, b: Box, hex: string, clear: number, blur: number): any
+	local g = Kit.box(parent, b, { Name = "Light", ZIndex = 0 })
+	Kit.round(g, math.min(b[3], b[4]) / 2)
+	Kit.shade(g, { Blur = blur, Hex = hex, Clear = clear }).ShowBehindParent = true
+	return g
+end
+
+function Kit.picture(parent: Instance?, name: string, b: Box, props: Props?, mirror: boolean?): any
+	local i = new("ImageLabel", {
+		Name = name,
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(b[1], b[2]),
+		Size = UDim2.fromOffset(b[3], b[4]),
+	})
+	Images.set(i, name, mirror)
+	for k, v in props or {} do
+		i[k] = v
+	end
+	i.Parent = parent
+	return i
+end
+
+export type Words = {
+	Size: number,
+	Fill: { string }?,
+	Line: string?,
+	Thick: number?,
+	Font: Font?,
+	Align: string?, -- "Left", "Center", "Right"
+	Turn: number?, -- direction of the gradient
+	Wrap: boolean?,
+}
+
+-- Fonts leave different room above their letters, this makes one Size look the same in all of them.
+local function grow(face: Font): number
+	return if face == Look.Font.Party then 1.06 elseif face == Look.Font.Plain then 1.13 else 1.17
+end
+
+-- Words with a line around them. The line grows with the letters.
+function Kit.words(parent: Instance?, text: string, b: Box, w: Words): any
+	local face = w.Font or Look.Font.Title
+	local t = new("TextLabel", {
+		Name = "Words",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(b[1], b[2]),
+		Size = UDim2.fromOffset(b[3], b[4]),
+		FontFace = face,
+		Text = text,
+		TextSize = w.Size * grow(face),
+		TextColor3 = Color3.new(1, 1, 1),
+		TextWrapped = w.Wrap or false,
+		TextXAlignment = (Enum.TextXAlignment :: any)[w.Align or "Center"],
+		ZIndex = 5,
+	})
+	if w.Fill then
+		Kit.gradient(t, w.Fill, w.Turn)
+	end
+	new("UIStroke", {
+		Thickness = w.Thick or math.clamp(w.Size * 0.09, 1.6, 6),
+		Color = Color3.fromHex(w.Line or Look.Ink),
+		LineJoinMode = Enum.LineJoinMode.Round,
+	}, t)
+	t.Parent = parent
+	return t
+end
+
+-- Words as wide as their letters, for rows made by a list.
+function Kit.fit(t: any): any
+	t.AutomaticSize, t.Size = Enum.AutomaticSize.X, UDim2.new(0, 0, t.Size.Y.Scale, t.Size.Y.Offset)
+	return t
+end
+
+function Kit.row(parent: Instance?, b: Box, gap: number, align: string?): any
+	local r = Kit.box(parent, b, { Name = "Row", ZIndex = 5 })
+	new("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = (Enum.HorizontalAlignment :: any)[align or "Center"],
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0, gap),
+	}, r)
+	return r
+end
+
+-- Something to click. Its middle is its anchor, so it grows and shrinks around itself.
+function Kit.hit(parent: Instance?, name: string, b: Box, props: Props?): any
+	local h = new("TextButton", {
+		Name = name,
+		Text = "",
+		AutoButtonColor = false,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset(b[1] + b[3] / 2, b[2] + b[4] / 2),
+		Size = UDim2.fromOffset(b[3], b[4]),
+	})
+	for k, v in props or {} do
+		h[k] = v
+	end
+	h.Parent = parent
+	return h
+end
+
+-- Live lets these pop in one after the other when their window opens. They grow from their middle.
+function Kit.appear(i: any): any
+	i:SetAttribute("Appear", true)
+	if i.AnchorPoint == Vector2.zero then
+		i.AnchorPoint = Vector2.new(0.5, 0.5)
+		i.Position += UDim2.fromOffset(i.Size.X.Offset / 2, i.Size.Y.Offset / 2)
+	end
+	return i
+end
+
+-- A picture that repeats: Fish, Rocks or Dots
+function Kit.tiles(
+	parent: Instance?,
+	name: string,
+	b: Box,
+	wide: number,
+	high: number,
+	clear: number,
+	hex: string?
+): any
+	return Kit.picture(parent, name, b, {
+		ScaleType = Enum.ScaleType.Tile,
+		TileSize = UDim2.fromOffset(wide, high),
+		ImageTransparency = clear,
+		ImageColor3 = Color3.fromHex(hex or "000000"),
+	})
+end
+
+-- Light rays that turn slowly. They are cut off at the edge of the box.
+function Kit.rays(parent: Instance?, b: Box, x: number, y: number, size: number, clear: number, hex: string?): any
+	local clip = Kit.box(parent, b, { Name = "Clip", ClipsDescendants = true })
+	local r = Kit.picture(clip, "Rays", { x, y, size, size }, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		ImageTransparency = clear,
+		ImageColor3 = Color3.fromHex(hex or "FFFFFF"),
+	})
+	r:SetAttribute("Spin", 5)
+	return clip
+end
+
+-- A white star that blinks
+function Kit.spark(parent: Instance?, x: number, y: number, size: number, turn: number?, hex: string?): any
+	local s = Kit.picture(parent, "Spark", { x, y, size, size }, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = turn or 0,
+		ImageColor3 = Color3.fromHex(hex or "FFFFFF"),
+		ZIndex = 9,
+	})
+	s:SetAttribute("Twinkle", x + y)
+	return s
+end
+
+-- A button with a darker foot below its face
+function Kit.button(parent: Instance?, kind: string, b: Box, text: string?, size: number?, font: Font?): any
+	local k = (Look.Button :: any)[kind]
+	local deep = math.clamp(b[4] * 0.08, 3, 7)
+	local hit = Kit.hit(parent, text or "Button", b, { ZIndex = 6, BackgroundColor3 = Color3.fromHex(k.Foot) })
+	hit:SetAttribute("Press", true)
+	Kit.round(hit, k.Round)
+	Kit.line(hit, k.Thick or 2, k.Line)
+	local face = Kit.box(hit, { 0, 0, b[3], b[4] - deep }, { Name = "Face", BackgroundTransparency = 0 })
+	Kit.round(face, k.Round)
+	Kit.gradient(face, k.Fill)
+	Kit.gradient(Kit.line(face, k.Edge or 2, k.Rim, true), nil, 90, k.Fade or { 0, 0.6, 1 })
+	if k.Shine then
+		local clip = Kit.box(face, { 4, 4, b[3] - 8, b[4] - deep - 8 }, { Name = "Glass", ClipsDescendants = true })
+		Kit.picture(clip, "Shine", { b[3] * 0.25, 0, b[3] * 0.7, b[4] }, { ImageTransparency = 0.45 })
+	end
+	local shine = Kit.box(hit, { 0, 0, b[3], b[4] - deep }, {
+		Name = "Shine",
+		BackgroundTransparency = 0,
+		Visible = false,
+		ZIndex = 3,
+	})
+	Kit.round(shine, k.Round)
+	Kit.gradient(shine, nil, 20, { 1, 1, 1, 1, 0.45, 1, 1, 1, 1 }).Offset = Vector2.new(-1, 0)
+	shine:SetAttribute("Shine", true)
+	if text then
+		Kit.words(hit, text, { 0, 0, b[3], b[4] - deep }, { Size = size or 34, Line = k.Ink, Font = font })
+	end
+	return hit
+end
+
+-- Robux price. The sign is a letter that Roblox fonts carry themselves.
+function Kit.price(parent: Instance?, b: Box, robux: number, size: number?): any
+	local text = utf8.char(0xE002) .. robux
+	local hit = Kit.button(parent, "Robux", b, text, size or b[4] * 0.56, Look.Font.Heavy)
+	hit.Name = "Buy"
+	hit:SetAttribute("Price", robux)
+	return hit
+end
+
+-- Golden square button: buy it for a friend
+function Kit.gift(parent: Instance?, b: Box): any
+	local hit = Kit.button(parent, "Gift", b)
+	hit.Name = "Gift"
+	hit:SetAttribute("Gift", true)
+	local s = b[3] * 0.8
+	Kit.picture(hit, "Gift", { (b[3] - s) / 2, (b[4] - s) / 2 - 2, s, s }, { Name = "Picture", ZIndex = 5 })
+	Kit.spark(hit, 3, 4, b[3] * 0.42)
+	return hit
+end
+
+-- The red diamond that closes a window. x and y are its middle.
+function Kit.close(parent: Instance?, x: number, y: number, size: number): any
+	local hit = Kit.hit(parent, "Close", { x - size / 2, y - size / 2, size, size }, {
+		BackgroundTransparency = 1,
+		ZIndex = 20,
+	})
+	hit:SetAttribute("Close", true)
+	hit:SetAttribute("Press", true)
+	local side = size * 0.68
+	local d = Kit.box(hit, { size / 2, size / 2, side, side }, {
+		Name = "Diamond",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = 45,
+		BackgroundTransparency = 0,
+	})
+	Kit.round(d, 3)
+	Kit.gradient(d, { "EF5546", "D8301F" }, 45)
+	Kit.line(d, 2.5, "5E0D08")
+	Kit.line(d, size * 0.035, "FF8D78", true)
+	Kit.shade(d, { Blur = 18, Hex = "FF2A1C", Clear = 0.35, Grow = 2 })
+	Kit.picture(hit, "Cross", { size * 0.26, size * 0.26, size * 0.48, size * 0.48 }, { Name = "Picture", ZIndex = 3 })
+	return hit
+end
+
+export type GlassLook = {
+	Round: number?,
+	Head: Box, -- the lighter strip behind the title
+	Title: Box?, -- where the title stands
+	Size: number?,
+	Align: string?,
+	Rocks: boolean?, -- stones along the bottom
+	Close: number?, -- size of the close button
+	Clear: number?,
+}
+
+-- Dark see-through window: black line, title strip with waves and fish, red diamond at its corner
+function Kit.glass(parent: Instance?, title: string, b: Box, w: GlassLook): any
+	local win = Kit.box(parent, b, {
+		Name = title,
+		BackgroundTransparency = w.Clear or 0.14,
+		BackgroundColor3 = Color3.fromHex(Look.Glass.Body),
+		Active = true,
+	})
+	Kit.round(win, w.Round or 4)
+	Kit.line(win, 4, "000000")
+	Kit.shade(win, { Blur = 30, Clear = 0.5, Down = 8, Grow = 2 })
+	if w.Rocks then
+		Kit.tiles(win, "Rocks", { 8, b[4] - 82, b[3] - 16, 74 }, 74, 74, 0.72)
+	end
+	local h = w.Head
+	local strip = Kit.box(win, h, {
+		Name = "Strip",
+		BackgroundTransparency = 0.25,
+		BackgroundColor3 = Color3.fromHex(Look.Glass.Strip),
+		ClipsDescendants = true,
+	})
+	local band = math.min(h[4] * 0.62, 40)
+	local fish = Kit.tiles(strip, "Fish", { 0, (h[4] - band) / 2, h[3], band }, band * 5, band, 0.76)
+	Kit.gradient(fish, nil, 0, if w.Title then { 1, 0.95, 0.4, 0.2, 0 } else { 0.4, 0, 0 })
+	if w.Title then
+		Kit.words(win, title, w.Title, { Size = w.Size or 46, Align = w.Align or "Left" }).Name = "Title"
+	end
+	Kit.close(win, b[3] - 2, 4, w.Close or 100)
+	return win
+end
+
+export type CardLook = {
+	Kind: string,
+	Picture: string,
+	Zoom: number?, -- of the picture, 1 is as wide as the card
+	Round: number?,
+	Edge: number?,
+	Pill: number?, -- where the soft shape behind the picture is, 0 top to 1 bottom
+}
+
+-- A card in the color of its rarity: rays, a soft pill and the picture. Words come from the screen.
+function Kit.card(parent: Instance?, name: string, b: Box, w: CardLook): any
+	local k = (Look.Rarity :: any)[w.Kind]
+	local wide, high = b[3], b[4]
+	local round, edge = w.Round or 8, w.Edge or 5
+	local card = Kit.appear(Kit.box(parent, b, { Name = name, BackgroundTransparency = 0 }))
+	Kit.round(card, round)
+	Kit.gradient(card, k.Fill)
+	Kit.line(card, edge, "050505")
+	local middle = high * (w.Pill or 0.52)
+	Kit.rays(
+		card,
+		{ edge, edge, wide - edge * 2, high - edge * 2 },
+		wide / 2 - edge,
+		middle - edge,
+		math.max(wide, high) * 1.1,
+		k.Clear,
+		k.Ray
+	)
+	local pill = Kit.box(card, { wide * 0.12, middle - wide * 0.15, wide * 0.76, wide * 0.3 }, {
+		Name = "Pill",
+		BackgroundTransparency = k.PillClear,
+		BackgroundColor3 = Color3.fromHex(k.Pill),
+	})
+	Kit.round(pill, wide * 0.13)
+	local s = wide * (w.Zoom or 0.8)
+	Kit.picture(card, w.Picture, { (wide - s) / 2, middle - s / 2, s, s }, { Name = "Picture", ZIndex = 3 })
+	local rim = Kit.box(card, { 0, 0, wide, high }, { Name = "Edge", ZIndex = 4 })
+	Kit.round(rim, round)
+	Kit.gradient(Kit.line(rim, edge, "FFFFFF", true), k.Edge)
+	return card
+end
+
+-- A wide offer in the store: black line, bright edge on top of its decoration. Put things into the frame Inside.
+function Kit.banner(parent: Instance?, name: string, b: Box, kind: string): (any, any)
+	local k = (Look.Banner :: any)[kind]
+	local banner = Kit.appear(Kit.box(parent, b, { Name = name, BackgroundTransparency = 0 }))
+	Kit.round(banner, 9)
+	Kit.gradient(banner, k.Fill, k.Turn or 90)
+	Kit.line(banner, 3, "050505")
+	local inside = Kit.box(banner, { 3, 3, b[3] - 6, b[4] - 6 }, { Name = "Inside", ClipsDescendants = true })
+	local rim = Kit.box(banner, { 0, 0, b[3], b[4] }, { Name = "Edge", ZIndex = 4 })
+	Kit.round(rim, 9)
+	Kit.gradient(Kit.line(rim, k.Thick or 5, "FFFFFF", true), k.Edge)
+	return banner, inside
+end
+
+-- "Limited" in a golden frame
+function Kit.limited(parent: Instance?, b: Box): any
+	local l = Kit.box(parent, b, {
+		Name = "Limited",
+		BackgroundTransparency = 0.35,
+		BackgroundColor3 = Color3.fromHex("8A5A2A"),
+		ZIndex = 7,
+	})
+	Kit.round(l, 5)
+	Kit.line(l, 2.5, "FFD98A", true)
+	Kit.words(
+		l,
+		"Limited",
+		{ 0, 0, b[3], b[4] - 2 },
+		{ Size = b[4] * 0.74, Fill = { "FFF3B8", "F2B54A" }, Line = "4A2C10" }
+	)
+	Kit.spark(l, 2, b[4] / 2, 26)
+	return l
+end
+
+-- Red dot with a number
+function Kit.badge(parent: Instance?, x: number, y: number, text: string): any
+	local d = Kit.box(parent, { x, y, 24, 24 }, {
+		Name = "Badge",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundTransparency = 0,
+		ZIndex = 9,
+	})
+	Kit.round(d, 12)
+	Kit.gradient(d, { "FF3344", "E00A20" })
+	Kit.line(d, 1.5, "7A0010")
+	Kit.words(d, text, { 0, 0, 24, 23 }, { Size = 17, Thick = 1 })
+	d:SetAttribute("Pulse", true)
+	return d
+end
+
+-- A candy cane that hangs over a golden button
+function Kit.candy(parent: Instance?, x: number, y: number, size: number, turn: number?): any
+	return Kit.picture(parent, "Candy", { x, y, size, size }, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = turn or 0,
+		ZIndex = 8,
+	})
+end
+
+export type ScrollLook = { Bar: string?, Thick: number?, Side: boolean?, Clear: number? }
+
+-- long: how much there is to scroll. Side: from left to right.
+function Kit.scroll(parent: Instance?, b: Box, long: number, w: ScrollLook?): any
+	local l: ScrollLook = w or {}
+	return new("ScrollingFrame", {
+		Name = "Scroll",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(b[1], b[2]),
+		Size = UDim2.fromOffset(b[3], b[4]),
+		CanvasSize = if l.Side then UDim2.fromOffset(long, 0) else UDim2.fromOffset(0, long),
+		ScrollBarThickness = l.Thick or 9,
+		ScrollBarImageColor3 = Color3.fromHex(l.Bar or "C9CACC"),
+		ScrollBarImageTransparency = l.Clear or 0.2,
+		ScrollingDirection = if l.Side then Enum.ScrollingDirection.X else Enum.ScrollingDirection.Y,
+		ZIndex = 2,
+	}, parent)
+end
+
+return Kit
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R4"><Properties><string name="Name">Live</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Live: brings the screens to life. It looks for attributes, so a screen you build yourself works the same way.
+-- Nothing here gives money or items: a claim or purchase only calls Live.on, your server decides.
+local GuiService = game:GetService("GuiService")
+local Lighting = game:GetService("Lighting")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local UserInputService = game:GetService("UserInputService")
+
+local Kit = require(script.Parent.Kit)
+local Motion = require(script.Parent.Motion)
+
+local Live = {}
+
+-- Set these in your game. Sound gets "Hover", "Click", "Open", "Close" or "No".
+-- Claim and Take: when your server said yes, call Live.claimed(day) or Live.taken(card, price).
+-- Without a function the example acts as if the server said yes.
+Live.on = {
+	Sound = nil :: ((string) -&gt; ())?,
+	Buy = nil :: ((any) -&gt; ())?, -- a price button, its attribute Price is the amount
+	Gift = nil :: ((any) -&gt; ())?, -- the golden button beside a price
+	Claim = nil :: ((number) -&gt; ())?, -- the day
+	Take = nil :: ((any, number) -&gt; ())?, -- card of the event and its price
+	Crate = nil :: (() -&gt; ())?,
+	Look = nil :: (() -&gt; ())?, -- the eye on the egg
+	Slot = nil :: ((number) -&gt; ())?,
+}
+
+local holder: any
+local open: any = nil -- the window that is open
+local loops: { [any]: { Tween } } = {} -- the endless motions of each screen
+local home: { [any]: UDim2 } = {} -- where things rest that slide away
+local blur: any
+local layer: any -- on top of everything, for things that fly
+local hovered: (() -&gt; ())? = nil -- lets go of the button under the mouse
+local slot = 0
+local toasts = 0
+local to = Motion.to
+local Ease, Way = Enum.EasingStyle, Enum.EasingDirection
+
+local function sound(name: string)
+	if Live.on.Sound then
+		Live.on.Sound(name)
+	end
+end
+
+local function rest(i: any): UDim2
+	home[i] = home[i] or i.Position
+	return home[i]
+end
+
+local function comma(n: number): string
+	local s = string.reverse((string.gsub(string.reverse(tostring(math.floor(n + 0.5))), "(%d%d%d)", "%1,")))
+	return (string.gsub(s, "^,", ""))
+end
+
+local function number(label: any): number
+	return tonumber((string.gsub(label.Text, "%D", ""))) or 0
+end
+
+-- What pops in when this opens: only things that are on the screen right now
+local function parts(i: Instance): { any }
+	local list = {}
+	for _, d in i:GetDescendants() do
+		if d:GetAttribute("Appear") then
+			local g = d :: any
+			local scroll = g:FindFirstAncestorWhichIsA("ScrollingFrame") :: any
+			local at, size = g.AbsolutePosition, g.AbsoluteSize
+			if not scroll then
+				table.insert(list, g)
+			else
+				local from, till = scroll.AbsolutePosition, scroll.AbsolutePosition + scroll.AbsoluteSize
+				if at.X &lt; till.X and at.Y &lt; till.Y and at.X + size.X &gt; from.X and at.Y + size.Y &gt; from.Y then
+					table.insert(list, g)
+				end
+			end
+		end
+	end
+	return list
+end
+
+-- A closed screen stands still and costs nothing
+local function wake(g: any)
+	for _, t in loops[g] or {} do
+		if g.Enabled then
+			t:Play()
+		else
+			t:Pause()
+		end
+	end
+end
+
+-- Every screen says how wide and high it has to be. Phones get bigger parts, or fingers miss them.
+local function fit()
+	local camera = workspace.CurrentCamera
+	local v = if camera then camera.ViewportSize else Vector2.new(1872, 1032)
+	for _, g in holder:GetChildren() do
+		local root = g:FindFirstChild("Root") :: any
+		if root and g:GetAttribute("Wide") then
+			local high = g:GetAttribute(if v.Y &lt; 520 then "Tall" else "High")
+			local s = math.min(v.X / g:GetAttribute("Wide"), v.Y / high)
+			root.Fit.Scale = s
+			root.Size = UDim2.fromScale(1 / s, 1 / s)
+		end
+	end
+end
+
+local function lens(on: boolean)
+	local camera = workspace.CurrentCamera
+	to(blur, 0.22, { Size = if on then 16 else 0 })
+	if camera then
+		to(camera, 0.35, { FieldOfView = if on then 62 else 70 }, Ease.Quint)
+	end
+end
+
+function Live.close()
+	local g = open
+	if not g then
+		return
+	end
+	open = nil
+	sound("Close")
+	lens(false)
+	local win = g.Root.Window
+	to(g.Dim, 0.18, { BackgroundTransparency = 1 })
+	to(win, 0.18, { Position = rest(win) + UDim2.fromOffset(0, 50) }, Ease.Quad, Way.In)
+	to(win.Pop, 0.18, { Scale = 0.6 }, Ease.Back, Way.In).Completed:Once(function()
+		if open ~= g then
+			g.Enabled = false
+		end
+	end)
+	GuiService.SelectedObject = nil
+end
+
+local function find(i: Instance, name: string): any
+	return i:FindFirstChild(name, true)
+end
+
+function Live.jump(where: number)
+	local scroll = find(holder.Store, "Scroll")
+	to(scroll, 0.45, { CanvasPosition = Vector2.new(0, where) }, Ease.Quint).Completed:Once(function()
+		Motion.cascade(parts(scroll), 0)
+	end)
+end
+
+function Live.open(name: string, where: number?)
+	local g = holder:FindFirstChild(name) :: any
+	if not g or not g:GetAttribute("Window") then
+		return
+	end
+	if open == g then
+		if where then
+			Live.jump(where)
+		end
+		return
+	end
+	if open then
+		open.Enabled = false
+	end
+	open = g
+	if hovered then
+		hovered() -- the window covers the button, so it never hears that the mouse left
+	end
+	sound("Open")
+	lens(true)
+	g.Enabled = true
+	local win = g.Root.Window
+	if where then
+		find(g, "Scroll").CanvasPosition = Vector2.new(0, where)
+	end
+	win.Pop.Scale = 1
+	local list = parts(win)
+	win.Pop.Scale = 0.55
+	win.Position = rest(win) + UDim2.fromOffset(0, 70)
+	g.Dim.BackgroundTransparency = 1
+	to(g.Dim, 0.22, { BackgroundTransparency = 0.45 })
+	to(win, 0.3, { Position = rest(win) }, Ease.Quint)
+	to(win.Pop, 0.36, { Scale = 1 }, Ease.Back)
+	local close = find(win, "Close")
+	Motion.pop(close, 0.18)
+	Motion.shake(close)
+	Motion.cascade(list, 0.1)
+	if name == "Login" then -- the green bar fills up to today
+		local full = find(win, "Full")
+		local size = full.Size
+		full.Size = UDim2.fromScale(0, 1)
+		to(full, 0.6, { Size = size }, Ease.Quint, Way.Out, 0.35)
+	elseif name == "Enchants" then
+		local index = win.Index
+		index.Position = rest(index) - UDim2.fromOffset(160, 0)
+		to(index, 0.45, { Position = rest(index) }, Ease.Back, Way.Out, 0.12)
+	end
+	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+		GuiService.SelectedObject = close
+	end
+end
+
+-- The cyan line at the top: Live.toast("You can now afford the Clover Rod!")
+function Live.toast(text: string)
+	local t = holder.Hud.Root.Toast
+	toasts += 1
+	local mine = toasts
+	t.Words.Text = text
+	t.Visible = true
+	t.Position = rest(t) - UDim2.fromOffset(0, 140)
+	to(t, 0.45, { Position = rest(t) }, Ease.Back)
+	Motion.pop(t, 0, 0.7)
+	task.delay(5, function()
+		if mine == toasts then
+			to(t, 0.3, { Position = rest(t) - UDim2.fromOffset(0, 140) }, Ease.Quad, Way.In).Completed:Once(
+				function(state)
+					if mine == toasts and state == Enum.PlaybackState.Completed then
+						t.Visible = false
+					end
+				end
+			)
+		end
+	end)
+end
+
+-- Sets the coins of the HUD, they run to the new number
+function Live.coins(amount: number)
+	Motion.count(holder.Hud.Root.Info.Coins, amount, comma)
+end
+
+-- The present of this day is yours: its picture flies to the coins and the button turns grey
+function Live.claimed(day: number)
+	local win = holder.Login.Root.Window
+	local claim = win.Claim
+	local card = find(win, "Day" .. day)
+	claim:SetAttribute("Claim", nil)
+	claim.Words.Text = "Claimed!"
+	claim.Words.TextSize *= 0.86
+	Motion.recolor(claim, "Grey")
+	Motion.bump(claim, 1.15)
+	Motion.flash(card)
+	Motion.bump(card, 0.88)
+	Motion.bump(find(win, "Stop" .. day), 1.5)
+	Motion.bump(win.Streak, 1.2)
+	local veil = Kit.box(card, { 0, 0, 0, 0 }, {
+		Name = "Veil",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		ZIndex = 8,
+	})
+	Kit.round(veil, 8)
+	to(veil, 0.25, { BackgroundTransparency = 0.45 })
+	local size = card.Size.X.Offset
+	local tick =
+		Kit.picture(veil, "Check", { size * 0.22, card.Size.Y.Offset * 0.5 - size * 0.28, size * 0.56, size * 0.56 })
+	Motion.pop(tick, 0.15)
+	local picture = card.Picture:GetAttribute("Picture")
+	if picture == "Coin" or picture == "Coins" then
+		local info = holder.Hud.Root.Info
+		local all = number(info.Coins) + number(card.Amount)
+		Motion.fly(layer, card.Picture, info.Icon, "Coin", 10, function()
+			Live.coins(all)
+		end)
+	end
+end
+
+-- The reward of a card of the event is yours: the ornaments count down and the next card opens
+function Live.taken(card: any, price: number)
+	local win = holder.Event.Root.Window
+	local count = win.Purse.Count
+	Motion.count(count, number(count) - price, comma)
+	Motion.shake(win.Purse.Icon)
+	local take = card.Take
+	take:SetAttribute("Take", nil)
+	take.Words.Text = "OWNED"
+	Motion.recolor(take, "Grey")
+	Motion.flash(card)
+	Motion.bump(card, 0.9)
+	Motion.bump(card.Picture, 1.4)
+	local following = card.Parent:FindFirstChild("Reward" .. (card:GetAttribute("Reward") + 1))
+	if following and following.Veil.Visible then
+		local veil = following.Veil
+		task.delay(0.45, function()
+			for _, d in veil:GetChildren() do
+				if d:IsA("GuiObject") then
+					to(Motion.scale(d), 0.2, { Scale = 0.01 }, Ease.Back, Way.In)
+				end
+			end
+			to(veil, 0.35, { BackgroundTransparency = 1 }).Completed:Once(function()
+				veil.Visible = false
+			end)
+			Motion.bump(following, 0.9)
+			local scroll = card.Parent
+			local x = following.Position.X.Offset - scroll.Size.X.Offset / 2
+			to(
+				scroll,
+				0.5,
+				{ CanvasPosition = Vector2.new(math.max(0, x) * holder.Event.Root.Fit.Scale, 0) },
+				Ease.Quint
+			)
+		end)
+	end
+end
+
+local function no(b: any)
+	sound("No")
+	Motion.shake(b)
+end
+
+local function pick(n: number)
+	local bar = holder.Hud.Root.Bar
+	local b = bar:FindFirstChild(tostring(n))
+	if not b then
+		return
+	end
+	slot = if slot == n then 0 else n
+	for i = 1, 3 do
+		local s = bar:FindFirstChild(tostring(i))
+		local on = i == slot
+		to(s.Edge.UIStroke, 0.15, { Color = Color3.fromHex(if on then "FFFFFF" else "43474C") })
+		to(s, 0.2, { Position = rest(s) - UDim2.fromOffset(0, if on then 8 else 0) }, Ease.Back)
+	end
+	if slot &gt; 0 then
+		Motion.bump(b.Picture, 1.25)
+	end
+	if n == 1 and bar.Arrow.Visible then -- it has shown what it wanted to show
+		to(bar.Arrow, 0.2, { ImageTransparency = 1 })
+		to(bar.Heat, 0.3, { ImageTransparency = 1 }).Completed:Once(function()
+			bar.Arrow.Visible, bar.Heat.Visible = false, false
+		end)
+	end
+	if Live.on.Slot then
+		Live.on.Slot(slot)
+	end
+end
+
+local function more(b: any)
+	local on = not b:GetAttribute("Shown")
+	b:SetAttribute("Shown", on)
+	b.Words.Text = if on then "Less" else "More"
+	local n = 0
+	for _, t in b.Parent:GetChildren() do
+		if t.Name == "Tip" then
+			t.Visible = on
+			if on then
+				Motion.pop(t, n * 0.04)
+				n += 1
+			end
+		end
+	end
+end
+
+local function act(b: any)
+	local get = function(name: string): any
+		return b:GetAttribute(name)
+	end
+	if get("Open") then
+		Live.open(get("Open"), get("Jump"))
+	elseif get("Close") then
+		Live.close()
+	elseif get("Jump") then
+		Live.jump(get("Jump"))
+	elseif get("Slot") then
+		pick(get("Slot"))
+	elseif get("More") then
+		more(b)
+	elseif get("Claim") then
+		(Live.on.Claim or Live.claimed)(get("Claim"))
+	elseif b.Name == "Claim" then
+		no(b)
+	elseif get("Take") then
+		local win = holder.Event.Root.Window
+		if number(win.Purse.Count) &lt; get("Take") then
+			no(b)
+			Motion.bump(win.Purse, 1.12)
+		else
+			(Live.on.Take or Live.taken)(b.Parent, get("Take"))
+		end
+	elseif b.Name == "Take" then
+		no(b)
+	elseif get("Price") then
+		if Live.on.Buy then
+			Live.on.Buy(b)
+		end
+	elseif get("Gift") and Live.on.Gift then
+		Live.on.Gift(b)
+	elseif get("Crate") and Live.on.Crate then
+		Live.on.Crate()
+	elseif get("Look") and Live.on.Look then
+		Live.on.Look()
+	end
+end
+
+-- Makes one thing work. Called for everything on the screens, also for things added later.
+local function wire(i: any)
+	local g = i:FindFirstAncestorWhichIsA("ScreenGui")
+	if not g then
+		return
+	end
+	for name, make in Motion.Loops do
+		local how = i:GetAttribute(name)
+		if how and not GuiService.ReducedMotionEnabled then
+			local t = make(i, how)
+			loops[g] = loops[g] or {}
+			table.insert(loops[g], t)
+			i.Destroying:Once(function()
+				t:Destroy()
+			end)
+			if g.Enabled then
+				t:Play()
+			end
+		end
+	end
+	if not i:IsA("TextButton") then
+		return
+	end
+	if i:GetAttribute("Press") then
+		local scale = Motion.scale(i)
+		local picture = i:FindFirstChild("Picture")
+		local over = false
+		local leave: () -&gt; ()
+		local function enter()
+			over, hovered = true, leave
+			sound("Hover")
+			to(scale, 0.16, { Scale = 1.06 }, Ease.Back)
+			if picture then
+				to(picture, 0.2, { Rotation = if i:GetAttribute("Close") then 90 else -8 }, Ease.Back)
+			end
+		end
+		function leave()
+			over = false
+			if hovered == leave then
+				hovered = nil
+			end
+			to(scale, 0.16, { Scale = 1 })
+			if picture then
+				to(picture, 0.2, { Rotation = 0 })
+			end
+		end
+		i.MouseEnter:Connect(enter)
+		i.MouseLeave:Connect(leave)
+		i.SelectionGained:Connect(enter)
+		i.SelectionLost:Connect(leave)
+		i.MouseButton1Down:Connect(function()
+			to(scale, 0.07, { Scale = 0.9 })
+		end)
+		i.MouseButton1Up:Connect(function()
+			to(scale, 0.3, { Scale = if over then 1.06 else 1 }, Ease.Back)
+		end)
+	end
+	i.Activated:Connect(function()
+		if i:GetAttribute("Press") then
+			sound("Click")
+			if i.BackgroundTransparency &lt; 1 then
+				Motion.flash(i)
+			end
+		end
+		act(i)
+	end)
+end
+
+-- The HUD comes in from the edges when the game starts
+local function arrive()
+	local hud = holder.Hud.Root
+	for name, from in
+		{
+			Basket = Vector2.new(0, -120),
+			Quest = Vector2.new(460, 0),
+			Event = Vector2.new(260, 0),
+			Info = Vector2.new(-360, 0),
+			Bar = Vector2.new(0, 240),
+		}
+	do
+		local group = hud[name]
+		local at = rest(group)
+		group.Position = at + UDim2.fromOffset(from.X, from.Y)
+		to(group, 0.6, { Position = at }, Ease.Back, Way.Out, 0.3)
+	end
+	hud.Toast.Visible = false
+	task.delay(1.2, Live.toast, hud.Toast.Words.Text)
+end
+
+local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
+
+function Live.start(where: Instance)
+	holder = where
+	blur = Kit.new("BlurEffect", { Name = "WindowBlur", Size = 0 }, Lighting)
+	layer = Kit.new(
+		"ScreenGui",
+		{ Name = "Flying", DisplayOrder = 60, ResetOnSpawn = false, ScreenInsets = Enum.ScreenInsets.None },
+		where
+	)
+	fit()
+	for _, g in where:GetChildren() do
+		if g:IsA("ScreenGui") and g:FindFirstChild("Root") then
+			for _, i in g:GetDescendants() do
+				wire(i)
+			end
+			g.DescendantAdded:Connect(function(i)
+				task.defer(wire, i)
+			end)
+			g:GetPropertyChangedSignal("Enabled"):Connect(function()
+				wake(g)
+			end)
+		end
+	end
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+	end
+	arrive()
+	-- a prompt in the world with the attribute Open = "Luck" opens that window
+	ProximityPromptService.PromptTriggered:Connect(function(prompt)
+		local name = prompt:GetAttribute("Open")
+		if name then
+			Live.open(name)
+		end
+	end)
+	UserInputService.InputBegan:Connect(function(input, busy)
+		if busy or not holder.Hud.Enabled then
+			return
+		end
+		if KEYS[input.KeyCode] then
+			pick(KEYS[input.KeyCode])
+		elseif input.KeyCode == Enum.KeyCode.ButtonB then
+			Live.close()
+		end
+	end)
+end
+
+return Live
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R5"><Properties><string name="Name">Look</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Look: every color, gradient and font of the style. Change it here and all screens follow.
+-- A gradient is a list of hex colors, top to bottom unless something else is said.
+local Look = {}
+
+local W, Italic = Enum.FontWeight, Enum.FontStyle.Italic
+local MONT = "rbxasset://fonts/families/Montserrat.json"
+
+Look.Font = {
+	Title = Font.new(MONT, W.Bold), -- nearly everything
+	Heavy = Font.new(MONT, W.ExtraBold), -- prices, big numbers
+	Small = Font.new(MONT, W.SemiBold, Italic), -- the small print
+	Party = Font.new("rbxasset://fonts/families/FredokaOne.json", W.Regular), -- titles of the event
+	Plain = Font.new("rbxasset://fonts/families/Arimo.json", W.Bold), -- cards of the event
+}
+
+Look.Ink = "14161A"
+Look.Glass = { Body = "0E0F11", Strip = "2A2E31" }
+
+-- fill, foot below it, line around it, rim inside it, ink around its letters
+Look.Button = {
+	Green = {
+		Fill = { "B4EC5E", "7FDB58", "4CC65C" },
+		Foot = "2E8C42",
+		Line = "24572C",
+		Rim = "D6FF8E",
+		Ink = "2C5A2E",
+		Round = 7,
+	},
+	Grey = {
+		Fill = { "9AA0A6", "7C8288", "63696F" },
+		Foot = "3F4449",
+		Line = "24272A",
+		Rim = "C4C9CE",
+		Ink = "2F3337",
+		Round = 7,
+	},
+	Robux = {
+		Fill = { "4CE070", "2FEE52", "2FEE52" },
+		Foot = "1C9A3C",
+		Line = "14572A",
+		Rim = "6FF08C",
+		Ink = "0C0F0D",
+		Round = 8,
+	},
+	Gift = {
+		Fill = { "F7DC86", "E5AF3A", "CF8E1C" },
+		Foot = "7E5210",
+		Line = "4A2F08",
+		Rim = "FFF3C4",
+		Ink = "4A2F08",
+		Round = 5,
+	},
+	-- the event
+	Gold = {
+		Fill = { "FFF08A", "FFC93C", "FB9A1E" },
+		Foot = "B4560C",
+		Line = "7A3408",
+		Rim = "FFF6D8",
+		Fade = { 0, 0, 0 },
+		Edge = 3.5,
+		Ink = "8A3E10",
+		Round = 7,
+		Shine = true,
+	},
+	More = {
+		Fill = { "6FE4FF", "35B8E8" },
+		Foot = "1A7FB0",
+		Line = "0B3C58",
+		Rim = "C2F6FF",
+		Ink = "0E2A3A",
+		Round = 5,
+	},
+	Crate = {
+		Fill = { "1FE07E", "14B8D8" },
+		Foot = "0A6FB0",
+		Line = "062E3A",
+		Rim = "7DFFC8",
+		Ink = "0A3440",
+		Round = 6,
+	},
+	Enchant = {
+		Fill = { "8A2BFF", "C23BF0" },
+		Foot = "5A1AA0",
+		Line = "240A4A",
+		Rim = "C98CFF",
+		Ink = "2A0C50",
+		Round = 6,
+	},
+	Coins = {
+		Fill = { "FFDD5E", "F7B032" },
+		Foot = "A86A10",
+		Line = "4A2C06",
+		Rim = "FFF1B4",
+		Ink = "5A3608",
+		Round = 6,
+	},
+}
+
+-- edge and inside of a card, the light rays and the soft shape behind its picture
+Look.Rarity = {
+	Common = {
+		Edge = { "FFFFFF", "FFFFFF" },
+		Fill = { "FBF6F3", "BDB9B8", "3E3B3C" },
+		Ray = "3A3636",
+		Clear = 0.82,
+		Pill = "4A4646",
+		PillClear = 0.62,
+	},
+	Lime = {
+		Edge = { "C8FF5C", "B4F848" },
+		Fill = { "7FA136", "66802E", "33382C" },
+		Ray = "C8F060",
+		Clear = 0.76,
+		Pill = "A8D048",
+		PillClear = 0.72,
+	},
+	Rare = {
+		Edge = { "62ACFF", "4E98F4" },
+		Fill = { "466FAE", "34578E", "2B3038" },
+		Ray = "5EA4FF",
+		Clear = 0.72,
+		Pill = "4C8CE0",
+		PillClear = 0.66,
+	},
+	Epic = {
+		Edge = { "BC80FF", "A468F0" },
+		Fill = { "7048A4", "573A84", "332F3E" },
+		Ray = "B078F4",
+		Clear = 0.72,
+		Pill = "9860DC",
+		PillClear = 0.64,
+	},
+	Legendary = {
+		Edge = { "FFE47A", "FFB52A" },
+		Fill = { "94691E", "7C581C", "3C342A" },
+		Ray = "FFC452",
+		Clear = 0.72,
+		Pill = "D09A34",
+		PillClear = 0.62,
+	},
+	Mythic = {
+		Edge = { "FF2222", "7A0404" },
+		Fill = { "A01A1C", "841A1E", "3C3034" },
+		Ray = "FF3030",
+		Clear = 0.70,
+		Pill = "D02424",
+		PillClear = 0.6,
+	},
+	Secret = {
+		Edge = { "1CFF98", "10C8C4", "0A92FF" },
+		Fill = { "1F9A58", "1A7C62", "1D4E56" },
+		Ray = "1CF4E4",
+		Clear = 0.48,
+		Pill = "20B4A8",
+		PillClear = 0.45,
+	},
+}
+
+Look.Banner = {
+	Luck = { Fill = { "7BF78A", "D9FFD0", "F2FFE8" }, Edge = { "14DE3C", "22F04A" } },
+	Bundle = { Fill = { "4E0710", "7E0F1E", "660B16" }, Edge = { "F0A824", "FFD23C", "FFEA6A" } },
+	Show = { Fill = { "0B1B4C", "0C2A66", "081440" }, Edge = { "E8921C", "FFC23A", "FFE062" } },
+	Crate = { Fill = { "5A2FC4", "7A44E4", "6A38D0" }, Edge = { "B98CFF", "D8B8FF" } },
+	Items = { Fill = { "3A2A14", "5A4018", "3A2A14" }, Edge = { "FFC23A", "FFE27A" } },
+	Super = {
+		Fill = { "E9A93C", "8FD878", "58D8D0", "7A8CF0", "C864D8", "E88A4C", "E6B83A" },
+		Turn = 0,
+		Edge = { "FFE27A", "FFC23A" },
+		Thick = 3,
+	},
+	Stone = { Fill = { "43168C", "8A3CC8", "C24AE0", "9A28C0" }, Turn = 0, Edge = { "8A4CE0", "6A2CC0" }, Thick = 2 },
+}
+
+-- the event window
+Look.Event = {
+	Frame = { "FFEFA0", "F6BE48", "D98A1C" },
+	Rust = "6A2C08",
+	Head = { "4A0716", "640B20" },
+	Body = { "84122C", "720E26" },
+	Dark = "3E0614",
+	Well = "4A0818",
+	Card = { "D8223E", "B4183A", "8A1230" },
+	Green = { "2E8A4A", "2A7A3E", "275A20" },
+}
+
+Look.Text = {
+	Streak = { "FFC27A", "FF8A3C" },
+	Gold = { "FFF0A0", "FFB83C" },
+	Coin = { "FFE66A", "FFC02A" },
+	Boost = { "D8FF3C", "7CE01C" },
+	Ice = { "D2F6FF", "8FD6F2" },
+	Super = { "8FD6F2", "D8F6FF", "FFFFFF" },
+	Stone = { "B46CFF", "E4C8FF" },
+	Index = { "FFFFFF", "F08CFF", "D41CF4" },
+	Rods = { "4CD8FF", "2AA8F0" },
+	Items = { "FFE9A8", "F6C25A" },
+	Red = { "FF5A78", "FF2850" },
+}
+
+return Look
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R6"><Properties><string name="Name">Motion</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Motion: every animation of the style, made with TweenService. Live decides when, this file decides how it moves.
+-- People who turned motion down in their Roblox settings get short fades and no endless loops.
+local GuiService = game:GetService("GuiService")
+local TweenService = game:GetService("TweenService")
+
+local Kit = require(script.Parent.Kit)
+local Look = require(script.Parent.Look)
+
+local Motion = {}
+local Ease, Way = Enum.EasingStyle, Enum.EasingDirection
+
+local function calm(): boolean
+	return GuiService.ReducedMotionEnabled
+end
+
+function Motion.to(
+	i: Instance,
+	seconds: number,
+	goal: any,
+	style: Enum.EasingStyle?,
+	way: Enum.EasingDirection?,
+	wait: number?
+): Tween
+	local t = TweenService:Create(
+		i,
+		TweenInfo.new(seconds, style or Ease.Quad, way or Way.Out, 0, false, if calm() then 0 else wait or 0),
+		goal
+	)
+	t:Play()
+	return t
+end
+local to = Motion.to
+
+-- Only one UIScale works on a thing, so everybody shares this one.
+function Motion.scale(i: any): UIScale
+	return i:FindFirstChildOfClass("UIScale") or Kit.new("UIScale", { Name = "Touch" }, i)
+end
+
+-- Grows in with a small bounce
+function Motion.pop(i: any, wait: number?, from: number?)
+	local s = Motion.scale(i)
+	s.Scale = if calm() then 1 else from or 0.01
+	to(s, 0.34, { Scale = 1 }, Ease.Back, Way.Out, wait)
+end
+
+-- A short bump, for a number that changed or a thing that was picked
+function Motion.bump(i: any, size: number?)
+	local s = Motion.scale(i)
+	s.Scale = if calm() then 1 else size or 1.25
+	to(s, 0.35, { Scale = 1 }, Ease.Back)
+end
+
+-- Things pop in one after the other, from top left to bottom right. All of them within 0.3 seconds.
+function Motion.cascade(list: { any }, wait: number)
+	table.sort(list, function(a, b)
+		local p, q = a.AbsolutePosition, b.AbsolutePosition
+		return if math.abs(p.Y - q.Y) &gt; 4 then p.Y &lt; q.Y else p.X &lt; q.X
+	end)
+	local step = math.min(0.045, 0.3 / math.max(#list, 1))
+	for n, i in list do
+		Motion.pop(i, wait + (n - 1) * step, 0.4)
+	end
+end
+
+function Motion.shake(i: any)
+	local at = i.Rotation
+	i.Rotation = at + 9
+	to(i, 0.5, { Rotation = at }, Ease.Elastic)
+end
+
+-- A white blink on something that was clicked
+function Motion.flash(i: any)
+	local f = Kit.box(i, { 0, 0, 0, 0 }, {
+		Name = "Flash",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 0.45,
+		ZIndex = 7,
+	})
+	local corner = i:FindFirstChildOfClass("UICorner")
+	if corner then
+		corner:Clone().Parent = f
+	end
+	to(f, 0.28, { BackgroundTransparency = 1 }).Completed:Once(function()
+		f:Destroy()
+	end)
+end
+
+local function sample(s: ColorSequence, t: number): Color3
+	local k = s.Keypoints
+	for n = 2, #k do
+		if t &lt;= k[n].Time then
+			return k[n - 1].Value:Lerp(k[n].Value, (t - k[n - 1].Time) / (k[n].Time - k[n - 1].Time))
+		end
+	end
+	return k[#k].Value
+end
+
+-- TweenService can't change a gradient, so a number runs from 0 to 1 and the colors follow it.
+local mixing: { [UIGradient]: NumberValue } = {}
+function Motion.blend(g: UIGradient, list: { string }, seconds: number?)
+	local from, goal = g.Color, Kit.colors(list)
+	if mixing[g] then
+		mixing[g]:Destroy()
+	end
+	local v = Instance.new("NumberValue")
+	mixing[g] = v
+	v.Changed:Connect(function(a)
+		local keys = {}
+		for n = 0, 6 do
+			table.insert(keys, ColorSequenceKeypoint.new(n / 6, sample(from, n / 6):Lerp(sample(goal, n / 6), a)))
+		end
+		g.Color = ColorSequence.new(keys)
+	end)
+	to(v, seconds or 0.2, { Value = 1 }, Ease.Sine).Completed:Once(function(state)
+		if state == Enum.PlaybackState.Completed and mixing[g] == v then
+			g.Color, mixing[g] = goal, nil
+			v:Destroy()
+		end
+	end)
+end
+
+-- Another color for a button, for example grey when there is nothing to claim
+function Motion.recolor(hit: any, kind: string)
+	local k = (Look.Button :: any)[kind]
+	Motion.blend(hit.Face.UIGradient, k.Fill)
+	to(hit, 0.2, { BackgroundColor3 = Color3.fromHex(k.Foot) })
+	to(hit.UIStroke, 0.2, { Color = Color3.fromHex(k.Line) })
+	to(hit.Face.UIStroke, 0.2, { Color = Color3.fromHex(k.Rim) })
+	hit.Shine.Visible = kind ~= "Grey"
+	local words = hit:FindFirstChild("Words")
+	if words then
+		to(words.UIStroke, 0.2, { Color = Color3.fromHex(k.Ink) })
+	end
+end
+
+-- A number that runs up or down to its new value
+local counting: { [any]: NumberValue } = {}
+function Motion.count(label: any, goal: number, write: (number) -&gt; string)
+	local v = counting[label]
+	if not v then
+		v = Instance.new("NumberValue")
+		v.Value = tonumber((string.gsub(label.Text, "%D", ""))) or 0 -- it starts where the label is
+		counting[label] = v
+		v.Changed:Connect(function(n)
+			label.Text = write(math.round(n))
+		end)
+		label.Destroying:Once(function()
+			counting[label] = nil
+			v:Destroy()
+		end)
+	end
+	if v.Value ~= goal then
+		to(v, 0.45, { Value = goal }, Ease.Quint)
+		Motion.bump(label, 1.15)
+	end
+end
+
+-- Pictures jump out of one thing and fly into another. done runs when the first one arrives.
+function Motion.fly(layer: any, from: any, goal: any, picture: string, amount: number, done: () -&gt; ())
+	local function middle(i: any): Vector2
+		return i.AbsolutePosition + i.AbsoluteSize / 2 - layer.AbsolutePosition
+	end
+	local a, b = middle(from), middle(goal)
+	local size = goal.AbsoluteSize.Y
+	for n = 1, if calm() then 1 else amount do
+		local turn = n / amount * math.pi * 2
+		local out = a + Vector2.new(math.cos(turn), math.sin(turn)) * size * (0.9 + n % 3 * 0.35)
+		local p = Kit.picture(layer, picture, { a.X, a.Y, size, size }, { AnchorPoint = Vector2.new(0.5, 0.5) })
+		Motion.pop(p)
+		to(p, 0.28, { Position = UDim2.fromOffset(out.X, out.Y) }, Ease.Quad).Completed:Once(function()
+			to(p, 0.45, { Position = UDim2.fromOffset(b.X, b.Y) }, Ease.Back, Way.In, n * 0.03).Completed:Once(
+				function()
+					p:Destroy()
+					Motion.bump(goal, 1.2)
+					if n == 1 then
+						done()
+					end
+				end
+			)
+		end)
+	end
+end
+
+local function endless(
+	i: Instance,
+	seconds: number,
+	goal: any,
+	back: boolean,
+	wait: number?,
+	style: Enum.EasingStyle?
+): Tween
+	return TweenService:Create(i, TweenInfo.new(seconds, style or Ease.Sine, Way.InOut, -1, back, wait or 0), goal)
+end
+
+-- Motions that never stop. A thing asks for one with an attribute of this name.
+Motion.Loops = {
+	-- turns around, the value is degrees in a second
+	Spin = function(i: any, speed: number)
+		return endless(i, 360 / speed, { Rotation = i.Rotation + 360 }, false, 0, Ease.Linear)
+	end,
+	-- grows and shrinks, for badges
+	Pulse = function(i: any)
+		return endless(Motion.scale(i), 0.45, { Scale = 1.14 }, true)
+	end,
+	-- floats up and down, another number is another speed
+	Bob = function(i: any, n: number)
+		local home = i.Position
+		i.Position = home + UDim2.fromOffset(0, 4)
+		return endless(i, 1.2 + n % 4 * 0.17, { Position = home - UDim2.fromOffset(0, 5) }, true)
+	end,
+	-- pushes to the right, for arrows
+	Nudge = function(i: any)
+		return endless(i, 0.42, { Position = i.Position + UDim2.fromOffset(11, 0) }, true)
+	end,
+	-- jumps down and up, for the arrow over a slot
+	Drop = function(i: any)
+		return endless(i, 0.45, { Position = i.Position + UDim2.fromOffset(0, 14) }, true)
+	end,
+	-- a star that blinks, the number only makes them blink one after the other
+	Twinkle = function(i: any, n: number)
+		return endless(Motion.scale(i), 0.8 + n % 5 * 0.16, { Scale = 0.35 }, true, n % 7 * 0.11)
+	end,
+	-- swings on its upper end, for signs and ornaments
+	Swing = function(i: any, turn: number)
+		i.Rotation -= turn
+		return endless(i, 1.3, { Rotation = i.Rotation + turn * 2 }, true)
+	end,
+	-- rocks like an egg that wants to open
+	Rock = function(i: any, n: number)
+		i.Rotation = -7
+		return endless(i, 0.3 + n % 3 * 0.05, { Rotation = 7 }, true)
+	end,
+	-- a light runs over a button every few seconds
+	Shine = function(i: any)
+		i.Visible = true
+		return endless(i.UIGradient, 0.75, { Offset = Vector2.new(1, 0) }, false, 2.8, Ease.Quad)
+	end,
+} :: { [string]: (any, any) -&gt; Tween }
+
+return Motion
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R7"><Properties><string name="Name">Screens</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Screens: every screen of the style, built from Kit and filled with Demo. Each function gives back one ScreenGui.
+-- Attributes tell Live what a thing does: Open = "Store", Close, Press, Claim, Jump, Take, Slot, Price, Gift. Motion.Loops has the endless ones: Spin, Pulse, Bob, Swing ...
+local Demo = require(script.Parent.Demo)
+local Kit = require(script.Parent.Kit)
+local Look = require(script.Parent.Look)
+
+local Screens = {}
+local T, F, E = Look.Text, Look.Font, Look.Event
+
+local function comma(n: number): string
+	local s = string.reverse(string.gsub(string.reverse(tostring(n)), "(%d%d%d)", "%1,"))
+	return (string.gsub(s, "^,", ""))
+end
+
+-- Root is scaled by Live. fits: how wide and high the screen has to be to show everything, and how high on a phone.
+local function gui(name: string, order: number, shown: boolean, fits: { number }, safe: boolean?): (any, any)
+	local g = Kit.new("ScreenGui", {
+		Name = name,
+		ResetOnSpawn = false,
+		DisplayOrder = order,
+		Enabled = shown,
+		ScreenInsets = if safe then Enum.ScreenInsets.DeviceSafeInsets else Enum.ScreenInsets.None,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	})
+	g:SetAttribute("Wide", fits[1])
+	g:SetAttribute("High", fits[2])
+	g:SetAttribute("Tall", fits[3])
+	local root = Kit.box(g, { 0, 0, 0, 0 }, { Name = "Root", Size = UDim2.fromScale(1, 1) })
+	Kit.new("UIScale", { Name = "Fit" }, root)
+	return g, root
+end
+
+-- A window in the middle of its own screen, with a dark layer behind it
+local function middle(name: string, wide: number, tall: number, down: number, fits: { number }): (any, any)
+	local g, root = gui(name, 40, false, fits)
+	g:SetAttribute("Window", true)
+	local dim = Kit.new("TextButton", {
+		Name = "Dim",
+		Text = "",
+		AutoButtonColor = false,
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 0,
+	}, g)
+	dim:SetAttribute("Close", true)
+	local win = Kit.box(root, { 0, 0, wide, tall }, {
+		Name = "Window",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.5, down),
+	})
+	Kit.new("UIScale", { Name = "Pop" }, win)
+	return g, win
+end
+
+-- Hangs a box on an edge of the screen. ax, ay: 0 left or top, 1 right or bottom.
+local function hang(parent: any, name: string, ax: number, ay: number, b: { number }): any
+	return Kit.box(parent, { 0, 0, b[3], b[4] }, {
+		Name = name,
+		AnchorPoint = Vector2.new(ax, ay),
+		Position = UDim2.new(ax, b[1], ay, b[2]),
+	})
+end
+
+function Screens.Hud(): any
+	local g, root = gui("Hud", 30, true, { 1400, 1031, 760 }, true)
+
+	local toast = hang(root, "Toast", 0.5, 0, { 0, 78, 649, 40 })
+	toast.BackgroundTransparency, toast.BackgroundColor3 = 0.5, Color3.fromHex("0FA8AC")
+	Kit.round(toast, 5)
+	Kit.line(toast, 2, "1BE0DC", true)
+	Kit.line(toast, 1.5, "062A30")
+	Kit.words(toast, Demo.Toast, { 0, 0, 649, 38 }, { Size = 29, Fill = { "3CFBF4", "20E4E4" }, Line = "05343A" })
+
+	local basket = hang(root, "Basket", 0.5, 0, { 0, 8, 58, 58 })
+	local shop = Kit.hit(basket, "Store", { 0, 0, 58, 58 }, {
+		BackgroundColor3 = Color3.fromHex("15171A"),
+		BackgroundTransparency = 0.35,
+	})
+	shop:SetAttribute("Open", "Store")
+	shop:SetAttribute("Press", true)
+	Kit.round(shop, 29)
+	Kit.picture(shop, "Basket", { 4, 3, 50, 50 }, { Name = "Picture" })
+	Kit.badge(shop, 49, 6, "1")
+
+	-- quests
+	local quest = hang(root, "Quest", 1, 0, { -8, 390, 420, 132 })
+	local head = Kit.row(quest, { 0, 0, 414, 32 }, 8, "Right")
+	local help = Kit.box(head, { 0, 0, 22, 22 }, {
+		Name = "Key",
+		BackgroundTransparency = 0.25,
+		BackgroundColor3 = Color3.fromHex("0C0D0F"),
+	})
+	Kit.round(help, 5)
+	Kit.words(help, "?", { 0, 0, 22, 21 }, { Size = 15, Thick = 0.5 })
+	Kit.picture(head, "Star", { 0, 0, 24, 24 }, { LayoutOrder = 1 }):SetAttribute("Pulse", true)
+	local title = Kit.fit(Kit.words(head, Demo.Quest.Title, { 0, 0, 0, 32 }, { Size = 22 }))
+	title.LayoutOrder = 2
+	local rule = Kit.box(quest, { 60, 36, 360, 2 }, { Name = "Rule", BackgroundTransparency = 0 })
+	Kit.gradient(rule, nil, 0, { 1, 0.3, 0 })
+	for n, q in ipairs(Demo.Quest :: any) do
+		local y = 46 + (n - 1) * 27 + (if n &gt; 1 then 8 else 0)
+		local line = Kit.box(quest, { 0, y, 420, 24 }, { Name = "Quest" .. n })
+		local dot = Kit.box(line, { 402, 12, 13, 13 }, {
+			Name = "Dot",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Rotation = 45,
+			BackgroundTransparency = 0,
+			BackgroundColor3 = Color3.fromHex("0C0D0F"),
+		})
+		Kit.line(dot, 2, "FFFFFF")
+		local row = Kit.row(line, { 0, 0, 384, 24 }, 6, "Right")
+		Kit.fit(Kit.words(row, q.Text, { 0, 0, 0, 24 }, { Size = 16.5 }))
+		if q.Item then
+			local item = Kit.fit(Kit.words(row, q.Item, { 0, 0, 0, 24 }, { Size = 16.5, Fill = T.Boost }))
+			item.LayoutOrder = 1
+		end
+		if q.Need then
+			local bar = Kit.box(line, { 128, 24, 256, 7 }, {
+				Name = "Bar",
+				BackgroundTransparency = 0.45,
+				BackgroundColor3 = Color3.new(0, 0, 0),
+			})
+			Kit.round(bar, 4)
+			local full = Kit.box(bar, { 0, 0, 0, 0 }, {
+				Name = "Full",
+				Size = UDim2.fromScale(q.Have / q.Need, 1),
+				BackgroundTransparency = 0,
+			})
+			Kit.round(full, 4)
+			Kit.gradient(full, { "3CFF9C", "18E070" })
+			Kit.words(bar, q.Have .. " / " .. q.Need, { 124, -8, 60, 22 }, { Size = 13.5 }).Name = "Count"
+		end
+	end
+
+	-- the event
+	local event = hang(root, "Event", 1, 0, { -22, 618, 184, 108 })
+	local sign = Kit.hit(event, "Sign", { 0, 0, 184, 108 }, { BackgroundTransparency = 1 })
+	sign:SetAttribute("Open", "Event")
+	sign:SetAttribute("Press", true)
+	Kit.picture(sign, "Sign", { 0, 0, 184, 108 }, { Name = "Board" })
+	Kit.words(sign, "Frosty\nEvent", { 26, 30, 116, 48 }, { Size = 23, Font = F.Party, Line = "5A0A1C", Thick = 2.5 })
+	Kit.spark(sign, 20, 16, 26)
+
+	-- place, time, coins
+	local info = hang(root, "Info", 0, 1, { 10, -4, 330, 178 })
+	local x = 0
+	for _, w in Demo.Weather do
+		local i = Kit.picture(info, w[1], { x, 0, 40, 40 })
+		i:SetAttribute("Bob", x)
+		local tip = Kit.words(info, w[2], { x - 10, -20, 60, 18 }, { Size = 13 })
+		tip.Name, tip.Visible = "Tip", false
+		x += 44
+	end
+	for _, w in { { "Ship", "Bundle", "Store" }, { "Chest", "Daily", "Login" } } do
+		local hit = Kit.hit(info, w[1], { x, 0, 40, 40 }, { BackgroundTransparency = 1 })
+		hit:SetAttribute("Open", w[3])
+		hit:SetAttribute("Press", true)
+		Kit.picture(hit, w[1], { 0, 0, 40, 40 }, { Name = "Picture" })
+		local tip = Kit.words(info, w[2], { x - 10, -20, 60, 18 }, { Size = 13 })
+		tip.Name, tip.Visible = "Tip", false
+		x += 45
+	end
+	Kit.button(info, "More", { 1, 44, 62, 25 }, "More", 17):SetAttribute("More", true)
+	Kit.picture(info, "Coin", { 1, 75, 38, 38 }, { Name = "Icon" })
+	Kit.words(
+		info,
+		comma(Demo.Coins),
+		{ 48, 75, 200, 38 },
+		{ Size = 28, Fill = T.Coin, Align = "Left", Line = "2E1E08" }
+	).Name =
+		"Coins"
+	Kit.words(info, Demo.Place, { 1, 116, 330, 32 }, { Size = 25, Align = "Left" })
+	Kit.picture(info, "Clock", { 2, 151, 24, 24 })
+	Kit.words(info, Demo.Clock, { 34, 151, 200, 24 }, { Size = 20, Align = "Left" }).Name = "Time"
+
+	-- three slots
+	local bar = hang(root, "Bar", 0.5, 1, { 0, -5, 259, 83 })
+	for n, s in Demo.Slots do
+		local hit = Kit.hit(bar, tostring(n), { (n - 1) * 88, 0, 83, 83 }, {
+			BackgroundColor3 = Color3.fromHex("17191C"),
+			BackgroundTransparency = 0.2,
+		})
+		hit:SetAttribute("Slot", n)
+		hit:SetAttribute("Press", true)
+		Kit.round(hit, 7)
+		Kit.line(hit, 2, "0A0B0C")
+		local rim = Kit.box(hit, { 0, 0, 83, 83 }, { Name = "Edge", ZIndex = 4 })
+		Kit.round(rim, 7)
+		Kit.line(rim, 2, "43474C", true)
+		Kit.picture(hit, s[2], { 8, 5, 67, 67 }, {
+			Name = "Picture",
+			ImageTransparency = if n == 1 then 0 else 0.35,
+			ImageColor3 = if n == 1 then Color3.new(1, 1, 1) else Color3.fromHex("5A6066"),
+		})
+		local key = Kit.box(hit, { 4, 4, 20, 20 }, {
+			Name = "Key",
+			BackgroundTransparency = 0.15,
+			BackgroundColor3 = Color3.fromHex("0C0D0F"),
+			ZIndex = 5,
+		})
+		Kit.round(key, 4)
+		Kit.line(key, 1.5, "5A5E63", true)
+		Kit.words(key, tostring(n), { 0, 0, 20, 19 }, { Size = 13, Thick = 0.5 })
+		if n == 1 then
+			Kit.words(hit, s[1], { 0, 50, 83, 31 }, { Size = 13.5 })
+		else
+			Kit.words(hit, s[1], { 0, 46, 83, 28 }, { Size = 22, Fill = (T :: any)[s[3]] })
+		end
+	end
+	Kit.badge(bar["3"], 79, 3, "1")
+	local arrow = Kit.picture(bar, "ArrowDown", { 2, -112, 80, 92 }, { Name = "Arrow", ZIndex = 6 })
+	arrow:SetAttribute("Drop", true)
+	Kit.picture(bar, "Glow", { -68, -176, 220, 220 }, {
+		Name = "Heat",
+		ImageColor3 = Color3.fromHex("FF2A2A"),
+		ImageTransparency = 0.45,
+		ZIndex = 0,
+	})
+	return g
+end
+
+function Screens.Login(): any
+	local g, win = middle("Login", 1576, 488, -4, { 1760, 1032, 720 })
+	local glass = Kit.glass(win, "Daily Login", { 0, 0, 1576, 488 }, {
+		Round = 3,
+		Head = { 16, 18, 1544, 104 },
+		Title = { 62, 22, 700, 100 },
+		Size = 72,
+	})
+	local streak = Kit.words(win, "Your Streak: " .. Demo.Streak, { 900, -56, 610, 54 }, {
+		Size = 43,
+		Fill = T.Streak,
+		Align = "Right",
+	})
+	streak.Name = "Streak"
+
+	-- the bar with one stop below each card
+	local at = { 0.0595, 0.1995, 0.3395, 0.479, 0.614, 0.754, 0.9185 }
+	local bar = Kit.box(glass, { 28, 413, 1522, 40 }, {
+		Name = "Bar",
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Color3.fromHex("292A2B"),
+	})
+	Kit.round(bar, 20)
+	Kit.line(bar, 4, "050505")
+	Kit.line(bar, 3, "48494A", true)
+	local full = Kit.box(bar, { 0, 0, 0, 0 }, {
+		Name = "Full",
+		Size = UDim2.fromScale(at[Demo.Streak] or 0, 1),
+		BackgroundTransparency = 0,
+	})
+	Kit.round(full, 20)
+	Kit.gradient(full, { "24CC48", "3CF460" })
+	Kit.line(full, 3, "7CFF94", true)
+	for n, d in Demo.Days :: any do
+		local last = n == #Demo.Days
+		local b = if last then { 1294, 67, 259, 314 } else { 23 + (n - 1) * 211.8, 153, 187, 228 }
+		local card = Kit.card(glass, "Day" .. n, b, {
+			Kind = d[3],
+			Picture = d[1],
+			Zoom = if last then 0.6 elseif d[1] == "Coins" then 0.84 elseif d[1] == "Coin" then 0.6 else 0.74,
+			Edge = if last then 7 else 5,
+			Pill = 0.53,
+			Round = if last then 10 else 8,
+		})
+		local ink = if n == 1 then "6A6666" else Look.Ink
+		Kit.words(card, "Day " .. n, { 0, if last then 12 else 8, b[3], if last then 60 else 46 }, {
+			Size = if last then 57 else 40,
+			Line = ink,
+		})
+		Kit.words(card, d[2], { 0, b[4] - (if last then 78 else 56), b[3], if last then 60 else 46 }, {
+			Size = if last then 52 else 39,
+		}).Name =
+			"Amount"
+		local here = n &lt;= Demo.Streak
+		local stop = Kit.box(bar, { 0, 0, 44, 44 }, {
+			Name = "Stop" .. n,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(at[n], 0.5),
+			BackgroundTransparency = 0,
+			ZIndex = 3,
+		})
+		Kit.round(stop, 22)
+		Kit.gradient(stop, if here then { "38E85C", "22C044" } else { "363738", "2C2D2E" })
+		Kit.line(stop, 4, "050505")
+		Kit.line(stop, 3, if here then "8CFFA0" else "525354", true).Name = "Rim"
+		Kit.picture(stop, "Check", { 8, 8, 28, 28 }, { Visible = here, ZIndex = 4 })
+	end
+	local claim = Kit.button(win, "Green", { 20, 507, 197, 70 }, "Claim", 39)
+	claim:SetAttribute("Claim", Demo.Streak)
+	return g
+end
+
+local RARE = { Rare = "5C9CFF", Epic = "B468F0", Legendary = "FFC23A", Mythic = "FF5A5A" }
+
+function Screens.Event(): any
+	local g, win = middle("Event", 1163, 836, 40, { 1290, 991, 960 })
+	-- golden frame: rust line, gold, dark line, inside
+	local function frame(b: { number }, fill: { string }, round: number, z: number): any
+		local out = Kit.box(win, b, { Name = "Frame", BackgroundTransparency = 0, ZIndex = z, Active = true })
+		Kit.round(out, round)
+		Kit.gradient(out, E.Frame)
+		Kit.line(out, 3, E.Rust)
+		local dark = Kit.box(out, { 9, 9, b[3] - 18, b[4] - 18 }, {
+			BackgroundTransparency = 0,
+			BackgroundColor3 = Color3.fromHex(E.Dark),
+		})
+		Kit.round(dark, round * 0.5)
+		Kit.line(dark, 1.5, "9A5210")
+		local inside = Kit.box(dark, { 5, 5, b[3] - 28, b[4] - 28 }, { Name = "Inside", BackgroundTransparency = 0 })
+		Kit.round(inside, 3)
+		Kit.gradient(inside, fill)
+		return inside
+	end
+	local body = frame({ 0, 96, 1163, 740 }, E.Body, 14, 1)
+	Kit.shade(body.Parent.Parent, { Blur = 34, Clear = 0.4, Down = 8, Grow = 3 })
+	frame({ 4, 4, 1155, 108 }, E.Head, 8, 2)
+
+	Kit.picture(win, "Crest", { 166, -84, 832, 114 }, { ZIndex = 5 })
+	Kit.picture(win, "CornerL", { -42, -76, 226, 226 }, { ZIndex = 6 })
+	Kit.picture(win, "CornerR", { 974, -76, 226, 226 }, { ZIndex = 6 })
+	Kit.words(win, "Frosty Event", { 330, 32, 500, 64 }, {
+		Size = 50,
+		Font = F.Party,
+		Fill = { "FFE79A", "FFB640" },
+		Line = "4A0A14",
+		Thick = 4,
+	}).ZIndex =
+		7
+	local skip = Kit.button(win, "Gold", { 108, 32, 160, 58 })
+	skip.Name = "Skip"
+	skip.ZIndex = 7
+	skip:SetAttribute("Price", Demo.Skip)
+	Kit.words(skip, "SKIP ALL", { 0, 5, 160, 24 }, { Size = 21, Font = F.Plain, Line = "8A3E10", Thick = 2.5 })
+	Kit.words(skip, utf8.char(0xE002) .. Demo.Skip, { 0, 28, 160, 21 }, {
+		Size = 18,
+		Font = F.Plain,
+		Line = "8A3E10",
+		Thick = 2,
+	})
+	Kit.candy(skip, 154, 8, 46)
+	local purse = Kit.box(win, { 846, 28, 222, 62 }, {
+		Name = "Purse",
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Color3.fromHex("4A0818"),
+		ZIndex = 5,
+	})
+	Kit.round(purse, 5)
+	Kit.line(purse, 2, E.Rust)
+	Kit.gradient(Kit.line(purse, 3, "FFFFFF", true), E.Frame)
+	Kit.picture(purse, "Ornament", { 18, 7, 48, 48 }, { Name = "Icon" })
+	Kit.words(purse, comma(Demo.Ornaments), { 60, 0, 116, 60 }, { Size = 29, Line = "2A0410" }).Name = "Count"
+
+	local close = Kit.hit(win, "Close", { 1066, -62, 104, 104 }, { BackgroundTransparency = 1, ZIndex = 20 })
+	close:SetAttribute("Close", true)
+	close:SetAttribute("Press", true)
+	Kit.picture(close, "OrnamentX", { 0, 0, 104, 104 }, { Name = "Picture" })
+
+	Kit.words(win, "Collect Ornaments from fishing and spend for the battlepass!", { 60, 114, 1043, 42 }, {
+		Size = 32,
+		Font = F.Party,
+		Line = "3E0614",
+	})
+
+	-- the cards
+	local well = Kit.box(win, { 24, 166, 1112, 522 }, {
+		Name = "Well",
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Color3.fromHex(E.Well),
+		ZIndex = 3,
+	})
+	Kit.round(well, 12)
+	Kit.line(well, 5, "3A0512", true)
+	Kit.shade(well, { Blur = 16, Clear = 0.35, Down = 4, Inside = true })
+	local scroll = Kit.scroll(well, { 5, 5, 1102, 512 }, #Demo.Pass * 342 + 22, {
+		Side = true,
+		Bar = "1E020A",
+		Thick = 13,
+		Clear = 0,
+	})
+	for n, p in Demo.Pass :: any do
+		local card = Kit.appear(Kit.box(scroll, { 16 + (n - 1) * 342, 10, 328, 486 }, {
+			Name = "Reward" .. n,
+			BackgroundTransparency = 0,
+		}))
+		card:SetAttribute("Reward", n)
+		Kit.round(card, 12)
+		Kit.gradient(card, E.Frame)
+		Kit.line(card, 2, E.Rust)
+		local face = Kit.box(card, { 9, 9, 310, 468 }, {
+			Name = "Face",
+			BackgroundTransparency = 0,
+			ClipsDescendants = true,
+		})
+		Kit.round(face, 5)
+		Kit.gradient(face, E.Card)
+		Kit.line(face, 3, "6A0C22", true)
+		Kit.picture(face, "Shine", { 12, 0, 330, 380 }, { ImageTransparency = 0.76 })
+		Kit.words(card, p[1], { 12, 34, 304, 34 }, { Size = 28, Font = F.Plain, Line = "5A0A1C", Thick = 3 })
+		Kit.words(card, p[2], { 12, 72, 304, 28 }, {
+			Size = 22,
+			Font = F.Plain,
+			Fill = { RARE[p[2]], RARE[p[2]] },
+			Line = "4A0A2A",
+			Thick = 2.5,
+		})
+		Kit.picture(card, "Glow", { 54, 106, 220, 220 }, {
+			ImageColor3 = Color3.fromHex("FFB0A0"),
+			ImageTransparency = 0.72,
+			ZIndex = 2,
+		})
+		Kit.picture(card, p[3], { 79, 132, 170, 170 }, { Name = "Picture", ZIndex = 3 }):SetAttribute("Bob", n)
+		local take = Kit.button(card, "Gold", { 40, 363, 247, 78 }, comma(p[4]), 34, F.Plain)
+		take.Name = "Take"
+		take:SetAttribute("Take", p[4])
+		Kit.candy(take, 226, 8, 56)
+		local veil = Kit.box(card, { 9, 9, 310, 468 }, {
+			Name = "Veil",
+			BackgroundTransparency = 0.24,
+			BackgroundColor3 = Color3.fromHex("52081A"),
+			ZIndex = 8,
+			Visible = n &gt; 1,
+			Active = true,
+		})
+		Kit.round(veil, 5)
+		Kit.words(veil, "LOCKED", { 0, 204, 310, 60 }, {
+			Size = 49,
+			Font = F.Plain,
+			Fill = { "FFF6E0", "FFF0D0" },
+			Line = "3A0512",
+			Thick = 5,
+		})
+		-- a locked card shows its name over the veil
+		if n &gt; 1 then
+			Kit.words(veil, p[1], { 3, 25, 304, 34 }, { Size = 28, Font = F.Plain, Line = "3A0512", Thick = 3 })
+			Kit.words(veil, p[2], { 3, 63, 304, 28 }, {
+				Size = 22,
+				Font = F.Plain,
+				Fill = { RARE[p[2]], RARE[p[2]] },
+				Line = "3A0512",
+				Thick = 2.5,
+			})
+		end
+		Kit.spark(card, 278, 12, 34)
+		Kit.spark(card, 314, 26, 48)
+		Kit.spark(card, 14, 468, 40)
+	end
+
+	-- the green banner
+	local green = Kit.box(win, { 24, 700, 1112, 114 }, {
+		Name = "Green",
+		BackgroundTransparency = 0,
+		ZIndex = 3,
+		ClipsDescendants = true,
+	})
+	Kit.gradient(green, E.Green)
+	Kit.picture(green, "Shine", { 40, 0, 400, 114 }, { ImageTransparency = 0.8 })
+	Kit.picture(green, "Shine", { 790, 0, 260, 114 }, { ImageTransparency = 0.8 })
+	Kit.line(green, 4, "2A0A14", true)
+	Kit.words(green, "Frosty Spin", { 20, 12, 460, 54 }, { Size = 48, Font = F.Party, Line = "16361E", Thick = 4 })
+	Kit.words(green, "Win the grand prize!", { 20, 63, 460, 38 }, {
+		Size = 31,
+		Font = F.Plain,
+		Fill = { "FFE79A", "FFB640" },
+		Line = "5A1410",
+		Thick = 3,
+	})
+	local spin = Kit.button(win, "Gold", { 767, 715, 270, 84 }, "SPIN", 40, F.Plain)
+	spin.Name = "SpinNow"
+	spin:SetAttribute("Open", "Store")
+	spin:SetAttribute("Jump", 474)
+	Kit.candy(spin, 6, 54, 62, -20)
+	Kit.picture(win, "Holly", { -40, 732, 88, 88 }, { ZIndex = 7 })
+	Kit.picture(win, "Holly", { 1088, 732, 88, 88 }, { ZIndex = 7 }, true)
+	return g
+end
+
+-- "BOOST Server Luck" is in the store and in the machine. s: 1 is the size of the store.
+local function boost(parent: any, b: { number }, s: number, thin: boolean?): any
+	local wide, high = b[3], b[4]
+	local banner, inside = Kit.banner(parent, "Boost", b, "Luck")
+	local c = wide / 2
+	Kit.rays(inside, { 0, 0, wide, high }, c, high * 0.55, wide * 1.15, 0.35)
+	Kit.picture(inside, "Glow", { c - 60 * s, high * 0.62 - 220 * s, 440 * s, 440 * s }, {
+		ImageColor3 = Color3.fromHex("8CE8FF"),
+		ImageTransparency = 0.35,
+	})
+	Kit.picture(banner, "Clover", { -8 * s, -14 * s, 240 * s, 240 * s }, { Name = "Picture", ZIndex = 5 })
+		:SetAttribute("Swing", 4)
+	Kit.words(
+		banner,
+		"BOOST",
+		{ c - 232 * s, 12 * s, 200 * s, 58 * s },
+		{ Size = 49 * s, Fill = T.Boost, Line = "0A0F08" }
+	)
+	Kit.words(banner, "Server Luck", { c - 30 * s, 12 * s, 270 * s, 58 * s }, { Size = 42 * s, Line = "0A0F08" })
+	Kit.words(banner, Demo.Luck.From, { c - 140 * s, 82 * s, 100 * s, 96 * s }, {
+		Size = 80 * s,
+		Font = F.Heavy,
+		Line = "0A0F08",
+		Thick = 5 * s,
+	})
+	Kit.picture(banner, "ArrowRight", { c - 46 * s, 104 * s, 58 * s, 58 * s }, { Name = "Go", ZIndex = 5 })
+		:SetAttribute("Nudge", true)
+	local two = Kit.words(banner, Demo.Luck.To, { c + 8 * s, 78 * s, 130 * s, 104 * s }, {
+		Size = 92 * s,
+		Font = F.Heavy,
+		Fill = T.Ice,
+		Line = "3F6C86",
+		Thick = 5 * s,
+	})
+	two:SetAttribute("Pulse", true)
+	local small = Kit.words(banner, Demo.LuckText, { 0, 180 * s, wide, 22 * s }, {
+		Size = 14.5 * s,
+		Font = F.Small,
+		Line = "0A0F08",
+	})
+	if thin then
+		small.Position += UDim2.fromOffset(-14, 0)
+	end
+	Kit.gift(banner, { wide - 292 * s, 138 * s, 58 * s, 62 * s })
+	Kit.price(banner, { wide - 226 * s, 105 * s, 212 * s, 92 * s }, Demo.Luck.Price, 46 * s)
+	Kit.spark(banner, wide * 0.76, 22 * s, 52 * s, 20)
+	Kit.spark(banner, wide * 0.898, 16 * s, 36 * s, 20)
+	Kit.spark(banner, wide - 86 * s, 202 * s, 44 * s)
+	return banner
+end
+
+function Screens.Luck(): any
+	local g, win = middle("Luck", 938, 240, 0, { 1080, 760, 420 })
+	local glass = Kit.glass(win, "Luck Machine", { 0, 0, 938, 240 }, {
+		Head = { 17, 14, 904, 48 },
+		Title = { 27, 12, 500, 48 },
+		Size = 34,
+		Close = 64,
+	})
+	boost(glass, { 17, 67, 904, 158 }, 0.72, true)
+	return g
+end
+
+-- Red curtains, branches and lights around a stage
+local function theatre(inside: any, wide: number, high: number, lights: { number })
+	Kit.rays(inside, { 0, 0, wide, high }, lights[1] or wide / 2, high * 0.5, wide * 1.1, 0.86, "5C8CFF")
+	for _, x in lights do
+		local beam = Kit.picture(inside, "Beam", { x - 110, -8, 220, high * 0.92 }, { ImageTransparency = 0.25 })
+		beam.ImageColor3 = Color3.fromHex("FFE6B0")
+	end
+	Kit.picture(inside, "Curtain", { 0, 0, high * 0.32, high }, { ZIndex = 2 })
+	Kit.picture(inside, "Curtain", { wide - high * 0.32, 0, high * 0.32, high }, { ZIndex = 2 }, true)
+	Kit.picture(inside, "Garland", { 186, -8, 300, 62 }, { ZIndex = 2, Rotation = -9 })
+	Kit.picture(inside, "Garland", { wide - 486, -8, 300, 62 }, { ZIndex = 2, Rotation = 9 }, true)
+	Kit.picture(inside, "Branch", { 0, -4, 236, 98 }, { ZIndex = 3 })
+	Kit.picture(inside, "Branch", { wide - 236, -4, 236, 98 }, { ZIndex = 3 }, true)
+	for n = 1, 9 do
+		Kit.spark(inside, wide * (0.06 + n * 0.095), high * (0.24 + n * 7 % 5 * 0.13), 14, 0, "FFE9A8")
+	end
+end
+
+local function banners(scroll: any): number
+	boost(scroll, { 5, 5, 1328, 212 }, 1)
+
+	-- the bundle
+	local bundle, inside = Kit.banner(scroll, "Bundle", { 5, 240, 1328, 210 }, "Bundle")
+	Kit.rays(inside, { 0, 0, 1328, 210 }, 664, 116, 1400, 0.86, "FF4A4A")
+	Kit.picture(inside, "Branch", { 0, -6, 210, 88 }, { ZIndex = 2 })
+	Kit.picture(inside, "Branch", { 1118, -6, 210, 88 }, { ZIndex = 2 }, true)
+	Kit.picture(inside, "Poinsettia", { -20, 84, 150, 150 }, { ZIndex = 3 })
+	Kit.picture(inside, "Poinsettia", { 1208, 24, 140, 140 }, { ZIndex = 1 }, true)
+	Kit.picture(bundle, "OrnamentGold", { 24, 70, 62, 62 }, { ZIndex = 3 }):SetAttribute("Swing", 6)
+	Kit.picture(bundle, "Medal", { 562, 0, 204, 50 }, { ZIndex = 5 })
+	Kit.words(
+		bundle,
+		"Frosty Bundle",
+		{ 15, 8, 500, 60 },
+		{ Size = 48, Fill = T.Gold, Align = "Left", Line = "1C0A06" }
+	)
+	Kit.picture(bundle, "Clock", { 98, 68, 22, 22 }, { ZIndex = 5 })
+	local ends = Kit.words(bundle, Demo.Ends, { 126, 66, 260, 26 }, {
+		Size = 20,
+		Fill = { "FF7A86", "F0485C" },
+		Align = "Left",
+	})
+	ends.Name = "Ends"
+	for n, i in ipairs(Demo.Bundle :: any) do
+		local card = Kit.card(bundle, i[1], { 390 + (n - 1) * 142, 72, 122, 122 }, {
+			Kind = "Secret",
+			Picture = i[2],
+			Zoom = 0.86,
+			Edge = 3.5,
+			Round = 7,
+		})
+		Kit.words(card, i[1], { -30, -14, 182, 28 }, { Size = 20.5, Fill = { "3CF4FF", "20D4F0" } })
+	end
+	Kit.spark(bundle, 652, 86, 60)
+	Kit.spark(bundle, 1094, 40, 32, 0, "FFE27A")
+	Kit.spark(bundle, 220, 108, 30, 0, "FFE27A")
+	Kit.limited(bundle, { 1156, 14, 160, 44 })
+	Kit.words(bundle, Demo.Bundle.Left, { 920, 76, 278, 38 }, { Size = 28, Fill = T.Red, Align = "Right" }).Name =
+		"Left"
+	Kit.words(bundle, Demo.Bundle.All, { 1200, 78, 116, 38 }, { Size = 23, Align = "Left" })
+	Kit.gift(bundle, { 1063, 143, 53, 56 })
+	Kit.price(bundle, { 1123, 115, 192, 84 }, Demo.Bundle.Price, 45)
+
+	-- the spins
+	local spins, stage = Kit.banner(scroll, "Spins", { 5, 474, 1328, 296 }, "Show")
+	theatre(stage, 1328, 296, { 500, 690, 880 })
+	Kit.words(
+		spins,
+		"Frosty Spins",
+		{ 32, 20, 420, 62 },
+		{ Size = 51, Font = F.Party, Align = "Left", Line = "0A0F1E" }
+	)
+	local pill = Kit.box(spins, { 40, 84, 330, 50 }, { Name = "Time", BackgroundTransparency = 0, ZIndex = 5 })
+	Kit.round(pill, 12)
+	Kit.gradient(pill, { "FF2C44", "D0102C" })
+	Kit.line(pill, 2.5, "3A0410")
+	Kit.picture(pill, "Clock", { 14, 11, 28, 28 }, { ZIndex = 5 })
+	Kit.words(pill, Demo.Ends, { 52, 0, 270, 48 }, { Size = 23, Align = "Left" }).Name = "Ends"
+	Kit.words(
+		spins,
+		"Spin the wheel for\nlanterns, boats and pets!",
+		{ 40, 148, 340, 60 },
+		{ Size = 21, Align = "Left" }
+	)
+	for n, name in ipairs(Demo.Spins :: any) do
+		local x = 310 + n * 190
+		Kit.picture(spins, "Stage", { x - 92, 226, 184, 62 }, { ZIndex = 4 })
+		Kit.picture(spins, name, { x - 84, 78, 168, 168 }, { ZIndex = 5 }):SetAttribute("Bob", n * 3)
+	end
+	Kit.limited(spins, { 1130, 20, 160, 46 })
+	Kit.gift(spins, { 1046, 198, 56, 60 })
+	Kit.price(spins, { 1112, 172, 194, 88 }, Demo.Spins.Price, 47)
+
+	-- the crate
+	local crate, purple = Kit.banner(scroll, "Crate", { 5, 794, 1328, 236 }, "Crate")
+	Kit.rays(purple, { 0, 0, 1328, 236 }, 664, 130, 1400, 0.86, "D8B8FF")
+	for n = 1, 16 do
+		Kit.spark(purple, n * 81 - 24, 26 + n * 67 % 190, 13 + n % 3 * 6)
+	end
+	Kit.words(crate, "Skin Crate", { 364, 4, 600, 54 }, { Size = 42 })
+	for n, i in Demo.Crate do
+		local big = n == 4
+		local s = if big then 158 elseif n == 1 or n == 7 then 118 else 132
+		local x = 220 + (n - 1) * 142
+		local p = Kit.picture(crate, i[2], { x - s / 2, 118 - s / 2, s, s }, {
+			ZIndex = if big then 5 else 4,
+			ImageTransparency = if n == 1 or n &gt; 5 then 0.35 else 0,
+		})
+		p:SetAttribute("Bob", n)
+		Kit.words(crate, i[1], { x - 80, 184, 160, 32 }, {
+			Size = if big then 25 else 21,
+			Fill = { "FFFFFF", i[3] },
+			Line = "1E0E4A",
+		})
+	end
+	local open = Kit.button(crate, "Robux", { 1140, 150, 172, 74 }, "Open", 40)
+	open:SetAttribute("Crate", true)
+
+	-- the egg
+	local egg, night = Kit.banner(scroll, "Egg", { 7, 1054, 1314, 373 }, "Show")
+	theatre(night, 1314, 373, { 232 })
+	Kit.picture(night, "Holly", { -8, 288, 92, 92 }, { ZIndex = 4 })
+	Kit.picture(night, "Holly", { 1230, 288, 92, 92 }, { ZIndex = 4 }, true)
+	Kit.picture(night, "OrnamentGold", { 66, 66, 54, 54 }, { ZIndex = 3 }):SetAttribute("Swing", 6)
+	Kit.picture(egg, "BellBow", { 1156, 0, 90, 90 }, { ZIndex = 3 }):SetAttribute("Swing", 5)
+	Kit.picture(egg, "Stage", { 106, 270, 254, 86 }, { ZIndex = 4 })
+	Kit.picture(egg, "Globe", { 118, 62, 230, 230 }, { Name = "Picture", ZIndex = 5 }):SetAttribute("Swing", 2)
+	Kit.limited(egg, { 35, 26, 139, 41 })
+	Kit.words(egg, "Frosty Egg", { 357, 8, 600, 54 }, { Size = 42 })
+	local eye = Kit.hit(egg, "Eye", { 1258, 14, 38, 38 }, { BackgroundColor3 = Color3.fromHex("23202E"), ZIndex = 8 })
+	eye:SetAttribute("Press", true)
+	eye:SetAttribute("Look", true)
+	Kit.round(eye, 19)
+	Kit.picture(eye, "Eye", { 6, 6, 26, 26 }, { Name = "Picture" })
+	local place = {
+		{ 422, 81, 97 },
+		{ 530, 77, 106 },
+		{ 646, 77, 106 },
+		{ 762, 73, 112 },
+		{ 885, 66, 131 },
+		{ 1026, 57, 149 },
+	}
+	for n, i in Demo.Egg do
+		local p = place[n]
+		local card = Kit.card(egg, i[2], { p[1], p[2], p[3], p[3] }, {
+			Kind = i[4],
+			Picture = i[3],
+			Zoom = 0.84,
+			Edge = 3,
+			Round = 6,
+			Pill = 0.5,
+		})
+		card.ZIndex = 4
+		local size = p[3] * 0.165
+		Kit.words(card, i[1], { 0, -size * 0.75, p[3], size * 1.3 }, { Size = size + 1 }).Name = "Chance"
+		local row = Kit.row(card, { 0, p[3] - 24, p[3], 20 }, 2)
+		Kit.picture(row, i[5], { 0, 0, p[3] * 0.12, p[3] * 0.12 })
+		Kit.fit(Kit.words(row, i[2], { 0, 0, 0, 20 }, { Size = p[3] * 0.1 + 1 })).LayoutOrder = 1
+	end
+	for n, cost in Demo.EggPrices do
+		local x = 400 + (n - 1) * 313
+		local hit = Kit.price(egg, { x, 212, 226, 97 }, cost, 52)
+		Kit.words(hit, "X" .. n * 2 - 1, { 63, -15, 100, 30 }, { Size = 25 })
+		Kit.gift(egg, { x - 61, 256, 54, 56 })
+	end
+	local help = Kit.row(egg, { 260, 322, 800, 34 }, 12)
+	for n, h in Demo.EggHelp do
+		Kit.picture(help, h[1], { 0, 0, 28, 28 }, { LayoutOrder = n * 2 })
+		Kit.fit(Kit.words(help, h[2], { 0, 0, 0, 34 }, { Size = 20 })).LayoutOrder = n * 2 + 1
+	end
+
+	-- coins
+	Kit.words(scroll, "Popular Items", { 0, 1448, 1338, 60 }, { Size = 45 }).Name = "Popular"
+	for n, c in Demo.Coinpacks :: any do
+		local card = Kit.card(scroll, c[1], { 206 + (n - 1) * 320, 1530, 286, 230 }, {
+			Kind = c[4],
+			Picture = c[2],
+			Zoom = 0.44,
+			Pill = 0.4,
+		})
+		Kit.words(card, c[1], { 0, 104, 286, 48 }, { Size = 36, Fill = T.Coin, Line = "2E1E08" })
+		Kit.price(card, { 48, 156, 190, 58 }, c[3], 34)
+	end
+	return 1784
+end
+
+function Screens.Store(): any
+	local g, win = middle("Store", 1385, 696, 26, { 1500, 879, 850 })
+	local glass = Kit.glass(win, "Exclusive Store", { 0, 0, 1385, 696 }, {
+		Round = 14,
+		Head = { 16, 16, 1352, 63 },
+		Close = 96,
+		Clear = 0.2,
+	})
+	Kit.words(glass, "Exclusive Store", { 340, 16, 290, 54 }, { Size = 34 }).Name = "Title"
+	local chips = {
+		{ "Skin Crate", "Crate", 635, 134, 794 },
+		{ "Enchant", "Enchant", 782, 133 },
+		{ "Coins", "Coins", 926, 114, 1448 },
+	}
+	for _, c in chips :: { any } do
+		local hit = Kit.button(glass, c[2], { c[3], 25, c[4], 36 })
+		hit.Name = c[1]
+		hit.Face.UIGradient.Rotation = 0
+		if c[5] then
+			hit:SetAttribute("Jump", c[5])
+		else
+			hit:SetAttribute("Open", "Enchants")
+		end
+		local row = Kit.row(hit, { 0, 0, c[4], 32 }, 4)
+		if c[1] ~= "Skin Crate" then
+			Kit.picture(row, if c[1] == "Coins" then "Coin" else "StoneGrey", { 0, 0, 25, 25 })
+		end
+		Kit.fit(Kit.words(row, c[1], { 0, 0, 0, 32 }, { Size = 20.5, Line = Look.Button[c[2]].Ink, Thick = 2 })).LayoutOrder =
+			1
+	end
+	local back = Kit.box(glass, { 16, 80, 1352, 600 }, {
+		Name = "Back",
+		BackgroundTransparency = 0.72,
+		BackgroundColor3 = Color3.fromHex("6A6E78"),
+	})
+	Kit.round(back, 8)
+	local scroll = Kit.scroll(glass, { 16, 80, 1350, 600 }, 1784)
+	scroll.CanvasSize = UDim2.fromOffset(0, banners(scroll))
+
+	local wheel = Kit.hit(win, "Wheel", { 88, -70, 144, 144 }, { BackgroundTransparency = 1, ZIndex = 12 })
+	wheel:SetAttribute("Press", true)
+	wheel:SetAttribute("Jump", 474)
+	Kit.picture(wheel, "Wheel", { 0, 0, 144, 144 }):SetAttribute("Spin", 24)
+	Kit.words(wheel, "Spin Wheel", { -10, 6, 150, 34 }, { Size = 23, Fill = T.Boost }).Rotation = -15
+	return g
+end
+
+function Screens.Enchants(): any
+	local g, win = middle("Enchants", 1472, 592, 0, { 1600, 860, 680 })
+	local glass = Kit.glass(win, "Enchant Store", { 0, 0, 1028, 592 }, {
+		Round = 12,
+		Head = { 16, 19, 996, 56 },
+		Title = { 27, 18, 600, 56 },
+		Size = 46,
+		Rocks = true,
+		Close = 80,
+	})
+	for n, s in Demo.Stones :: any do
+		local banner, inside = Kit.banner(glass, s.Name, { 16, 88 + (n - 1) * 229, 996, 219 }, s.Kind)
+		Kit.tiles(inside, "Dots", { 0, 0, 996, 219 }, 48, 48, 0.9, "FFFFFF")
+		Kit.rays(inside, { 0, 0, 996, 219 }, 726, 110, 1200, 0.7)
+		if n == 1 then
+			Kit.shade(banner, { Blur = 22, Hex = "FFC84A", Clear = 0.35, Grow = 2 })
+			local ring = Kit.box(inside, { 561, -54, 330, 330 }, { Name = "Ring" })
+			Kit.round(ring, 165)
+			Kit.line(ring, 4, "FFC63A", true)
+		end
+		Kit.picture(banner, "Glow", { 586, -30, 280, 280 }, { ImageTransparency = 0.4, ZIndex = 3 })
+		Kit.picture(banner, s.Picture, { 612, -3, 226, 226 }, { Name = "Picture", ZIndex = 5 })
+			:SetAttribute("Bob", n * 2)
+		Kit.words(banner, s.Name, { 17, 12, 580, 58 }, {
+			Size = 46,
+			Align = "Left",
+			Fill = if n == 1 then T.Super else T.Stone,
+			Turn = 0,
+		}).Name =
+			"Title"
+		local box = Kit.box(banner, { 18, 91, 485, 115 }, {
+			Name = "Chances",
+			BackgroundTransparency = 0.4,
+			BackgroundColor3 = Color3.fromHex(if n == 1 then "22384A" else "1E1430"),
+			ZIndex = 5,
+		})
+		Kit.round(box, 6)
+		Kit.line(box, 2, "0A0B10", true)
+		local list = Kit.scroll(box, { 0, 14, 485, 99 }, math.ceil(#s / 2) * 20 + 4, { Thick = 8 })
+		for k, c in ipairs(s) do
+			Kit.words(list, c[1], { if k % 2 == 1 then 6 else 246, (k - 1) // 2 * 20, 232, 20 }, {
+				Size = 17,
+				Fill = { c[2], c[2] },
+			})
+		end
+		Kit.words(banner, s.Text, { 18, 72, 485, 28 }, { Size = 18, Fill = { "FFFFFF", "D8FFD8" } }).ZIndex = 6
+		Kit.price(banner, { 823, 142, 169, 72 }, s.Price, 39)
+		Kit.spark(banner, 878, 92, 74, 14)
+		Kit.spark(banner, if n == 1 then 628 else 782, 180, 52, 14)
+		if n == 1 then
+			Kit.spark(banner, 780, 54, 42, 14)
+		end
+	end
+
+	local index = Kit.box(win, { 1048, 84, 424, 424 }, {
+		Name = "Index",
+		BackgroundTransparency = 0.14,
+		BackgroundColor3 = Color3.fromHex(Look.Glass.Body),
+		Active = true,
+	})
+	Kit.round(index, 9)
+	Kit.line(index, 4, "000000")
+	Kit.tiles(index, "Rocks", { 6, 6, 412, 412 }, 74, 74, 0.86)
+	Kit.words(index, "Index", { 0, 8, 424, 76 }, { Size = 68, Fill = T.Index, Line = "0A0A0C" })
+	local row = Kit.box(index, { 8, 87, 408, 39 }, {
+		Name = "Stone",
+		BackgroundTransparency = 0.25,
+		BackgroundColor3 = Color3.fromHex("2A2C30"),
+		ZIndex = 3,
+	})
+	local both = Kit.row(row, { 0, 0, 408, 39 }, 12)
+	Kit.picture(both, Demo.IndexStone[2], { 0, 0, 34, 34 })
+	local name = Kit.fit(Kit.words(both, Demo.IndexStone[1], { 0, 0, 0, 38 }, {
+		Size = 21.5,
+		Font = F.Plain,
+		Fill = { "2CF09A", "20C4F0", "2A8CFF" },
+		Turn = 0,
+	}))
+	name.LayoutOrder = 1
+	local scroll = Kit.scroll(index, { 6, 130, 412, 288 }, #Demo.Index * 67 + 6, { Thick = 7 })
+	for n, i in Demo.Index do
+		local y = (n - 1) * 67
+		local line = Kit.appear(Kit.box(scroll, { 0, y, 412, 64 }, { Name = i[1] }))
+		Kit.words(line, i[1], { 0, 4, 412, 32 }, { Size = 27, Fill = { "FFFFFF", i[2] }, Line = "0A0A0C" }).UIGradient.Color =
+			Kit.colors({ i[2], i[2] })
+		Kit.words(line, i[3], { 0, 34, 412, 26 }, { Size = 19.5, Line = "0A0A0C" })
+	end
+	return g
+end
+
+Screens.Order = { "Hud", "Login", "Event", "Luck", "Store", "Enchants" }
+
+-- For Studio's command bar: puts all screens into StarterGui, so you can move and recolor them by hand.
+function Screens.edit()
+	local StarterGui = game:GetService("StarterGui")
+	local old = StarterGui:FindFirstChild("NightHarbor")
+	if old then
+		old:Destroy()
+	end
+	local folder = Kit.new("Folder", { Name = "NightHarbor" }, StarterGui)
+	for _, name in Screens.Order do
+		(Screens :: any)[name]().Parent = folder
+	end
+end
+
+return Screens
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="R8"><Properties><string name="Name">World</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- World: what the style shows between the houses. Give a part one of these tags:
+-- HarborSign: words float over it, from its attribute Title. HarborGuide: yellow arrows on the ground lead to it.
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local Kit = require(script.Parent.Kit)
+local Motion = require(script.Parent.Motion)
+
+local World = {}
+
+local function sign(part: any, where: Instance)
+	local g = Kit.new("BillboardGui", {
+		Name = "Sign " .. part.Name,
+		Adornee = part,
+		Size = UDim2.fromOffset(300, 60),
+		StudsOffsetWorldSpace = Vector3.new(0, part.Size.Y / 2 + 2, 0),
+		MaxDistance = 90,
+		ResetOnSpawn = false,
+		LightInfluence = 0,
+	})
+	local fill = part:GetAttribute("Color")
+	local t = Kit.words(g, part:GetAttribute("Title") or part.Name, { 0, 0, 300, 40 }, {
+		Size = 24,
+		Fill = if fill then { fill, fill } else nil,
+	})
+	local arrow = Kit.picture(g, "ArrowDown", { 139, 38, 22, 22 })
+	g.Parent = where
+	Motion.pop(t, 0.4)
+	Motion.Loops.Bob(arrow, 1):Play()
+end
+
+-- One yellow arrow lies flat on the ground, its two bars meet at the front
+local function arrow(at: CFrame, folder: Folder, wait: number)
+	for side = -1, 1, 2 do
+		local p = Instance.new("Part")
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+		p.Material, p.Color = Enum.Material.Neon, Color3.fromHex("FFD21E")
+		p.Shape = Enum.PartType.Block
+		p.Size = Vector3.new(0.75, 0.12, 2.6)
+		p.CFrame = at * CFrame.new(side * 0.75, 0, 0) * CFrame.Angles(0, side * math.rad(48), 0)
+		p.Transparency = 0.7
+		p.Parent = folder
+		task.delay(wait, function()
+			TweenService
+				:Create(p, TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, 0.15), {
+					Transparency = 0.05,
+				})
+				:Play()
+		end)
+	end
+end
+
+function World.trail(from: Vector3, goal: Vector3): Folder
+	local folder = Instance.new("Folder")
+	folder.Name = "Trail"
+	local way = goal - from
+	for n = 1, math.floor(way.Magnitude / 6) do
+		arrow(CFrame.lookAt(from + way.Unit * n * 6, goal + way), folder, n * 0.12)
+	end
+	folder.Parent = workspace
+	return folder
+end
+
+-- Arrows from you to the part, until you stand beside it
+function World.guide(part: BasePart)
+	local trail: Folder?
+	local made = Vector3.zero
+	while part.Parent and CollectionService:HasTag(part, "HarborGuide") do
+		local me = (Players.LocalPlayer :: any).Character
+		local body = me and me:FindFirstChild("HumanoidRootPart")
+		if body then
+			local low = part.Position.Y - part.Size.Y / 2 + 0.1
+			local here = Vector3.new(body.Position.X, low, body.Position.Z)
+			local way = Vector3.new(part.Position.X, low, part.Position.Z) - here
+			local length = way.Magnitude - part.Size.X / 2 - 3
+			if trail and (length &lt; 8 or (here - made).Magnitude &gt; 10) then
+				trail:Destroy()
+				trail = nil
+			end
+			if not trail and length &gt;= 8 then
+				trail, made = World.trail(here, here + way.Unit * length), here
+			end
+		end
+		task.wait(0.4)
+	end
+	if trail then
+		trail:Destroy()
+	end
+end
+
+function World.start(where: Instance)
+	local function each(tag: string, run: (any) -&gt; ())
+		for _, part in CollectionService:GetTagged(tag) do
+			task.spawn(run, part)
+		end
+		CollectionService:GetInstanceAddedSignal(tag):Connect(run)
+	end
+	each("HarborSign", function(part)
+		sign(part, where)
+	end)
+	each("HarborGuide", World.guide)
+end
+
+return World
+</ProtectedString></Properties></Item><Item class="Script" referent="R9"><Properties><string name="Name">Start</string><ProtectedString name="Source">--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    &gt; ^ &lt;     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Start: builds every screen that is not in StarterGui already and brings them to life.
+-- Put the whole folder into ReplicatedStorage. That is all.
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local StarterPlayer = game:GetService("StarterPlayer")
+
+if script:IsDescendantOf(StarterPlayer) or script:IsDescendantOf(StarterGui) then
+	return -- here lies the original, its copy in the player does the work
+end
+
+local Harbor = script.Parent
+local Live = require(Harbor:WaitForChild("Live"))
+local World = require(Harbor:WaitForChild("World"))
+local Screens = require(Harbor:WaitForChild("Screens")) :: any
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
+if gui:GetAttribute("NightHarbor") then
+	return -- the folder is in the place twice
+end
+gui:SetAttribute("NightHarbor", true)
+
+-- the screens live in a folder of their own, so they never mix with your other screens
+local mine = StarterGui:FindFirstChild("NightHarbor")
+local folder: any = if mine then gui:WaitForChild("NightHarbor") else Instance.new("Folder")
+folder.Name = "NightHarbor"
+for _, name in Screens.Order do
+	if mine and mine:FindFirstChild(name) then
+		folder:WaitForChild(name)
+	else
+		Screens[name]().Parent = folder
+	end
+end
+folder.Parent = gui
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+end)
+Live.start(folder)
+World.start(folder)
+</ProtectedString><token name="RunContext">2</token></Properties></Item></Item></roblox>
