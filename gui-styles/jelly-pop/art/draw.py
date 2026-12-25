@@ -21,9 +21,9 @@ def mat(c):
     d=n.new('ShaderNodeVectorMath');d.operation='DOT_PRODUCT';L=V((-.45,.75,-.5)).normalized();d.inputs[1].default_value=L
     a=n.new('ShaderNodeMath');a.operation='MULTIPLY_ADD';a.inputs[1].default_value=.5;a.inputs[2].default_value=.5
     r=n.new('ShaderNodeValToRGB');e=r.color_ramp.elements
-    dk=mixc(tuple(x*.42 for x in b),(.16,.05,.30),.18);md=tuple(x*.76 for x in b);hi=mixc(b,(1,1,.93),.42)
+    dk=mixc(tuple(x*.42 for x in b),(.16,.05,.30),.18);md=tuple(x*.76 for x in b);hi=mixc(b,(1,1,.93),.30)
     e[0].position=.16;e[0].color=lin(dk);e[1].position=.42;e[1].color=lin(md)
-    for p,c2 in((.60,b),(.80,mixc(b,(1,1,.95),.10)),(.93,hi)):x=e.new(p);x.color=lin(c2)
+    for p,c2 in((.60,b),(.80,mixc(b,(1,1,.95),.05)),(.93,hi)):x=e.new(p);x.color=lin(c2)
     o=n.new('ShaderNodeOutputMaterial');em=n.new('ShaderNodeEmission')
     l.new(g.outputs['Normal'],t.inputs[0]);l.new(t.outputs[0],d.inputs[0]);l.new(d.outputs['Value'],a.inputs[0]);l.new(a.outputs[0],r.inputs[0]);l.new(r.outputs[0],em.inputs[0]);l.new(em.outputs[0],o.inputs[0])
     MT[c]=m;return m
@@ -92,7 +92,7 @@ def slab(pts,d,c,p=(0,0,0),r=(0,0,0),bev=.05,line=1,s=1):  # flat shape in x/z, 
     bm.transform(T(p,r,s));put(bm,c,line)
 def ell(rx,rz,n=20,a0=0,a1=2*pi,cx=0,cz=0):return[(cx+math.cos(a0+(a1-a0)*k/n)*rx,cz+math.sin(a0+(a1-a0)*k/n)*rz) for k in range(n)]
 # ---- the things
-GR,GD,CR,WD,SK,ST,RD='4FC06B','2E8C4E','FFF3DC','B0682C','B9783F','C3CCDA','FF2A2A'
+GR,GD,CR,WD,SK,ST,RD='2FB257','0F7A3E','FFF3DC','B0682C','A9652F','C3CCDA','FF1A1A'
 def paw(p,s,c,r=(0,0,0),line=0,d=.04):
     with at(p,r,s):
         slab(ell(.42,.34,14,cz=-.18),d,c,bev=0,line=line)
@@ -100,15 +100,15 @@ def paw(p,s,c,r=(0,0,0),line=0,d=.04):
 def bundle(p=(0,0,0),r=0,h=.42):
     with at(p,(0,0,r)):
         n=max(2,round(h/.14));k=h/n
-        for i in range(n):box((1.7,.86,k*.96),(0,0,(i+.5)*k),GR if i%2 else '59CC75',bev=.02,line=.6)
-        box((1.72,.88,.03),(0,0,h+.005),'62D680',bev=.01,line=.6)
-        box((1.5,.68,.02),(0,0,h+.028),GD,bev=0,line=0);box((1.42,.6,.02),(0,0,h+.034),'62D680',bev=0,line=0)
+        for i in range(n):box((1.7,.86,k*.96),(0,0,(i+.5)*k),GR if i%2 else '3CC468',bev=.02,line=.6)
+        box((1.72,.88,.03),(0,0,h+.005),'5AD07E',bev=.01,line=.6)
+        box((1.5,.68,.02),(0,0,h+.028),GD,bev=0,line=0);box((1.42,.6,.02),(0,0,h+.034),'5AD07E',bev=0,line=0)
         for x in(-.52,.52):
             cyl(.2,.02,(x,0,h+.045),GD,line=0);paw((x,0,h+.06),.27,'D6FFD9',(-pi/2,0,0))
         box((.4,.92,h+.09),(0,0,h/2+.02),CR,bev=.02,line=.9)
 def cross(p=(0,0,0),s=1,r=(0,0,0),line=1.3):
     with at(p,r,s):
-        tor(.7,.1,rot=(pi/2,0,0),c=RD,line=line,k=8);tor(.7,.045,(0,-.09,0),rot=(pi/2,0,0),c='FF7A6B',line=0,k=6)
+        tor(.7,.1,rot=(pi/2,0,0),c=RD,line=line,k=8);tor(.7,.045,(0,-.09,0),rot=(pi/2,0,0),c='FF5A50',line=0,k=6)
         for a in range(4):
             with at((0,0,0),(0,a*pi/2,0)):box((.17,.2,.52),(0,0,.78),RD,bev=.04,line=line);box((.07,.1,.3),(0,0,.36),'D31524',bev=0,line=line*.8)
         ball(.12,c=RD,line=line,smooth=True)
@@ -117,7 +117,7 @@ def bag(p=(0,0,0),s=1,fill='cash',seed=3):
     with at(p,(0,0,0),s):
         w=lambda k,z:1+.045*math.sin(k*2.1+z*3)+.035*math.sin(k*5.3)
         lathe([(0,0),(.72,0),(1.0,.22),(1.08,.6),(.98,1.0),(.8,1.28),(.86,1.42)],SK,n=18,wob=w)
-        lathe([(.78,1.30),(.98,1.36),(1.0,1.5),(.88,1.56),(.7,1.5)],'CF8F52',n=18,wob=w)
+        lathe([(.78,1.30),(.98,1.36),(1.0,1.5),(.88,1.56),(.7,1.5)],'C07C40',n=18,wob=w)
         lathe([(0,1.38),(.86,1.38),(0,1.42)],'5B3416',n=18,line=0)
         if fill=='cash':
             for x,y,z,a,t in((-.42,.1,1.4,.4,.35),(.4,.2,1.42,-.5,-.35),(0,-.3,1.42,.1,.1),(.05,.25,1.66,.9,.1)):
@@ -135,7 +135,7 @@ def chest(fill):
         for x in(-1.2,1.2):
             for y in(-.68,.68):box((.24,.2,1.06),(x,y,.5),I,bev=.05)
         box((2.6,.1,.16),(0,-.73,.9),I,bev=.03);box((.34,.16,.4),(0,-.78,.72),'8E99AF',bev=.05);box((.1,.06,.16),(0,-.87,.7),'2A2D3A',bev=.02,line=0)
-        with at((0,.72,1.0),(-1.75,0,0)):
+        with at((0,.72,1.0),(-.42,0,0)):
             for i in range(3):box((2.5,.2,.44),(0,-.03,.22+i*.42),('B8733A',W2,'B8733A')[i],bev=.03)
             for x in(-1.2,1.2):box((.24,.28,1.4),(x,-.03,.64),I,bev=.05)
             box((2.6,.26,.14),(0,-.03,1.33),I,bev=.04)
@@ -301,16 +301,16 @@ THINGS={
  'CashBag':(lambda:(bag(),foot('cash',(1.0,-1.0,0),.6,.3)),(1.22,0,.1)),'CashChest':(lambda:(chest('cash'),foot('cash',(-1.1,-1.35,0),.62,.3),foot('cash',(.8,-1.4,0),.62,-.3)),(1.15,0,.35)),'CashBags':(lambda:(bag(),bag((1.45,-.75,-.15),.66,seed=5)),(1.22,0,.1)),
  'Power':(cross,(pi/2,0,0)),'Power2':(lambda:crosses(2),(pi/2,0,0)),'Power3':(lambda:crosses(3),(pi/2,0,0)),'Power6':(lambda:crosses(6),(pi/2,0,0)),
  'PowerBag':(lambda:(bag(fill='p'),[foot('p',(x,-1.05,0),.95,x*.3) for x in(-.85,0,.85)]),(1.25,0,.1)),'PowerChest':(lambda:(chest('p'),[foot('p',(x,-1.2,-.1),.9,x*.3) for x in(-1.0,-.3,.4,1.05)]),(1.15,0,.35)),'PowerBags':(lambda:(bag(fill='p'),bag((1.45,-.75,-.15),.66,'p',5),foot('p',(-.9,-1.05,0),.8,.2),foot('p',(.4,-1.3,0),.8,-.2)),(1.22,0,.1)),
- 'Egg':(egg,FR),'EggSpot':(lambda:egg(c='FFF6E8',spot='A2643C'),FR),'EggGold':(lambda:egg(c='FFD267'),FR),'EggCrack':(lambda:(half(False,'FFB057',(0,0,-.32),(.1,.12,0)),half(True,'FFE6B8',(-.12,0,.42),(-.1,-.24,0))),FR)}
+ 'Egg':(egg,FR),'EggSpot':(lambda:egg(c='FFF6E8',spot='A2643C'),FR),'EggGold':(lambda:egg(c='FFD267'),FR),'EggCrack':(lambda:(half(False,'FF9F3E',(0,0,-.32),(.1,.12,0)),half(True,'FFE0A8',(-.12,0,.42),(-.1,-.24,0))),FR)}
 for k in 'duck hen cat bunny bear fox frog hog deer pig penguin dragon mouse'.split():THINGS['Pet'+k.capitalize()]=((lambda k=k:pet(k)),(1.36,0,.52))
 def shoot(name):
     global INKW
     reset();f,rot=THINGS[name];INKW=.04 if name.startswith('Pet') else .03;f()
     c=bpy.data.cameras.new('c');c.type='ORTHO';o=bpy.data.objects.new('c',c);S.collection.objects.link(o);S.camera=o;o.rotation_euler=rot
     R=Euler(rot).to_matrix();P=np.array([R.inverted()@(q.matrix_world@v.co) for q in OB for v in q.data.vertices]);lo,hi=P.min(0),P.max(0);mid=(lo+hi)/2
-    o.location=R@V((mid[0],mid[1],hi[2]+5));c.clip_end=100;c.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1])/.88
+    o.location=R@V((mid[0],mid[1],hi[2]+5));c.clip_end=100;c.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1])/.86
     S.render.resolution_x=S.render.resolution_y=PX;p=f'{OUT}/{name}.png';S.render.filepath=p;bpy.ops.render.render(write_still=True)
-    im=Image.open(p).convert('RGBA');al=im.getchannel('A');w=PX/512*9  # thick outer line: grow the shape
+    im=Image.open(p).convert('RGBA');al=im.getchannel('A');w=PX/512*(9 if WANT=='PetCat' else 17)  # thick outer line: grow the shape
     big=al.point(lambda v:255 if v>90 else 0);
     d=np.asarray(big.filter(ImageFilter.GaussianBlur(w*.5)),np.float32)/255
     k=int(w)|1
