@@ -124,7 +124,7 @@ function Screens.logo(parent: any, x: number, y: number, size: number): any
 	local b = title(l, Demo.Title[2], size * 2.5, size * 2.02, size * 1.5, T.Gold)
 	a.Name, b.Name = "First", "Second"
 	for _, t in { a, b } do
-		t.UIStroke.Thickness, t.ZIndex = size * 0.1, 7
+		t.UIStroke.Thickness, t.ZIndex = size * 0.1 / (t:GetAttribute("Giant") or 1), 7
 	end
 	return l
 end

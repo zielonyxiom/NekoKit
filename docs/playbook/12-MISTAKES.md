@@ -57,6 +57,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
 | A menu slid out and never came back | Its resting place was kept in a table with weak keys, and the entry vanished. Two of our own GUI presets had this | A normal table, cleared on `Destroying` |
 | Full pictures left a gap on phones with a notch | Sized by the camera's `ViewportSize` | Take the size from a ScreenGui that covers the screen |
+| Big titles were small in Studio, but right in our own preview | Roblox stops at `TextSize` 100, the preview did not | A `UIScale` on the label for bigger words, and the preview fails above 100 now |
+| A fine dot pattern came out as big blobs | `ScaleType.Tile` together with an `ImageRectSize`, even one as big as the whole picture | A pattern gets its own file and no `ImageRectSize` |
 | Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | Screens sit directly in PlayerGui, or in a ScreenGui there, with `ResetOnSpawn` off. For old folders: `StarterGui.ResetPlayerGuiOnSpawn = false` |
 | The result of the last match opened over the next one | It waited for an animation, and nobody told it that the match had started | Give each waiting window a number, and drop it when the number is old |
 | The screen stayed black between two menus | The code behind the cover had an error, so nobody took the cover away | Run it in `task.spawn`. The cover always opens again |

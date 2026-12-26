@@ -3,7 +3,7 @@
 Dark metal with cut corners, bright rims and big narrow letters. A basketball game with anime energy, from the loading screen to the vote for the next match.
 
 ## The screens
-Drawn from the code by `../preview/play.mjs`, without Studio. Click one to see it big.
+Click one to see it big. Ten of them are screenshots from Roblox Studio: lobby, shop (both), locker, places, result, title, loading, joining and codes. The match, the styles, the spins, the auras and the stats are still drawn from the code by `../preview/play.mjs`.
 
 <table>
   <tr>

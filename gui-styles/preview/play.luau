@@ -386,6 +386,9 @@ IM.__newindex = function(s, k, v)
 	then
 		error(`{s._c}.{k} needs a {type(FIRST[k])}, got a {type(v)}`, 2)
 	end
+	if k == "TextSize" and v > 100 then
+		error(`{s._p.Name}: Roblox stops at TextSize 100, this is {v}. Use a UIScale`, 2)
+	end
 	if s._p[k] ~= v then
 		s._p[k] = v
 		fire(s, "." .. k)

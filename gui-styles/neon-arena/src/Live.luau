@@ -1345,7 +1345,7 @@ function Live.call(text: string, who: string?, color: string?)
 	local c = root("Match").Call
 	c.Text.Text, c.Who.Now.Text = text, who or ""
 	c.Who.Visible = who ~= nil
-	c.Text.TextSize = math.min(104, 1150 / #text)
+	c.Text.TextSize = math.min(100, 1150 / #text)
 	c.Band.ImageColor3 = tone(color or "Magenta", 1)
 	c.Rotation = -4
 	c.Visible = true

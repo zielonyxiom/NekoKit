@@ -225,15 +225,16 @@ function Kit.say(
 ): any
 	local a = align or "Center"
 	local side = if a == "Left" then 0 elseif a == "Right" then 1 else 0.5
+	local giant = math.max(size * LOW / 100, 1) -- Roblox stops at TextSize 100, a UIScale does the rest
 	local t = new("TextLabel", {
 		Name = "Words",
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(side, if wide then 0 else 0.5),
 		Position = UDim2.fromOffset(x, y),
-		Size = UDim2.fromOffset(wide or 900, if wide then size * 5 else size * 1.5),
+		Size = UDim2.fromOffset((wide or 900) / giant, (if wide then size * 5 else size * 1.5) / giant),
 		FontFace = if thin then Look.Thin else Look.Font,
 		Text = text,
-		TextSize = size * LOW,
+		TextSize = size * LOW / giant,
 		TextColor3 = hex(color or "FFFFFF"),
 		TextWrapped = wide ~= nil,
 		TextXAlignment = (Enum.TextXAlignment :: any)[a],
@@ -243,7 +244,11 @@ function Kit.say(
 	if wide then
 		t.LineHeight = 0.95
 	end
-	new("UIStroke", { Thickness = math.clamp(size * 0.075, 1.6, 5), Color = hex(Look.Ink) }, t)
+	new("UIStroke", { Thickness = math.clamp(size * 0.075, 1.6, 5) / giant, Color = hex(Look.Ink) }, t)
+	if giant > 1 then
+		t:SetAttribute("Giant", giant) -- Motion comes back to this size
+		new("UIScale", { Name = "Touch", Scale = giant }, t)
+	end
 	t.Parent = parent
 	return t
 end

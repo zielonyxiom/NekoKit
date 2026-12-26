@@ -60,7 +60,7 @@ async function draw(T,names,opt,W,H){
   shade(false)
   const bt=V(p,'BackgroundTransparency',0);if(bt<1){g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.BackgroundColor3||W1,1-bt);g.fill(rr(B.x,B.y,B.w,B.h,cr))}
   shade(true)
-  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z0=p.ImageRectSize||{x:i.width,y:i.height};let z=z0;g.save();g.imageSmoothingEnabled=p.ResampleMode?.Name!='Pixelated';g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
+  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z0=p.ImageRectSize?.x||p.ImageRectSize?.y?p.ImageRectSize:{x:i.width,y:i.height};let z=z0;g.save();g.imageSmoothingEnabled=p.ResampleMode?.Name!='Pixelated';g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
    if(t&&(t.r<1||t.g<1||t.b<1)){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='multiply';k.fillStyle=css(t);k.fillRect(0,0,z.x,z.y);k.globalCompositeOperation='destination-in';k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);ox=oy=0}
    if(z.x<0){const q=document.createElement('canvas');q.width=-z.x;q.height=z.y;const k=q.getContext('2d');k.translate(-z.x,0);k.scale(-1,1);k.drawImage(i,o.x+z.x,o.y,-z.x,z.y,0,0,-z.x,z.y);c=q;ox=oy=0;z={x:-z.x,y:z.y}}const ty=p.ScaleType?.Name
    const put=(g,B)=>{g.beginPath()

@@ -421,7 +421,7 @@ function Kit.words(parent: Instance?, text: string, b: Box, w: Words): any
 		Size = UDim2.fromOffset(b[3], b[4]),
 		FontFace = face,
 		Text = text,
-		TextSize = w.Size * grow(face),
+		TextSize = math.min(w.Size * grow(face), 100), -- Roblox stops at 100
 		TextColor3 = Color3.new(1, 1, 1),
 		TextWrapped = w.Wrap or false,
 		TextXAlignment = (Enum.TextXAlignment :: any)[w.Align or "Center"],
@@ -2567,7 +2567,7 @@ return World
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole holder into ReplicatedStorage. That is all.
+-- Put the whole folder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")

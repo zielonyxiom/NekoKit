@@ -641,7 +641,9 @@ function Images.set(label: any, name: string)
 	local at = places[name]
 	label:SetAttribute("Picture", name)
 	label.Image = (Images.Sheets :: any)[at.Sheet]
-	label.ImageRectOffset, label.ImageRectSize = at.Offset, at.Size
+	-- A whole file needs no cut-out, and a repeating pattern comes out far too big with one
+	label.ImageRectOffset = at.Offset
+	label.ImageRectSize = if whole[at.Sheet] then Vector2.zero else at.Size
 end
 
 return Images
@@ -853,7 +855,7 @@ function Kit.say(
 		Size = UDim2.fromOffset(wide or 900, if wide then size * 5 else size * 1.5),
 		FontFace = (Look :: any)[font or "Font"],
 		Text = text,
-		TextSize = size,
+		TextSize = math.min(size, 100), -- Roblox stops at 100
 		TextColor3 = tone(color or "FFFFFF", 1),
 		TextWrapped = wide ~= nil,
 		TextXAlignment = (Enum.TextXAlignment :: any)[a],
@@ -2482,7 +2484,7 @@ function Live.call(text: string, who: string?, color: string?)
 	local c = root("Match").Call
 	c.Text.Text, c.Who.Now.Text = text, who or ""
 	c.Who.Visible = who ~= nil
-	c.Text.TextSize = math.min(104, 1150 / #text)
+	c.Text.TextSize = math.min(100, 1150 / #text)
 	c.Band.ImageColor3 = tone(color or "Magenta", 1)
 	c.Rotation = -4
 	c.Visible = true
@@ -4981,7 +4983,7 @@ return World
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole holder into ReplicatedStorage. That is all.
+-- Put the whole folder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")

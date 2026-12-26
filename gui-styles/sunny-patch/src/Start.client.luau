@@ -7,7 +7,7 @@
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole holder into ReplicatedStorage. That is all.
+-- Put the whole folder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")

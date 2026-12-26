@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.5 (December 26, 2026)
+Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
+- Ten of its pictures come from Studio: lobby, shop, locker, places, result, title, loading, joining and codes.
+- Fixed there: big titles were too small, because Roblox stops at `TextSize` 100. Bigger words use a `UIScale` now.
+- Fixed there: the fine dot pattern in Tip Off and Neon Arena came out as big blobs.
+- `play.mjs` stops with an error when a text is over 100, so this can't hide again.
+- Took one of these presets before? Copy the new `src` files over yours, but keep your ids in `Images.luau`.
+
 ## 2.4.4 (December 26, 2026)
 Tip Off and Neon Arena leave room for the notch of a phone.
 - Everything that sits at a side moves out of the notch, windows and backgrounds still fill the whole screen. `Kit.side` does it by itself for your own parts.

@@ -48,22 +48,25 @@ end
 -- Grows in with a small bounce
 function Motion.pop(i: any, wait: number?, from: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else from or 0.01
-	to(s, 0.34, { Scale = 1 }, Ease.Back, Way.Out, wait)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else from or 0.01)
+	to(s, 0.34, { Scale = full }, Ease.Back, Way.Out, wait)
 end
 
 -- A short bump, for a number that changed or a thing that was picked
 function Motion.bump(i: any, size: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else size or 1.25
-	to(s, 0.35, { Scale = 1 }, Ease.Back)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else size or 1.25)
+	to(s, 0.35, { Scale = full }, Ease.Back)
 end
 
 -- Falls onto the screen from very big, for the words after a basket and for what a spin gave
 function Motion.slam(i: any, wait: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else 2.6
-	to(s, 0.24, { Scale = 1 }, Ease.Quint, Way.In, wait)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else 2.6)
+	to(s, 0.24, { Scale = full }, Ease.Quint, Way.In, wait)
 end
 
 -- Things pop in one after the other, from top left to bottom right. All of them within 0.3 seconds.

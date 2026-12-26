@@ -751,7 +751,9 @@ function Images.set(label: any, name: string)
 	local at = find(name)
 	label:SetAttribute("Picture", name)
 	label.Image = (Images.Sheets :: any)[at.Sheet]
-	label.ImageRectOffset, label.ImageRectSize = at.Offset, at.Size
+	-- A whole file needs no cut-out, and a repeating pattern comes out far too big with one
+	label.ImageRectOffset = at.Offset
+	label.ImageRectSize = if whole[at.Sheet] then Vector2.zero else at.Size
 end
 
 return Images
@@ -982,15 +984,16 @@ function Kit.say(
 ): any
 	local a = align or "Center"
 	local side = if a == "Left" then 0 elseif a == "Right" then 1 else 0.5
+	local giant = math.max(size * LOW / 100, 1) -- Roblox stops at TextSize 100, a UIScale does the rest
 	local t = new("TextLabel", {
 		Name = "Words",
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(side, if wide then 0 else 0.5),
 		Position = UDim2.fromOffset(x, y),
-		Size = UDim2.fromOffset(wide or 900, if wide then size * 5 else size * 1.5),
+		Size = UDim2.fromOffset((wide or 900) / giant, (if wide then size * 5 else size * 1.5) / giant),
 		FontFace = if thin then Look.Thin else Look.Font,
 		Text = text,
-		TextSize = size * LOW,
+		TextSize = size * LOW / giant,
 		TextColor3 = hex(color or "FFFFFF"),
 		TextWrapped = wide ~= nil,
 		TextXAlignment = (Enum.TextXAlignment :: any)[a],
@@ -1000,7 +1003,11 @@ function Kit.say(
 	if wide then
 		t.LineHeight = 0.95
 	end
-	new("UIStroke", { Thickness = math.clamp(size * 0.075, 1.6, 5), Color = hex(Look.Ink) }, t)
+	new("UIStroke", { Thickness = math.clamp(size * 0.075, 1.6, 5) / giant, Color = hex(Look.Ink) }, t)
+	if giant &gt; 1 then
+		t:SetAttribute("Giant", giant) -- Motion comes back to this size
+		new("UIScale", { Name = "Touch", Scale = giant }, t)
+	end
 	t.Parent = parent
 	return t
 end
@@ -3458,22 +3465,25 @@ end
 -- Grows in with a small bounce
 function Motion.pop(i: any, wait: number?, from: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else from or 0.01
-	to(s, 0.34, { Scale = 1 }, Ease.Back, Way.Out, wait)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else from or 0.01)
+	to(s, 0.34, { Scale = full }, Ease.Back, Way.Out, wait)
 end
 
 -- A short bump, for a number that changed or a thing that was picked
 function Motion.bump(i: any, size: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else size or 1.25
-	to(s, 0.35, { Scale = 1 }, Ease.Back)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else size or 1.25)
+	to(s, 0.35, { Scale = full }, Ease.Back)
 end
 
 -- Falls onto the screen from very big, for the words after a basket and for what a spin gave
 function Motion.slam(i: any, wait: number?)
 	local s = Motion.scale(i)
-	s.Scale = if calm() then 1 else 2.6
-	to(s, 0.24, { Scale = 1 }, Ease.Quint, Way.In, wait)
+	local full = i:GetAttribute("Giant") or 1
+	s.Scale = full * (if calm() then 1 else 2.6)
+	to(s, 0.24, { Scale = full }, Ease.Quint, Way.In, wait)
 end
 
 -- Things pop in one after the other, from top left to bottom right. All of them within 0.3 seconds.
@@ -3803,7 +3813,7 @@ function Screens.logo(parent: any, x: number, y: number, size: number): any
 	local b = title(l, Demo.Title[2], size * 2.5, size * 2.02, size * 1.5, T.Gold)
 	a.Name, b.Name = "First", "Second"
 	for _, t in { a, b } do
-		t.UIStroke.Thickness, t.ZIndex = size * 0.1, 7
+		t.UIStroke.Thickness, t.ZIndex = size * 0.1 / (t:GetAttribute("Giant") or 1), 7
 	end
 	return l
 end
@@ -4981,7 +4991,7 @@ return World
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole holder into ReplicatedStorage. That is all.
+-- Put the whole folder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")

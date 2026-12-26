@@ -153,7 +153,7 @@ function Kit.words(parent: Instance?, text: string, b: Box, w: Words): any
 		Size = UDim2.fromOffset(b[3], b[4]),
 		FontFace = face,
 		Text = text,
-		TextSize = w.Size * grow(face),
+		TextSize = math.min(w.Size * grow(face), 100), -- Roblox stops at 100
 		TextColor3 = Color3.new(1, 1, 1),
 		TextWrapped = w.Wrap or false,
 		TextXAlignment = (Enum.TextXAlignment :: any)[w.Align or "Center"],

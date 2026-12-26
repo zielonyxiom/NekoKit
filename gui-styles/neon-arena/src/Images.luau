@@ -125,7 +125,9 @@ function Images.set(label: any, name: string)
 	local at = places[name]
 	label:SetAttribute("Picture", name)
 	label.Image = (Images.Sheets :: any)[at.Sheet]
-	label.ImageRectOffset, label.ImageRectSize = at.Offset, at.Size
+	-- A whole file needs no cut-out, and a repeating pattern comes out far too big with one
+	label.ImageRectOffset = at.Offset
+	label.ImageRectSize = if whole[at.Sheet] then Vector2.zero else at.Size
 end
 
 return Images

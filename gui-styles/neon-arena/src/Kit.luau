@@ -206,7 +206,7 @@ function Kit.say(
 		Size = UDim2.fromOffset(wide or 900, if wide then size * 5 else size * 1.5),
 		FontFace = (Look :: any)[font or "Font"],
 		Text = text,
-		TextSize = size,
+		TextSize = math.min(size, 100), -- Roblox stops at 100
 		TextColor3 = tone(color or "FFFFFF", 1),
 		TextWrapped = wide ~= nil,
 		TextXAlignment = (Enum.TextXAlignment :: any)[a],
