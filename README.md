@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.3.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
+**Version 2.4.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.4.0** A sixth GUI preset, Neon Arena: one anime sports GUI for volleyball, soccer, basketball, tennis, football and baseball, choose the sport and the whole GUI changes with it.
 - **2.3.0** A fifth GUI preset, Tip Off: a whole sports game with anime energy, from the loading screen over the match HUD to the vote for the next match.
 - **2.2.0** You never have to type a skill name again: write what you want in normal words, and your AI picks the right skill by itself.
-- **2.1.0** A fourth GUI preset, Pixel Keep: a pixel art hero battler with ten screens, nine own heroes, a boss, and a team that fights behind the HUD.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
