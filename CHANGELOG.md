@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.2 (December 26, 2026)
+Four new lessons from building a 3D menu, and the preview shows every font.
+- **Four new lines in "Our mistakes":** buttons on 3D windows that ignore the mouse, cut shapes with gaps, greyish white, and a new GUI that nobody recognized.
+- **Fixed:** the preview page for GUI presets skipped its first font.
+
 ## 2.5.1 (December 26, 2026)
 Switch parts of your live game on and off without publishing it again, a guide for everything after the release, and five more mistakes that get caught by themselves.
 - **New guide 47, Running a live game:** live settings (Configs), Roblox's Error Report, restarts that don't annoy anybody, rules that depend on country and age, other languages, badges.

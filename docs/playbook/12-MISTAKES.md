@@ -39,6 +39,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
 | Generated hair had a white head inside, or crumbs in the air | Looked at from one side, without the head | Front, side, back, on the head. Remove loose pieces |
+| Shapes cut with `IntersectAsync` had gaps | The result keeps the middle of the first block, not its own | Read the middle of the result (`ExtentsCFrame`) and place it by that |
+| White looked grey | The standard tonemapper makes bright colors softer | For a toy look try `ColorGradingEffect` with the preset `Retro`, then turn the light down a little |
 
 ## UI
 | What happened | Why | Rule |
@@ -69,6 +71,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Taps landed on the wrong button | An invisible touch area lay above its neighbor | Bigger areas go under the neighbors |
 | After a shake, a button did the job of another one | Motion and clicks used the same attribute name for two things | Each module has its own attribute names. Click a few hundred buttons by script, a person does not find this |
 | A rebuilt style looked flat, although every place and color was right | Only the lines were copied, not the light around and inside them | Lay a small piece of both pictures side by side, four times as big, and compare edges, light and icons |
+| Buttons on a 3D window ignored the mouse | The part that carries the `SurfaceGui` had `CanQuery = false` | That part needs `CanQuery = true`, the gui `Active = true`. Click it with the real mouse once |
+| A new version of a GUI was refused as "the wrong one" | It was built from zero, nobody could recognize the old one | Start from the real files, and show old and new side by side before building the rest |
 
 ## Play
 | What happened | Why | Rule |
