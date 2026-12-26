@@ -197,7 +197,7 @@ Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-AD
   <img src="brand/line-flow-light.webp" width="100%" alt="">
 </picture>
 
-## What happens then
+## How a game gets made
 
 1. **Ask.** Your AI asks about the idea, the players and games you like.
 2. **Write.** Design, state and decisions go into `docs/` of your game. The next session reads them and goes on from there.

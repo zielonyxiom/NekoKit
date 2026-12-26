@@ -1,11 +1,13 @@
 # Changelog
 
 ## 2.5.1 (December 26, 2026)
-Switch parts of your live game on and off without publishing it again, and a guide for everything after the release.
+Switch parts of your live game on and off without publishing it again, a guide for everything after the release, and five more mistakes that get caught by themselves.
 - **New guide 47, Running a live game:** live settings (Configs), Roblox's Error Report, restarts that don't annoy anybody, rules that depend on country and age, other languages, badges.
 - **New in the starter:** `FlagService`. Switches from `Config/Flags.luau` can be changed on Creator Hub while people play. Players get a message before their server restarts.
+- **Five more mistakes get caught by themselves**, in every AI and at every commit: old Roblox names in new code, `wait`, saving or web calls without a `pcall`, client scripts that ask for server-only places, `LocalPlayer` on the server.
+- **Fewer false alarms:** the check called correct lines wrong when a line began with a bracket, and loops that end with `break`. It judges them like Luau itself now.
 - **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright.
-- Five new lines in "Our mistakes", all from tonight's tests.
+- Six new lines in "Our mistakes", all from tonight's tests.
 - The page starts with how to start.
 
 ## 2.5.0 (December 26, 2026)

@@ -20,7 +20,7 @@ It can't test whether a model follows a rule about taste, or whether Studio is c
 |---|---|---|
 | Session starts | the kit | sign and short rules, also after a long chat was shortened |
 | You write a message | which skill fits your words. Works for English and Polish, with typing mistakes too | the AI gets the name of the skill, once per chat. Your words stay on your PC |
-| Code file changed | Luau traps, endless loops, `loadstring`, foreign code by number, keys in files. In the starter structure also network messages outside of `Net` | goes back to the AI with file and line |
+| Code file changed | Luau traps, endless loops, old Roblox names (`wait`, `BodyVelocity`, `FindPartOnRay`), saving and web calls without any `pcall`, client scripts that ask for server-only places, `LocalPlayer` on the server, `loadstring`, foreign code by number, keys in files. In the starter structure also network messages outside of `Net` | goes back to the AI with file and line |
 | Code sent into Studio | the same traps | goes back to the AI |
 | First time saving, purchases, network or screens are touched | | one sentence with the most important rule |
 | AI wants to stop | all of it again, loved numbers from `docs/BRIEF.md`, STATE page, one review for money and saving | it has to go on. After two tries it stops and tells you |

@@ -91,13 +91,43 @@ class Lint(unittest.TestCase):
         bad = tmp / "server" / "Bad.luau"
         bad.parent.mkdir()
         bad.write_text(
-            'local x = 1\n(function() end)()\nlocal r = Instance.new("RemoteEvent")\nwait(1)\n'
+            'local x = f(1)\n(function() end)()\nlocal r = Instance.new("RemoteEvent")\nwait(1)\n'
             "while true do\n  x += 1\nend\nr:FireAllClients()\n-- TODO later\n"
             'local s = "(not code) wait("\n'
         )
         rules = sorted({f.rule for f in lint.lint([tmp], tmp)})
         self.assertEqual(rules, ["V001", "V002", "V003", "V004", "V005", "V006", "V008"])
         shutil.rmtree(tmp)
+
+    def test_open_bracket_like_luau_reads_it(self):
+        def bad(before):
+            return "V002" in [f.rule for f in lint.lint_text(f"--!strict\n{before}\n(x :: any).y = 1\n", "A.luau")]
+        for before in ("local a = b", "local a = b[1]", 'print("a")', "print{1}", 'print"a"'):
+            self.assertTrue(bad(before), before)
+        for before in ("local a = 1", 'local a = "b"', "local a = {}", "local a = true", "end", "pcall(function()",
+                       "local function a(b: number)", "function A.b(c): (number, any)", "a = 0.5", "}", "f(", "if a then"):
+            self.assertFalse(bad(before), before)
+
+    def test_endless_loop(self):
+        def bad(body):
+            return "V005" in [f.rule for f in lint.lint_text(f"--!strict\nwhile true do\n{body}\nend\n", "A.luau")]
+        self.assertTrue(bad("\tx += 1"))
+        for body in ("\ttask.wait(1)", "\tx += 1\n\tif x > 5 then\n\t\tbreak\n\tend", "\tbutton.Activated:Wait()", "\twaitForRound()",
+                     "\tlocal page = pages:AdvanceToNextPageAsync()"):
+            self.assertFalse(bad(body), body)
+
+    def test_new_rules(self):
+        def rules(text, rel):
+            return [f.rule for f in lint.lint_text("--!strict\n" + text, rel)]
+        self.assertEqual(rules('store:SetAsync("a", 1)\n', "src/server/A.luau"), ["V011"])
+        self.assertEqual(rules('pcall(function()\n\tstore:SetAsync("a", 1)\nend)\n', "src/server/A.luau"), [])
+        self.assertEqual(rules('local b = Instance.new("BodyVelocity")\n', "src/A.luau"), ["V012"])
+        self.assertEqual(rules("part.Touched:connect(f)\npart.Touched:Connect(f)\nself:connect2()\n", "src/A.luau"), ["V012"])
+        self.assertEqual(rules('local s = game:GetService("ServerStorage")\n', "src/client/A.luau"), ["V013"])
+        self.assertEqual(rules('local s = game:GetService("ServerStorage")\n-- Players.LocalPlayer\n', "src/server/A.luau"), [])
+        self.assertEqual(rules("local me = Players.LocalPlayer\n", "src/server/A.luau"), ["V014"])
+        self.assertEqual(rules("local me = Players.LocalPlayer\n", "src\\server\\A.luau"), ["V014"])
+        self.assertEqual(rules("local me = Players.LocalPlayer\n", "src/client/A.luau"), [])
 
     def test_paren_argument_is_not_a_statement(self):
         tmp = Path(tempfile.mkdtemp())

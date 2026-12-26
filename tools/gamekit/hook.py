@@ -93,7 +93,7 @@ def studio_code(event: dict) -> list[str]:
     out = []
     for value in (given.values() if isinstance(given, dict) else []):
         if isinstance(value, str) and "\n" in value:
-            out += [f"line {x.line} of the code you sent to Studio: {x.message}" for x in lint_text(value, "Studio") if x.rule in ("V002", "V005", "V007")]
+            out += [f"line {x.line} of the code you sent to Studio: {x.message}" for x in lint_text(value, "Studio") if x.rule in ("V002", "V004", "V005", "V007", "V012")]
     return out
 
 
