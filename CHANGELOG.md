@@ -14,7 +14,7 @@ Menus that slide away always come back, and your AI can switch Studio to a phone
 
 ## 2.4.2 (December 26, 2026)
 The GUI presets stay on the screen when a player respawns.
-- Night Harbor, Sunny Patch, Pixel Keep, Tip Off and Neon Arena kept their screens in a Folder, and Roblox deletes that with the old character. They sit in one ScreenGui with `ResetOnSpawn` off now. Checked in our preview player, a check in Studio is still to come.
+- Night Harbor, Sunny Patch, Pixel Keep, Tip Off and Neon Arena kept their screens in a Folder, and Roblox deletes that with the old character. They sit in one ScreenGui with `ResetOnSpawn` off now. Checked in Studio: after a respawn everything is still there and the buttons we clicked work.
 - Took a preset before? Copy its `src` again. If you moved screens by hand, put them from the Folder in StarterGui into a ScreenGui with the same name and `ResetOnSpawn` off.
 - Tip Off: long move names fit into their button, and a late result board never opens over the next match.
 - `play.mjs` has a new step, `respawn`.
