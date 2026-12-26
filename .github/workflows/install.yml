@@ -1,0 +1,52 @@
+# The Windows installer on a fresh PC: once a week, and when it changes. The PC belongs to GitHub and is deleted afterwards.
+name: Installer
+
+on:
+  push:
+    branches: [main]
+    paths: ["setup/**", "base/rokit.toml", "INSTALL.cmd", ".github/workflows/install.yml"]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-pc:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only look
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File setup\setup-windows.ps1 -DryRun -Ai claude,codex
+      - name: Install the easy way
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File setup\setup-windows.ps1 -Yes -Mode easy -Ai claude,codex > install.log 2>&1
+      - name: What it said
+        if: always()
+        shell: pwsh
+        run: Get-Content install.log
+      - name: Everything there?
+        shell: pwsh
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$HOME\.rokit\bin;$env:Path"
+          $bad = @()
+          foreach ($tool in "git", "node", "python", "ffmpeg", "rokit", "rojo", "wally", "stylua", "selene", "lune", "claude", "codex") {
+            $found = Get-Command $tool -ErrorAction SilentlyContinue
+            Write-Host "$tool  $($found.Source)"
+            if (-not $found) { $bad += $tool }
+          }
+          # There is no Roblox Studio on this PC, so only its plugin may fail
+          $log = Get-Content install.log -Raw
+          if ($log -match "(?s)Did not work:(.*?)Close this window") {
+            $bad += $Matches[1] -split "`n" | Where-Object { $_.Trim() -and $_ -notmatch "rojo plugin install" }
+          }
+          if ($bad) { Write-Host "::error::missing or failed: $($bad -join ', ')"; exit 1 }
+      - name: A new game, like a friend would make it
+        shell: cmd
+        run: |
+          call gamekit.cmd new "My First Game" ..\MyFirstGame
+          call gamekit.cmd on ..\MyFirstGame
+          cd ..\MyFirstGame && set PATH=%USERPROFILE%\.rokit\bin;%PATH%&& rokit install && wally install && rojo build --output game.rbxl

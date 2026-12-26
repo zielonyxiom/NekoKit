@@ -166,6 +166,9 @@ if (AskFor "rokit" "Rokit, Rojo and friends" "Rokit installs rojo, wally, stylua
         Run "Rokit installer from github.com/rojo-rbx/rokit" { Invoke-RestMethod "https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.ps1" | Invoke-Expression }
         RefreshPath
     }
+    # rokit asks once per tool if you trust its maker. Saying yes to this step is that yes, new games then don't ask again
+    $makers = @(Get-Content (Join-Path (Join-Path $kit "base") "rokit.toml") | ForEach-Object { if ($_ -match '=\s*"([^"@]+/[^"@]+)@') { $Matches[1] } })
+    Run "rokit trust $makers" { rokit trust @makers }
     Run "rokit install (in the kit's starter project)" { Push-Location (Join-Path $kit "base"); try { rokit install } finally { Pop-Location } }
     Run "rojo plugin install (Rojo's plugin for Studio)" { Push-Location (Join-Path $kit "base"); try { rojo plugin install } finally { Pop-Location } }
 }
