@@ -1259,9 +1259,9 @@ function Screens.edit()
 	if old then
 		old:Destroy()
 	end
-	local folder = Kit.new("Folder", { Name = "NeonArena" }, StarterGui)
+	local holder = Kit.new("ScreenGui", { Name = "NeonArena", ResetOnSpawn = false }, StarterGui)
 	for _, name in Screens.Order do
-		(Screens :: any)[name]().Parent = folder
+		(Screens :: any)[name]().Parent = holder
 	end
 end
 

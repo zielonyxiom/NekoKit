@@ -55,7 +55,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
-| Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | `StarterGui.ResetPlayerGuiOnSpawn = false` |
+| Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | Screens sit directly in PlayerGui, or in a ScreenGui there, with `ResetOnSpawn` off. For old folders: `StarterGui.ResetPlayerGuiOnSpawn = false` |
+| The result of the last match opened over the next one | It waited for an animation, and nobody told it that the match had started | Give each waiting window a number, and drop it when the number is old |
 | The screen stayed black between two menus | The code behind the cover had an error, so nobody took the cover away | Run it in `task.spawn`. The cover always opens again |
 | The match began, but the locker lay over it | The server's call came while the player had a window open | A call from the server waits until nothing moves, then closes every window first |
 | Buttons gave things that did not exist | Example answers were still in a real game | Without a handler a button says "not open yet". Only the server gives |

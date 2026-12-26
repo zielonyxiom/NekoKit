@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.2 (December 26, 2026)
+The GUI presets stay on the screen when a player respawns.
+- Night Harbor, Sunny Patch, Pixel Keep, Tip Off and Neon Arena kept their screens in a Folder, and Roblox deletes that with the old character. They sit in one ScreenGui with `ResetOnSpawn` off now. Checked in our preview player, a check in Studio is still to come.
+- Took a preset before? Copy its `src` again. If you moved screens by hand, put them from the Folder in StarterGui into a ScreenGui with the same name and `ResetOnSpawn` off.
+- Tip Off: long move names fit into their button, and a late result board never opens over the next match.
+- `play.mjs` has a new step, `respawn`.
+
 ## 2.4.1 (December 26, 2026)
 Lessons from a fast sports game: camera scenes in the middle of a match, states that hang, and testing one moment in seconds.
 - Guide 10 has a new part on short scenes: one shared cooldown, a clear view for the camera, and a match clock that stands still for everybody.

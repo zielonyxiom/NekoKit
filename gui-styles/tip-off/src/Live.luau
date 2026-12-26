@@ -1149,6 +1149,14 @@ function labels()
 		local one = if a.Big then r.Low["Move" .. a.Big] else r.Right.Keys[a.Id]
 		local label = if a.Big then one.Face.Words else one.Words
 		label.Text = text
+		if a.Big then -- every word gets its own line when it has to, and the longest one still fits
+			local long = 1
+			for word in string.gmatch(text, "%S+") do
+				long = math.max(long, #word)
+			end
+			label.TextWrapped = true
+			label.TextSize = 38 * math.clamp(7 / long, 0.5, 1)
+		end
 		one.Key:Destroy()
 		Screens.key(one, if pad then a.Pad else a.Key, if a.Big then 80 else 400, if a.Big then 0 else 29)
 		one.Key.Visible = not thumbs
@@ -1284,6 +1292,8 @@ local function turnover(half: () -> (), after: (() -> ())?)
 	end)
 end
 
+local board = 0 -- counts the results, so a late one never opens over the next match
+
 -- Every window away at once, while the bands hide the screen
 local function empty()
 	for _, name in Screens.Order do
@@ -1298,6 +1308,7 @@ end
 
 -- From the lobby into a match, with the picture in between while the server works
 function Live.join()
+	board += 1
 	turnover(function()
 		empty()
 		holder.Lobby.Enabled = false
@@ -1307,6 +1318,7 @@ function Live.join()
 end
 
 function Live.play()
+	board += 1
 	turnover(function()
 		empty()
 		holder.Join.Enabled, holder.Lobby.Enabled = false, false
@@ -1319,6 +1331,7 @@ function Live.play()
 end
 
 function Live.lobby()
+	board += 1
 	turnover(function()
 		playing = false
 		empty()
@@ -1331,6 +1344,8 @@ end
 -- The board after a match, filled like Demo.Result. nil closes it
 local voted = 0
 function Live.result(data: any?)
+	board += 1
+	local mine = board
 	if not data then
 		if open == holder.Result then
 			Live.close()
@@ -1340,6 +1355,9 @@ function Live.result(data: any?)
 	task.spawn(function()
 		while busy or rolling do
 			task.wait()
+		end
+		if mine ~= board then
+			return -- the next match is on already
 		end
 		Demo.Result = data
 		voted = 0

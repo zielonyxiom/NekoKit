@@ -49,7 +49,7 @@ From your own code: `Live.money(900)` lets the money run to a new number, and ev
 
 In the world, tag a part `PatchSign` and give it the lines you need as attributes: `Left` (seconds, with a clock), `Stock`, `Title`, `Level`, `Price`, `Count`, `Color`. A ProximityPrompt with the attribute `Open` = `Items`, `Shop`, `Upgrades`, `Rebirth`, `Index` or `Clans` opens that window.
 
-The screens live in a folder `SunnyPatch` inside PlayerGui, so they don't mix with screens you already have. To move things by hand, write `require(game.ReplicatedStorage.SunnyPatch.Screens).edit()` into the command bar of Studio. The folder is in StarterGui then, and Start uses it. Windows are off, turn on `Enabled` to see one.
+The screens live in one ScreenGui `SunnyPatch` inside PlayerGui, so they don't mix with screens you already have. To move things by hand, write `require(game.ReplicatedStorage.SunnyPatch.Screens).edit()` into the command bar of Studio. A ScreenGui `SunnyPatch` with all screens is in StarterGui then, and Start uses it. Keep them inside it: Roblox deletes screens in a plain Folder when a player respawns. Windows are off, turn on `Enabled` to see one.
 
 ## The rules of the style
 Every screen carries its own size (attributes `Wide`, `High` and `Tall` for phones). Live scales it to fit.

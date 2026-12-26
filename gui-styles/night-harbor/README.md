@@ -46,7 +46,7 @@ In the world, tags and attributes do the work:
 - Tag a part `HarborGuide` and yellow arrows lead to it. Take the tag away and they are gone.
 - A ProximityPrompt with the attribute `Open` = `Luck`, `Enchants`, `Store`, `Event` or `Login` opens that window.
 
-The screens live in a folder `NightHarbor` inside PlayerGui, so they don't mix with screens you already have. To move things by hand, write `require(game.ReplicatedStorage.NightHarbor.Screens).edit()` into the command bar of Studio. The folder is in StarterGui then, and Start uses it. Windows are off, turn on `Enabled` to see one.
+The screens live in one ScreenGui `NightHarbor` inside PlayerGui, so they don't mix with screens you already have. To move things by hand, write `require(game.ReplicatedStorage.NightHarbor.Screens).edit()` into the command bar of Studio. A ScreenGui `NightHarbor` with all screens is in StarterGui then, and Start uses it. Keep them inside it: Roblox deletes screens in a plain Folder when a player respawns. Windows are off, turn on `Enabled` to see one.
 
 ## The rules of the style
 Every screen carries its own size (attributes `Wide`, `High` and `Tall` for phones). Live scales it to fit.

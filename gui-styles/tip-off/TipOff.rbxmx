@@ -2400,6 +2400,14 @@ function labels()
 		local one = if a.Big then r.Low["Move" .. a.Big] else r.Right.Keys[a.Id]
 		local label = if a.Big then one.Face.Words else one.Words
 		label.Text = text
+		if a.Big then -- every word gets its own line when it has to, and the longest one still fits
+			local long = 1
+			for word in string.gmatch(text, "%S+") do
+				long = math.max(long, #word)
+			end
+			label.TextWrapped = true
+			label.TextSize = 38 * math.clamp(7 / long, 0.5, 1)
+		end
 		one.Key:Destroy()
 		Screens.key(one, if pad then a.Pad else a.Key, if a.Big then 80 else 400, if a.Big then 0 else 29)
 		one.Key.Visible = not thumbs
@@ -2535,6 +2543,8 @@ local function turnover(half: () -&gt; (), after: (() -&gt; ())?)
 	end)
 end
 
+local board = 0 -- counts the results, so a late one never opens over the next match
+
 -- Every window away at once, while the bands hide the screen
 local function empty()
 	for _, name in Screens.Order do
@@ -2549,6 +2559,7 @@ end
 
 -- From the lobby into a match, with the picture in between while the server works
 function Live.join()
+	board += 1
 	turnover(function()
 		empty()
 		holder.Lobby.Enabled = false
@@ -2558,6 +2569,7 @@ function Live.join()
 end
 
 function Live.play()
+	board += 1
 	turnover(function()
 		empty()
 		holder.Join.Enabled, holder.Lobby.Enabled = false, false
@@ -2570,6 +2582,7 @@ function Live.play()
 end
 
 function Live.lobby()
+	board += 1
 	turnover(function()
 		playing = false
 		empty()
@@ -2582,6 +2595,8 @@ end
 -- The board after a match, filled like Demo.Result. nil closes it
 local voted = 0
 function Live.result(data: any?)
+	board += 1
+	local mine = board
 	if not data then
 		if open == holder.Result then
 			Live.close()
@@ -2591,6 +2606,9 @@ function Live.result(data: any?)
 	task.spawn(function()
 		while busy or rolling do
 			task.wait()
+		end
+		if mine ~= board then
+			return -- the next match is on already
 		end
 		Demo.Result = data
 		voted = 0
@@ -4856,9 +4874,9 @@ function Screens.edit()
 	if old then
 		old:Destroy()
 	end
-	local folder = Kit.new("Folder", { Name = "TipOff" }, StarterGui)
+	local holder = Kit.new("ScreenGui", { Name = "TipOff", ResetOnSpawn = false }, StarterGui)
 	for _, name in Screens.Order do
-		(Screens :: any)[name]().Parent = folder
+		(Screens :: any)[name]().Parent = holder
 	end
 end
 
@@ -4925,7 +4943,7 @@ return World
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole folder into ReplicatedStorage. That is all.
+-- Put the whole holder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")
@@ -4940,24 +4958,29 @@ local Screens = require(Tip:WaitForChild("Screens")) :: any
 
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
 if gui:GetAttribute("TipOff") then
-	return -- the folder is in the place twice
+	return -- the preset is in the place twice
 end
 gui:SetAttribute("TipOff", true)
 
--- the screens live in a folder of their own, so they never mix with your other screens
+-- the screens live in a holder of their own, so they never mix with your other screens
 local mine = StarterGui:FindFirstChild("TipOff")
-local folder: any = if mine then gui:WaitForChild("TipOff") else Instance.new("Folder")
-folder.Name = "TipOff"
+-- All screens sit in one ScreenGui. In a Folder they would be gone after the first respawn: Roblox keeps
+-- only what sits directly in PlayerGui and has ResetOnSpawn off.
+local holder: any = if mine then gui:WaitForChild("TipOff") else Instance.new("ScreenGui")
+holder.Name = "TipOff"
+if holder:IsA("ScreenGui") then -- a Folder in StarterGui comes from an older version, run Screens.edit() again
+	holder.ResetOnSpawn = false
+end
 for _, name in Screens.Order do
 	if mine and mine:FindFirstChild(name) then
-		folder:WaitForChild(name)
+		holder:WaitForChild(name)
 	else
-		Screens[name]().Parent = folder
+		Screens[name]().Parent = holder
 	end
 end
-folder.Parent = gui
+holder.Parent = gui
 pcall(function()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
 end)
-Live.start(folder)
+Live.start(holder)
 </ProtectedString><token name="RunContext">2</token></Properties></Item></Item></roblox>

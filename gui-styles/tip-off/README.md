@@ -78,13 +78,13 @@ The screens never give anything themselves. Your server checks the price, rolls 
 | `Live.ball(false)` | the buttons change to what you can do without the ball |
 | `Live.cooldown("Style", 8)` | the seconds run on the button |
 | `Live.call("DUNK!", "Home")` | big words over the court |
-| `Live.result(data)`, `Live.votes(3, 1, 2)` | the board with both teams, the MVP and three modes to vote for. `Demo.Result` shows the form |
+| `Live.result(data)`, `Live.votes(3, 1, 2)` | the board with both teams, the MVP and three modes to vote for. `Demo.Result` shows the form. `Live.result(nil)` closes it, and `Live.play()` does too |
 
 `Live.on.Act(id, down)` tells you when a button of the match goes down and up, with mouse or thumb. Keys and gamepad belong to your game, the HUD only shows their names from `Demo.Match.Actions`.
 
 **Another sport:** change the words and icons in `Demo.luau`, the places on the field in `Demo.Teams.Places`, and draw the field in `Screens.Teams`. No lamps, no shot clock, no shot meter? Leave them out in `Demo.Match`, or never call them.
 
-To move things by hand, write `require(game.ReplicatedStorage.TipOff.Screens).edit()` into the command bar of Studio. The folder is in StarterGui then, and Start uses it.
+To move things by hand, write `require(game.ReplicatedStorage.TipOff.Screens).edit()` into the command bar of Studio. A ScreenGui `TipOff` with all screens is in StarterGui then, and Start uses it. Keep them inside it: Roblox deletes screens in a plain Folder when a player respawns.
 
 ## The rules of the style
 | Thing | Rule |

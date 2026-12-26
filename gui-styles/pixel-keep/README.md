@@ -53,7 +53,7 @@ Drawn from the code by `../preview/play.mjs`, without Studio. Click one to see i
 
 From your own code: `Live.open("Pets", "Eggs")` opens a window on a tab, `Live.team({ "RivetGunner", "", "MossKnight", "CoralBoxer" })` sets the team, `Live.say("WAVE CLEARED")` shows a short message, `Live.boss()` sends the boss offer with its countdown. A ProximityPrompt with the attribute `Open` = `Heroes`, `Bag`, `Pets`, `Guild`, `Settings`, `Stats` or `Players` opens that window.
 
-To move things by hand, write `require(game.ReplicatedStorage.PixelKeep.Screens).edit()` into the command bar of Studio. The folder is in StarterGui then, and Start uses it.
+To move things by hand, write `require(game.ReplicatedStorage.PixelKeep.Screens).edit()` into the command bar of Studio. A ScreenGui `PixelKeep` with all screens is in StarterGui then, and Start uses it. Keep them inside it: Roblox deletes screens in a plain Folder when a player respawns.
 
 ## The rules of the style
 | Thing | Rule |

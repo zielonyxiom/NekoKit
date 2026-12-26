@@ -7,7 +7,7 @@
 --  (_|   |_)
 -- ~ ~ ~
 -- Start: builds every screen that is not in StarterGui already and brings them to life.
--- Put the whole folder into ReplicatedStorage. That is all.
+-- Put the whole holder into ReplicatedStorage. That is all.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")
@@ -22,23 +22,28 @@ local Screens = require(Arena:WaitForChild("Screens")) :: any
 
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
 if gui:GetAttribute("NeonArena") then
-	return -- the folder is in the place twice
+	return -- the preset is in the place twice
 end
 gui:SetAttribute("NeonArena", true)
 
--- the screens live in a folder of their own, so they never mix with your other screens
+-- the screens live in a holder of their own, so they never mix with your other screens
 local mine = StarterGui:FindFirstChild("NeonArena")
-local folder: any = if mine then gui:WaitForChild("NeonArena") else Instance.new("Folder")
-folder.Name = "NeonArena"
+-- All screens sit in one ScreenGui. In a Folder they would be gone after the first respawn: Roblox keeps
+-- only what sits directly in PlayerGui and has ResetOnSpawn off.
+local holder: any = if mine then gui:WaitForChild("NeonArena") else Instance.new("ScreenGui")
+holder.Name = "NeonArena"
+if holder:IsA("ScreenGui") then -- a Folder in StarterGui comes from an older version, run Screens.edit() again
+	holder.ResetOnSpawn = false
+end
 for _, name in Screens.Order do
 	if mine and mine:FindFirstChild(name) then
-		folder:WaitForChild(name)
+		holder:WaitForChild(name)
 	else
-		Screens[name]().Parent = folder
+		Screens[name]().Parent = holder
 	end
 end
-folder.Parent = gui
+holder.Parent = gui
 pcall(function()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
 end)
-Live.start(folder)
+Live.start(holder)

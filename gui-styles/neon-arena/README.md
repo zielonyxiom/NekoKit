@@ -84,7 +84,7 @@ A sport is one entry in `Demo.Sports`: its name, its ball, three moves without t
 
 `Live.on.Act(id, down)` tells you when a move goes down and up, with mouse or thumb. Keys and gamepad belong to your game: call `Live.act("Spike", true)` and the card moves with the key.
 
-To move things by hand, write `require(game.ReplicatedStorage.NeonArena.Screens).edit()` into the command bar of Studio. The folder is in StarterGui then, and Start uses it.
+To move things by hand, write `require(game.ReplicatedStorage.NeonArena.Screens).edit()` into the command bar of Studio. A ScreenGui `NeonArena` with all screens is in StarterGui then, and Start uses it. Keep them inside it: Roblox deletes screens in a plain Folder when a player respawns.
 
 ## Spins and money
 - The chances stand beside the button, for normal and lucky spins, and a click on a row shows the chance of every name in it. Keep `Demo.Odds` and your server the same. Roblox asks for this as soon as a spin can be bought, also in a bundle.
