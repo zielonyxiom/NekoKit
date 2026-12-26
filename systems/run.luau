@@ -582,6 +582,71 @@ test("Playtime: only once a day, only after the time", function()
 	eq(Playtime.claim(s, gifts, 1), "not_yet")
 end)
 
+test("Board: a player leaves, or gets a new number, while the store is still writing", function()
+	local saved: { [string]: number }, during = {}, nil :: (() -> ())?
+	local board
+	local store = {}
+	function store.SetAsync(_: any, key: string, value: number)
+		assert(value ~= nil, "nil doesn't go into a store")
+		if during then
+			during()
+			during = nil
+		end
+		saved[key] = value
+	end
+	function store.GetSortedAsync()
+		return {
+			GetCurrentPage = function()
+				return {}
+			end,
+		}
+	end
+	board = Board.new({
+		store = store,
+		clock = function()
+			return 0
+		end,
+		every = 60,
+		top = 3,
+	})
+	Board.step(board)
+	-- leaves during the write
+	Board.set(board, 1, 10)
+	during = function()
+		Board.gone(board, 1)
+	end
+	Board.step(board)
+	Board.step(board)
+	eq(#board.queue, 0)
+	eq(next(board.want), nil)
+	eq(next(board.sent), nil)
+	-- a new number during the write, then leaves
+	Board.set(board, 2, 10)
+	during = function()
+		Board.set(board, 2, 11)
+		Board.gone(board, 2)
+	end
+	Board.step(board)
+	Board.step(board)
+	Board.step(board)
+	eq(saved["2"], 11)
+	eq(#board.queue, 0)
+	eq(next(board.want), nil)
+	eq(next(board.sent), nil)
+	-- leaves with a waiting number and comes back with a better one
+	Board.set(board, 3, 1)
+	Board.gone(board, 3)
+	Board.set(board, 3, 2)
+	during = function()
+		Board.set(board, 3, 5)
+	end
+	Board.step(board)
+	Board.step(board)
+	Board.step(board)
+	eq(saved["3"], 5)
+	eq(#board.queue, 0)
+end)
+
 test("Board: one call per step, the newest number wins, a broken store loses nothing", function()
 	local saved: { [string]: number }, calls, broken = {}, 0, false
 	local time = 0

@@ -8,6 +8,7 @@ Switch parts of your live game on and off without publishing it again, a guide f
 - **Fewer false alarms:** the check called correct lines wrong when a line began with a bracket, and loops that end with `break`. It judges them like Luau itself now.
 - **Any name works:** a game called "Don't Chop!" or "Żółty Kot" was refused before. New games also get a README of their own.
 - **The installer is tested on a fresh Windows PC** at GitHub, after each change and once a week: from nothing to a new game that builds. It doesn't ask six times if you trust Rokit's tools any more, and it says so when Roblox Studio is missing.
+- **Leaderboard (`Board`), please copy it again:** when a player left at the moment their number was being saved, the board tried to save nothing, again and again. Everybody else had to wait longer for their turn.
 - **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright. Messages lay a little over the coins on a phone.
 - Six new lines in "Our mistakes", all from tonight's tests.
 - The page starts with how to start.

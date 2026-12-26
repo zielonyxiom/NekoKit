@@ -23,13 +23,25 @@ export type State = {
 	setup: Setup,
 	want: { [number]: number }, -- newest number
 	sent: { [number]: number }, -- number the store has
+	left: { [number]: boolean }, -- not here any more: forget after the last write
 	queue: { number },
+	writing: number?,
 	nextRead: number,
 	rows: { Row },
 }
 
 function Board.new(setup: Setup): State
-	return { setup = setup, want = {}, sent = {}, queue = {}, nextRead = 0, rows = {} }
+	return { setup = setup, want = {}, sent = {}, left = {}, queue = {}, nextRead = 0, rows = {} }
+end
+
+local function lineUp(state: State, id: number)
+	if not table.find(state.queue, id) then
+		table.insert(state.queue, id)
+	end
+end
+
+local function forget(state: State, id: number)
+	state.want[id], state.sent[id], state.left[id] = nil, nil, nil
 end
 
 function Board.set(state: State, id: number, value: number)
@@ -37,20 +49,21 @@ function Board.set(state: State, id: number, value: number)
 		return
 	end
 	local whole = math.floor(math.clamp(value, 0, 2 ^ 53))
+	state.left[id] = nil
 	if state.want[id] ~= whole then
 		state.want[id] = whole
-		if state.sent[id] ~= whole and not table.find(state.queue, id) then
-			table.insert(state.queue, id)
+		if state.sent[id] ~= whole then
+			lineUp(state, id)
 		end
 	end
 end
 
 -- The last number still gets written, then the player is forgotten
 function Board.gone(state: State, id: number)
-	if not table.find(state.queue, id) then
-		state.want[id], state.sent[id] = nil, nil
+	if state.writing == id or table.find(state.queue, id) then
+		state.left[id] = true
 	else
-		state.sent[id] = -1 -- a mark: forget after writing
+		forget(state, id)
 	end
 end
 
@@ -81,19 +94,18 @@ function Board.step(state: State): { Row }?
 	local id = table.remove(state.queue, 1)
 	if id then
 		local value = state.want[id]
-		local leaving = state.sent[id] == -1
+		state.writing = id
 		local ok = pcall(function()
 			state.setup.store:SetAsync(tostring(id), value)
 		end)
-		if not ok then
-			table.insert(state.queue, id) -- again later, at the end of the line
-		elseif leaving then
-			state.want[id], state.sent[id] = nil, nil
-		else
+		state.writing = nil
+		if ok then
 			state.sent[id] = value
-			if state.want[id] ~= value and not table.find(state.queue, id) then
-				table.insert(state.queue, id) -- it changed while we were writing
-			end
+		end
+		if not ok or state.want[id] ~= value then -- again later: it failed, or changed while we were writing
+			lineUp(state, id)
+		elseif state.left[id] then
+			forget(state, id)
 		end
 	end
 	return nil
