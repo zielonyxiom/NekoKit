@@ -19,7 +19,7 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.0.0** · changed December 25, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
+**Version 2.0.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
