@@ -145,7 +145,11 @@ local function start(
 		end
 	end
 	player.Ended:Connect(finish)
-	task.delay(20, finish) -- a sound that never loads must not block its kind forever
+	task.delay(20, function()
+		if not player.IsReady then -- it never loaded. Without this it would block its kind forever
+			finish()
+		end
+	end)
 	player:Play()
 	return player
 end

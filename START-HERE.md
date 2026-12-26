@@ -116,7 +116,7 @@ Two things you start yourself, also in the menu of `NekoKit.cmd`:
 - The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
 - We use Claude Code every day. The files for the other tools follow their docs from December 2026, but we have not worked with this kit in each of them. Codex, Gemini CLI and OpenCode do find the skills of a new game.
 - The self-checks were tested with the messages each AI tool sends, not inside all of these tools.
-- The ready systems pass their tests, and fifteen of the eighteen ran in Studio one by one. They were not played inside a finished game with many players yet.
+- The ready systems pass their tests, and all eighteen ran in Studio one by one. They were not played inside a finished game with many players yet.
 - The film camera (`Film.luau`), auras (`Aura.luau`) and the newest light setups were checked as code, but not played in Studio.
 - The Obsidian skills inside the AI tools. The vault itself is plain text files.
 - Honcho runs for us with Claude Code, not with other tools.

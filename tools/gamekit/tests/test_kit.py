@@ -476,6 +476,9 @@ class Checks(unittest.TestCase):
         self.assertEqual(self.hook("stop"), {}, "no endless loop, no endless talk")
 
     def test_state_and_review_are_asked_for_once(self):
+        for f in self.game.rglob("*"):  # a game from yesterday, not one made in this very second
+            if f.is_file() and ".git" not in f.parts:
+                os.utime(f, (time.time() - 86400,) * 2)
         self.hook("start")
         self.write("--!strict\nlocal store = DataStoreService\nreturn store\n", "Saver")
         self.assertIn("migration", self.hook("edit")["hookSpecificOutput"]["additionalContext"])
