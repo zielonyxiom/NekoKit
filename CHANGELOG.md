@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.4 (December 26, 2026)
+Tip Off and Neon Arena leave room for the notch of a phone.
+- Everything that sits at a side moves out of the notch, windows and backgrounds still fill the whole screen. `Kit.side` does it by itself for your own parts.
+- Tip Off: daily quests keep their progress when the match screen is built again, and fold away on phones, where the left thumb goes (`Live.fold()`).
+- Neon Arena: the season gift and the settings button don't lie on top of each other on a phone with a notch.
+- `play.mjs` can play as a phone: `TOUCH=1` for thumbs, `NOTCH=47,47` for the notch.
+
 ## 2.4.3 (December 26, 2026)
 Menus that slide away always come back, and your AI can switch Studio to a phone by itself.
 - Tip Off and Neon Arena kept the resting places of their parts in a table that Luau may empty. Fixed, and the self-check warns about it now. Took one of them before? Copy its new `Live.luau` from `gui-styles/<preset>/src` over yours.

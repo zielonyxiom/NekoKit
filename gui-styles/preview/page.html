@@ -86,6 +86,7 @@ async function draw(T,names,opt,W,H){
   const ll=get(n,'UIListLayout'),gl=get(n,'UIGridLayout'),vis=kids.filter(k=>k.p.Visible!==false).sort((a,b)=>V(a.p,'LayoutOrder',0)-V(b.p,'LayoutOrder',0)),G=new Map
   if(ll){const gap=(ll.p.Padding?.o||0)*s,bs=vis.map(k=>box(k,I,s)),tot=bs.reduce((a,b)=>a+b.w,0)+gap*(vis.length-1);let x=I.x+({Center:.5,Right:1}[ll.p.HorizontalAlignment?.Name]||0)*(I.w-tot);vis.forEach((k,i)=>{G.set(k,{x,y:ll.p.VerticalAlignment?.Name=='Center'?I.y+(I.h-bs[i].h)/2:I.y,w:bs[i].w,h:bs[i].h});x+=bs[i].w+gap})}
   if(gl){const pd=get(n,'UIPadding'),px=(pd?.p.PaddingLeft.o||0)*s,cw=gl.p.CellSize.xo*s,chh=gl.p.CellSize.yo*s,gp=gl.p.CellPadding.xo*s,c=Math.floor((I.w-px+gp)/(cw+gp));vis.forEach((k,i)=>G.set(k,{x:I.x+px+i%c*(cw+gp),y:I.y+px+Math.floor(i/c)*(chh+gp),w:cw,h:chh}))}
+  const nt=n.ch.find(c=>c.p.Name=='Notch');if(nt)I.x+=(nt.p.PaddingLeft?.o||0)*s
   for(const k of kids)node(k,I,s,G.get(k));g.restore()}
  window.SCROLL=0
  const find=(n,f)=>f(n)||n.ch.some(c=>find(c,f))

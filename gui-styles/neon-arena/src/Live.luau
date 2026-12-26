@@ -55,7 +55,7 @@ local playing = false -- true while the match is shown
 local busy = false -- the bands run over the screen
 local loops: { [any]: { Tween } } = {}
 local plates: { [any]: { any } } = {} -- the stretched frames of each screen
-local home: { [any]: UDim2 } = {} -- where parts rest. Never with weak keys: Luau forgets them while the part still lives
+local home: { [any]: UDim2 } = {} -- never a weak table: it forgets things that are still on the screen
 local hovered: (() -> ())? = nil
 local you = Demo.Player
 local count = table.clone(Demo.Spins) :: any
@@ -87,18 +87,12 @@ local function sound(name: string)
 	end
 end
 
-local function keep(i: any, at: UDim2)
+local function rest(i: any): UDim2
 	if not home[i] then
+		home[i] = i.Position
 		i.Destroying:Once(function()
 			home[i] = nil
 		end)
-	end
-	home[i] = at
-end
-
-local function rest(i: any): UDim2
-	if not home[i] then
-		keep(i, i.Position)
 	end
 	return home[i]
 end
@@ -179,6 +173,13 @@ end
 function Live.fit()
 	local camera = workspace.CurrentCamera
 	local v = if camera then camera.ViewportSize else Vector2.new(1861, 1048)
+	-- a phone with a notch: the camera only knows the safe part, the screens go behind the notch too
+	local left, right = 0, 0
+	if layer and layer.AbsoluteSize.X > v.X + 1 then
+		left = math.max(0, -layer.AbsolutePosition.X)
+		right = math.max(0, layer.AbsoluteSize.X - v.X - left)
+		v = Vector2.new(layer.AbsoluteSize.X, v.Y)
+	end
 	for _, g in holder:GetChildren() do
 		if not g:GetAttribute("Wide") then
 			continue
@@ -187,16 +188,26 @@ function Live.fit()
 		local s = math.min(v.X / g:GetAttribute("Wide"), v.Y / g:GetAttribute(if v.Y < 520 then "Tall" else "High"))
 		r.Fit.Scale = s
 		r.Size = UDim2.fromScale(1 / s, 1 / s)
+		-- what sits at a side moves out of the notch. The padding leaves the positions as they are
+		for _, i in r:GetChildren() do
+			local at = i:GetAttribute("Side")
+			if at == 0 or at == 1 then
+				local by = (if at == 0 then left else -right) / s
+				i.Notch.PaddingLeft, i.Notch.PaddingRight = UDim.new(0, by), UDim.new(0, -by)
+			end
+		end
 		for _, i in plates[g] or {} do
 			corner(g, i)
 		end
 		if g.Name == "Lobby" then -- on a phone the right side moves up, so the season stays on the screen
 			local side = r.Right
-			local at = UDim2.new(1, -1861, 0.5, if v.Y < 520 then -524 - 122 else -524)
+			local at =
+				UDim2.new(1, -1861, 0.5, if v.Y >= 520 then -524 elseif right > 0 then -524 - 236 else -524 - 122)
 			if not open and not playing then
 				side.Position = at
 			end
-			keep(side, at)
+			rest(side)
+			home[side] = at
 		end
 	end
 end
@@ -1556,7 +1567,8 @@ function Live.labels()
 		end
 	end
 	local at = if touch then UDim2.new(1, -1861 + 440, 1, -1048 - 20) else UDim2.new(0.5, -0.5 * 1861, 1, -1048)
-	keep(r.Low, at)
+	rest(r.Low)
+	home[r.Low] = at
 	r.Low.Position = at
 	r.Corner.Visible = not touch
 end
@@ -2081,6 +2093,7 @@ function Live.start(where: Instance)
 	if camera then
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(Live.fit)
 	end
+	layer:GetPropertyChangedSignal("AbsoluteSize"):Connect(Live.fit)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
 		Live.labels()
 		moves()

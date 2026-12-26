@@ -474,11 +474,14 @@ end
 -- A corner or a side of the screen. What you put in keeps its place there on every screen size, and you still
 -- write the numbers of the design, which is 1861 wide and 1048 high. x and y: 0 left or top, 0.5 middle, 1 right.
 function Kit.side(parent: Instance, name: string, x: number, y: number, z: number?): any
-	return Kit.box(parent, { 0, 0, 0, 0 }, {
+	local side = Kit.box(parent, { 0, 0, 0, 0 }, {
 		Name = name,
 		Position = UDim2.new(x, -x * 1861, y, -y * 1048),
 		ZIndex = z or 2,
 	})
+	side:SetAttribute("Side", x)
+	new("UIPadding", { Name = "Notch" }, side) -- Live moves it out of the notch of a phone
+	return side
 end
 
 -- Live lets these pop in one after the other when their window opens. They grow from their middle.

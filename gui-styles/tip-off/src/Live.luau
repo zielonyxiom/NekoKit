@@ -55,7 +55,7 @@ local playing = false -- true while the match is shown
 local busy = false -- the bands run over the screen
 local loops: { [any]: { Tween } } = {}
 local plates: { [any]: { any } } = {} -- the stretched plates of each screen
-local home: { [any]: UDim2 } = {} -- where parts rest. Never with weak keys: Luau forgets them while the part still lives
+local home: { [any]: UDim2 } = {} -- never a weak table: it forgets things that are still on the screen
 local hovered: (() -> ())? = nil
 local stars = Demo.Player.Stars
 local count = table.clone(Demo.Spins) :: any
@@ -82,18 +82,12 @@ local function sound(name: string)
 	end
 end
 
-local function keep(i: any, at: UDim2)
+local function rest(i: any): UDim2
 	if not home[i] then
+		home[i] = i.Position
 		i.Destroying:Once(function()
 			home[i] = nil
 		end)
-	end
-	home[i] = at
-end
-
-local function rest(i: any): UDim2
-	if not home[i] then
-		keep(i, i.Position)
 	end
 	return home[i]
 end
@@ -173,6 +167,13 @@ end
 local function fit()
 	local camera = workspace.CurrentCamera
 	local v = if camera then camera.ViewportSize else Vector2.new(1861, 1048)
+	-- a phone with a notch: the camera only knows the safe part, the screens go behind the notch too
+	local left, right = 0, 0
+	if layer and layer.AbsoluteSize.X > v.X + 1 then
+		left = math.max(0, -layer.AbsolutePosition.X)
+		right = math.max(0, layer.AbsoluteSize.X - v.X - left)
+		v = Vector2.new(layer.AbsoluteSize.X, v.Y)
+	end
 	for _, g in holder:GetChildren() do
 		if not g:GetAttribute("Wide") then
 			continue
@@ -181,6 +182,14 @@ local function fit()
 		local s = math.min(v.X / g:GetAttribute("Wide"), v.Y / g:GetAttribute(if v.Y < 520 then "Tall" else "High"))
 		r.Fit.Scale = s
 		r.Size = UDim2.fromScale(1 / s, 1 / s)
+		-- what sits at a side moves out of the notch. The padding leaves the positions as they are
+		for _, i in r:GetChildren() do
+			local at = i:GetAttribute("Side")
+			if at == 0 or at == 1 then
+				local by = (if at == 0 then left else -right) / s
+				i.Notch.PaddingLeft, i.Notch.PaddingRight = UDim.new(0, by), UDim.new(0, -by)
+			end
+		end
 		for _, i in plates[g] or {} do
 			corner(g, i)
 		end
@@ -1154,6 +1163,7 @@ function labels()
 	local r = root("Match")
 	local pad = UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
 	local thumbs = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	root("Title").Low.Words.Text = if thumbs then "TAP ANYWHERE TO START" else "CLICK ANYWHERE TO START"
 	r.Right.Visible, r.Touch.Visible = not thumbs, thumbs
 	for _, a in Demo.Match.Actions do
 		local text = if has then a.Ball else a.Free
@@ -1286,6 +1296,7 @@ end
 function Live.quest(n: number, done: number)
 	local q = Demo.Quests[n]
 	local row = root("Match").Left.Quests["Quest" .. n]
+	q[4] = done -- the screen is built again for the next match
 	row.Now.Text = `{done}/{q[5]}`
 	to(row.Bar.Full, 0.4, { Size = UDim2.fromScale(math.min(done / (q[5] :: number), 1), 1) }, Ease.Quint)
 	if done >= (q[5] :: number) then
@@ -1336,6 +1347,9 @@ function Live.play()
 		playing = true
 		holder.Match.Enabled = true
 		hud(true)
+		if UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+			task.delay(1.6, Live.fold) -- the quests lie where the left thumb goes
+		end
 	end, function()
 		task.delay(0.6, Live.call, "TIP OFF!", "Home")
 	end)
@@ -1566,11 +1580,20 @@ local does: { [string]: (any) -> () } = {
 		local folded = not q:GetAttribute("Folded")
 		q:SetAttribute("Folded", folded)
 		local at = rest(q)
-		to(q, 0.3, { Position = if folded then at - UDim2.fromOffset(402, 0) else at }, Ease.Quint)
-		to(b, 0.3, { Position = UDim2.fromOffset(if folded then 430 else 26, 23) }, Ease.Quint)
+		local far = 402 + q.Parent.Notch.PaddingLeft.Offset -- behind the notch too
+		to(q, 0.3, { Position = if folded then at - UDim2.fromOffset(far, 0) else at }, Ease.Quint)
+		to(b, 0.3, { Position = UDim2.fromOffset(if folded then far + 28 else 26, 23) }, Ease.Quint)
 		to(b.Face.Picture, 0.3, { Rotation = if folded then 180 else 0 })
 	end,
 }
+
+-- The daily quests of the match go to the side
+function Live.fold()
+	local q = root("Match").Left.Quests
+	if not q:GetAttribute("Folded") then
+		does.Fold(q.Fold)
+	end
+end
 
 -- The player wants this place
 function Live.take(side: string, n: number)
@@ -2007,6 +2030,7 @@ function Live.start(where: Instance)
 	if camera then
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
 	end
+	layer:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	labels()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(labels)
 	root("Locker").Right.Panel.Search.Input:GetPropertyChangedSignal("Text"):Connect(search)

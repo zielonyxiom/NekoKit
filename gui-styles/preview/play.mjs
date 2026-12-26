@@ -1,7 +1,7 @@
 // node play.mjs <out dir> "<steps>" [wide] [high]   runs a whole preset without Studio: every module, tween, click and clock
 // steps, with ; between them: wait 2 | click Hud/Menu/HEROES | type Bag/Search/Input=egg | key B | lua <code, L is Live, F the folder> | shot name | monkey 200 | respawn
 // monkey clicks every button it can see, again and again, and closes windows in between. Every error comes with its line.
-// STYLE=pixel-keep, CALM=1 for reduced motion. Needs API-Dump.json (API=path), it is fetched when it is missing.
+// STYLE=pixel-keep, CALM=1 for reduced motion, TOUCH=1 for thumbs, NOTCH=47,47 for a phone with a notch left and right. Needs API-Dump.json (API=path), it is fetched when it is missing.
 import {LuauState} from 'luau-web';import p from 'puppeteer-core';import fs from 'fs';import {execFileSync} from 'child_process'
 const H0=new URL('.',import.meta.url).pathname,R=H0+'../'+(process.env.STYLE||'jelly-pop')+'/',r=f=>fs.readFileSync(f,'utf8')
 const [,,out,steps,W=1861,H=1048]=process.argv;fs.mkdirSync(out,{recursive:true})
@@ -11,7 +11,7 @@ const q=JSON.stringify,D=JSON.parse(r(dump)),lua=`{${D.Classes.map(c=>`[${q(c.Na
 const enums=`{${D.Enums.map(e=>`[${q(e.Name)}]={${e.Items.map(i=>`[${q(i.Name)}]=true`).join(',')}}`).join(',')}}`
 const files=fs.readdirSync(R+'src').filter(f=>f.endsWith('.luau')),name=f=>f.split('.')[0]
 const FIX=s=>s.replace(/^--!strict/,'').replace(/export type/g,'type')
-let src=r(H0+'shim.luau')+`\nlocal API,ENUMS,VIEW,CALM=${lua},${enums},{${+W},${+H}},${!!process.env.CALM}\n`+r(H0+'play.luau')
+let src=r(H0+'shim.luau')+`\nlocal API,ENUMS,VIEW,CALM,TOUCH,NOTCH=${lua},${enums},{${+W},${+H}},${!!process.env.CALM},${!!process.env.TOUCH},{${process.env.NOTCH||"0,0"}}\n`+r(H0+'play.luau')
 const lines=()=>src.split('\n').length,map=[]
 for(const f of files){src+='\n';map.push([lines(),f]);src+=`LOAD["${name(f)}"]=function() ${FIX(r(R+'src/'+f))}\nend`}
 src+=`\nlocal function shot(n) local o={} for _,g in F:GetChildren() do if g._c=="ScreenGui" then table.insert(o,q(g.Name)..":"..dump(g)) end end OUT("shot",n,"{"..table.concat(o,",").."}") end

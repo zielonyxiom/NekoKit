@@ -398,11 +398,12 @@ end
 -- where things are. Layouts: UIGridLayout only.
 local function inner(s) -- the size its children see and their scale
 	local x, y, w, h, k = place(s)
-	return x, y, w, h, k
+	local pad = M.FindFirstChild(s, "Notch")
+	return if pad and pad._p.PaddingLeft then x + pad.PaddingLeft.o * k else x, y, w, h, k
 end
 place = function(s)
 	if not isa(s._c, "GuiObject") then
-		return 0, 0, W, H, 1
+		return -NOTCH[1], 0, W, H, 1
 	end
 	local px, py, pw, ph, k = inner(s._p.Parent or error("AbsolutePosition of a thing without a parent"))
 	local own = 1
@@ -601,13 +602,13 @@ end
 
 -- the services the presets use
 local camera = Instance.new("Camera")
-camera._p.ViewportSize = Vector2.new(W, H)
+camera._p.ViewportSize = Vector2.new(W - NOTCH[1] - NOTCH[2], H)
 camera._p.CFrame = {}
 local workspace = Instance.new("Workspace")
 workspace._p.CurrentCamera = camera
 local GuiService = { ReducedMotionEnabled = CALM == true, SelectedObject = nil }
 local input = { InputBegan = signal(), InputChanged = signal(), InputEnded = signal() }
-input.PreferredInput = Enum.PreferredInput.KeyboardAndMouse
+input.PreferredInput = if TOUCH then Enum.PreferredInput.Touch else Enum.PreferredInput.KeyboardAndMouse
 input.TouchEnabled, input.KeyboardEnabled = false, true
 function input:GetPropertyChangedSignal()
 	return signal()
