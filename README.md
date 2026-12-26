@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.0.1** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
+**Version 2.1.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.1.0** A fourth GUI preset, Pixel Keep: a pixel art hero battler with ten screens, nine own heroes, a boss, and a team that fights behind the HUD.
 - **2.0.1** First test on a real Windows PC: signs look right in every console, and `doctor` notices tools that are there but don't run in this folder.
 - **2.0.0** NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
-- **1.11.2** Every GUI preset shows its screens now: a cover in the list and on the front page, and one Studio picture per screen on its own page.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
