@@ -7,7 +7,7 @@ fs.mkdirSync(out,{recursive:true});let src=r(H0+'shim.luau');for(const m of ['Lo
 src+=`\nfor k in MODS.Images.Sheets do MODS.Images.Sheets[k]=k end local o={} for _,n in MODS.Screens.Order do table.insert(o,q(n)..":"..dump(MODS.Screens[n]())) end OUT("{"..table.concat(o,",").."}")`
 let got;const st=await LuauState.createAsync({OUT:s=>{got=s}});await st.loadstring(src,'gui',true)()
 const T=JSON.parse(got);
-for(const m of ['Motion','World','Live','Start.client']){const L=await LuauState.createAsync({});L.loadstring(r(R+'src/'+m+'.luau'),m,true)}
+for(const m of fs.readdirSync(R+'src').map(f=>f.replace('.luau','')).filter(m=>!['Look','Images','Demo','Kit','Screens'].includes(m))){const L=await LuauState.createAsync({});L.loadstring(r(R+'src/'+m+'.luau'),m,true)}
 const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),pg=await b.newPage()
 pg.on('console',m=>console.log(m.text()));pg.on('pageerror',e=>console.log('ERR',e.message))
 await pg.setViewport({width:+W,height:+H});await pg.goto('file://'+H0+'page.html');await pg.evaluate((a,b)=>{window.IMG=a;window.SHEETS=b},'file://'+R+'images/',fs.readdirSync(R+'images').map(f=>f.replace('.png','')))

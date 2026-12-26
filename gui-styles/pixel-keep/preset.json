@@ -1,0 +1,17 @@
+{
+  "name": "Pixel Keep",
+  "folder": "PixelKeep",
+  "for": "pixel art games, hero collecting, idle battlers, dungeons, anything retro",
+  "screens": [
+    "battle HUD with a fight that runs by itself",
+    "secret boss offer",
+    "heroes with team, search and filters",
+    "hero page with all numbers",
+    "bag",
+    "pets and eggs with open chances",
+    "guild with a sign you paint",
+    "settings",
+    "battle stats",
+    "player list"
+  ]
+}

@@ -22,6 +22,7 @@
 @font-face{font-family:FredokaOne;font-weight:100 900;src:url(node_modules/@fontsource/fredoka-one/files/fredoka-one-latin-400-normal.woff2)}
 @font-face{font-family:Arimo;font-weight:700;src:url(node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2)}
 @font-face{font-family:ComicNeueAngular;font-weight:700;src:url(node_modules/@fontsource/comic-neue/files/comic-neue-latin-700-normal.woff2)}
+@font-face{font-family:PressStart2P;src:url(node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{overflow:hidden;background:#3a7a10}#w{position:absolute;inset:0;background:linear-gradient(#4a9be8 0 26%,#62cd14 26%)}div{position:absolute}</style><div id=w></div><div id=s style="inset:0"></div>
 <script>
 const css=(c,a=1)=>`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${a})`
@@ -30,7 +31,7 @@ let N=0
 // all drawn on one canvas, the way Roblox does: parent first, then children by ZIndex
 async function draw(T,names,opt,W,H){
  for(const n of window.SHEETS)await load(n)
- for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px WorkSans','italic 900 20px WorkSans','900 20px Barlow','600 20px Montserrat','700 20px Montserrat','800 20px Montserrat','900 20px Montserrat','italic 700 20px Montserrat','italic 600 20px Montserrat','400 20px FredokaOne','700 20px Arimo','700 20px ComicNeueAngular'])await document.fonts.load(f)
+ for(const f of ['900 20px SourceSansPro','italic 900 20px SourceSansPro','900 20px WorkSans','italic 900 20px WorkSans','900 20px Barlow','600 20px Montserrat','700 20px Montserrat','800 20px Montserrat','900 20px Montserrat','italic 700 20px Montserrat','italic 600 20px Montserrat','400 20px FredokaOne','700 20px Arimo','700 20px ComicNeueAngular','400 20px PressStart2P'])await document.fonts.load(f)
  const im={};for(const n in cache)im[n]=await cache[n]
  let cv=document.querySelector('canvas');if(cv)cv.remove();cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);cv.style.cssText='position:absolute;left:0;top:0';const g=cv.getContext('2d')
  document.getElementById('w').style.filter=names.some(n=>T[n].a.Window)?'blur(7px)':''
@@ -42,12 +43,13 @@ async function draw(T,names,opt,W,H){
   const at=(k,t,f)=>{for(let i=1;i<k.length;i++)if(t<=k[i].t+1e-6){const q=(t-k[i-1].t)/(k[i].t-k[i-1].t);return f(k[i-1],k[i],q)}}
   for(const t of [...new Set([...cs,...ns].map(k=>k.t))].sort((a,b)=>a-b)){const c=at(cs,t,(a,b,q)=>({r:a.c.r+(b.c.r-a.c.r)*q,g:a.c.g+(b.c.g-a.c.g)*q,b:a.c.b+(b.c.b-a.c.b)*q})),v=at(ns,t,(a,b,q)=>a.v+(b.v-a.v)*q);G.addColorStop(t,css({r:c.r*base.r,g:c.g*base.g,b:c.b*base.b},al*(1-v)))}
   return G}
- const font=(p,s)=>{const f=p.FontFace,n=f.f.includes('12187372847')?'Barlow':f.f.includes('12187373327')?'WorkSans':f.f.match(/families\/(\w+)/)[1],K={SourceSansPro:1/1.257,WorkSans:1/1.173,Barlow:1/1.2,Montserrat:1/1.219,FredokaOne:1/1.21,Arimo:1/1.149,ComicNeueAngular:1/1.15}[n],wt=n=='Montserrat'?{SemiBold:600,Bold:700,ExtraBold:800,Heavy:900}[f.w]||500:n=='Arimo'||n=='ComicNeueAngular'?700:900;return {css:`${f.s=='Italic'?'italic ':''}${wt} ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
+ const font=(p,s)=>{const f=p.FontFace,n=f.f.includes('12187372847')?'Barlow':f.f.includes('12187373327')?'WorkSans':f.f.match(/families\/(\w+)/)[1],K={SourceSansPro:1/1.257,WorkSans:1/1.173,Barlow:1/1.2,Montserrat:1/1.219,FredokaOne:1/1.21,Arimo:1/1.149,ComicNeueAngular:1/1.15,PressStart2P:1}[n],wt=n=='Montserrat'?{SemiBold:600,Bold:700,ExtraBold:800,Heavy:900}[f.w]||500:n=='Arimo'||n=='ComicNeueAngular'?700:n=='PressStart2P'?400:900;return {css:`${f.s=='Italic'?'italic ':''}${wt} ${p.TextSize*K*s}px ${n}`,em:p.TextSize*K*s,n}}
  const measure=(p,s)=>{g.font=font(p,s).css;return Math.max(...p.Text.split('\n').map(t=>width(t,g,font(p,s).em)))}
  const RB='\ue002',width=(t,ctx,em)=>ctx.measureText(t.replace(RB,'')).width+(t.includes(RB)?em*.8:0)
  const V=(d,k,v)=>d[k]===undefined?v:d[k]
- function box(n,P,s){const p=n.p,S=p.Size||{xs:0,xo:0,ys:0,yo:0},Q=p.Position||{xs:0,xo:0,ys:0,yo:0},A=p.AnchorPoint||{x:0,y:0};let w=S.xs*P.w+S.xo*s,h=S.ys*P.h+S.yo*s;if(p.AutomaticSize?.Name=='X')w=measure(p,s);return {x:P.x+Q.xs*P.w+Q.xo*s-A.x*w,y:P.y+Q.ys*P.h+Q.yo*s-A.y*h,w,h}}
- function node(n,P,s,given){const p=n.p;if(p.Visible===false)return;const B=given||box(n,P,s);let S=s;const us=n.ch.find(c=>c.c=='UIScale');if(us&&us.k)0
+ const own=n=>p2(n.ch.find(c=>c.c=='UIScale'&&c.p.Name!='Fit'));const p2=u=>u?.p.Scale??1
+ function box(n,P,s){const p=n.p,S=p.Size||{xs:0,xo:0,ys:0,yo:0},Q=p.Position||{xs:0,xo:0,ys:0,yo:0},A=p.AnchorPoint||{x:0,y:0};let w=S.xs*P.w+S.xo*s,h=S.ys*P.h+S.yo*s;if(p.AutomaticSize?.Name=='X')w=measure(p,s);const k=p2(n.ch.find(c=>c.c=='UIScale'));w*=k;h*=k;return {x:P.x+Q.xs*P.w+Q.xo*s-A.x*w,y:P.y+Q.ys*P.h+Q.yo*s-A.y*h,w,h}}
+ function node(n,P,s,given){const p=n.p;if(p.Visible===false)return;const B=given||box(n,P,s);s*=own(n);if(s<1e-4)return
   const cr=(get(n,'UICorner')?.p.CornerRadius.o||0)*s,gr=get(n,'UIGradient'),W1={r:1,g:1,b:1};g.save()
   if(p.Rotation){g.translate(B.x+B.w/2,B.y+B.h/2);g.rotate(p.Rotation*Math.PI/180);g.translate(-B.x-B.w/2,-B.y-B.h/2)}
   const shade=(inside)=>{for(const k of n.ch.filter(c=>c.c=='UIShadow'&&!!c.p.Inset==inside)){const q=k.p,b=q.BlurRadius.o*s,sp=(q.Spread?.xo||0)*s,dy=(q.Offset?.yo||0)*s;g.save();g.shadowColor=css(q.Color,1-q.Transparency);g.shadowBlur=b*1.4;const F=9000;
@@ -56,8 +58,8 @@ async function draw(T,names,opt,W,H){
   shade(false)
   const bt=V(p,'BackgroundTransparency',0);if(bt<1){g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.BackgroundColor3||W1,1-bt);g.fill(rr(B.x,B.y,B.w,B.h,cr))}
   shade(true)
-  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z0=p.ImageRectSize||{x:i.width,y:i.height};let z=z0;g.save();g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
-   if(t&&(t.r<1||t.g<1||t.b<1)){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='source-in';k.fillStyle=css(t);k.fillRect(0,0,z.x,z.y);ox=oy=0}
+  if(p.Image!==undefined){const i=im[p.Image],o=p.ImageRectOffset||{x:0,y:0},z0=p.ImageRectSize||{x:i.width,y:i.height};let z=z0;g.save();g.imageSmoothingEnabled=p.ResampleMode?.Name!='Pixelated';g.globalAlpha=1-V(p,'ImageTransparency',0);if(cr)g.clip(rr(B.x,B.y,B.w,B.h,cr));let c=i,ox=o.x,oy=o.y;const t=p.ImageColor3
+   if(t&&(t.r<1||t.g<1||t.b<1)){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='multiply';k.fillStyle=css(t);k.fillRect(0,0,z.x,z.y);k.globalCompositeOperation='destination-in';k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);ox=oy=0}
    if(gr&&!t&&p.ScaleType?.Name!='Tile'){c=document.createElement('canvas');c.width=z.x;c.height=z.y;const k=c.getContext('2d');k.drawImage(i,o.x,o.y,z.x,z.y,0,0,z.x,z.y);k.globalCompositeOperation='source-in';k.fillStyle=grad(gr,0,0,z.x,z.y,W1,1,k);k.fillRect(0,0,z.x,z.y);ox=oy=0}
    if(z.x<0){const q=document.createElement('canvas');q.width=-z.x;q.height=z.y;const k=q.getContext('2d');k.translate(-z.x,0);k.scale(-1,1);k.drawImage(i,o.x+z.x,o.y,-z.x,z.y,0,0,-z.x,z.y);c=q;ox=oy=0;z={x:-z.x,y:z.y}}const ty=p.ScaleType?.Name;g.beginPath()
    if(ty=='Tile'){g.rect(B.x,B.y,B.w,B.h);g.clip();const tw=p.TileSize.xo*s,th=p.TileSize.yo*s;for(let y=B.y;y<B.y+B.h;y+=th)for(let x=B.x;x<B.x+B.w;x+=tw)g.drawImage(c,ox,oy,z.x,z.y,x,y,tw,th)}
@@ -65,9 +67,9 @@ async function draw(T,names,opt,W,H){
    else if(ty=='Crop'){const k=Math.max(B.w/z.x,B.h/z.y),sw=B.w/k,sh=B.h/k;g.drawImage(c,ox+(z.x-sw)/2,oy+(z.y-sh)/2,sw,sh,B.x,B.y,B.w,B.h)}
    else g.drawImage(c,ox,oy,z.x,z.y,B.x,B.y,B.w,B.h);g.restore()}
   for(const k of n.ch.filter(c=>c.c=='UIStroke'&&(c.p.ApplyStrokeMode?.Name=='Border'))){const t=k.p.Thickness*s,ins=k.p.BorderStrokePosition?.Name=='Inner',d=ins?-t/2:t/2;g.lineWidth=t;g.strokeStyle=grad(get(k,'UIGradient'),B.x,B.y,B.w,B.h,k.p.Color,1-(k.p.Transparency||0));g.stroke(rr(B.x-d,B.y-d,B.w+2*d,B.h+2*d,Math.max(0,cr+d)))}
-  const txt=p.Text||(n.c=='TextBox'?p.PlaceholderText:'');if(txt){const f=font(p,s),st=n.ch.find(c=>c.c=='UIStroke'&&!c.p.ApplyStrokeMode),L=txt.split('\n'),lh=p.TextSize*s;g.font=f.css;g.textBaseline='alphabetic';g.lineJoin='round';g.globalAlpha=1-(p.TextTransparency||0)
-   const M={SourceSansPro:[.984,.273],WorkSans:[.93,.243],Barlow:[1,.2],Montserrat:[.968,.251],FredokaOne:[.974,.236],Arimo:[.905,.212],ComicNeueAngular:[.9,.25]}[f.n],al=p.TextXAlignment?.Name||'Center'
-   L.forEach((t,i)=>{const w=width(t,g,f.em),x=al=='Left'?B.x:al=='Right'?B.x+B.w-w:B.x+(B.w-w)/2,y=B.y+B.h/2-lh*L.length/2+i*lh+M[0]*f.em,rb=t.includes(RB),tx=t.replace(RB,''),x2=x+(rb?f.em*.8:0)
+  const txt=(p.RichText?p.Text.replace(/<[^>]*>/g,''):p.Text)||(n.c=='TextBox'?p.PlaceholderText:'');if(txt){const f=font(p,s),st=n.ch.find(c=>c.c=='UIStroke'&&!c.p.ApplyStrokeMode),lh=p.TextSize*s*(p.LineHeight||1);g.font=f.css;const L=p.TextWrapped?txt.split('\n').flatMap(q=>{const o=[''];for(const w of q.split(' ')){const t=o.at(-1)?o.at(-1)+' '+w:w;if(g.measureText(t).width>B.w&&o.at(-1))o.push(w);else o[o.length-1]=t}return o}):txt.split('\n');g.font=f.css;g.textBaseline='alphabetic';g.lineJoin=n.ch.some(c=>c.c=='UIStroke'&&c.p.LineJoinMode?.Name=='Miter')?'miter':'round';g.miterLimit=2;g.globalAlpha=1-(p.TextTransparency||0)
+   const M={SourceSansPro:[.984,.273],WorkSans:[.93,.243],Barlow:[1,.2],Montserrat:[.968,.251],FredokaOne:[.974,.236],Arimo:[.905,.212],ComicNeueAngular:[.9,.25],PressStart2P:[1,0]}[f.n],al=p.TextXAlignment?.Name||'Center'
+   L.forEach((t,i)=>{const w=width(t,g,f.em),x=al=='Left'?B.x:al=='Right'?B.x+B.w-w:B.x+(B.w-w)/2,y=(p.TextYAlignment?.Name=='Top'?B.y+(lh-p.TextSize*s)/2:B.y+B.h/2-lh*L.length/2+(lh-p.TextSize*s)/2)+i*lh+M[0]*f.em,rb=t.includes(RB),tx=t.replace(RB,''),x2=x+(rb?f.em*.8:0)
     const hex=(rad)=>{const h=new Path2D,cx=x+f.em*.36,cy=y-f.em*.35;for(let a=0;a<6;a++)h[a?'lineTo':'moveTo'](cx+Math.sin(a*Math.PI/3)*rad,cy-Math.cos(a*Math.PI/3)*rad);h.closePath();return h}
     if(st&&st.p.Thickness){g.lineWidth=2*st.p.Thickness*s;g.strokeStyle=css(st.p.Color,1-(st.p.Transparency||0));g.strokeText(tx,x2,y);if(rb)g.stroke(hex(f.em*.4))}
     g.fillStyle=grad(gr,B.x,B.y,B.w,B.h,p.PlaceholderText&&!p.Text?p.PlaceholderColor3:p.TextColor3,1);g.fillText(tx,x2,y);if(rb){g.fill(hex(f.em*.4));g.fillStyle='#1d430e';g.fillRect(x+f.em*.27,y-f.em*.44,f.em*.18,f.em*.18);g.lineWidth=f.em*.045;g.strokeStyle='#1d430e';g.stroke(hex(f.em*.29))}});g.globalAlpha=1}

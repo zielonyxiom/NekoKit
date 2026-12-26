@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.0 (December 26, 2026)
+A fourth GUI preset, Pixel Keep: a pixel art hero battler with ten screens, nine own heroes, a boss, and a team that fights behind the HUD. New too: `gui-styles/preview/play.mjs` plays a whole GUI without Studio, clicks every button and names the line of each error.
+
 ## 2.0.1 (December 26, 2026)
 First test on a real Windows PC: signs look right in every console, and `doctor` notices tools that are there but don't run in this folder. New files of your game no longer get the cat header of the kit.
 

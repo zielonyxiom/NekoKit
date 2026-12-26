@@ -12,13 +12,15 @@ local function tag(t, k, m)
 	return setmetatable(t, m)
 end
 local C3 = {}
-C3.__index = C3
+C3.__index = function(s, k)
+	return rawget(s, string.lower(k)) or C3["_" .. k]
+end
 local Color3 = {
 	new = function(r, g, b)
 		return setmetatable({ k = "c", r = r or 0, g = g or 0, b = b or 0 }, C3)
 	end,
 }
-function C3.Lerp(a, b, t)
+function C3._Lerp(a, b, t)
 	return Color3.new(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t)
 end
 Color3.fromHex = function(h)
@@ -34,6 +36,9 @@ local U2 = {}
 U2.__add = function(a, b)
 	return setmetatable({ k = "u2", xs = a.xs + b.xs, xo = a.xo + b.xo, ys = a.ys + b.ys, yo = a.yo + b.yo }, U2)
 end
+U2.__sub = function(a, b)
+	return setmetatable({ k = "u2", xs = a.xs - b.xs, xo = a.xo - b.xo, ys = a.ys - b.ys, yo = a.yo - b.yo }, U2)
+end
 U2.__index = function(s, k)
 	if k == "X" then
 		return UDim.new(s.xs, s.xo)
@@ -43,7 +48,7 @@ U2.__index = function(s, k)
 end
 local UDim2 = {
 	new = function(a, b, c, d)
-		return setmetatable({ k = "u2", xs = a, xo = b, ys = c, yo = d }, U2)
+		return setmetatable({ k = "u2", xs = a or 0, xo = b or 0, ys = c or 0, yo = d or 0 }, U2)
 	end,
 }
 UDim2.fromOffset = function(x, y)
@@ -66,7 +71,32 @@ local Vector2 = {
 V2.__add = function(a, b)
 	return Vector2.new(a.x + b.x, a.y + b.y)
 end
+V2.__sub = function(a, b)
+	return Vector2.new(a.x - b.x, a.y - b.y)
+end
+V2.__mul = function(a, b)
+	if type(a) == "number" then
+		a, b = b, a
+	end
+	return if type(b) == "number" then Vector2.new(a.x * b, a.y * b) else Vector2.new(a.x * b.x, a.y * b.y)
+end
+V2.__div = function(a, b)
+	return if type(b) == "number" then Vector2.new(a.x / b, a.y / b) else Vector2.new(a.x / b.x, a.y / b.y)
+end
+V2.__unm = function(a)
+	return Vector2.new(-a.x, -a.y)
+end
+V2.__index = function(a, k)
+	local long = math.sqrt(rawget(a, "x") ^ 2 + rawget(a, "y") ^ 2)
+	if k == "Magnitude" then
+		return long
+	elseif k == "Unit" then
+		return Vector2.new(a.x / long, a.y / long)
+	end
+	return nil
+end
 Vector2.zero = Vector2.new(0, 0)
+Vector2.one = Vector2.new(1, 1)
 local Rect = {
 	new = function(a, b, c, d)
 		return { k = "r", a = a, b = b, c = c, d = d }
