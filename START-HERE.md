@@ -102,7 +102,7 @@ Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 | one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then `docs/playbook/33-SECOND-BRAIN.md` |
 
 ## Honest list: what we have not tested
-- The kit was checked on Linux: installer flow with stand-in programs, starter project build, tools and tests. **Not** on a fresh Windows PC.
+- On a real Windows PC we tested the commands, the menu, a new game, the checks, the git check, the tests, and the installer as a dry run. The PC had most tools already, so the **real** installation on a fresh PC is not tested.
 - The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
 - We use Claude Code every day. The files for the other tools follow their docs from December 2026, but we have not worked with this kit in each of them. Codex, Gemini CLI and OpenCode do find the skills of a new game.
 - The self-checks were tested with the messages each AI tool sends, not inside all of these tools.

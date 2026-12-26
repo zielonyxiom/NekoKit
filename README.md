@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.0.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
+**Version 2.0.1** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.0.1** First test on a real Windows PC: signs look right in every console, and `doctor` notices tools that are there but don't run in this folder.
 - **2.0.0** NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
 - **1.11.2** Every GUI preset shows its screens now: a cover in the list and on the front page, and one Studio picture per screen on its own page.
-- **1.11.1** Night Harbor and Sunny Patch were played through in Studio with their pictures, and the previews show them as they really look.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -169,7 +169,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.0.0 is ON - 35 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.0.1 is ON - 35 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
@@ -557,7 +557,7 @@ brand/            pictures of this page
 
 - **It doesn't make a hit.** It saves you known mistakes. Whether the game is fun, only players can tell.
 - **It doesn't replace a real phone and a friend** for testing.
-- **Not tested yet:** a fresh Windows PC, the kit inside each AI tool, the first Play of the starter game in Studio, and Honcho outside Claude Code. We checked it on Linux and use many parts in our own games with Claude Code. The full list is in [START-HERE.md](START-HERE.md).
+- **Not tested yet:** the real installer on a fresh Windows PC (its dry run, the menu, the commands and the checks were tested on one that had the tools), the kit inside each AI tool, the first Play of the starter game in Studio, and Honcho outside Claude Code. We use many parts in our own games with Claude Code. The full list is in [START-HERE.md](START-HERE.md).
 - **Facts get old.** Roblox rules, ads and prices were read in December 2026. The guides link to the source, so look again.
 
 Something broken? Open an issue with the error and what you typed.

@@ -428,6 +428,9 @@ class Checks(unittest.TestCase):
 
     def tearDown(self):
         state.GAMES = self.games
+        for f in self.tmp.rglob("*"):
+            if f.is_file():
+                f.chmod(0o600)  # git makes files read-only, Windows doesn't delete those
         shutil.rmtree(self.tmp)
 
     def hook(self, what, tool="claude", **event):
@@ -566,6 +569,15 @@ class Map(unittest.TestCase):
         from gamekit import gui
         got = subprocess.run([sys.executable, str(gui.KIT / "tools/kitmap.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+    def test_doctor_sees_a_sleeping_tool(self):
+        from unittest import mock
+        from gamekit import doctor
+        said = subprocess.CompletedProcess([], 1, "", "ERROR Failed to find tool 'stylua' in any project manifest file")
+        with mock.patch.object(doctor.shutil, "which", return_value="x"), mock.patch.object(doctor.subprocess, "run", return_value=said):
+            row = next(r for r in doctor.check() if r["tool"] == "stylua")
+        self.assertFalse(row["ok"])
+        self.assertIn("rokit install", row["fix"])
 
     def test_example_economy(self):
         from gamekit import economy, gui

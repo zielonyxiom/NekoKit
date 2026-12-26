@@ -687,8 +687,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")  # box-drawing and ✓ on Windows consoles
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")  # box-drawing and ✓ on Windows consoles
     words = sys.argv[1:] if argv is None else argv
     if not words and sys.stdin.isatty():
         words = ["menu"]

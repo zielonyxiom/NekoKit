@@ -28,7 +28,7 @@ A quick job never gets a deep process. A deep job is never done from memory.
 5. Never copy names, art, maps or characters. No fake discounts, timers or claims.
 6. The player always knows what to do next. One goal, one popup at a time. Scripts never move the player's aim.
 7. One style. Nothing floats, flickers or clips. Look at models from four sides, at screens on PC and phone.
-8. Match the existing code. Numbers in Config. Clean up what you create. No line starts with `(`.
+8. Match the existing code. Numbers in Config. Clean up what you create. The cat header belongs to files of the kit, don't copy it into new files. No line starts with `(`.
 9. Never disturb a playtest you didn't start.
 10. Look up a Roblox API before you use it, your memory is old: https://create.roblox.com/docs.
 11. **Done** means you saw it running. Say plainly what you did not test.

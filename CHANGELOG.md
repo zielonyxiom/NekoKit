@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1 (December 26, 2026)
+First test on a real Windows PC: signs look right in every console, and `doctor` notices tools that are there but don't run in this folder. New files of your game no longer get the cat header of the kit.
+
 ## 2.0.0 (December 26, 2026)
 NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
 - **Sign:** `gamekit on` tests rules, skills, roles, guides and checks, and shows a code made from today's date and your files.

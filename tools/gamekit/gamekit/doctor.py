@@ -40,5 +40,10 @@ def check() -> list[dict]:
                 version = (out.stdout or out.stderr).strip().splitlines()[0][:60] if (out.stdout or out.stderr) else ""
             except Exception:  # noqa: BLE001 - a broken tool is reported, not raised
                 version = "?"
-        rows.append({"tool": exe, "job": job, "ok": bool(path), "version": version, "fix": "" if path else fix})
+        # rokit and aftman put a small stand-in on the PATH: it is found, but only runs where a list of tools is
+        asleep = "failed to find tool" in version.lower()
+        if asleep:
+            version, fix = "", "found, but not for this folder. In the game's folder: rokit install"
+        good = bool(path) and not asleep
+        rows.append({"tool": exe, "job": job, "ok": good, "version": version, "fix": "" if good else fix})
     return rows

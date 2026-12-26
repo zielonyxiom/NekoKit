@@ -4,7 +4,7 @@ A rule in a text works as long as the model remembers it. A small model or a lon
 
 ## The sign
 ```text
-(=^.^=) NekoKit 2.0.0 is ON - 35 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.0.1 is ON - 35 skills, team of 14 - sign 7F3A
 ```
 The first answer of your AI starts with it. The four characters at the end come from today's date and all kit files in this game. Get them yourself:
 ```console
@@ -40,7 +40,7 @@ From the tools' docs in December 2026. These things change often.
 | Copilot, OpenCode, Windsurf, Cline | asked | asked | asked | nothing. They follow `AGENTS.md`, and git checks at the commit |
 | Chat in the browser | no | no | no | paste the code into a tool above, or run `check` yourself |
 
-**What we have really tested:** the scripts themselves with the messages each tool sends, on Linux. We have not watched them inside all of these programs. `gamekit on` tells you if yours has started them.
+**What we have really tested:** the scripts themselves with the messages each tool sends, on Linux. We also gave a new game to a small model (Claude Haiku): it showed the right sign, said hello, and built a daily gift from the ready parts with a clean check. We have not watched the self-checks inside all of these programs. `gamekit on` tells you if yours has started them.
 "Forced" means: the mistake comes back to the AI. A model can still repair it badly. For taste and fun nothing can be forced.
 
 ## By hand, any time
