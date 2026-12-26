@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#what-it-can-make"><b>Showcase</b></a> &nbsp;·&nbsp;
   <a href="#start"><b>Start</b></a> &nbsp;·&nbsp;
+  <a href="#what-it-can-make"><b>Showcase</b></a> &nbsp;·&nbsp;
   <a href="#what-is-in-the-kit">What is in it</a> &nbsp;·&nbsp;
   <a href="#the-guides">Guides</a> &nbsp;·&nbsp;
   <a href="#the-skills">Skills</a> &nbsp;·&nbsp;
@@ -27,6 +27,8 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 **Version 2.5.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
+[![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) on every change: the kit on Windows and Linux, and a new game made from it.
+
 **What is new**
 <!-- auto:news -->
 - **2.5.0** The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
@@ -35,6 +37,44 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/line-start-dark.webp">
+  <img src="brand/line-start-light.webp" width="100%" alt="">
+</picture>
+
+## Start
+
+You need Windows, Roblox Studio and one AI coding tool. No experience needed.
+
+1. **[Download the kit](https://github.com/zielonyxiom/NekoKit/archive/refs/heads/main.zip)** and unpack it, for example to `Documents\NekoKit`.
+2. Double click **`INSTALL.cmd`**. It shows every step and what it installs.
+3. Double click **`NekoKit.cmd`** and pick "make a new game" or "work on a game I already have". An old game gets a safety copy first.
+4. Start your AI in the game's folder and **say hello**. It tells you what it can do and asks what you want to make.
+
+[START-HERE.md](START-HERE.md) explains each step. Do you like commands more?
+```console
+gamekit.cmd new "My Game" ..\MyGame
+gamekit.cmd add ..\GameIAlreadyHave
+```
+On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourself.
+
+## Is it really on?
+
+Your AI starts its first answer with a sign like this:
+```text
+(=^.^=) NekoKit 2.5.1 is ON - 35 skills, team of 14 - sign 7F3A
+```
+It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
+
+**Rules that check themselves.** A small model forgets rules, so scripts look at the work: Luau traps, keys in files, unsafe network code, numbers you said you love. They cost nothing from your AI plan, and only what they find is read by the AI.
+
+| Your AI | What happens |
+|---|---|
+| Claude Code, Codex, Gemini CLI, Cursor, Antigravity | Checked by itself while it works, before it stops, and at every commit. Codex needs your yes once: type `/hooks` |
+| Copilot, OpenCode, Windsurf, Cline, others | Asked to run the checks. Git refuses a commit with new mistakes |
+
+Scripts can't check fun or taste. [How the checks work](docs/playbook/45-CHECKS-IN-EVERY-AI.md) · [How the studio works](docs/playbook/40-THE-STUDIO.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-showcase-dark.webp">
@@ -151,44 +191,6 @@ Take one: [all presets](gui-styles/README.md) · [GUI styles](docs/playbook/39-G
 Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md) · `roblox-asset-prep` · `gamekit icon`
 
 [How each picture was made, and who may use it](showcase/README.md)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/line-start-dark.webp">
-  <img src="brand/line-start-light.webp" width="100%" alt="">
-</picture>
-
-## Start
-
-You need Windows, Roblox Studio and one AI coding tool. No experience needed.
-
-1. **[Download the kit](https://github.com/zielonyxiom/NekoKit/archive/refs/heads/main.zip)** and unpack it, for example to `Documents\NekoKit`.
-2. Double click **`INSTALL.cmd`**. It shows every step and what it installs.
-3. Double click **`NekoKit.cmd`** and pick "make a new game" or "work on a game I already have". An old game gets a safety copy first.
-4. Start your AI in the game's folder and **say hello**. It tells you what it can do and asks what you want to make.
-
-[START-HERE.md](START-HERE.md) explains each step. Do you like commands more?
-```console
-gamekit.cmd new "My Game" ..\MyGame
-gamekit.cmd add ..\GameIAlreadyHave
-```
-On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourself.
-
-## Is it really on?
-
-Your AI starts its first answer with a sign like this:
-```text
-(=^.^=) NekoKit 2.2.0 is ON - 35 skills, team of 14 - sign 7F3A
-```
-It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
-
-**Rules that check themselves.** A small model forgets rules, so scripts look at the work: Luau traps, keys in files, unsafe network code, numbers you said you love. They cost nothing from your AI plan, and only what they find is read by the AI.
-
-| Your AI | What happens |
-|---|---|
-| Claude Code, Codex, Gemini CLI, Cursor, Antigravity | Checked by itself while it works, before it stops, and at every commit. Codex needs your yes once: type `/hooks` |
-| Copilot, OpenCode, Windsurf, Cline, others | Asked to run the checks. Git refuses a commit with new mistakes |
-
-Scripts can't check fun or taste. [How the checks work](docs/playbook/45-CHECKS-IN-EVERY-AI.md) · [How the studio works](docs/playbook/40-THE-STUDIO.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-flow-dark.webp">
@@ -384,6 +386,7 @@ There are <!-- auto:guides -->47<!-- /auto --> short pages. Read what you need, 
 | [31 Thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) | Prompts for picture models, and a zip with your real models for them |
 | [32 Trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) | Film, cut, captions, voice, sound, upload |
 | [37 First ten minutes and updates](docs/playbook/37-FIRST-MINUTES-AND-UPDATES.md) | Where new players leave, what to fix first, how to update a live game |
+| [47 Running a live game](docs/playbook/47-RUNNING-A-LIVE-GAME.md) | Change numbers without publishing, errors, restarts, rules per country, languages, badges |
 | [22 A website for the game](docs/playbook/22-WEBSITE.md) | A page for the game |
 
 **Keep it together**

@@ -55,6 +55,7 @@ Not sure? `python tools/gamekit/run.py find <words>`
 - `44-LEVEL-DESIGN.md`: ways, measures, tension, grey blocks
 - `45-CHECKS-IN-EVERY-AI.md`: the sign, self-checks, what each tool can enforce
 - `46-PLAYING-TOGETHER.md`: co-op, invites, strangers, trading
+- `47-RUNNING-A-LIVE-GAME.md`: running a live game
 
 What players expect, genre by genre: `docs/genre-sheets/README.md`, then one sheet.
 

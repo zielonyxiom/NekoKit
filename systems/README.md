@@ -15,7 +15,7 @@ Tested outside of the engine, and every one ran in Studio, one by one (December 
 
 <!-- nekokit -->
 ```text
-   /\_/\
- _( o.o )_    NekoKit
-|__u___u__|   github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

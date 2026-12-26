@@ -4,6 +4,7 @@ Everything here is from our own game. An AI agent built it with the methods in t
 
 | Files | What it is | Make your own |
 |---|---|---|
+| `intro.mp4`, `intro.webp` | introduction to the kit: a web page filmed frame by frame, music made by code | [32](../docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) |
 | `trailer.mp4`, `trailer-preview` | game page trailer, filmed in the game with camera moves written as data. The music is made by code | [32](../docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) |
 | `short.mp4`, `short-preview` | vertical Short cut from the same clips, computer voice (Kokoro), captions timed to the words | [32](../docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) |
 | `art-pack` | overview of the pictures given to ChatGPT, together with rules | [31](../docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) |
@@ -20,7 +21,7 @@ Everything here is from our own game. An AI agent built it with the methods in t
 
 <!-- nekokit -->
 ```text
- /\_/\
-( o.o )   NekoKit
- > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
 ```

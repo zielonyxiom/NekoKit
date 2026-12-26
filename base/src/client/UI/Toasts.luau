@@ -29,6 +29,9 @@ local TEXT: { [string]: (...any) -> string } = {
 	purchase_ok = function()
 		return "Thank you! It's yours."
 	end,
+	restart = function(minutes: number)
+		return `This server updates in {minutes} min. You come right back.`
+	end,
 }
 
 type Toast = { id: number, text: string }

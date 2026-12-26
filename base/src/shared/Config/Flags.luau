@@ -8,7 +8,7 @@
 -- ~ ~ ~
 --[[
 	Feature flags: ship code dark, turn it on without a code change during the launch week.
-	Live values can be overridden at runtime with Roblox Configs (Creator Hub) once wired in FlagService.
+	Read them with FlagService:Get(name). A Roblox Config with the same name (Creator Hub) wins while the game is live.
 ]]
 local freeze = require(script.Parent.Freeze)
 

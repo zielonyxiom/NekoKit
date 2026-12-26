@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.1 (December 26, 2026)
+Switch parts of your live game on and off without publishing it again, and a guide for everything after the release.
+- **New guide 47, Running a live game:** live settings (Configs), Roblox's Error Report, restarts that don't annoy anybody, rules that depend on country and age, other languages, badges.
+- **New in the starter:** `FlagService`. Switches from `Config/Flags.luau` can be changed on Creator Hub while people play. Players get a message before their server restarts.
+- **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright.
+- Five new lines in "Our mistakes", all from tonight's tests.
+- The page starts with how to start.
+
 ## 2.5.0 (December 26, 2026)
 The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
 - **An introduction** of 27 seconds at the top of the page. Picture, motion and music are made by code.
@@ -147,7 +155,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
- /\_/\
-( o.o )   NekoKit
- > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
 ```

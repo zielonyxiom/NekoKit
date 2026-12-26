@@ -1,0 +1,84 @@
+# 47 · Running a live game
+
+The game is out. Now you want to change a number without throwing players out, see errors before players report them, and not break a rule of a country you have never been to. Roblox has a tool for each. Menus below were checked in Roblox's docs in December 2026.
+
+## 1. The day of an update
+1. Everything unfinished is behind a switch that is **off** (part 2).
+2. Publish at a quiet hour. Players on old servers keep playing the old version.
+3. Look at the **Error Report** for ten minutes, filter "New errors since" the last version (part 3).
+4. Good? Turn the switch on. Bad? Leave it off and repair in peace.
+5. Restart servers only when old and new can't live together, for example when saved data changed its form (part 4).
+
+## 2. Change things without publishing: Configs
+Creator Hub > your game > **Configs**, or in Studio **File > Open Configs**. A config is a key with a text, number, boolean or JSON value. New values wait as "staged", where only your team's Studio tests see them. **Publish now** brings them to all servers in about 15 seconds to a minute.
+
+The starter game has it built in for switches: put the switch into `Config/Flags.luau`, ask `FlagService:Get("Trading")`, and make a boolean config with the same name when you want to change it live.
+
+Numbers work the same way, on the server only:
+```lua
+local ConfigService = game:GetService("ConfigService")
+local BOSS_HEALTH = 500 -- used when there is no config or no answer
+
+local ok, snapshot = pcall(ConfigService.GetConfigAsync, ConfigService)
+local health = if ok then snapshot:GetValue("bossHealth") or BOSS_HEALTH else BOSS_HEALTH
+```
+- A snapshot stands still on purpose. Call `snapshot:Refresh()` between rounds, not in the middle of a fight.
+- `GetConfigForPlayerAsync(player)` gives different values to groups you choose, for example new players.
+- Test with `ConfigService:SetTestingValue("bossHealth", 50)`. It changes only this one server.
+- Write what you changed and why into the publish message. The History page can bring the old value back.
+- **Good for configs:** event on or off, drop rates, prices in game money, difficulty. **Not for configs:** secrets, prices in Robux, anything saved in a player's data.
+
+## 3. Errors you don't see yourself
+Creator Hub > your game > Monitoring > **Error Report**: errors and warnings of all servers and players, with count, first time and first version.
+- Look after every update, and once a week.
+- Sort by count. One error with 10,000 is more important than ten with 3.
+- Filter by platform. "Only on phones" is a finding.
+- Fix the cause. Don't wrap it in a `pcall` to make the list shorter.
+
+## 4. Restart servers without making people angry
+Creations > your game > Configurations > **Server management** > Restart Servers.
+- Always tick **Restart only servers with outdated versions**.
+- **Delay server restart** gives 1 to 60 minutes. Ten is friendly. Rounds longer than that? Take more.
+- Players of one server land together on the same new one.
+- `game.ServerRestartScheduled` tells your scripts. The starter shows the players a message. Long rounds should save here (`38-CONTINUE-A-RUN.md`).
+- Look at the number of players first. Nobody there means nobody is annoyed.
+
+## 5. Rules that depend on the player
+Some countries and ages have their own rules, and Roblox tells you per player:
+```lua
+local PolicyService = game:GetService("PolicyService")
+local ok, rules = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, player)
+local mayBuyLuck = ok and not rules.ArePaidRandomItemsRestricted
+local mayTrade = ok and rules.IsPaidItemTradingAllowed
+```
+| Ask before | Field |
+|---|---|
+| Selling a random item for Robux, or for a currency that is bought with Robux | `ArePaidRandomItemsRestricted` (true: not allowed) |
+| Trading things that were paid for | `IsPaidItemTradingAllowed` |
+| Showing pictures, videos or texts made by players to others | `IsContentSharingAllowed` |
+
+No answer means **no**: hide it and ask again later. Hide the button on the client, and refuse on the server too.
+
+## 6. Other languages
+- Creator Hub > your game > Localization > Settings: turn on **Capture text from experience UI while users play**, then turn on the languages you want. Roblox fills empty lines by itself and never writes over yours.
+- New text can take days to show up. Faster: Studio, Window > Localization > Localization Tools, turn on text capture and play through the menus. It takes one or two minutes.
+- Turn `AutoLocalize` off for names and numbers.
+- Text inside pictures is not translated. Keep words out of icons.
+- Many languages need more room than English. Leave a third of every button free, or use `TextScaled` with a limit.
+- Read the main menu once in each big language, or ask a player who speaks it.
+
+## 7. Badges
+- Five new badges per day and game are free (the day changes at midnight GMT). More cost 100 Robux each. Plan ten badges for two days.
+- `BadgeService:AwardBadgeAsync(player.UserId, id)` on the server, in a `pcall`, only while the player is there.
+- One in the first two minutes, some on the way, one that few people own.
+- Write the ids into Config at once, and never make the same badge twice.
+
+## Every week, 15 minutes
+Error Report, then the first ten minutes (`37-FIRST-MINUTES-AND-UPDATES.md`), then what players write. Pick **one** thing for the next update.
+
+<!-- nekokit -->
+```text
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
+```
