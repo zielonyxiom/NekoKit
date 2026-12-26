@@ -326,7 +326,8 @@ gamekit.cmd brain "..\Second Brain"
 
 There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, in any order.
 
-**Begin here**
+<details open>
+<summary><b>Begin here</b>: how the kit works, rules, mistakes, prompts</summary>
 
 | Guide | What you get |
 |---|---|
@@ -342,7 +343,10 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [12 Our mistakes](docs/playbook/12-MISTAKES.md) | What went wrong for us: what happened, cause, rule |
 | [19 Prompts to paste](docs/playbook/19-PROMPTS.md) | Prompts to copy for every kind of work |
 
-**Find and design a game**
+</details>
+
+<details>
+<summary><b>Find and design a game</b>: ideas, market, genres, numbers, levels</summary>
 
 | Guide | What you get |
 |---|---|
@@ -356,7 +360,10 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [44 Level design](docs/playbook/44-LEVEL-DESIGN.md) | Ways, measures, tension, grey blocks first |
 | [46 Playing together](docs/playbook/46-PLAYING-TOGETHER.md) | Co-op, invites, strangers, trading |
 
-**Look and sound**
+</details>
+
+<details>
+<summary><b>Look and sound</b>: style, color, models, menus, worlds, music</summary>
 
 | Guide | What you get |
 |---|---|
@@ -372,7 +379,10 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [10 Game feel: motion, sound, camera, creatures](docs/playbook/10-GAME-FEEL.md) | Motion, sound, camera, creatures |
 | [43 Sound and music](docs/playbook/43-SOUND-AND-MUSIC.md) | What needs a sound, loudness, music that follows the game, licenses |
 
-**Build it safely**
+</details>
+
+<details>
+<summary><b>Build it safely</b>: code, saving, security, ready systems, testing</summary>
 
 | Guide | What you get |
 |---|---|
@@ -384,7 +394,10 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
 | [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |
 
-**Release and grow**
+</details>
+
+<details>
+<summary><b>Release and grow</b>: shop, page, ads, thumbnails, videos, updates</summary>
 
 | Guide | What you get |
 |---|---|
@@ -397,7 +410,10 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [47 Running a live game](docs/playbook/47-RUNNING-A-LIVE-GAME.md) | Change numbers without publishing, errors, restarts, rules per country, languages, badges |
 | [22 A website for the game](docs/playbook/22-WEBSITE.md) | A page for the game |
 
-**Keep it together**
+</details>
+
+<details>
+<summary><b>Keep it together</b>: memory, notes, repositories</summary>
 
 | Guide | What you get |
 |---|---|
@@ -407,6 +423,8 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 <!-- auto:new-guides --><!-- /auto -->
 
+</details>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-skills-dark.webp">
   <img src="brand/line-skills-light.webp" width="100%" alt="">
@@ -415,6 +433,9 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 ## The skills
 
 **You never have to type these names.** Write what you want in normal words, like "the shop overlaps on my phone" or "make me a cool sword", and your AI picks the right skill by itself. In most tools a small script on your PC helps it choose. The list is only here so you see what it can do. [Example wishes](docs/playbook/19-PROMPTS.md)
+
+<details>
+<summary><b>All <!-- auto:skills -->35<!-- /auto --> skills</b></summary>
 
 | | Skill | What it does |
 |---|---|---|
@@ -455,6 +476,8 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 |  | [`github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
 <!-- auto:new-skills --><!-- /auto -->
 
+</details>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-agents-dark.webp">
   <img src="brand/line-agents-light.webp" width="100%" alt="">
@@ -463,6 +486,9 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 ## The helper agents
 
 For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then reviewer and qa." It is faster and uses more of your limit. A tool without helper agents does the roles one after another.
+
+<details>
+<summary><b>All <!-- auto:agents -->14<!-- /auto --> agents</b></summary>
 
 | Agent | Job |
 |---|---|
@@ -482,6 +508,8 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `growth` | page text, pictures, videos, ad plans, publishes nothing |
 <!-- auto:new-agents --><!-- /auto -->
 
+</details>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-tools-dark.webp">
   <img src="brand/line-tools-light.webp" width="100%" alt="">
@@ -490,6 +518,9 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 ## The tools
 
 `gamekit.cmd <command> --help` explains each one.
+
+<details>
+<summary><b>All commands</b></summary>
 
 | Command | What it does |
 |---|---|
@@ -516,6 +547,8 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `keep` | warns when a number changed that you love |
 | `doctor` | what is missing on this PC |
 <!-- auto:new-commands --><!-- /auto -->
+
+</details>
 
 <details>
 <summary><b>Tools inside Studio and inside your game</b></summary>
