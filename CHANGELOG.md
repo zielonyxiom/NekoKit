@@ -11,7 +11,7 @@ Switch parts of your live game on and off without publishing it again, a guide f
 - **Leaderboard (`Board`), please copy it again:** when a player left at the moment their number was being saved, the board tried to save nothing, again and again. Everybody else had to wait longer for their turn.
 - **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright. Messages lay a little over the coins on a phone.
 - Six new lines in "Our mistakes", all from tonight's tests.
-- The page starts with how to start.
+- The page starts with how to start. Under every picture stands a sentence you can say to your AI, and the GUI presets have names and a place side by side. The AI now also understands "make icons for my items" and the names of the presets.
 
 ## 2.5.0 (December 26, 2026)
 The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.

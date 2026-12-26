@@ -11,6 +11,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -115,6 +116,14 @@ class Lint(unittest.TestCase):
         for body in ("\ttask.wait(1)", "\tx += 1\n\tif x > 5 then\n\t\tbreak\n\tend", "\tbutton.Activated:Wait()", "\twaitForRound()",
                      "\tlocal page = pages:AdvanceToNextPageAsync()"):
             self.assertFalse(bad(body), body)
+
+    @unittest.skipUnless((Path(__file__).resolve().parents[3] / "base").exists(), "only in the full kit folder")
+    def test_sentences_on_the_front_page_are_understood(self):
+        from gamekit import pick
+        page = (Path(__file__).resolve().parents[3] / "README.md").read_text(encoding="utf-8")
+        said = re.findall(r'\*\*Say:\*\* "([^"]+)"', page)
+        self.assertGreater(len(said), 6)
+        self.assertEqual([x for x in said if not pick.pick(x)], [])
 
     def test_new_rules(self):
         def rules(text, rel):

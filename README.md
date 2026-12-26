@@ -98,7 +98,7 @@ One real example for each kind of work. All of it is from our own game, built by
   </tr>
 </table>
 
-Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) · `roblox-video` · `gamekit video`
+**Say:** "make a trailer from my recordings" &nbsp;·&nbsp; Read: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md)
 
 ### Thumbnails
 
@@ -115,14 +115,14 @@ Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.
 
 Built by an AI agent from our game's own models, posed, lit and rendered in Blender by script. The other way works too: `gamekit pack` makes an art pack, and a picture model draws from it, like [our game icon](showcase/game-icon.webp).
 
-Make yours: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · `roblox-thumbnail-pack` · `gamekit pack` · [what an art pack looks like](showcase/art-pack.webp)
+**Say:** "I need a thumbnail" &nbsp;·&nbsp; Read: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · [what an art pack looks like](showcase/art-pack.webp)
 
 ### Models and rare items
 
 <img src="showcase/aurora-axes.webp" width="100%" alt="Four low-poly axes with swirling blue, red, green and purple blades and shards circling around them">
 <img src="showcase/epic-axes.webp" width="100%" alt="Eight epic axes: a beehive, a scorpion tail, a ghost lantern, gears, a wave, a living tree, a star and a rainbow crystal">
 
-Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbook/34-RARE-ITEMS.md) · `roblox-modeling` · `gamekit swirl`
+**Say:** "build me a legendary sword" &nbsp;·&nbsp; Read: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbook/34-RARE-ITEMS.md)
 
 ### Creatures and vehicles
 
@@ -137,7 +137,7 @@ Make yours: [modeling](docs/playbook/06-MODELING.md) · [rare items](docs/playbo
   </tr>
 </table>
 
-Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playbook/10-GAME-FEEL.md) · `roblox-game-feel`
+**Say:** "make a monster for the night" &nbsp;·&nbsp; Read: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playbook/10-GAME-FEEL.md)
 
 ### Worlds and light
 
@@ -153,7 +153,7 @@ Make yours: [modeling](docs/playbook/06-MODELING.md) · [game feel](docs/playboo
   </tr>
 </table>
 
-Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md) · `roblox-world`
+**Say:** "my map looks empty" &nbsp;·&nbsp; Read: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md)
 
 ### Menus
 
@@ -168,27 +168,35 @@ Make yours: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style
   </tr>
 </table>
 
-Make yours: [UI](docs/playbook/08-UI.md) · `roblox-ui`
+**Say:** "redo my shop, like this screenshot" &nbsp;·&nbsp; Read: [UI](docs/playbook/08-UI.md)
 
 ### Ready GUI presets
 
 Whole sets of screens you can put into your game: code, icons and motion. Click one to see all its screens.
 
-<a href="gui-styles/jelly-pop/README.md#the-screens"><img src="gui-styles/jelly-pop/preview/cover.webp" width="100%" alt="Jelly Pop: shop, collection book and free gift"></a>
-<a href="gui-styles/night-harbor/README.md#the-screens"><img src="gui-styles/night-harbor/preview/cover.webp" width="100%" alt="Night Harbor: exclusive store, event pass and daily login"></a>
-<a href="gui-styles/sunny-patch/README.md#the-screens"><img src="gui-styles/sunny-patch/preview/cover.webp" width="100%" alt="Sunny Patch: upgrade tree, shop and index"></a>
-<a href="gui-styles/pixel-keep/README.md#the-screens"><img src="gui-styles/pixel-keep/preview/cover.webp" width="100%" alt="Pixel Keep: battle HUD, heroes and the secret boss"></a>
-<a href="gui-styles/tip-off/README.md#the-screens"><img src="gui-styles/tip-off/preview/cover.webp" width="100%" alt="Tip Off: basketball match HUD, title and shop"></a>
-<a href="gui-styles/neon-arena/README.md#the-screens"><img src="gui-styles/neon-arena/preview/cover.webp" width="100%" alt="Neon Arena: match HUD, spins and the choice of six sports"></a>
+<table>
+  <tr>
+    <td width="50%"><a href="gui-styles/jelly-pop/README.md#the-screens"><img src="gui-styles/jelly-pop/preview/cover.webp" width="100%" alt="Jelly Pop: shop, collection book and free gift"></a><br><b>Jelly Pop</b>: round and loud, for simulators</td>
+    <td width="50%"><a href="gui-styles/night-harbor/README.md#the-screens"><img src="gui-styles/night-harbor/preview/cover.webp" width="100%" alt="Night Harbor: exclusive store, event pass and daily login"></a><br><b>Night Harbor</b>: dark glass, fishing and winter events</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gui-styles/sunny-patch/README.md#the-screens"><img src="gui-styles/sunny-patch/preview/cover.webp" width="100%" alt="Sunny Patch: upgrade tree, shop and index"></a><br><b>Sunny Patch</b>: garden, comic letters, upgrade tree</td>
+    <td width="50%"><a href="gui-styles/pixel-keep/README.md#the-screens"><img src="gui-styles/pixel-keep/preview/cover.webp" width="100%" alt="Pixel Keep: battle HUD, heroes and the secret boss"></a><br><b>Pixel Keep</b>: pixel art, heroes and bosses</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gui-styles/tip-off/README.md#the-screens"><img src="gui-styles/tip-off/preview/cover.webp" width="100%" alt="Tip Off: basketball match HUD, title and shop"></a><br><b>Tip Off</b>: basketball by night</td>
+    <td width="50%"><a href="gui-styles/neon-arena/README.md#the-screens"><img src="gui-styles/neon-arena/preview/cover.webp" width="100%" alt="Neon Arena: match HUD, spins and the choice of six sports"></a><br><b>Neon Arena</b>: six sports, styles and ranks</td>
+  </tr>
+</table>
 
-Take one: [all presets](gui-styles/README.md) · [GUI styles](docs/playbook/39-GUI-STYLES.md) · `gamekit gui`
+**Say:** "put Night Harbor into my game" &nbsp;·&nbsp; Read: [all presets](gui-styles/README.md) · [GUI styles](docs/playbook/39-GUI-STYLES.md)
 
 ### Icons and badges
 
 <img src="showcase/items.webp" width="100%" alt="Sixteen item icons made from 3D models">
 <img src="showcase/badges.webp" width="100%" alt="Ten round game badges">
 
-Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md) · `roblox-asset-prep` · `gamekit icon`
+**Say:** "make icons for my items" &nbsp;·&nbsp; Read: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-ADS-MARKETING.md)
 
 [How each picture was made, and who may use it](showcase/README.md)
 
