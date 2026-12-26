@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.5.0 (December 26, 2026)
+The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
+- **An introduction** of 27 seconds at the top of the page. Picture, motion and music are made by code.
+- **Played in Studio:** the starter game starts, loads the player and shows the coins, and 15 ready systems ran one by one. Found and fixed: a new game had no floor, so the player fell forever, it used the old chat, and the example in `Hits` was missing two parts.
+- **Money, please copy these into a game made with an older kit:** a purchase is confirmed only when it really is saved (`ReceiptService`, `DataService.Saved`). A price below one coin was free. Something paid with Robux got lost when the player was at the limit of that currency (`EconomyService`).
+- **Fixed too:** text with broken characters could stop a player's saving (`Guard.string`). `Started` fired after the first service instead of the last (`Loader`). 1,150 was shown as 1.14K, and very big numbers as 1e+21 (`Format`). The coins in the corner sat too low and didn't grow with the screen. A server with a slow clock could take today's quests away. A bag that got smaller lost what was in it.
+- **New in the starter:** game passes (`PassService`), short messages on the screen (`Toasts`), a floor and light until you build your own (`GroundService`), settings for VS Code, the same line ends on every PC.
+- **New sound system:** `tools/client/Sounds.luau` plays every sound by name, with variants, limits, sliders and music that fades over.
+- **New ready systems:** `Offline`, `Playtime` and `Board`.
+- **Tests on GitHub:** the kit on Linux and Windows, then a new game is made and checked. New games bring the same check along.
+- Tests run with `lune`, which `rokit install` brings. `luau` was never part of it.
+
 ## 2.4.5 (December 26, 2026)
 Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
 - Ten of its pictures come from Studio: lobby, shop, locker, places, result, title, loading, joining and codes.

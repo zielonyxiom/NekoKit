@@ -13,6 +13,9 @@
 		EconomyService:Spend(player, "Coins", 30, "Shop", "sword_basic") -> boolean   (atomic check + subtract)
 		EconomyService:Balance(player, "Coins") -> number
 
+	Whole numbers only: a grant is rounded down, a price is rounded up, so nothing is ever free.
+	The limit of a currency stops earning, never something that was paid with Robux.
+
 	Amounts come from Config on the server, never from a client packet.
 	Every change logs an AnalyticsService economy event, so sources and sinks show up on the Creator Hub.
 ]]
@@ -66,8 +69,16 @@ function EconomyService.Grant(
 	if not data then
 		return false
 	end
+	local whole = math.floor(amount)
+	if whole < 1 then
+		return false
+	end
 	local before = (data.Currencies :: any)[currency] or 0
-	local after = math.min(before + math.floor(amount), currencies[currency].Max)
+	local limit = if reason == "Purchase" then math.huge else math.max(currencies[currency].Max, before)
+	local after = math.min(before + whole, limit)
+	if after == before then
+		return true -- Full. Nothing changed, so nothing is logged.
+	end
 	self.Modules.DataService:Set(player, { "Currencies", currency }, after)
 	self.Modules.AnalyticsService:Economy(player, "Source", currency, after - before, after, reasons[reason], sku)
 	return true
@@ -89,7 +100,7 @@ function EconomyService.Spend(
 		return false
 	end
 	local before = (data.Currencies :: any)[currency] or 0
-	local cost = math.floor(amount)
+	local cost = math.ceil(amount)
 	if before < cost then
 		return false
 	end

@@ -1,0 +1,52 @@
+# Runs on every push and every pull request: does the game still build, and is the code clean?
+# It costs nothing in a public repository. In a private one GitHub counts the minutes, about 1 per run.
+name: Check the game
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ROKIT: 1.2.0
+  LSP: 1.71.0
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools from rokit.toml
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ~/bin && cd ~/bin
+          curl -sSfL -o rokit.zip "https://github.com/rojo-rbx/rokit/releases/download/v$ROKIT/rokit-$ROKIT-linux-x86_64.zip"
+          curl -sSfL -o types.d.luau "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/$LSP/scripts/globalTypes.d.luau"
+          unzip -qo rokit.zip && chmod +x rokit
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE" && ~/bin/rokit install --no-trust-check
+      - run: wally install
+      - name: Does it build?
+        run: rojo build --output /tmp/game.rbxl
+      - name: Tests without Studio
+        run: lune run tests/run.luau
+      - name: Types
+        if: always()
+        run: |
+          rojo sourcemap --output sourcemap.json
+          luau-lsp analyze --definitions=$HOME/bin/types.d.luau --sourcemap=sourcemap.json --base-luaurc=.luaurc --ignore="Packages/**" --ignore="vendor/**" src
+      - name: Usual mistakes
+        if: always()
+        run: selene src
+      - name: Format
+        if: always()
+        run: stylua --check src

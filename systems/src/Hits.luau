@@ -8,7 +8,8 @@
 -- ~ ~ ~
 -- The server's check of a hit. The client says "I hit this one", the server decides if that can be true.
 --
---	local ok, why = Hits.check(state, SWORD, os.clock(), root.Position, root.CFrame.LookVector, target.Position)
+--	if not Hits.swing(state, SWORD, os.clock()) then return end      -- when the swing starts
+--	local ok, why = Hits.check(state, SWORD, os.clock(), root.Position, root.CFrame.LookVector, target.Position, targetId)
 --	if ok then hurt(target, SWORD.damage) end        -- damage comes from the server's table, never from the client
 --
 -- slack forgives bad connections: about 4 studs for people on foot, more for vehicles.
@@ -44,7 +45,9 @@ function Hits.check(
 	target: Point,
 	who: any
 ): (boolean, string?)
-	if now - state.swing > weapon.every + 0.5 then
+	if who == nil then
+		return false, "nobody"
+	elseif now - state.swing > weapon.every + 0.5 then
 		return false, "no_swing"
 	elseif state.hit[who] then
 		return false, "twice"

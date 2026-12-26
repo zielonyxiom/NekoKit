@@ -35,6 +35,12 @@ local Channels: { [string]: Channel } = {
 		Burst = 3,
 		PerSecond = 1,
 	},
+	["Shop.PromptPass"] = {
+		Direction = "ToServer",
+		Args = Guard.tuple(Guard.oneOf(Products.Passes)),
+		Burst = 3,
+		PerSecond = 1,
+	},
 	-- Client reports onboarding progress. The server only accepts the next step, never a jump.
 	["Funnel.Step"] = {
 		Direction = "ToServer",

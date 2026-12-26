@@ -24,14 +24,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.4.5** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
+**Version 2.5.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.5.0** The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
 - **2.4.5** Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
 - **2.4.4** Tip Off and Neon Arena leave room for the notch of a phone.
-- **2.4.3** Menus that slide away always come back, and your AI can switch Studio to a phone by itself.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -216,7 +216,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 <table>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->47<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
-    <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, game passes, messages on screen, statistics, light and color presets, tests that GitHub runs by itself.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-models.webp" width="72" alt=""><br><b>3D models</b><br>By script, in Blender, in Studio, or from a picture with BlockForge.<br><a href="docs/playbook/06-MODELING.md">Modeling</a></td>
@@ -283,9 +283,9 @@ The rules of things that many games need, tested, without a look of their own. Y
 
 | For | Systems |
 |---|---|
-| Coming back | `Daily` · `Quests` · `Codes` |
+| Coming back | `Daily` · `Quests` · `Codes` · `Offline` · `Playtime` |
 | Getting better | `Upgrades` · `Inventory` · `Boosts` |
-| Luck and trade | `Loot` · `Trade` |
+| Luck, trade, fame | `Loot` · `Trade` · `Board` |
 | Action | `Waves` · `Rounds` · `Hits` · `Brain` |
 | Building, long rounds, vehicles | `Placement` · `Runs` · `Suspension` |
 
@@ -369,7 +369,7 @@ There are <!-- auto:guides -->47<!-- /auto --> short pages. Read what you need, 
 | [11 Code, data, security](docs/playbook/11-CODE-DATA-SECURITY.md) | Structure, saving, network messages, receipts |
 | [28 Security](docs/playbook/28-SECURITY.md) | Attacks and defenses, from remotes to free models to your own account |
 | [38 Let a run go on](docs/playbook/38-CONTINUE-A-RUN.md) | Long rounds survive a restart or a lost connection |
-| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Fifteen tested parts, and how to connect them |
+| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Eighteen tested parts, and how to connect them |
 | [39 GUI styles](docs/playbook/39-GUI-STYLES.md) | Rebuild a look from screenshots, with ready screens to take |
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
 | [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |
@@ -519,6 +519,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | [`client/Stage`](tools/client/Stage.luau) | decides what may be on the screen, so popups never pile up |
 | [`client/Device`](tools/client/Device.luau) · [`Ui`](tools/client/Ui.luau) | phone, PC and console layout |
 | [`client/Drawn`](tools/client/Drawn.luau) | knows when a model is really visible |
+| [`client/Sounds`](tools/client/Sounds.luau) | every sound by name: variants, limits, sliders, music that fades over |
 | [`client/Mouse`](tools/client/Mouse.luau) | pop-ups can be clicked in first person |
 | [`client/Safe`](tools/client/Safe.luau) | one broken effect doesn't stop the others |
 | [`client/Aura`](tools/client/Aura.luau) | things that circle around a rare item, with trails |
@@ -580,8 +581,8 @@ python tools/sign.py --check
 python tools/readme.py --check
 luau tests/icon.luau
 python tools/kitmap.py --check
-luau systems/run.luau
-cd base && luau tests/run.luau
+lune run systems/run.luau
+cd base && lune run tests/run.luau
 ```
 
 </details>

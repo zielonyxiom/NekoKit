@@ -50,14 +50,14 @@ python tools/gamekit/run.py audio assets/sounds
 Roblox now recommends its audio objects for new work: `AudioPlayer` plays, `AudioEmitter` is a speaker in the world, `AudioDeviceOutput` is the player's headphones, `Wire` connects them. `Sound` and `SoundGroup` still work, and the docs call them discouraged ([docs](https://create.roblox.com/docs/audio/objects)).
 An existing game stays with what it has. Mixing both makes the loudness hard to control.
 
-One module plays everything by **name**, so nobody has ids spread over fifty scripts:
+One module plays everything by **name**, so nobody has ids spread over fifty scripts. It is ready: `tools/client/Sounds.luau` in the kit, `src/client/Kit/Sounds.luau` in a new game.
 ```luau
 Sounds.play("coin")                 -- in the player's ears
 Sounds.at("tree_fall", position)    -- in the world
 ```
-Inside it:
+What it takes care of:
 - a table: name, variants, volume, group, how many at once
-- groups: master, music, effects, ambience, voice. The settings menu moves the groups
+- groups: master, music, effects, ambience. The settings menu moves the groups
 - a limit per kind: 20 coins at the same moment are one richer coin sound
 - far sounds are not even started
 - everything it creates ends. Loops stop when the tool is put away, the enemy dies, the player leaves

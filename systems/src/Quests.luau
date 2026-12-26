@@ -37,7 +37,8 @@ end
 
 -- level: quests with a higher `needs` stay away. Two quests of one day never want the same event
 function Quests.refresh(state: State, defs: Defs, day: number, userId: number, count: number, level: number?): boolean
-	if state.day == day then
+	-- An older day comes from a server whose clock is a little behind. It must not throw today's progress away
+	if day <= state.day then
 		return false
 	end
 	local pool: { string } = {}

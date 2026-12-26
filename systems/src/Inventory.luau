@@ -41,17 +41,18 @@ function Inventory.count(bag: Bag, id: string): number
 	return n
 end
 
--- Also makes a bag longer when size was raised, for example by an upgrade
+-- Also makes a bag longer when size was raised, for example by an upgrade.
+-- Got it smaller? What lies beyond the end stays until the player takes it out, nothing is thrown away
 local function copy(bag: Bag): { Slot }
 	local out: { Slot } = {}
-	for i = 1, bag.size do
+	for i = 1, math.max(bag.size, #bag.slots) do
 		local slot = bag.slots[i]
 		out[i] = if slot then { id = slot.id, n = slot.n } else { id = "", n = 0 }
 	end
 	return out
 end
 
-local function put(slots: { Slot }, stack: number, id: string, n: number): boolean
+local function put(slots: { Slot }, size: number, stack: number, id: string, n: number): boolean
 	for _, slot in slots do
 		if slot.id == id and slot.n > 0 and slot.n < stack then
 			local more = math.min(n, stack - slot.n)
@@ -59,8 +60,8 @@ local function put(slots: { Slot }, stack: number, id: string, n: number): boole
 			n -= more
 		end
 	end
-	for _, slot in slots do
-		if n > 0 and slot.n == 0 then
+	for i, slot in slots do
+		if n > 0 and slot.n == 0 and i <= size then
 			local more = math.min(n, stack)
 			slot.id, slot.n = id, more
 			n -= more
@@ -94,7 +95,7 @@ function Inventory.swap(bag: Bag, items: Items, less: { [string]: number }, more
 	end
 	for id, n in more do
 		local item = items[id]
-		if not item or not whole(n) or not put(slots, item.stack or 1, id, n) then
+		if not item or not whole(n) or not put(slots, bag.size, item.stack or 1, id, n) then
 			return false
 		end
 	end
@@ -113,7 +114,7 @@ end
 -- Drag and drop: the same thing fills up, other things change places
 function Inventory.move(bag: Bag, items: Items, from: number, to: number): boolean
 	local a, b = bag.slots[from], bag.slots[to]
-	if from == to or not a or not b or a.n == 0 then
+	if from == to or not a or not b or a.n == 0 or to > bag.size then
 		return false
 	end
 	if b.id ~= a.id then

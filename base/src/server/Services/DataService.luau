@@ -20,6 +20,7 @@
 		DataService:Set(player, path, value): boolean
 		DataService:WaitFor(player, timeout?): ProfileData?
 		DataService:SaveAndWait(player, timeout?): boolean
+		DataService:Saved(player): ProfileData?           -- what the DataStore has confirmed, for receipts
 		DataService.Loaded: BindableEvent  (player)       -- fires once the profile and replica exist
 		DataService:OnClosing(fn)                          -- last chance to write into the data before the final save
 ]]
@@ -190,6 +191,12 @@ function DataService.Set(_self: typeof(DataService), player: Player, path: { str
 	end
 	replica:Set(path, value) -- Replica writes into profile.Data (same table), so it is saved too.
 	return true
+end
+
+-- The data as it was in the last save that the DataStore confirmed. Read only.
+function DataService.Saved(_self: typeof(DataService), player: Player): ProfileData?
+	local profile = profiles[player]
+	return if profile then profile.LastSavedData :: any else nil
 end
 
 -- Force a save and wait for it (used by ReceiptService before telling Roblox a purchase is granted).

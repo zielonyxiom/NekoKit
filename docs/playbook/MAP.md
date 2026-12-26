@@ -118,6 +118,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 ## Ready systems
 `tools/systems/src/`, put them in with `run.py system <names>`, guide 42
 
+- `Board`: The best players of all servers, without running into the limits of the DataStore
 - `Boosts`: Things that multiply for a while
 - `Brain`: What an enemy does next
 - `Codes`: Codes players type in
@@ -125,7 +126,9 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `Hits`: The server's check of a hit
 - `Inventory`: A bag with slots, stacks and a limit
 - `Loot`: Weighted drops with a promise
+- `Offline`: What a player earned while they were away
 - `Placement`: Building on a grid
+- `Playtime`: Gifts for minutes played today
 - `Quests`: Quests that change every day
 - `Rounds`: The clock of a round game
 - `Runs`: A long run goes on after a restart or a lost connection

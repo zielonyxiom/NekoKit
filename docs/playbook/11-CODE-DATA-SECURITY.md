@@ -76,7 +76,7 @@ List of user ids on the server, checked at **every** action. Log what was done. 
 - Two games open? Different ports, and check the place name before each write.
 
 ## Before "done"
-`stylua src` · `python tools/gamekit/run.py lint src` · `luau-lsp analyze` · `luau tests/run.luau` · playtest. Run what the project has.
+`stylua src` · `python tools/gamekit/run.py lint src` · `luau-lsp analyze` · `lune run tests/run.luau` · playtest. Run what the project has.
 
 <!-- nekokit -->
 ```text

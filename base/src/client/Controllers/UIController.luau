@@ -14,7 +14,9 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Vide = require(ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Vide"))
-local Hud = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("Hud"))
+local UI = script.Parent.Parent:WaitForChild("UI")
+local Hud = require(UI:WaitForChild("Hud"))
+local Toasts = require(UI:WaitForChild("Toasts"))
 
 local UIController = {
 	Name = "UIController",
@@ -31,6 +33,7 @@ function UIController.Start(self: typeof(UIController))
 			return Hud({ Data = self.Modules.DataController })
 		end, playerGui)
 	)
+	table.insert(unmounts, Vide.mount(Toasts, playerGui))
 end
 
 return UIController

@@ -49,6 +49,12 @@ owner a list with one line each: what to do, what should happen.
 - One command that prints the state: phase, players, counts.
 Take them out, or make sure they can't run in the live game.
 
+## On GitHub, by itself
+A new game brings `.github/workflows/check.yml`. After every push GitHub installs the tools, builds the game, runs the tests, and checks types, usual mistakes and format. A red cross means: open it, the first red line is the reason.
+- Free in a public repository. In a private one it uses the free minutes of your account, about one per run.
+- It can't press Play. What needs the engine stays a round in Studio.
+- Never turn a check off to get the green tick. Fix the reason.
+
 <!-- nekokit -->
 ```text
  /\_/\ ________

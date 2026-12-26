@@ -1,6 +1,6 @@
 # 42 · Ready systems
 
-Fifteen parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
+Eighteen parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
 In a game: `tools/systems/`. In the kit: `systems/`.
 
 ```console
@@ -14,6 +14,9 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Quests` | daily goals | three quests that all want the same thing |
 | `Daily` | gift for coming back | a missed day that punishes |
 | `Codes` | codes to type in | the list lying where everybody can read it |
+| `Offline` | coins for the time away | a clock on the player's PC that gets turned forward |
+| `Playtime` | gifts for minutes played | gifts that start again on a rejoin |
+| `Board` | the best players of all servers | too many saves, and then none works |
 | `Boosts` | 2x for ten minutes | boosts that multiply each other until the economy breaks |
 | `Loot` | drops and chances | the unlucky player who never gets it |
 | `Inventory` | bag, stacks, crafting | half a trade when the bag is full |
@@ -51,9 +54,9 @@ end)
 5. Numbers go into Config, not into the system's file.
 6. Then the screen, the sound and the moment of joy. A system without them feels like a form.
 
-Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `luau tools/systems/run.luau`.
+Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `lune run tools/systems/run.luau`.
 
-**State of proof:** all rules are tested outside of the engine. They have not been played inside a game in Studio in this form yet. Play yours before you believe it.
+**State of proof:** all rules are tested outside of the engine. On December 26, 2026 fifteen of them also ran in Studio, one by one (not yet `Offline`, `Playtime`, `Board`). They have not been played inside a finished game with many players yet. Play yours before you believe it.
 
 <!-- nekokit -->
 ```text

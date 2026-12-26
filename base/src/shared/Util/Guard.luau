@@ -17,7 +17,8 @@
 
 	Rules:
 	  * Reject NaN and +/-inf on every number (they poison math and DataStores).
-	  * Strings have a max length. Ids are [%w_] only.
+	  * Strings have a max length and must be valid UTF-8: one broken character in a profile and the
+	    DataStore refuses every save of that player. Ids are [%w_] only.
 	  * Tables are checked by shape; extra keys are rejected (no smuggled fields).
 	Pure Luau: no Roblox globals, so tests run under the standalone `luau` CLI.
 ]]
@@ -76,6 +77,9 @@ function Guard.string(maxLength: number): Check
 		end
 		if #(value :: string) > maxLength then
 			return false, `string longer than {maxLength}`
+		end
+		if not utf8.len(value :: string) then
+			return false, "broken text"
 		end
 		return true, nil
 	end

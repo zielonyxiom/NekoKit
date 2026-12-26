@@ -1,0 +1,11 @@
+# The same line ends on Windows, Mac and Linux. Without this StyLua and git argue about every file on Windows.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.rbxl binary
+*.rbxm binary
+*.png binary
+*.webp binary
+*.ogg binary
+*.mp3 binary
+wally.lock linguist-generated

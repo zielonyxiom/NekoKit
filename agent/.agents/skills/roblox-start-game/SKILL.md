@@ -12,7 +12,7 @@ Read `docs/playbook/00-ADAPT-TO-THIS-GAME.md`, `03-WORKFLOW.md`, `04-GAME-DESIGN
 5. **Stop.** Show the page. Go on after the owner's yes.
 6. **References.** `roblox-references`.
 7. **Tools.** `python tools/gamekit/run.py doctor`, Studio connected, right place open, Rojo or Studio decided and written into `docs/DECISIONS.md`.
-   Rojo starter: `rokit install`, `wally install`, `rojo serve`, the owner presses Connect. Play once: `[Server] booted` and `[Client] booted` appear, no red lines.
+   Rojo starter: `rokit install`, `wally install`, `rojo serve`, the owner presses Connect. Play once: `[Server] booted` and `[Client] booted` appear, no red lines. `rokit install` says "not marked as trusted"? Tell the owner which tools these are, then `rokit trust rojo-rbx/rojo UpliftGames/wally Kampfkarren/selene JohnnyMorganz/StyLua JohnnyMorganz/luau-lsp lune-org/lune`.
 8. **Style test.** One small finished corner and two hero models. **Stop** for the owner's yes.
 9. **Slice.** Board with tasks: spawn, verb, reward, one upgrade, saving, goal line. Owner plays it.
 10. Write `docs/STATE.md`.

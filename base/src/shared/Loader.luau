@@ -114,7 +114,13 @@ function Loader.Boot(label: string, containers: { Instance }): Booted
 	end
 
 	local started = Instance.new("BindableEvent")
+	-- Counted before the first one runs. Counting while starting would say "all started" after the first quick one.
 	local pending = 0
+	for _, module in order do
+		if module.Start then
+			pending += 1
+		end
+	end
 	local done = false
 
 	local function finishOne()
@@ -131,7 +137,6 @@ function Loader.Boot(label: string, containers: { Instance }): Booted
 	for _, module in order do
 		local start = module.Start
 		if start then
-			pending += 1
 			task.spawn(function()
 				local t0 = os.clock()
 				local ok, err = xpcall(start :: any, debug.traceback, module)

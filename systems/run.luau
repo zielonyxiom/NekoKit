@@ -6,7 +6,8 @@
 --   /|   |\    github.com/zielonyxiom/NekoKit
 --  (_|   |_)
 -- ~ ~ ~
--- Tests of the ready systems. No Studio needed:   luau systems/run.luau
+-- Tests of the ready systems. No Studio needed:   lune run systems/run.luau
+local Board = require("./src/Board")
 local Boosts = require("./src/Boosts")
 local Brain = require("./src/Brain")
 local Codes = require("./src/Codes")
@@ -14,7 +15,9 @@ local Daily = require("./src/Daily")
 local Hits = require("./src/Hits")
 local Inventory = require("./src/Inventory")
 local Loot = require("./src/Loot")
+local Offline = require("./src/Offline")
 local Placement = require("./src/Placement")
+local Playtime = require("./src/Playtime")
 local Quests = require("./src/Quests")
 local Rounds = require("./src/Rounds")
 local Runs = require("./src/Runs")
@@ -521,6 +524,127 @@ test("Runs: store down, broken part, finished run", function()
 	eq(a:finish(), "ok")
 	eq(a:open("x"), "over")
 	eq(a:quiet(), true)
+end)
+
+test("Quests: a server with a slow clock doesn't take today's progress", function()
+	local s = Quests.new()
+	Quests.refresh(s, QUESTS, 9, 7, 3)
+	local first = s.list[1]
+	first.have = 1
+	eq(Quests.refresh(s, QUESTS, 8, 7, 3), false)
+	eq(s.list[1], first)
+	eq(s.day, 9)
+end)
+
+test("Inventory: a smaller bag throws nothing away and takes nothing new at the end", function()
+	local items = { wood = { stack = 10 }, nail = { stack = 10 } }
+	local bag = Inventory.new(4)
+	eq(Inventory.add(bag, items, "wood", 40), true)
+	bag.size = 2
+	eq(Inventory.remove(bag, items, "wood", 5), true)
+	eq(Inventory.count(bag, "wood"), 35)
+	eq(Inventory.remove(bag, items, "wood", 15), true)
+	eq(Inventory.count(bag, "wood"), 20)
+	eq(Inventory.add(bag, items, "nail", 1), false)
+	eq(Inventory.move(bag, items, 1, 4), false)
+end)
+
+test("Offline: half speed, a limit, counts once, a slow clock gives nothing", function()
+	local s = Offline.new()
+	local rules = { most = 3600, share = 0.5, least = 60 }
+	eq((Offline.back(s, 5000, 10, rules)), 0)
+	Offline.leave(s, 1000)
+	eq((Offline.back(s, 1100, 10, rules)), 500)
+	eq((Offline.back(s, 9000, 10, rules)), 0)
+	Offline.leave(s, 1000)
+	local coins, seconds = Offline.back(s, 900000, 10, rules)
+	eq(coins, 18000)
+	eq(seconds, 3600)
+	Offline.leave(s, 1000)
+	eq((Offline.back(s, 900, 10, rules)), 0)
+	Offline.leave(s, 1000)
+	eq((Offline.back(s, 1059, 10, rules)), 0)
+end)
+
+test("Playtime: only once a day, only after the time", function()
+	local s, gifts = Playtime.new(), { 300, 900 }
+	eq(Playtime.tick(s, 0, 50), true)
+	eq(Playtime.claim(s, gifts, 1), "not_yet")
+	eq(Playtime.wait(s, gifts, 1), 300)
+	eq(Playtime.tick(s, 300, 50), false)
+	eq(Playtime.claim(s, gifts, 1), "ok")
+	eq(Playtime.claim(s, gifts, 1), "already")
+	eq(Playtime.claim(s, gifts, 2), "not_yet")
+	eq(Playtime.claim(s, gifts, 3), "unknown")
+	eq(Playtime.tick(s, 1, 49), false)
+	eq(Playtime.claim(s, gifts, 1), "already")
+	eq(Playtime.tick(s, 1, 51), true)
+	eq(Playtime.claim(s, gifts, 1), "not_yet")
+end)
+
+test("Board: one call per step, the newest number wins, a broken store loses nothing", function()
+	local saved: { [string]: number }, calls, broken = {}, 0, false
+	local time = 0
+	local store = {}
+	function store.SetAsync(_: any, key: string, value: number)
+		calls += 1
+		if broken then
+			error("no")
+		end
+		saved[key] = value
+	end
+	function store.GetSortedAsync(_: any, _up: boolean, top: number)
+		calls += 1
+		local list = {}
+		for key, value in saved do
+			table.insert(list, { key = key, value = value })
+		end
+		table.sort(list, function(a, b)
+			return if a.value == b.value then a.key < b.key else a.value > b.value
+		end)
+		return {
+			GetCurrentPage = function()
+				return table.move(list, 1, math.min(top, #list), 1, {})
+			end,
+		}
+	end
+	local board = Board.new({
+		store = store,
+		clock = function()
+			return time
+		end,
+		every = 60,
+		top = 3,
+	})
+	eq(#(Board.step(board) :: any), 0)
+	for i = 1, 100 do
+		Board.set(board, 1, i)
+	end
+	Board.set(board, 2, 100)
+	Board.set(board, 3, 7.9)
+	Board.set(board, 4, 0 / 0)
+	calls = 0
+	eq(Board.step(board), nil)
+	eq(calls, 1)
+	eq(saved["1"], 100)
+	broken = true
+	Board.step(board)
+	eq(saved["2"], nil)
+	broken = false
+	Board.gone(board, 2)
+	for _ = 1, 4 do
+		Board.step(board)
+	end
+	eq(saved["2"], 100)
+	eq(saved["3"], 7)
+	eq(saved["4"], nil)
+	eq(board.want[2], nil)
+	time = 61
+	local rows = Board.step(board) :: { Board.Row }
+	eq(#rows, 3)
+	eq(rows[2].place, 1)
+	eq(rows[3].place, 3)
+	eq(rows[3].id, 3)
 end)
 
 print(`{passed} passed, {failed} failed`)

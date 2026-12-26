@@ -7,7 +7,7 @@
 --  (_|   |_)
 -- ~ ~ ~
 --[[
-	Pure-logic tests. Run on any machine, no Studio:   luau tests/run.luau
+	Pure-logic tests. Run on any machine, no Studio:   lune run tests/run.luau
 	(CI runs the same file.) Modules under test must not touch Roblox globals.
 	Gameplay that needs the engine is tested by the QA agent in Studio (see docs/QA.md).
 ]]
@@ -60,6 +60,13 @@ test("Guard.tuple rejects extra args", function()
 	eq((t({ 2.5 }, 1)), false)
 end)
 
+test("Guard.string rejects text that a DataStore can't save", function()
+	local s = Guard.string(20)
+	eq((s("żółw 猫")), true)
+	eq((s("\xff\xfe")), false)
+	eq((s(string.rep("a", 21))), false)
+end)
+
 test("Guard.shape rejects smuggled keys", function()
 	local s = Guard.shape({ a = Guard.boolean() })
 	eq((s({ a = true })), true)
@@ -73,11 +80,14 @@ test("Format.abbreviate", function()
 	eq(Format.abbreviate(100000), "100K")
 	eq(Format.abbreviate(15300000), "15.3M")
 	eq(Format.abbreviate(-2500), "-2.5K")
+	eq(Format.abbreviate(1150), "1.15K")
+	eq(Format.abbreviate(999999), "999K")
 end)
 
 test("Format.commas / clock / chance", function()
 	eq(Format.commas(1234567), "1,234,567")
 	eq(Format.commas(100), "100")
+	eq(Format.commas(1e21), "1,000,000,000,000,000,000,000")
 	eq(Format.clock(75), "1:15")
 	eq(Format.clock(3725), "1:02:05")
 	eq(Format.chance(0.5), "50%")

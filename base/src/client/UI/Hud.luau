@@ -10,10 +10,9 @@
 	Hud: currency pills, top-left under the Roblox buttons. Example of the Vide pattern:
 	  * state comes from DataController:Watch -> Vide source
 	  * every number is formatted with Shared.Util.Format
-	  * sizes use Scale + UIScale so phones and 4K both read
+	  * one UIScale follows the screen, so phones and 4K both read
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local GuiService = game:GetService("GuiService")
 
 local Vide = require(ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Vide"))
 local Format = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Format"))
@@ -70,19 +69,30 @@ return function(props: Props)
 	cleanup(stopCoins)
 	cleanup(stopGems)
 
-	local inset = GuiService.TopbarInset
+	-- 1 on a 1080p screen, never smaller than 0.7: a pill must stay readable on a phone.
+	local scale = source(1)
+	local camera = workspace.CurrentCamera
+	local function fit()
+		scale(math.clamp(camera.ViewportSize.Y / 1080, 0.7, 2))
+	end
+	fit()
+	local resized = camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+	cleanup(function()
+		resized:Disconnect()
+	end)
 
 	return create("ScreenGui")({
 		Name = "Hud",
 		ResetOnSpawn = false,
-		IgnoreGuiInset = true,
+		-- Below Roblox's own buttons and beside the notch. Don't set IgnoreGuiInset too, it overwrites this.
 		ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
 		DisplayOrder = Theme.DisplayOrder.Hud,
 		create("Frame")({
 			Name = "Currencies",
 			BackgroundTransparency = 1,
-			Position = UDim2.fromOffset(12, inset.Height + 12),
+			Position = UDim2.fromOffset(12, 12),
 			Size = UDim2.fromOffset(180, 110),
+			create("UIScale")({ Scale = scale }),
 			create("UIListLayout")({ Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }),
 			pill("Coins", function()
 				return Format.abbreviate(coins())

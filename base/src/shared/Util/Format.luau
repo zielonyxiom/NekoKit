@@ -33,7 +33,7 @@ function Format.abbreviate(n: number): string
 		return sign .. tostring(math.floor(a))
 	end
 	local tier = math.min(math.floor(math.log10(a) / 3), #SUFFIXES - 1)
-	local scaled = a / 10 ^ (tier * 3)
+	local scaled = a / 10 ^ (tier * 3) + 1e-9 -- 1.15 is stored as 1.1499999, without this it shows 1.14
 	local text
 	if scaled >= 100 then
 		text = string.format("%d", math.floor(scaled))
@@ -48,7 +48,7 @@ end
 
 -- 1234567 -> "1,234,567"
 function Format.commas(n: number): string
-	local s = tostring(math.floor(math.abs(n)))
+	local s = string.format("%.0f", math.floor(math.abs(n))) -- tostring turns very big ones into 1e+21
 	local out = string.reverse((string.gsub(string.reverse(s), "(%d%d%d)", "%1,")))
 	out = string.gsub(out, "^,", "")
 	return (if n < 0 then "-" else "") .. out

@@ -1,0 +1,77 @@
+# Every change of the kit: its own tests on Linux and Windows, then a new game is made with it and checked like a real one.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ROKIT: 1.2.0
+  LSP: 1.71.0
+
+jobs:
+  kit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy
+      - run: python -m unittest discover -s tools/gamekit/tests
+      - run: python tools/sign.py --check
+
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make a new game with every ready system in it
+        run: |
+          python3 tools/gamekit/run.py new "Check Game" /tmp/game
+          python3 tools/gamekit/run.py system all /tmp/game
+      - name: Tools
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ~/bin && cd ~/bin
+          curl -sSfL -o rokit.zip "https://github.com/rojo-rbx/rokit/releases/download/v$ROKIT/rokit-$ROKIT-linux-x86_64.zip"
+          curl -sSfL -o types.d.luau "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/$LSP/scripts/globalTypes.d.luau"
+          unzip -qo rokit.zip && chmod +x rokit
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+          cd /tmp/game && ~/bin/rokit install --no-trust-check
+      - name: Tests of the ready systems
+        run: lune run systems/run.luau
+      - name: Format
+        run: stylua --check base/src tools systems
+      - name: The new game installs, builds and passes its tests
+        working-directory: /tmp/game
+        run: |
+          wally install
+          rojo build --output /tmp/game.rbxl
+          lune run tests/run.luau
+      - name: Types
+        if: always()
+        working-directory: /tmp/game
+        run: |
+          rojo sourcemap --output sourcemap.json
+          luau-lsp analyze --definitions=$HOME/bin/types.d.luau --sourcemap=sourcemap.json --base-luaurc=.luaurc --ignore="Packages/**" --ignore="vendor/**" src
+      - name: Usual mistakes
+        if: always()
+        working-directory: /tmp/game
+        run: selene src
