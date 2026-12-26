@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 (December 26, 2026)
+A fifth GUI preset, Tip Off: a whole sports game with anime energy, from the loading screen over the match HUD to the vote for the next match.
+- Match HUD with shot meter, shot clock, sparks, stamina, aura, cooldowns and thumb buttons for phones, all called with one line each.
+- Spins with open chances and a free pick, a shop that shows the thing before you pay, a locker with an emote wheel, a result board with an MVP.
+- Buttons that a real game has not connected yet say so, they never pretend to give something.
+- `play.mjs` plays the older presets too, knows sliders and gradients, and can put a picture of a world behind the HUD with `WORLD=Street.png`.
+- Three new lessons about menus in `12-MISTAKES.md`.
+
 ## 2.2.0 (December 26, 2026)
 You never have to type a skill name again: write what you want in normal words, and your AI picks the right skill by itself.
 - `AGENTS.md` has a list from wishes to skills, and says which skills the AI uses without being asked, for example a cheat check after money code.

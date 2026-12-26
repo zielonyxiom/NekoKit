@@ -34,6 +34,14 @@ Chunky pixel art with golden frames, and a team that fights behind the HUD.
 - **Screens:** battle HUD with a fight that runs by itself, secret boss offer, heroes with team, search and filters, hero page, bag, pets and eggs with open chances, guild with a sign you paint, settings, battle stats, player list
 - **[See every screen](pixel-keep/README.md#the-screens)**, or take it: `gamekit gui pixel-keep ../MyGame`
 
+## [Tip Off](tip-off/README.md)
+[![Tip Off](tip-off/preview/cover.webp)](tip-off/README.md)
+
+Dark metal with cut corners, big narrow letters and rays. A whole sports game, from the loading screen to the vote for the next match.
+- **For:** basketball and other sports, 5v5 matches, anime games with styles and auras to spin
+- **Screens:** loading, title, lobby, place on the court, match HUD with shot meter and aura, result with a vote, styles and auras with open chances, shop with preview, locker with emote wheel, player stats, codes
+- **[See every screen](tip-off/README.md#the-screens)**, or take it: `gamekit gui tip-off ../MyGame`
+
 ## How to use one
 **Into Studio:** drag the `.rbxmx` of the preset into ReplicatedStorage and press Play. One folder, nothing else to place.
 **Into a game folder:** `gamekit gui` shows the list, `gamekit gui jelly-pop ../MyGame` copies code and pictures.
@@ -44,4 +52,4 @@ A new preset is a folder here with `preset.json`, `README.md`, `src/`, `images/`
 How to rebuild a style from screenshots, and the rules behind it: [guide 39](../docs/playbook/39-GUI-STYLES.md).
 `preview/` draws the Luau screens as pictures without Studio: `npm install`, then `node shot.mjs out Shop,Index`. `STYLE=night-harbor` in front picks another preset.
 
-`node play.mjs out "wait 2; click Hud/Menu/HEROES; wait 1; shot heroes; monkey 300"` plays a whole preset without Studio: it runs every module, tween and clock, clicks like a player, takes pictures and names the line of every error. `monkey 300` clicks 300 buttons by itself. It checks names of classes and properties against the list Roblox publishes. Sounds, touch and the 3D world still need Studio.
+`node play.mjs out "wait 2; click Hud/Menu/HEROES; wait 1; shot heroes; monkey 300"` plays a whole preset without Studio: it runs every module, tween and clock, clicks like a player, takes pictures and names the line of every error. `monkey 300` clicks 300 buttons by itself. `WORLD=Street.png` in front puts a picture of `images/` behind the HUD. It checks names of classes and properties against the list Roblox publishes. Sounds, touch and the 3D world still need Studio.

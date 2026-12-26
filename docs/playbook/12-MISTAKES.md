@@ -53,6 +53,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
+| The screen stayed black between two menus | The code behind the cover had an error, so nobody took the cover away | Run it in `task.spawn`. The cover always opens again |
+| The match began, but the locker lay over it | The server's call came while the player had a window open | A call from the server waits until nothing moves, then closes every window first |
+| Buttons gave things that did not exist | Example answers were still in a real game | Without a handler a button says "not open yet". Only the server gives |
 | A chart showed more than 100% | Tutorial steps were renamed, old players stayed under the old names | New meaning, new number |
 | Pop-ups could not be clicked in first person | The camera script locked the mouse again every frame | `Kit/Mouse` until the answer is there |
 | Taps landed on the wrong button | An invisible touch area lay above its neighbor | Bigger areas go under the neighbors |

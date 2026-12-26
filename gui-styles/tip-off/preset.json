@@ -1,0 +1,19 @@
+{
+  "name": "Tip Off",
+  "folder": "TipOff",
+  "for": "basketball and other sports, 5v5 matches, anime games with styles and auras to spin",
+  "screens": [
+    "loading with tips",
+    "title",
+    "lobby",
+    "pick your place on the court",
+    "on the way into the match",
+    "match HUD with shot meter, shot clock, sparks, stamina and aura",
+    "result with a vote for the next match",
+    "styles and auras with open chances",
+    "shop with preview",
+    "locker with emote wheel",
+    "player stats",
+    "codes"
+  ]
+}

@@ -17,13 +17,13 @@ for(const f of files){src+='\n';map.push([lines(),f]);src+=`LOAD["${name(f)}"]=f
 src+=`\nlocal function shot(n) local o={} for _,g in F:GetChildren() do if g._c=="ScreenGui" then table.insert(o,q(g.Name)..":"..dump(g)) end end OUT("shot",n,"{"..table.concat(o,",").."}") end
 local function go()
 local Images=require("Images") for k in Images.Sheets do Images.Sheets[k]=k end
-task.spawn(LOAD.Start) step(0.1) for _,c in gui:GetChildren() do if c._c=="Folder" then F=c end end if not F then return end L=require("Live")
+task.spawn(LOAD.Start) step(0.1) for _,c in gui:GetChildren() do if c._c=="Folder" then F=c end end if not F then F=gui end L=require("Live")
 `
 for(const s of steps.split(';').map(s=>s.trim()).filter(Boolean)){const [,k,a='']=s.match(/^(\w+)\s*([\s\S]*)$/);src+={wait:()=>`step(${a||1})`,shot:()=>`shot(${q(a)})`,click:()=>`click(find(F,${q(a)})) step(0.1)`,lua:()=>`task.spawn(function() ${a} end) step(0.1)`,
  type:()=>{const i=a.indexOf('=');return `find(F,${q(a.slice(0,i))}).Text=${q(a.slice(i+1))} step(0.1)`},key:()=>`input.InputBegan:Fire({KeyCode=Enum.KeyCode.${a},UserInputType=Enum.UserInputType.Keyboard},false) step(0.1)`,
  monkey:()=>`do local many,hit={},0 for n=1,${a||200} do local all={} for _,g in F:GetChildren() do if g._c=="ScreenGui" and g.Enabled then for _,b in buttons(g) do table.insert(all,b) end end end
   table.sort(all,function(x,y) return (many[x:GetAttribute("Seen") or x] or 0)<(many[y:GetAttribute("Seen") or y] or 0) end)
-  local b=all[1] if not b then break end many[b]=(many[b] or 0)+1 hit+=1 WHO=b._p.Name.." in "..(b._p.Parent and b._p.Parent._p.Name or "?") click(b) step(if n%7==0 then 1.2 else 0.15) end OUT("say","monkey: "..hit.." clicks") end`}[k]()+'\n'}
+  local b=all[1] if not b then step(1) continue end many[b]=(many[b] or 0)+1 hit+=1 WHO=b._p.Name.." in "..(b._p.Parent and b._p.Parent._p.Name or "?") click(b) step(if n%7==0 then 1.2 else 0.15) end OUT("say","monkey: "..hit.." clicks") end`}[k]()+'\n'}
 src+=`end\nlocal co=coroutine.create(go) local ok,e=coroutine.resume(co) if not ok then fail(tostring(e).."\\n"..debug.traceback(co)) end OUT("say",#ERR.." errors, "..string.format("%.1f",NOW).." seconds played")`
 src=src.replace('local MODS = {}','local MODS = {}\nlocal F,L,WHO')
 const seen=new Map,shots=[],where=t=>t.replace(/\[string "play"\]:(\d+)|play:(\d+)/g,(_,a,b)=>{const n=+(a||b);let f=null;for(const [l,x] of map)if(l<=n)f=[l,x];return f?`${f[1]}:${n-f[0]+1}`:`play.luau+${n}`})
@@ -31,7 +31,7 @@ const st=await LuauState.createAsync({OUT:(k,a,b)=>{if(k=='shot')shots.push([a,J
 await st.loadstring(src,'play',true)()
 for(const [t,n] of seen)console.log(`ERROR x${n}: ${t}`)
 if(shots.length){const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),pg=await b.newPage()
-pg.on('console',m=>console.log(m.text()));pg.on('pageerror',e=>console.log('ERR',e.message));await pg.setViewport({width:+W,height:+H});await pg.goto('file://'+H0+'page.html');await pg.evaluate((a,b)=>{window.IMG=a;window.SHEETS=b},'file://'+R+'images/',fs.readdirSync(R+'images').map(f=>f.replace('.png','')))
+pg.on('console',m=>console.log(m.text()));pg.on('pageerror',e=>console.log('ERR',e.message));await pg.setViewport({width:+W,height:+H});await pg.goto('file://'+H0+'page.html');await pg.evaluate((a,b,c)=>{window.IMG=a;window.SHEETS=b;window.WORLD=c},'file://'+R+'images/',fs.readdirSync(R+'images').map(f=>f.replace('.png','')),process.env.WORLD)
 for(const [n,T] of shots){const on=Object.keys(T).filter(k=>T[k].p.Enabled!==false).sort((a,b)=>(T[a].p.DisplayOrder||0)-(T[b].p.DisplayOrder||0));await pg.evaluate((T,n,W,H)=>draw(T,n,[],W,H),T,on,+W,+H);await new Promise(r=>setTimeout(r,120));await pg.screenshot({path:`${out}/${n}.png`})}
 await b.close()}
 process.exit(seen.size?1:0)

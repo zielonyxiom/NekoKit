@@ -313,7 +313,7 @@ IM.__index = function(s, k)
 	if v ~= nil then
 		return v
 	end
-	if k == "Parent" or k == "_dead" or k == "SelectedObject" or k == "Adornee" then
+	if k == "Parent" or k == "_dead" or k == "SelectedObject" or k == "Adornee" or k == "Character" then
 		return nil
 	elseif k == "AbsolutePosition" or k == "AbsoluteSize" then
 		local x, y, w, h = place(s)
@@ -609,8 +609,13 @@ local GuiService = { ReducedMotionEnabled = CALM == true, SelectedObject = nil }
 local input = { InputBegan = signal(), InputChanged = signal(), InputEnded = signal() }
 input.PreferredInput = Enum.PreferredInput.KeyboardAndMouse
 input.TouchEnabled, input.KeyboardEnabled = false, true
+function input:GetPropertyChangedSignal()
+	return signal()
+end
 local player = Instance.new("Player")
 player._p.Name = "Player"
+player._p.DisplayName = "Player"
+player._p.UserId = 0
 local gui = Instance.new("PlayerGui", player)
 gui._p.Name = "PlayerGui"
 local starter = Instance.new("StarterGui")
@@ -693,29 +698,26 @@ local function step(seconds)
 end
 
 local LOAD = {}
-script = setmetatable(
-	{
-		Parent = setmetatable({}, {
-			__index = function(_, k)
-				if k == "WaitForChild" or k == "FindFirstChild" then
-					return function(_, n)
-						return n
-					end
-				end
-				return k
-			end,
-		}),
-	},
-	{
+script = setmetatable({
+	Parent = setmetatable({}, {
 		__index = function(_, k)
-			return if k == "IsDescendantOf"
-				then function()
-					return false
+			if k == "WaitForChild" or k == "FindFirstChild" then
+				return function(_, n)
+					return n
 				end
-				else nil
+			end
+			return k
 		end,
-	}
-)
+	}),
+}, {
+	__index = function(_, k)
+		return if k == "IsDescendantOf"
+			then function()
+				return false
+			end
+			else nil
+	end,
+})
 require = function(n)
 	if MODS[n] == nil then
 		MODS[n] = (LOAD[n] or error("there is no module " .. tostring(n)))()
@@ -750,8 +752,15 @@ local function click(b)
 		return
 	end
 	fire(b, "MouseEnter")
+	local at, size = b.AbsolutePosition, b.AbsoluteSize
+	local press = {
+		UserInputType = Enum.UserInputType.MouseButton1,
+		Position = Vector2.new(at.X + size.X / 2, at.Y + size.Y / 2),
+	}
+	fire(b, "InputBegan", press)
 	fire(b, "MouseButton1Down")
 	step(DT)
+	fire(b, "InputEnded", press)
 	fire(b, "MouseButton1Up")
 	fire(b, "MouseButton1Click")
 	fire(b, "Activated")

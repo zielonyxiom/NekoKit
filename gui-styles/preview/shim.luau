@@ -27,6 +27,9 @@ Color3.fromHex = function(h)
 	assert(#h == 6, "hex " .. tostring(h))
 	return Color3.new(tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255)
 end
+Color3.fromRGB = function(r, g, b)
+	return Color3.new(r / 255, g / 255, b / 255)
+end
 local UDim = {
 	new = function(s, o)
 		return { k = "u", s = s, o = o, Scale = s, Offset = o }
@@ -102,26 +105,38 @@ local Rect = {
 		return { k = "r", a = a, b = b, c = c, d = d }
 	end,
 }
+local KEYS = { Time = "t", Value = "v", Keypoints = "keys" } -- the long names Roblox has for the short ones here
+local KEY = {
+	__index = function(a, name)
+		return KEYS[name] and (rawget(a, KEYS[name]) or name == "Value" and rawget(a, "c"))
+	end,
+}
 local ColorSequenceKeypoint = {
 	new = function(t, c)
-		return { t = t, c = c }
+		return setmetatable({ t = t, c = c }, KEY)
 	end,
 }
 local NumberSequenceKeypoint = {
 	new = function(t, v)
-		return { t = t, v = v }
+		return setmetatable({ t = t, v = v }, KEY)
 	end,
 }
 local ColorSequence = {
-	new = function(k)
+	new = function(k, b)
+		if b then
+			k = { ColorSequenceKeypoint.new(0, k), ColorSequenceKeypoint.new(1, b) }
+		end
 		assert(#k >= 2 and k[1].t == 0 and k[#k].t == 1)
-		return { k = "cs", keys = k }
+		return setmetatable({ k = "cs", keys = k }, KEY)
 	end,
 }
 local NumberSequence = {
-	new = function(k)
+	new = function(k, b)
+		if b then
+			k = { NumberSequenceKeypoint.new(0, k), NumberSequenceKeypoint.new(1, b) }
+		end
 		assert(#k >= 2)
-		return { k = "ns", keys = k }
+		return setmetatable({ k = "ns", keys = k }, KEY)
 	end,
 }
 local Font = {
@@ -167,6 +182,13 @@ end
 function M.FindFirstChild(s, n)
 	for _, c in s._ch do
 		if c._p.Name == n then
+			return c
+		end
+	end
+end
+function M.FindFirstChildOfClass(s, n)
+	for _, c in s._ch do
+		if c._c == n then
 			return c
 		end
 	end
