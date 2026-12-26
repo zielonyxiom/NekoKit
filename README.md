@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.1.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
+**Version 2.2.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.2.0** You never have to type a skill name again: write what you want in normal words, and your AI picks the right skill by itself.
 - **2.1.0** A fourth GUI preset, Pixel Keep: a pixel art hero battler with ten screens, nine own heroes, a boss, and a team that fights behind the HUD.
 - **2.0.1** First test on a real Windows PC: signs look right in every console, and `doctor` notices tools that are there but don't run in this folder.
-- **2.0.0** NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -170,7 +170,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.0.1 is ON - 35 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.2.0 is ON - 35 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
@@ -396,7 +396,7 @@ There are <!-- auto:guides -->47<!-- /auto --> short pages. Read what you need, 
 
 ## The skills
 
-Write "Use the roblox-ui skill" and say what you want. Shorter: `/roblox-ui` in Claude Code, Cursor, Copilot and Cline, `$roblox-ui` in Codex. [Ready prompts](docs/playbook/19-PROMPTS.md) show how.
+**You never have to type these names.** Write what you want in normal words, like "the shop overlaps on my phone" or "make me a cool sword", and your AI picks the right skill by itself. In most tools a small script on your PC helps it choose. The list is only here so you see what it can do. [Example wishes](docs/playbook/19-PROMPTS.md)
 
 | | Skill | What it does |
 |---|---|---|
@@ -482,6 +482,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
 | `system` | lists the ready systems, or puts some into your game |
 | `economy` | plays a price list and shows walls ([example](tools/gamekit/example-economy.json)) |
+| `pick` | which skill fits these words? Your AI uses it, you don't have to |
 | `find` | searches the whole kit |
 | `frames` · `board` | video or screenshots become one sheet your AI can read |
 | `icon` · `thumb` | right size for Roblox, small preview, safe areas, checks |

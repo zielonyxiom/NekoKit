@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 (December 26, 2026)
+You never have to type a skill name again: write what you want in normal words, and your AI picks the right skill by itself.
+- `AGENTS.md` has a list from wishes to skills, and says which skills the AI uses without being asked, for example a cheat check after money code.
+- In Claude Code, Codex, Gemini CLI and Antigravity a script on your PC reads each message and names the skill that fits, in English and Polish, with typing mistakes too. New command `pick` does the same by hand.
+- The example prompts are normal wishes now.
+- After `gamekit update`, Codex asks once more for your yes: type `/hooks`.
+
 ## 2.1.0 (December 26, 2026)
 A fourth GUI preset, Pixel Keep: a pixel art hero battler with ten screens, nine own heroes, a boss, and a team that fights behind the HUD. New too: `gui-styles/preview/play.mjs` plays a whole GUI without Studio, clicks every button and names the line of each error.
 

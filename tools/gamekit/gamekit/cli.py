@@ -465,6 +465,18 @@ def cmd_find(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_pick(a: argparse.Namespace) -> int:
+    from .pick import pick
+    from .state import KIT, is_kit
+    rep = Report("pick")
+    home = "agent/.agents/skills" if is_kit(KIT) else ".agents/skills"
+    rep.data["skills"] = pick(" ".join(a.words), {p.parent.name for p in (KIT / home).glob("*/SKILL.md")})
+    rep.ok = [f"{home}/{s}/SKILL.md" for s in rep.data["skills"]]
+    if not rep.ok:
+        rep.notes.append("not clear from these words. Choose from the list in AGENTS.md, or ask one question")
+    return rep.emit(a.json)
+
+
 def cmd_menu(_a: argparse.Namespace) -> int:
     from .menu import main as menu
 
@@ -593,6 +605,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--most", type=int, default=8)
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_find)
+
+    s = sub.add_parser("pick", help="which skill fits these words? For the AI, so nobody has to know skill names")
+    s.add_argument("words", nargs="+", help="what the person wrote")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_pick)
 
     s = sub.add_parser("menu", help="everything with numbers to pick from")
     s.set_defaults(fn=cmd_menu)

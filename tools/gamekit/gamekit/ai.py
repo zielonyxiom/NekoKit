@@ -33,11 +33,11 @@ NEEDS = {
 }
 # tools that can start our checks by themselves: file, and event -> (its name there, which tools wake it)
 HOOKS = {
-    "claude": (".claude/settings.json", {"start": ("SessionStart", ""), "edit": ("PostToolUse", "Edit|Write|.*luau.*|.*script.*"), "stop": ("Stop", "")}),
-    "codex": (".codex/hooks.json", {"start": ("SessionStart", ""), "edit": ("PostToolUse", "apply_patch|Edit|Write|.*luau.*|.*script.*"), "stop": ("Stop", "")}),
-    "gemini": (".gemini/settings.json", {"start": ("SessionStart", ""), "edit": ("AfterTool", "write_file|replace|.*luau.*|.*script.*"), "stop": ("AfterAgent", "")}),
+    "claude": (".claude/settings.json", {"start": ("SessionStart", ""), "ask": ("UserPromptSubmit", ""), "edit": ("PostToolUse", "Edit|Write|.*luau.*|.*script.*"), "stop": ("Stop", "")}),
+    "codex": (".codex/hooks.json", {"start": ("SessionStart", ""), "ask": ("UserPromptSubmit", ""), "edit": ("PostToolUse", "apply_patch|Edit|Write|.*luau.*|.*script.*"), "stop": ("Stop", "")}),
+    "gemini": (".gemini/settings.json", {"start": ("SessionStart", ""), "ask": ("BeforeAgent", ""), "edit": ("AfterTool", "write_file|replace|.*luau.*|.*script.*"), "stop": ("AfterAgent", "")}),
     "cursor": (".cursor/hooks.json", {"start": ("sessionStart", ""), "edit": ("postToolUse", "Write"), "stop": ("stop", "")}),
-    "antigravity": (".agents/hooks.json", {"start": ("SessionStart", ""), "stop": ("Stop", "")}),
+    "antigravity": (".agents/hooks.json", {"start": ("SessionStart", ""), "ask": ("PreInvocation", ""), "stop": ("Stop", "")}),
 }
 SCRIPT = "tools/gamekit/hook.py"
 START = ("claude", "codex", "gemini", "opencode")  # the command has the same name

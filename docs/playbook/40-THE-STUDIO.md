@@ -76,7 +76,7 @@ A script can't see taste, fun, or a lie. For that there are the proof, the other
 
 ## 6. With a small model or a small plan
 1. One job per chat. New job, new chat: the docs carry the memory, not the chat.
-2. Name the skill and the file yourself: "Use roblox-ui. File: src/client/UI/Shop.luau."
+2. Name the file if you know it: "The buy button is too small. File: src/client/UI/Shop.luau." The skill it finds itself.
 3. Work from ready parts: `gamekit system`, `gamekit gui`, starter game. Changing is easier than inventing.
 4. Quick and Normal only. Ask a stronger model for one deep analysis, then let the small one build it step by step.
 5. No helpers. No "read all guides". `gamekit find` gives the three right places.

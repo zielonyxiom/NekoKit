@@ -52,6 +52,8 @@ Write:
 
 It shows the NekoKit sign, tells you what it can do, and asks what you want: a new game, renovate yours, a new GUI, repair something, or anything else.
 
+From then on just write what you want, in normal words. You never have to type the name of a skill or a command, the AI picks what it needs by itself.
+
 **Is it on?** The answer starts with `(=^.^=) NekoKit ... is ON` and a code. In `NekoKit.cmd`, "my games", you see the same code. No sign? Write: "Run the NekoKit check."
 
 New game with files (Rojo), in the game's folder:
@@ -88,18 +90,25 @@ Problems: `docs/playbook/16-STUDIO-MCP-AND-ROJO.md`.
 Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 
 ## 7. When the basics work
-| You want | Type or open |
+Just say it. You don't have to remember any names:
+
+| Write for example | Your AI then |
 |---|---|
-| an idea that is worth building | `roblox-deep-research` |
-| a look that isn't like every other game | `roblox-style-lab` |
-| thumbnails from ChatGPT or another picture model | `roblox-thumbnail-pack` |
-| a trailer or a Short | `roblox-video` |
-| to know if cheaters can get in | `roblox-security-review` |
-| ads | `roblox-ads` |
-| quests, daily gifts, trading, waves | `.\gamekit.cmd system`, guide `42-READY-SYSTEMS.md` |
-| an answer to a big question | `roblox-deep-analysis` |
-| newest kit for a game | `.\gamekit.cmd update ..\MyGame` |
-| one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then `docs/playbook/33-SECOND-BRAIN.md` |
+| "I have no idea what to build" | searches and tests ideas |
+| "my game looks like every other game" | finds a look of your own |
+| "I need a thumbnail" | makes an art pack for a picture model, or renders one |
+| "make a Short from my recordings" | plans and cuts it |
+| "can hackers get in?" | attacks your game and reports |
+| "should we add trading?" | thinks it through on one page first |
+| "add quests and a daily gift" | uses the ready systems, guide `42-READY-SYSTEMS.md` |
+| "help me with my ads" | plans them and reads the numbers. You pay and publish |
+
+Two things you start yourself, also in the menu of `NekoKit.cmd`:
+
+| You want | Type |
+|---|---|
+| the newest kit for a game | `.\gamekit.cmd update ..\MyGame` |
+| one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then guide `33-SECOND-BRAIN.md` |
 
 ## Honest list: what we have not tested
 - On a real Windows PC we tested the commands, the menu, a new game, the checks, the git check, the tests, and the installer as a dry run. The PC had most tools already, so the **real** installation on a fresh PC is not tested.

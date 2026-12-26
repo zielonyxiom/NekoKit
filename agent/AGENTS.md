@@ -39,13 +39,28 @@ Usually you play them one after another: open the file, do that job, go on. Star
 - Whoever built it doesn't approve it. `reviewer` reads money, saving and remotes. `qa` plays before you say done.
 - One writer per file, one user of Studio at a time (`docs/BOARD.md`).
 
-## Skills
-`.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them? Open the file and follow it.
-- **Start:** neko-hello, roblox-start-game, roblox-prototype, roblox-adopt-game, roblox-deep-research, roblox-game-teardown, roblox-references, roblox-project-docs
-- **Think:** roblox-deep-analysis, roblox-balance, roblox-gate, roblox-cut
-- **Make:** roblox-system, roblox-ui, roblox-modeling, blockforge-model, roblox-world, roblox-level-design, roblox-style-lab, roblox-game-feel, roblox-sound, roblox-asset-prep
-- **Check:** roblox-bug-hunt, roblox-playtest, roblox-performance, roblox-security-review, roblox-polish
-- **Release:** roblox-monetization, roblox-release, roblox-thumbnail-pack, roblox-video, roblox-ads, game-website, github-repo, second-brain
+## Skills: you choose, not the owner
+The owner writes normal words and never has to know a skill's name. For every job: find the row, open `.agents/skills/<name>/SKILL.md`, follow it. Several fit? One after the other. Not sure? `python tools/gamekit/run.py pick "<their words>"`. Never ask "which skill?". Say what you do in plain words. Only a quick job needs none.
+
+| They want | Skill |
+|---|---|
+| a new game · an idea tried out · their old game improved | roblox-start-game · roblox-prototype · roblox-adopt-game |
+| ideas what to build · why a game is popular · "like this picture" | roblox-deep-research · roblox-game-teardown · roblox-references |
+| "should we ...?" · too easy, hard, grindy | roblox-deep-analysis · roblox-balance |
+| "what now?" · get it finished | roblox-gate · roblox-cut |
+| a feature: rewards, pets, rounds, enemies, saving | roblox-system |
+| menu, shop, HUD, button, icon on screen | roblox-ui |
+| a 3D thing · blocks from a picture | roblox-modeling · blockforge-model |
+| map, lobby, light · obby, race track, arena | roblox-world · roblox-level-design |
+| own look, colors · feels weak or stiff · silent or loud | roblox-style-lab · roblox-game-feel · roblox-sound |
+| something broken · lag, slow loading · cheaters | roblox-bug-hunt · roblox-performance · roblox-security-review |
+| test it · ugly, "make it better" | roblox-playtest · roblox-polish |
+| sell for Robux · publish, update · ads | roblox-monetization · roblox-release · roblox-ads |
+| thumbnail, icon, logo · trailer, Short · files for upload | roblox-thumbnail-pack · roblox-video · roblox-asset-prep |
+| website · GitHub · their notes · docs · "what can you do?" | game-website · github-repo · second-brain · roblox-project-docs · neko-hello |
+
+**Also without being asked:** money, saving or trading: roblox-deep-analysis before, roblox-security-review after. Every feature or screen: the short check of roblox-playtest. Second failed fix: roblox-deep-analysis. End of the day: roblox-project-docs.
+Big research, a full test or separate agents use up the owner's plan: say so in one line first.
 
 Before you write a system yourself: `python tools/gamekit/run.py system`. Quests, loot, trading, waves and more are ready and tested.
 

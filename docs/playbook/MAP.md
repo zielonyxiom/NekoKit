@@ -159,6 +159,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `on`: is NekoKit really working here? tests rules, skills, roles, self-checks, and shows the sign
 - `pack`: folders of model pictures -> art pack for a picture model: overview, readme, zip
 - `palette`: extract a 5-color palette (k-means) from reference images
+- `pick`: which skill fits these words? For the AI, so nobody has to know skill names
 - `pixel-fix`: fill transparent pixels with the nearest edge color (no fringes)
 - `sheet`: pack sprites into a ≤1024 sheet + Luau rect map
 - `swirl`: your colors -> a seamless swirl finish for blades, pets, cars, gems

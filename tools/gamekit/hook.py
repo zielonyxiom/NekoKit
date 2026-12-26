@@ -8,6 +8,7 @@
 
 AI tools start it by themselves (gamekit ai writes their settings):
     hook.py start <tool>   a session begins: check the kit, show the sign, give the short rules
+    hook.py ask <tool>     the person wrote something: which skill fits? (not in Cursor, it takes no words from here)
     hook.py edit <tool>    a file was written: look at it at once
     hook.py stop <tool>    the AI wants to end its turn: not with broken code
 
@@ -15,6 +16,7 @@ It reads and writes only inside the game's folder, sends nothing anywhere, and a
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -27,6 +29,7 @@ TRIES = 2  # so often the AI is sent back for the same work, then a person has t
 
 from gamekit import check, on, state  # noqa: E402
 from gamekit.lint import lint_text  # noqa: E402
+from gamekit.pick import pick  # noqa: E402
 
 
 def memory(data: dict | None = None) -> dict:
@@ -59,6 +62,27 @@ def start(tool: str) -> dict:
     if tool == "antigravity":
         return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
     return {"systemMessage": line, "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}
+
+
+def ask(tool: str, event: dict, mine: dict) -> dict:
+    """The person writes normal words, we name the skill. Their words are read here and not kept"""
+    words = str(event.get("prompt") or event.get("lastUserInput") or "")
+    mark = hashlib.sha1(words.encode("utf-8", "replace")).hexdigest()[:12]
+    if tool == "antigravity" and mark == mine.get("heard"):
+        return {}  # it asks again before every single step
+    mine["heard"] = mark
+    if not on.said_hello(GAME):
+        return {}  # the hello comes first, and it leads to the right skill itself
+    have = {p.parent.name for p in (GAME / ".agents/skills").glob("*/SKILL.md")}
+    fits = [s for s in pick(words, have) if s not in mine.setdefault("skills", [])]
+    if not fits:
+        return {}
+    mine["skills"] += fits
+    text = (f"NekoKit: this message sounds like {' and '.join(f'.agents/skills/{s}/SKILL.md' for s in fits)}. Read it and work by it, unless they mean something else. "
+            "They never have to name a skill. Say what you do in plain words.")
+    if tool == "antigravity":
+        return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
+    return {"hookSpecificOutput": {"hookEventName": "BeforeAgent" if tool == "gemini" else "UserPromptSubmit", "additionalContext": text}}
 
 
 def studio_code(event: dict) -> list[str]:
@@ -143,7 +167,9 @@ def main() -> int:
     if what == "start" and event.get("source") not in ("compact", "resume"):
         rows.pop(key, None)
     mine = rows.setdefault(key, {"began": time.time() - 1, "kinds": [], "asked": []})
-    answer = start(tool) if what == "start" else edit(tool, event, mine) if what == "edit" else stop(tool, mine, level == "light")
+    if what == "start":
+        mine["skills"] = []  # a shortened chat has forgotten what it read
+    answer = start(tool) if what == "start" else ask(tool, event, mine) if what == "ask" else edit(tool, event, mine) if what == "edit" else stop(tool, mine, level == "light")
     mine["last"] = time.time()
     everything["sessions"] = dict(sorted(rows.items(), key=lambda r: r[1].get("last", 0))[-20:])
     if not event.get("selftest"):

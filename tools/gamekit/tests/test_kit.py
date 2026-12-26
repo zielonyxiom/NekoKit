@@ -28,7 +28,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gamekit import (  # noqa: E402
-    ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pixelfix, scaffold, state, systems, video,
+    ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pick, pixelfix, scaffold, state, systems, video,
 )
 
 
@@ -509,6 +509,20 @@ class Checks(unittest.TestCase):
         self.write("--!strict\nloadstring(x)()\n")
         return self.hook("stop", tool, session_id=tool)
 
+    def test_a_message_gets_its_skill_once(self):
+        self.hook("start")
+        self.assertEqual(self.hook("ask", prompt="the shop gui overlaps on my phone"), {}, "first the hello")
+        (self.game / ".nekokit/hello").write_text("")
+        said = self.hook("ask", prompt="the shop gui overlaps on my phone")["hookSpecificOutput"]
+        self.assertEqual(said["hookEventName"], "UserPromptSubmit")
+        self.assertIn("skills/roblox-ui/SKILL.md", said["additionalContext"])
+        self.assertEqual(self.hook("ask", prompt="the shop gui overlaps again"), {})
+        self.hook("start", source="compact")
+        self.assertTrue(self.hook("ask", prompt="the shop gui overlaps again"))
+        self.assertEqual(self.hook("ask", "gemini", session_id="g", prompt="its so laggy")["hookSpecificOutput"]["hookEventName"], "BeforeAgent")
+        self.assertIn("injectSteps", self.hook("ask", "antigravity", session_id="a", lastUserInput="its so laggy"))
+        self.assertNotIn("laggy", (self.game / ".nekokit/session.json").read_text(), "their words are not kept")
+
     def test_own_settings_stay(self):
         path = self.game / ".claude/settings.json"
         path.write_text(json.dumps({"model": "mine", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "bell"}]}]}}))
@@ -579,9 +593,40 @@ class Map(unittest.TestCase):
         self.assertFalse(row["ok"])
         self.assertIn("rokit install", row["fix"])
 
+    def test_one_version(self):
+        from gamekit import __version__, gui
+        newest = next(line for line in (gui.KIT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines() if line.startswith("## "))
+        self.assertEqual(newest.split()[1], __version__, "tools/gamekit/gamekit/__init__.py and CHANGELOG.md")
+
     def test_example_economy(self):
         from gamekit import economy, gui
         self.assertTrue(economy.play(economy.read(gui.KIT / "tools/gamekit/example-economy.json")))
+
+
+class Pick(unittest.TestCase):
+    """Nobody has to type the name of a skill"""
+
+    def test_every_skill_is_found_by_normal_words(self):
+        for name, words in pick.SAY.items():
+            self.assertEqual(pick.pick(words)[:1], [name], words)
+
+    @unittest.skipUnless(FULL_KIT, "only in the full kit folder, not inside a game")
+    def test_every_skill_has_words_and_a_row(self):
+        from gamekit import gui
+        have = {p.parent.name for p in (gui.KIT / "agent/.agents/skills").glob("*/SKILL.md")}
+        self.assertEqual(have, set(pick.WORDS))
+        self.assertEqual(have, set(pick.SAY))
+        rules = (gui.KIT / "agent/AGENTS.md").read_text(encoding="utf-8")
+        self.assertEqual([s for s in have if s not in rules], [])
+
+    def test_small_talk_is_left_alone(self):
+        for words in ("ok", "yes do it", "thanks!", "no, the red one", "continue", "do the second option", "report what you did", "how old are you", "/roblox-ui shop"):
+            self.assertEqual(pick.pick(words), [], words)
+
+    def test_typing_mistakes_and_polish(self):
+        self.assertIn("roblox-thumbnail-pack", pick.pick("make thumbnials for me"))
+        self.assertIn("roblox-bug-hunt", pick.pick("nie działa zapis gry"))
+        self.assertIn("roblox-start-game", pick.pick("chcę zrobić grę o rybach"))
 
 
 class Studio(unittest.TestCase):

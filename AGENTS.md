@@ -22,7 +22,7 @@ The rules for games are in `agent/AGENTS.md`, not here.
 - `showcase/` holds pictures and small videos only, with their own license. Never the game's models.
 - `brain/` is an empty template. Nobody's real notes go in there.
 - A new repository: read it first, check the license file, then add a row to `setup/repos.txt` and `docs/playbook/18-REPOS.md`.
-- New skill: folder in `agent/.agents/skills/`, its name in the list of `agent/AGENTS.md`. What an AI must always read stays short: a rule that a script can check belongs into `tools/gamekit/gamekit/check.py`, not into a text. New role: file in `agent/.agents/agents/`, only `name` and `description` on top.
+- New skill: folder in `agent/.agents/skills/`, its row in the list of `agent/AGENTS.md`, and its words with one real sentence in `tools/gamekit/gamekit/pick.py`, so nobody has to type its name. What an AI must always read stays short: a rule that a script can check belongs into `tools/gamekit/gamekit/check.py`, not into a text. New role: file in `agent/.agents/agents/`, only `name` and `description` on top.
 - After a new guide, skill, role, system or command: `python tools/kitmap.py`.
 - Before you say done: the tests from `README.md`, `stylua --check base/src tools systems`, then `new` and `add` into a temporary folder.
 - Write the change into `CHANGELOG.md`. Its first sentence shows up on the front page.

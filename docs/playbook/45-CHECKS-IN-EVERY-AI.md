@@ -4,7 +4,7 @@ A rule in a text works as long as the model remembers it. A small model or a lon
 
 ## The sign
 ```text
-(=^.^=) NekoKit 2.0.1 is ON - 35 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.2.0 is ON - 35 skills, team of 14 - sign 7F3A
 ```
 The first answer of your AI starts with it. The four characters at the end come from today's date and all kit files in this game. Get them yourself:
 ```console
@@ -19,6 +19,7 @@ It can't test whether a model follows a rule about taste, or whether Studio is c
 | When | What | What happens |
 |---|---|---|
 | Session starts | the kit | sign and short rules, also after a long chat was shortened |
+| You write a message | which skill fits your words. Works for English and Polish, with typing mistakes too | the AI gets the name of the skill, once per chat. Your words stay on your PC |
 | Code file changed | Luau traps, endless loops, `loadstring`, foreign code by number, keys in files. In the starter structure also network messages outside of `Net` | goes back to the AI with file and line |
 | Code sent into Studio | the same traps | goes back to the AI |
 | First time saving, purchases, network or screens are touched | | one sentence with the most important rule |
