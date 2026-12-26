@@ -6,6 +6,7 @@ Switch parts of your live game on and off without publishing it again, a guide f
 - **New in the starter:** `FlagService`. Switches from `Config/Flags.luau` can be changed on Creator Hub while people play. Players get a message before their server restarts.
 - **Five more mistakes get caught by themselves**, in every AI and at every commit: old Roblox names in new code, `wait`, saving or web calls without a `pcall`, client scripts that ask for server-only places, `LocalPlayer` on the server.
 - **Fewer false alarms:** the check called correct lines wrong when a line began with a bracket, and loops that end with `break`. It judges them like Luau itself now.
+- **Any name works:** a game called "Don't Chop!" or "Żółty Kot" was refused before. New games also get a README of their own.
 - **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright.
 - Six new lines in "Our mistakes", all from tonight's tests.
 - The page starts with how to start.

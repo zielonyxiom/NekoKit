@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 
 from . import __version__, ai, check, state
@@ -103,19 +104,22 @@ def new_game(dest: Path, name: str, port: int, tools: str = "all") -> list[str]:
     chosen = ai.pick(tools)
     if dest.exists() and any(dest.iterdir()):
         raise FileExistsError(f"{dest} exists and is not empty. For a game that already exists use: gamekit add \"{dest}\"")
-    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9 _-]{1,40}", name):
-        raise ValueError("name: letters, digits, space, _ or -, 2-41 chars, starting with a letter")
+    name = " ".join(name.split())
+    # for the project and the save data: plain letters and digits. "Żółty Kot!" becomes ZoltyKot
+    plain = unicodedata.normalize("NFKD", name.translate(str.maketrans("łŁøØßđĐ", "lLoOsdD")))
+    safe = re.sub(r"[^A-Za-z0-9]", "", plain)[:30] or "Game"
+    if not 2 <= len(name) <= 50 or re.search(r'[<>"\\|`]', name) or not any(c.isalnum() for c in name):
+        raise ValueError('the name needs 2 to 50 characters, without < > " \\ | `')
     shutil.copytree(KIT / "base", dest, ignore=IGNORE, dirs_exist_ok=True)
     (dest / "src/client/Kit").mkdir(parents=True)
     git = check._git(dest, "rev-parse", "--git-dir") is not None or check._git(dest, "init", "-q") is not None
     _put(dest, chosen)
     proj = dest / "default.project.json"
     data = json.loads(proj.read_text(encoding="utf-8"))
-    safe = re.sub(r"[^A-Za-z0-9]", "", name)
     data["name"] = safe
     data["servePort"] = port
     proj.write_text(json.dumps(data, indent="\t") + "\n", encoding="utf-8")
-    for doc in dest.glob("docs/*.md"):
+    for doc in [dest / "README.md", *dest.glob("docs/*.md")]:
         text = doc.read_text(encoding="utf-8")
         if "<Game>" in text:
             doc.write_text(text.replace("<Game>", name), encoding="utf-8")

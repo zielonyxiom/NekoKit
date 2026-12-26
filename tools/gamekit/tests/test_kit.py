@@ -148,6 +148,17 @@ class Scaffold(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp)
 
+    def test_names_people_really_use(self):
+        for n, (name, plain) in enumerate((("Don't Chop!", "DontChop"), ("Żółty Kot", "ZoltyKot"), ("99 Nights", "99Nights"), ("猫の店", "Game"))):
+            d = self.tmp / f"n{n}"
+            scaffold.new_game(d, name, 34880)
+            self.assertIn(f'"{plain}_PlayerData_v1"', (d / "src/shared/Config/Game.luau").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads((d / "default.project.json").read_text(encoding="utf-8"))["name"], plain)
+            self.assertTrue((d / "README.md").read_text(encoding="utf-8").startswith(f"# {name}\n"))
+        for bad in ("", "a", "<b>", "!!!", "x" * 51):
+            with self.assertRaises(ValueError):
+                scaffold.new_game(self.tmp / "bad", bad, 34880)
+
     def test_new_game_is_complete(self):
         d = self.tmp / "g"
         scaffold.new_game(d, "Sky Farm", 34880)
