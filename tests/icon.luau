@@ -5,7 +5,7 @@
 --   \_=_/  ______  \      NekoKit
 --     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 -- ~ ~ ~
--- Run from the kit folder: luau tests/icon.luau
+-- Run from the kit folder: lune run ../tests/icon.luau (in base/)
 -- Icon.fit must center every shape and fill the frame, whatever the shape and the frame.
 local Icon = require("../tools/client/Icon")
 

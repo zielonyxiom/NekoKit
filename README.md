@@ -579,10 +579,10 @@ Something broken? Open an issue with the error and what you typed.
 python -m unittest discover -s tools/gamekit/tests
 python tools/sign.py --check
 python tools/readme.py --check
-luau tests/icon.luau
 python tools/kitmap.py --check
-lune run systems/run.luau
-cd base && lune run tests/run.luau
+cd base                             rokit.toml is here
+lune run ../systems/run.luau
+lune run tests/run.luau
 ```
 
 </details>

@@ -6,7 +6,7 @@ What they are for, how to connect them, sets per genre: [guide 42](https://githu
 ```console
 gamekit.cmd system                          the list
 gamekit.cmd system Quests,Daily ..\MyGame   into a game
-lune run systems/run.luau                       the tests
+cd base && lune run ../systems/run.luau         the tests
 ```
 
 `SystemsService.luau` connects them with the saving of the starter game.

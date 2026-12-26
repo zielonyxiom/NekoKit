@@ -34,6 +34,7 @@ jobs:
       - run: pip install pillow numpy
       - run: python -m unittest discover -s tools/gamekit/tests
       - run: python tools/sign.py --check
+      - run: python tools/kitmap.py --check
 
   game:
     runs-on: ubuntu-latest
@@ -56,9 +57,14 @@ jobs:
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
           cd /tmp/game && ~/bin/rokit install --no-trust-check
       - name: Tests of the ready systems
-        run: lune run systems/run.luau
+        working-directory: base
+        run: |
+          ~/bin/rokit install --no-trust-check
+          lune run ../systems/run.luau
+          lune run ../tests/icon.luau
       - name: Format
-        run: stylua --check base/src tools systems
+        working-directory: base
+        run: stylua --check src tests ../tools ../systems ../tests
       - name: The new game installs, builds and passes its tests
         working-directory: /tmp/game
         run: |

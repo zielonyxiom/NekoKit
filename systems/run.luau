@@ -6,7 +6,7 @@
 --   /|   |\    github.com/zielonyxiom/NekoKit
 --  (_|   |_)
 -- ~ ~ ~
--- Tests of the ready systems. No Studio needed:   lune run systems/run.luau
+-- Tests of the ready systems. No Studio needed. In the kit, in base/:   lune run ../systems/run.luau   In a game:   lune run tools/systems/run.luau
 local Board = require("./src/Board")
 local Boosts = require("./src/Boosts")
 local Brain = require("./src/Brain")

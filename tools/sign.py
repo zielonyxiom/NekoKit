@@ -70,7 +70,7 @@ def main() -> int:
             if not check:
                 path.write_bytes(new)
 
-    for path in sorted(ROOT.rglob("*")):
+    for path in sorted(ROOT.rglob("*"), key=lambda p: p.as_posix()):
         known = path.suffix in MARK or path.name in MARK or path.relative_to(ROOT).as_posix() in ALSO
         if not known or not path.is_file() or SKIP & set(path.relative_to(ROOT).parts):
             continue
@@ -79,7 +79,7 @@ def main() -> int:
     for number, path in enumerate(guides):
         put(path, footed(path, ["```text", *small(number), "```"]))
     for pattern in SHORT:
-        for path in sorted(ROOT.glob(pattern)):
+        for path in sorted(ROOT.glob(pattern), key=lambda p: p.as_posix()):
             put(path, footed(path, [f"<!-- {LINE} -->"]))
     for name in old:
         print(("not signed: " if check else "signed: ") + name)
