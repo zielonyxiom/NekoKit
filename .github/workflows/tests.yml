@@ -55,7 +55,10 @@ jobs:
           unzip -qo rokit.zip && chmod +x rokit
           echo "$HOME/bin" >> "$GITHUB_PATH"
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
-          cd /tmp/game && ~/bin/rokit install --no-trust-check
+          cd /tmp/game
+          # GitHub limits downloads without a name, so say who we are, and try again when it is busy
+          ~/bin/rokit authenticate github --token "$GITHUB_TOKEN" --skip-parse --skip-verify
+          for i in 1 2 3; do ~/bin/rokit install --no-trust-check && break; [ $i = 3 ] && exit 1; sleep 20; done
       - name: Tests of the ready systems
         working-directory: base
         run: |
