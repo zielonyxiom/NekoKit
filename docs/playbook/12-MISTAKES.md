@@ -55,6 +55,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
+| A menu slid out and never came back | Its resting place was kept in a table with weak keys, and the entry vanished. Two of our own GUI presets had this | A normal table, cleared on `Destroying` |
+| Full pictures left a gap on phones with a notch | Sized by the camera's `ViewportSize` | Take the size from a ScreenGui that covers the screen |
 | Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | Screens sit directly in PlayerGui, or in a ScreenGui there, with `ResetOnSpawn` off. For old folders: `StarterGui.ResetPlayerGuiOnSpawn = false` |
 | The result of the last match opened over the next one | It waited for an animation, and nobody told it that the match had started | Give each waiting window a number, and drop it when the number is old |
 | The screen stayed black between two menus | The code behind the cover had an error, so nobody took the cover away | Run it in `task.spawn`. The cover always opens again |
@@ -116,6 +118,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | Studio connection dropped | Several screenshots at once | One capture at a time |
 | Screenshots were black | Studio was minimized or covered | Keep the window visible, or use `RayCam` |
+| A test ended by itself right after the start, twice | It was started directly after stopping the last one (the cause is a guess) | Wait a few seconds between stop and start |
 | Playtest ran in the wrong light | A capture changed Lighting | Put back what you touch |
 | Changes went into the wrong place | Two places open | Check the name before writing |
 | `generate_mesh` stopped working | About 15 at once | A few at a time |

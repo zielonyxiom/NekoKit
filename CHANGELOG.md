@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.3 (December 26, 2026)
+Menus that slide away always come back, and your AI can switch Studio to a phone by itself.
+- Tip Off and Neon Arena kept the resting places of their parts in a table that Luau may empty. Fixed, and the self-check warns about it now. Took one of them before? Copy its new `Live.luau` from `gui-styles/<preset>/src` over yours.
+- New in the guides: phones with a notch, own jump buttons, a camera that looks at the ceiling, and checking every camera of a scene.
+
 ## 2.4.2 (December 26, 2026)
 The GUI presets stay on the screen when a player respawns.
 - Night Harbor, Sunny Patch, Pixel Keep, Tip Off and Neon Arena kept their screens in a Folder, and Roblox deletes that with the old character. They sit in one ScreenGui with `ResetOnSpawn` off now. Checked in our preview player, a check in Studio is still to come.

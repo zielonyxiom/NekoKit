@@ -19,6 +19,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - LAW for games with aiming: scripts never turn the view. A "nice" shake made our aim miss, and players noticed within minutes.
 - Safe ways to add punch: small field of view pulse (1 to 3 degrees), move the held tool, flash the target, sound.
 - Third person and vehicles: smooth follow, no tree or wall in between, no sudden cuts.
+- Third person with a locked mouse: players can tilt until only the ceiling is on the screen. Limit how far up the camera looks, right after the camera step, but not during a scene.
 - Cutscenes: check the camera path against houses and trees. Always skippable. Give control back exactly where it was.
 - Held items stay in the lower third and never hide the center.
 
@@ -107,7 +108,9 @@ Big reward: rays, burst, sound, your number, 1 to 3 seconds, can be skipped.
 A dunk, a finishing move, a goal: a camera cut makes it feel huge, the first three times.
 - **Rare.** One cooldown for the whole server, not one per player. Players asked us to keep them rare.
 - **At least three camera versions,** never the same twice in a row.
-- **Clear view:** hide every body that is closer than about 3 studs to the lens, or stands in the first 60% of the line to the hero. Show all of them again afterwards, also when the scene is broken off.
+- **Clear view:** hide every body that is closer than about 3 studs to the lens, or stands in the first 60% of the line to the hero. Show all of them again afterwards, also when the scene is broken off. **Never hide the hero of the scene.** Name tags are off while it runs.
+- **Quiet around it:** effects and messages of other players go to a small strip at the side.
+- **Look at every camera:** a test switch in Studio holds one moment of the scene still, then take a picture from each version.
 - **Stop the world fairly.** A freeze must push **every** clock by the same time: match, shot clock, cooldowns, effects that end. Easiest: all of them ask one shared match time that stands still.
 ```lua
 local frozen = 0 -- seconds the match has stood still so far

@@ -55,7 +55,7 @@ local playing = false -- true while the match is shown
 local busy = false -- the bands run over the screen
 local loops: { [any]: { Tween } } = {}
 local plates: { [any]: { any } } = {} -- the stretched plates of each screen
-local home: { [any]: UDim2 } = setmetatable({}, { __mode = "k" }) :: any
+local home: { [any]: UDim2 } = {} -- where parts rest. Never with weak keys: Luau forgets them while the part still lives
 local hovered: (() -> ())? = nil
 local stars = Demo.Player.Stars
 local count = table.clone(Demo.Spins) :: any
@@ -82,8 +82,19 @@ local function sound(name: string)
 	end
 end
 
+local function keep(i: any, at: UDim2)
+	if not home[i] then
+		i.Destroying:Once(function()
+			home[i] = nil
+		end)
+	end
+	home[i] = at
+end
+
 local function rest(i: any): UDim2
-	home[i] = home[i] or i.Position
+	if not home[i] then
+		keep(i, i.Position)
+	end
 	return home[i]
 end
 

@@ -38,6 +38,8 @@ KINDS = {
                 "Client messages: check type, range, distance, owner and rate on the server. Never take a price or damage from the client (guide 28)."),
     "screen": (re.compile(r"\"ScreenGui\"|UDim2\.|\"TextLabel\"|\"ImageButton\""),
                "Screens: look at it on PC and on a small phone before you say done (guide 08)."),
+    "weak": (re.compile(r"__mode\s*="),
+             "Weak tables: an Instance as weak key can vanish while it still lives. Use a normal table and clear it on Destroying (guide 08)."),
 }
 RISKY = ("money", "saving")
 

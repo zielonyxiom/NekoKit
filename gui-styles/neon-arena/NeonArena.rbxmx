@@ -1189,7 +1189,7 @@ local playing = false -- true while the match is shown
 local busy = false -- the bands run over the screen
 local loops: { [any]: { Tween } } = {}
 local plates: { [any]: { any } } = {} -- the stretched frames of each screen
-local home: { [any]: UDim2 } = setmetatable({}, { __mode = "k" }) :: any
+local home: { [any]: UDim2 } = {} -- where parts rest. Never with weak keys: Luau forgets them while the part still lives
 local hovered: (() -&gt; ())? = nil
 local you = Demo.Player
 local count = table.clone(Demo.Spins) :: any
@@ -1221,8 +1221,19 @@ local function sound(name: string)
 	end
 end
 
+local function keep(i: any, at: UDim2)
+	if not home[i] then
+		i.Destroying:Once(function()
+			home[i] = nil
+		end)
+	end
+	home[i] = at
+end
+
 local function rest(i: any): UDim2
-	home[i] = home[i] or i.Position
+	if not home[i] then
+		keep(i, i.Position)
+	end
 	return home[i]
 end
 
@@ -1319,7 +1330,7 @@ function Live.fit()
 			if not open and not playing then
 				side.Position = at
 			end
-			home[side] = at
+			keep(side, at)
 		end
 	end
 end
@@ -2679,7 +2690,7 @@ function Live.labels()
 		end
 	end
 	local at = if touch then UDim2.new(1, -1861 + 440, 1, -1048 - 20) else UDim2.new(0.5, -0.5 * 1861, 1, -1048)
-	home[r.Low] = at
+	keep(r.Low, at)
 	r.Low.Position = at
 	r.Corner.Visible = not touch
 end
