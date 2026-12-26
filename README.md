@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.5.0** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
+**Version 2.5.1** · changed December 26, 2026 · 48 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) on every change: the kit on Windows and Linux, and a new game made from it.
 
 **What is new**
 <!-- auto:news -->
+- **2.5.1** Switch parts of your live game on and off without publishing it again, and a guide for everything after the release.
 - **2.5.0** The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
 - **2.4.5** Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
-- **2.4.4** Tip Off and Neon Arena leave room for the notch of a phone.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -217,7 +217,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->47<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->48<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, game passes, messages on screen, statistics, light and color presets, tests that GitHub runs by itself.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -316,7 +316,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-There are <!-- auto:guides -->47<!-- /auto --> short pages. Read what you need, in any order.
+There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, in any order.
 
 **Begin here**
 
