@@ -2,6 +2,7 @@
 
 ## Before every test
 Right place open? Edit mode? Nobody playing? Saved? Which store is used, mock or live?
+The owner may join a test that you started. Look for their input (movement, chat, clicks) before you stop it.
 
 ## Short test (after each change, 2 to 3 minutes)
 1. Start play. Console: no red lines from our scripts.
@@ -43,6 +44,7 @@ owner a list with one line each: what to do, what should happen.
 ## Test helpers worth building on day one
 - A Studio-only key for money and items, and one to jump to the next phase. Check `RunService:IsStudio()` on the server.
 - Server functions to start each event, enemy and ending by hand.
+- For fast games, one `BindableFunction` that exists only in Studio and sets a whole moment: places, ball, energy, clock. "Last second, ball in the air" is then tested in seconds instead of played for ten minutes.
 - A switch for the device size.
 - One command that prints the state: phase, players, counts.
 Take them out, or make sure they can't run in the live game.

@@ -72,15 +72,20 @@ Walk through every door with a real avatar.
 - Under 20,000 triangles or Roblox refuses. Hand item about 300 to 3,000, prop 100 to 1,500, vehicle 5,000 to 10,000.
 - One mesh with one baked texture beats twenty meshes. Repeat the same mesh: the engine draws copies cheaply.
 - Pivot at the place it turns around: wheel center, door hinge, grip.
+- A `Part` with the shape Ball always stays round. An egg or a flat drop: a block with a `SpecialMesh` of type Sphere.
 - Front along one agreed axis. Write it on the card.
 - Import with the 3D Importer, check scale, collision, and that it still looks like the render.
 - `generate_mesh`: ask for a few at a time. After about 15 at once we were blocked for a while.
+- Generate in Edit mode, not while the game is playing.
+- Look at generated hair, hats and helmets from the front, side and back, **on the head**. They can bring a white head or loose crumbs along. Crumbs: read the mesh with `EditableMesh`, find the pieces that hang together, remove the small ones below the hair, save it as a new mesh.
 
 **Swords, axes, pets and other things that should look rare:** shapes, a swirl finish and auras are in `34-RARE-ITEMS.md`.
 
 ## Characters and animals
 - Rig before detail: Motor6Ds or bones with names. Joints at hip, knee, shoulder, elbow, neck.
+- The `PrimaryPart` of an R6 avatar can be the head. For place and direction always take `HumanoidRootPart`.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.
+- A crowd that only stands and cheers from afar needs no joints and no attachments. Taking them out cut our instances about in half.
 - Give weight: body drops on each step, head follows late, feet stay where they stand.
 - Real animal references for how it walks. Bad animation looks worse on a good model. If it can't be made good, replace the creature.
 - Scary: silhouette, stillness, eyes, wrong proportions. No blood and gore, and keep the age rating in mind.

@@ -13,6 +13,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Feedback list came back with the same points again | Points were lost in a long message | Every point gets its own checkbox and a proof |
 | One icon was fixed, twenty others had the same fault | Feedback was read as a single case | Feedback on one is a rule for all of its kind |
 | An agent stopped a playtest the owner was in | It didn't check the state | Check Studio's state before each action |
+| The owner had joined our own test, it was nearly stopped under them | "I started it, so I may end it" | Look for a person's input before you stop any test |
 | Owner pressed Play while code was half edited | Several edits over minutes | Prepare the edit, then write it in one go |
 | The place was closed and work was nearly lost | Not saved for hours | Remind the owner to save after each batch. Keep code in git or files too |
 | Extra Studio windows made the PC crawl | A second one was opened for a test | One Studio window, unless the owner agrees |
@@ -37,6 +38,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
+| Generated hair had a white head inside, or crumbs in the air | Looked at from one side, without the head | Front, side, back, on the head. Remove loose pieces |
 
 ## UI
 | What happened | Why | Rule |
@@ -53,6 +55,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Menu didn't fit on small windows | Tested at 1080p only | Check all sizes in `08-UI.md` |
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
+| Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | `StarterGui.ResetPlayerGuiOnSpawn = false` |
 | The screen stayed black between two menus | The code behind the cover had an error, so nobody took the cover away | Run it in `task.spawn`. The cover always opens again |
 | The match began, but the locker lay over it | The server's call came while the player had a window open | A call from the server waits until nothing moves, then closes every window first |
 | Buttons gave things that did not exist | Example answers were still in a real game | Without a handler a button says "not open yet". Only the server gives |
@@ -72,6 +75,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Near the fire the night felt harmless | Safe place had no signs of danger | Eyes, steps and sounds stay near |
 | Built houses had no use | Built for looks | Show the benefit before building |
 | Same swing over and over | One animation | Three or more, shuffled |
+| A great camera scene became annoying | It came on every big move | One shared cooldown, three versions, never the same twice in a row |
+| A player stood right in front of the scene's camera | Only the hero was placed | Hide who is near the lens or in the line, show them again after |
 | Monsters slid, or walked through trees | No path check, no step sync | Real paths, speed fits the steps |
 | A tree vanished after the first hit | The cut version was not loaded | Draw the next state before it is needed |
 | Straw dolls started the danger music | Counted as monsters | Tag decoration as decoration |
@@ -87,6 +92,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Server crashed at start | Line began with `(` | Assign to a local first |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
+| A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
+| Some players missed a step of the match | A state lasted less than a frame, the client waited to see it | React to the new state, never require that the one before was seen |
 | Test runs overwrote the real save | Studio used the live store | Mock store, or copy and put back |
 | Play time was not saved | Written after the session had ended | Write in a hook before the final save |
 | Impact speed was always about 0 | Read inside `Touched` | Compare speed between frames |

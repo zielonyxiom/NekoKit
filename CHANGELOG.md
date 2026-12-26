@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 (December 26, 2026)
+Lessons from a fast sports game: camera scenes in the middle of a match, states that hang, and testing one moment in seconds.
+- Guide 10 has a new part on short scenes: one shared cooldown, a clear view for the camera, and a match clock that stands still for everybody.
+- Seven new rows in our mistakes, and new traps for UI that vanishes with a new body, generated hair and crowds.
+
 ## 2.4.0 (December 26, 2026)
 A sixth GUI preset, Neon Arena: one anime sports GUI for volleyball, soccer, basketball, tennis, football and baseball, choose the sport and the whole GUI changes with it.
 - Eleven screens, from the lobby over the match HUD to the best player. A sport is one entry in `Demo.luau`, a new one needs no new code.

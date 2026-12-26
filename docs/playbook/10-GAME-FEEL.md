@@ -103,6 +103,22 @@ up = (up + dt * (k * press - gravity)) / (1 + dt * c + dt * dt * k)
 Build up, silence, moment, release. Rare and short. Offer a switch for jumpscares. Never flash fast (more than 3 per second).
 Big reward: rays, burst, sound, your number, 1 to 3 seconds, can be skipped.
 
+## Short scenes in the middle of a match
+A dunk, a finishing move, a goal: a camera cut makes it feel huge, the first three times.
+- **Rare.** One cooldown for the whole server, not one per player. Players asked us to keep them rare.
+- **At least three camera versions,** never the same twice in a row.
+- **Clear view:** hide every body that is closer than about 3 studs to the lens, or stands in the first 60% of the line to the hero. Show all of them again afterwards, also when the scene is broken off.
+- **Stop the world fairly.** A freeze must push **every** clock by the same time: match, shot clock, cooldowns, effects that end. Easiest: all of them ask one shared match time that stands still.
+```lua
+local frozen = 0 -- seconds the match has stood still so far
+local function matchTime(): number
+	return workspace:GetServerTimeNow() - frozen
+end
+-- after a scene of 1.8 seconds, once, on the server:
+frozen += 1.8
+```
+Every clock that compares with `matchTime()` is right again without touching it. During the scene nobody may score or lose.
+
 ## Scripts that turn heads, arms or bodies
 Roblox is replacing the `Motor6D` joints of R15 avatars with `AnimationConstraint` joints, and has announced to switch all games over ([announcement](https://devforum.roblox.com/t/avatar-joint-upgrade-aju-phase-2-rollout-updated-migration-recommendations/4656414), read December 2026).
 - Setting `C0` or `C1` on the new joints is an error. Looking for `Motor6D` finds nothing. Handle both kinds.
