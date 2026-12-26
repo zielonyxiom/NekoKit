@@ -16,6 +16,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Vide = require(ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Vide"))
 local Net = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Net"))
+local Fit = require(script.Parent:WaitForChild("Fit"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 
 local create: any = Vide.create
@@ -78,6 +79,7 @@ return function()
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.new(0.5, 0, 0, 12),
 			Size = UDim2.new(0.8, 0, 0, 160),
+			create("UIScale")({ Scale = Fit() }),
 			create("UIListLayout")({
 				Padding = UDim.new(0, 8),
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,

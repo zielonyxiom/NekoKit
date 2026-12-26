@@ -16,6 +16,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Vide = require(ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Vide"))
 local Format = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Format"))
+local Fit = require(script.Parent:WaitForChild("Fit"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 
 -- Vide's bundled class list lags new Roblox classes (UIStroke etc.), so `create` is untyped here.
@@ -69,18 +70,6 @@ return function(props: Props)
 	cleanup(stopCoins)
 	cleanup(stopGems)
 
-	-- 1 on a 1080p screen, never smaller than 0.7: a pill must stay readable on a phone.
-	local scale = source(1)
-	local camera = workspace.CurrentCamera
-	local function fit()
-		scale(math.clamp(camera.ViewportSize.Y / 1080, 0.7, 2))
-	end
-	fit()
-	local resized = camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
-	cleanup(function()
-		resized:Disconnect()
-	end)
-
 	return create("ScreenGui")({
 		Name = "Hud",
 		ResetOnSpawn = false,
@@ -92,7 +81,7 @@ return function(props: Props)
 			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(12, 12),
 			Size = UDim2.fromOffset(180, 110),
-			create("UIScale")({ Scale = scale }),
+			create("UIScale")({ Scale = Fit() }),
 			create("UIListLayout")({ Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }),
 			pill("Coins", function()
 				return Format.abbreviate(coins())

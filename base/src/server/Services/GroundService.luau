@@ -43,7 +43,7 @@ function GroundService.Init(_self: typeof(GroundService))
 	local spawnPlace = Instance.new("SpawnLocation")
 	spawnPlace.Neutral = true
 	spawnPlace.Material = Enum.Material.SmoothPlastic
-	place(spawnPlace, "StarterSpawn", Vector3.new(12, 1, 12), Vector3.new(0, 0.5, 0), Color3.fromRGB(178, 186, 204))
+	place(spawnPlace, "StarterSpawn", Vector3.new(12, 1, 12), Vector3.new(0, 0.5, 0), Color3.fromRGB(112, 112, 112))
 	print("[Ground] no SpawnLocation found, made a floor for now")
 end
 

@@ -38,11 +38,7 @@ jobs:
             Write-Host "$tool  $($found.Source)"
             if (-not $found) { $bad += $tool }
           }
-          # There is no Roblox Studio on this PC, so only its plugin may fail
-          $log = Get-Content install.log -Raw
-          if ($log -match "(?s)Did not work:(.*?)Close this window") {
-            $bad += $Matches[1] -split "`n" | Where-Object { $_.Trim() -and $_ -notmatch "rojo plugin install" }
-          }
+          if ((Get-Content install.log -Raw) -match "did not work") { $bad += "a step, see the log above" }
           if ($bad) { Write-Host "::error::missing or failed: $($bad -join ', ')"; exit 1 }
       - name: A new game, like a friend would make it
         shell: cmd

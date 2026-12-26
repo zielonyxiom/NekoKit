@@ -170,7 +170,12 @@ if (AskFor "rokit" "Rokit, Rojo and friends" "Rokit installs rojo, wally, stylua
     $makers = @(Get-Content (Join-Path (Join-Path $kit "base") "rokit.toml") | ForEach-Object { if ($_ -match '=\s*"([^"@]+/[^"@]+)@') { $Matches[1] } })
     Run "rokit trust $makers" { rokit trust @makers }
     Run "rokit install (in the kit's starter project)" { Push-Location (Join-Path $kit "base"); try { rokit install } finally { Pop-Location } }
-    Run "rojo plugin install (Rojo's plugin for Studio)" { Push-Location (Join-Path $kit "base"); try { rojo plugin install } finally { Pop-Location } }
+    # Rojo looks for Studio in the same place
+    if ($DryRun -or (Test-Path "HKCU:\Software\Roblox\RobloxStudio")) {
+        Run "rojo plugin install (Rojo's plugin for Studio)" { Push-Location (Join-Path $kit "base"); try { rojo plugin install } finally { Pop-Location } }
+    } else {
+        Write-Host "    Roblox Studio is not on this PC yet. Get it at https://create.roblox.com, open it once, then start this again for Rojo's plugin." -ForegroundColor Yellow
+    }
 }
 
 if (AskFor "studio" "Roblox Studio for your AI" "So it can see the game, build and test in Studio.") {

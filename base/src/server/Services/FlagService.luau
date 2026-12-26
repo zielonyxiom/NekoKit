@@ -17,7 +17,9 @@
 	* Roblox gives no answer? The values of Config.Flags are used, and we ask again.
 	* It also tells the players when Roblox announces a restart of this server.
 
-	Try it in Studio, in the command bar on the server:
+	* A game that is not published yet has no Configs: the values of Config.Flags are used, nothing is asked.
+
+	Try it in Studio once the game is published, in the command bar on the server:
 		game:GetService("ConfigService"):SetTestingValue("Trading", true)
 ]]
 local Players = game:GetService("Players")
@@ -27,7 +29,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Net = require(Shared.Net)
 
-local TRIES = 5
+local TRIES = 3
 
 local FlagService = {
 	Name = "FlagService",
@@ -63,6 +65,9 @@ local function read(snapshot: any)
 end
 
 local function connect()
+	if game.GameId == 0 then
+		return -- not published: Roblox would let us wait half a minute for a "no"
+	end
 	-- GetService by name inside a pcall: a place without the service still runs.
 	for try = 1, TRIES do
 		local ok, snapshot = pcall(function(): any
