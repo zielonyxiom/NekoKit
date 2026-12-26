@@ -19,14 +19,14 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.4.4** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
+**Version 2.4.5** · changed December 26, 2026 · 47 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.4.5** Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
 - **2.4.4** Tip Off and Neon Arena leave room for the notch of a phone.
 - **2.4.3** Menus that slide away always come back, and your AI can switch Studio to a phone by itself.
-- **2.4.2** The GUI presets stay on the screen when a player respawns.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
