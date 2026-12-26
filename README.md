@@ -14,6 +14,11 @@
   <a href="LICENSE">MIT</a>
 </p>
 
+<p align="center">
+  <a href="showcase/intro.mp4"><img src="showcase/intro.webp" width="100%" alt="Moving introduction: this is NekoKit, it turns your AI into a Roblox game studio. You say what you want, your AI builds a truck from 348 parts, menus in 6 styles, scenes from a real game."></a>
+  <br><sub>NekoKit in 27 seconds. <a href="showcase/intro.mp4">With music, in full quality</a></sub>
+</p>
+
 NekoKit turns **your AI** into a small Roblox game studio on your PC. It works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf, Cline, and any other tool that can read files. You bring the idea. The kit gives the agent rules, 14 studio roles, working methods, tools, ready systems and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
