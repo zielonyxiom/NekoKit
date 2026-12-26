@@ -31,7 +31,7 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 
 **What is new**
 <!-- auto:news -->
-- **2.5.1** Switch parts of your live game on and off without publishing it again, and a guide for everything after the release.
+- **2.5.1** Switch parts of your live game on and off without publishing it again, a guide for everything after the release, and five more mistakes that get caught by themselves.
 - **2.5.0** The starter game was played in Roblox Studio, its mistakes are fixed, and GitHub now tests every change by itself.
 - **2.4.5** Tip Off, the basketball GUI, was played in Roblox Studio, and its page shows real screenshots now.
 <!-- /auto -->
