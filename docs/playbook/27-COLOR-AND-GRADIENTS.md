@@ -30,6 +30,14 @@ Phones are used in the sun: important steps need a clear difference in brightnes
 **Saturation**: a big area needs less than you think, a small one can take more. If everything is strong, nothing is.
 **Shadows** move toward blue or violet and get a bit stronger in color, lights move toward yellow. Only adding black makes dirt.
 
+## One palette over an old map
+A map built by many hands had about 1,500 different part colors. One script gave it one style:
+1. Save a copy of the place. Count the colors, and keep each part's old color in an attribute or a list.
+2. Choose about 36 colors: the seven steps above, each in a few brightnesses.
+3. Give every part without a texture the nearest one. Measure in OKLab, not in RGB, and let hue count more than lightness, or red bricks become brown wood.
+4. Leave out grass, sand, water and other ground materials, lamps, glass, and colors with a meaning (teams, danger, rare).
+5. Look at it from the same six places before and after, by day and by night.
+
 ## Color blind players
 About 1 in 12 men sees red and green differently. Never let color be the only sign: add shape, icon, word or position. Safe pairs: blue and orange, dark and light.
 

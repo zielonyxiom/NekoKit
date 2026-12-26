@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.3 (December 26, 2026)
+Repairing an old game goes faster: what to look for first, and one palette over a whole map.
+- The skill for games that already exist looks for leftover test tools, scripts that rebuild the world, too many colors, too much text and a long way to the first job.
+- **New in guide 27:** give a map with a thousand colors one style in one run, and how to keep the way back.
+- Five new lines in "Our mistakes". One fix is marked as not played yet.
+
 ## 2.5.2 (December 26, 2026)
 Four new lessons from building a 3D menu, and the preview shows every font.
 - **Four new lines in "Our mistakes":** buttons on 3D windows that ignore the mouse, cut shapes with gaps, greyish white, and a new GUI that nobody recognized.

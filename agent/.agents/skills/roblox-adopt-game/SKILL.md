@@ -9,13 +9,17 @@ Change nothing in this skill, except files in `docs/`.
 
 1. Source of truth: Rojo project or Studio scripts? Which places belong to the game? Write it down.
 2. Read: tree of the main services, script list with sizes, the entry points, remotes, saving, purchases, Config. Search for `RemoteEvent`, `DataStore`, `ProcessReceipt`, `require(` with a number, `loadstring`.
-3. Play as a new player for five minutes (`roblox-playtest`, short). Pictures of spawn, first action, each menu, each place, on PC and phone size.
+   Look first for leftovers: tools that give test money, free effect packs, text in a second language inside the code. Does a script build part of the world at the start? Then changes to the placed copy are lost, change the script's numbers.
+3. Play as a new player for five minutes (`roblox-playtest`, short). Pictures of spawn, first action, each menu, each place, on PC and phone size. How many studs is it to the first thing to do? Longer than a minute on foot or by car is a finding.
+   Count: how many different part colors (one look needs a few dozen, not a thousand), and every text a new player sees at the spawn and on the HUD.
 4. Fill in from what is **there**, not from the kit: `docs/GDD.md` (what the game is), `docs/DESIGN.md` (dials, real colors, fonts, look), `docs/STATE.md` (where things live, what works, how to test).
 5. Existing `AGENTS.md`? Merge `docs/playbook/AGENTS-TO-MERGE.md` into it: their rules win, no doubles, under 32 KiB. Show the difference before saving.
 6. Lists, each at most ten, worst first: **dangers** (cheats, data loss, double purchases), **confusing for players**, **looks cheap**, **slow**.
 7. Give the owner one page: what is good (keep it), the three things to fix first and why. Wait for their choice.
 
 Don't move the game to the kit's framework. Take over single ideas when they solve a real problem.
+
+Two repairs that changed a whole old game at once, after the owner's yes: one palette over the map (guide `27-COLOR-AND-GRADIENTS.md`), and one line with the next step instead of goal bar, cards, orders and messages. Remove text that repeats, decorates, or says what a card already shows.
 
 <!-- nekokit -->
 <!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->

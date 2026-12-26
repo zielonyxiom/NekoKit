@@ -40,6 +40,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
 | Generated hair had a white head inside, or crumbs in the air | Looked at from one side, without the head | Front, side, back, on the head. Remove loose pieces |
 | Shapes cut with `IntersectAsync` had gaps | The result keeps the middle of the first block, not its own | Read the middle of the result (`ExtentsCFrame`) and place it by that |
+| Repairs on the map were gone after the start | A script builds that part anew each time | Look for builders first, change their numbers |
+| An old map looked like ten games | About 1,500 different part colors | Count colors, then one palette over everything (`27-COLOR-AND-GRADIENTS.md`) |
 | White looked grey | The standard tonemapper makes bright colors softer | For a toy look try `ColorGradingEffect` with the preset `Retro`, then turn the light down a little |
 
 ## UI
@@ -72,6 +74,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | After a shake, a button did the job of another one | Motion and clicks used the same attribute name for two things | Each module has its own attribute names. Click a few hundred buttons by script, a person does not find this |
 | A rebuilt style looked flat, although every place and color was right | Only the lines were copied, not the light around and inside them | Lay a small piece of both pictures side by side, four times as big, and compare edges, light and icons |
 | Buttons on a 3D window ignored the mouse | The part that carries the `SurfaceGui` had `CanQuery = false` | That part needs `CanQuery = true`, the gui `Active = true`. Click it with the real mouse once |
+| A closed 3D window still caught the mouse | Its part stayed in front of the camera | When it starts to close: `CanQuery` and `Active` off, and move the part away (our fix, not played yet) |
+| A new player saw a goal bar, a card, an order list and messages at once | Each feature explained itself | One line with the next step, the rest only when asked for |
 | A new version of a GUI was refused as "the wrong one" | It was built from zero, nobody could recognize the old one | Start from the real files, and show old and new side by side before building the rest |
 
 ## Play
@@ -89,7 +93,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Monsters slid, or walked through trees | No path check, no step sync | Real paths, speed fits the steps |
 | A tree vanished after the first hit | The cut version was not loaded | Draw the next state before it is needed |
 | Straw dolls started the danger music | Counted as monsters | Tag decoration as decoration |
-| New players left on the drive to the first shop | A long way with nothing to do or see | Shorten it, help steering, put something on the way |
+| New players left on the drive to the first shop. In another game the first job could be a kilometer away | A long way with nothing to do or see | Measure the way to the first job. Shorten it, help steering, put something on the way |
 | Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
 | A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
 | Most new players left before the first danger | Too many errands on the first day | Teach the loop only, the rest on day two |
@@ -127,6 +131,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A test ended by itself right after the start, twice | It was started directly after stopping the last one (the cause is a guess) | Wait a few seconds between stop and start |
 | Playtest ran in the wrong light | A capture changed Lighting | Put back what you touch |
 | Changes went into the wrong place | Two places open | Check the name before writing |
+| A test started while the other open place was playing | The question and the start were sent together | First read the answer, then start |
 | `generate_mesh` stopped working | About 15 at once | A few at a time |
 | A tool ran every command twice | Fallback fired on a normal error | Check exit codes on failure too |
 

@@ -19,7 +19,7 @@ Check: `/mcp` in Claude Code, `codex mcp list` for Codex, the MCP page of other 
 In the same settings, choose the balanced permission preset. File access for uploads: only this game's folder. Never a Windows system folder.
 
 ## Working in Studio
-1. `list_roblox_studios`: is it the right place? `get_studio_state`: Edit or Play? Is the owner playing? Then wait.
+1. `list_roblox_studios`: is it the right place? `get_studio_state`: Edit or Play? Is the owner playing? Then wait. Two places open: ask for the other one's state too, read the answer, and only then start a test. Never both in one go.
 2. Read before writing: `search_game_tree`, `script_read`, `script_grep`.
 3. Edit scripts with `multi_edit`, in one call per change. In Rojo projects edit files instead.
 4. Build with `execute_luau`: small steps, everything in one named folder, printed result. Set one `ChangeHistoryService` recording so the owner can undo it.
@@ -30,6 +30,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Problem | Do |
 |---|---|
 | Picture is black | Bring Studio to the front. Or `RayCam.shoot({{ from = ..., at = ... }}, 320, 200)` draws the scene with rays |
+| Hills cover a road after the camera jumped far | Far ground is rough until its detail has loaded. Wait about 5 seconds, then look again |
 | Connection gone | Wait, list the Studios again. Don't open a second Studio |
 | Long Luau call ends early | Smaller parts, `task.wait()` in loops, keep progress in an attribute |
 | Script change has no effect | Modules are cached during play. Stop and start again. In a command, require a fresh clone (with a parent) |
