@@ -3,7 +3,7 @@
 For games with long rounds: survival, co-op story, dungeon, expedition, tycoon with a shared world. A server restart or one lost connection must not eat 40 minutes.
 Rounds under about 10 minutes don't need this. A short round and a good PLAY AGAIN are cheaper.
 
-**State of proof:** the method ran in tests outside the engine with made-up servers, and in Studio. Moving a crew between real servers has **not** been tested live yet. Build it with a switch in the config that turns everything off.
+**State of proof:** the method ran in tests outside the engine with made-up servers, and in Studio. In a live game it worked once, for one player (December 2026): they left in the middle of a run, came back half an hour later on another server, and the run went on from the saved day. **Not** seen live yet: two players of one crew continuing together, and a server restart while somebody plays. Build it with a switch in the config that turns everything off.
 
 ## 1. What is saved
 | Record | Holds |
@@ -64,7 +64,7 @@ When Roblox closes a server for moderation, teleports are off. So the save must 
 ## 7. Test it
 **Outside the engine:** the module takes store, clock and server id from outside, so plain Luau can play two servers at once: both open the same run, one falls silent, the store is down, two players leave in the same second.
 **In Studio:** leave by day, in danger, inside a vehicle, during the tutorial, with everything built, after PLAY AGAIN. Use a test store.
-**Only live:** the move between servers, CONTINUE with two real accounts, an update while the team plays. Do this with your own accounts before players rely on it.
+**Only live:** the move between servers, CONTINUE with one and with two real accounts, an update while the team plays. Do this with your own accounts before players rely on it.
 
 Teleports and reserved servers: https://create.roblox.com/docs/projects/teleport
 

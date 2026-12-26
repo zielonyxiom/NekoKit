@@ -9,6 +9,7 @@ Switch parts of your live game on and off without publishing it again, a guide f
 - **Any name works:** a game called "Don't Chop!" or "Żółty Kot" was refused before. New games also get a README of their own.
 - **The installer is tested on a fresh Windows PC** at GitHub, after each change and once a week: from nothing to a new game that builds. It doesn't ask six times if you trust Rokit's tools any more, and it says so when Roblox Studio is missing.
 - **Leaderboard (`Board`), please copy it again:** when a player left at the moment their number was being saved, the board tried to save nothing, again and again. Everybody else had to wait longer for their turn.
+- **Continuing a long run** (guide 38) worked live once, for one player. The guide says what is still unproven.
 - **Fixed:** sounds longer than 20 seconds were cut off. The first spawn was too bright. Messages lay a little over the coins on a phone.
 - Six new lines in "Our mistakes", all from tonight's tests.
 - The page starts with how to start, and its long lists fold away. Under every picture stands a sentence you can say to your AI, and the GUI presets have names and a place side by side. The AI now also understands "make icons for my items" and the names of the presets.
