@@ -27,7 +27,7 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 **Version 2.5.1** · changed December 26, 2026 · 48 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
 <!-- /auto -->
 
-[![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) on every change: the kit on Windows and Linux, and a new game made from it.
+[![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
@@ -570,7 +570,7 @@ brand/            pictures of this page
 
 - **It doesn't make a hit.** It saves you known mistakes. Whether the game is fun, only players can tell.
 - **It doesn't replace a real phone and a friend** for testing.
-- **Not tested yet:** the real installer on a fresh Windows PC (its dry run, the menu, the commands and the checks were tested on one that had the tools), the kit inside each AI tool, the first Play of the starter game in Studio, and Honcho outside Claude Code. We use many parts in our own games with Claude Code. The full list is in [START-HERE.md](START-HERE.md).
+- **Not tested yet:** the kit inside every AI tool (we use Claude Code), the starter game with several players and real purchases, and Honcho outside Claude Code. The installer runs on a fresh Windows PC at GitHub, but there is no Roblox Studio on it. The full list is in [START-HERE.md](START-HERE.md#honest-list-what-we-have-not-tested).
 - **Facts get old.** Roblox rules, ads and prices were read in December 2026. The guides link to the source, so look again.
 
 Something broken? Open an issue with the error and what you typed.

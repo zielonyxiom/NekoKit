@@ -62,7 +62,7 @@ rokit install
 wally install
 rojo serve
 ```
-`rokit install` asks once for each tool if you trust it: `y`. Your AI has no keyboard there, it runs `rokit trust rojo-rbx/rojo UpliftGames/wally Kampfkarren/selene JohnnyMorganz/StyLua JohnnyMorganz/luau-lsp lune-org/lune` first.
+`rokit install` stops with "not marked as trusted"? Then the tools were not installed with `INSTALL.cmd`. Run `rokit trust rojo-rbx/rojo UpliftGames/wally Kampfkarren/selene JohnnyMorganz/StyLua JohnnyMorganz/luau-lsp lune-org/lune` once, these are the makers of the tools.
 Leave this window open. In Studio: new Baseplate, save it, Plugins, Rojo, **Connect**.
 
 ## 4. Connect your AI with Studio
@@ -112,8 +112,8 @@ Two things you start yourself, also in the menu of `NekoKit.cmd`:
 | one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then guide `33-SECOND-BRAIN.md` |
 
 ## Honest list: what we have not tested
-- On a real Windows PC we tested the commands, the menu, a new game, the checks, the git check, the tests, and the installer as a dry run. The PC had most tools already, so the **real** installation on a fresh PC is not tested.
-- The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
+- The easy installation runs on a fresh Windows PC at GitHub after each change and once a week, up to a new game that builds. What it can't show there: Roblox Studio with Rojo's plugin, the questions the installer asks, and signing in to your AI.
+- The starter game was played in Studio on a PC and as a phone, alone and not published. Not tested: real saving and coming back, two players, buying something for real, and the live switches of a published game.
 - We use Claude Code every day. The files for the other tools follow their docs from December 2026, but we have not worked with this kit in each of them. Codex, Gemini CLI and OpenCode do find the skills of a new game.
 - The self-checks were tested with the messages each AI tool sends, not inside all of these tools.
 - The ready systems pass their tests, and all eighteen ran in Studio one by one. They were not played inside a finished game with many players yet.
