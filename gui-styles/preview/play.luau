@@ -624,6 +624,11 @@ local services = {
 	TweenService = TweenService,
 	GuiService = GuiService,
 	UserInputService = input,
+	PolicyService = {
+		GetPolicyInfoForPlayerAsync = function()
+			return { ArePaidRandomItemsRestricted = false }
+		end,
+	},
 	ProximityPromptService = { PromptTriggered = signal(), PromptShown = signal(), PromptHidden = signal() },
 	CollectionService = {
 		GetTagged = function()

@@ -134,6 +134,7 @@ Whole sets of screens you can put into your game: code, icons and motion. Click 
 <a href="gui-styles/sunny-patch/README.md#the-screens"><img src="gui-styles/sunny-patch/preview/cover.webp" width="100%" alt="Sunny Patch: upgrade tree, shop and index"></a>
 <a href="gui-styles/pixel-keep/README.md#the-screens"><img src="gui-styles/pixel-keep/preview/cover.webp" width="100%" alt="Pixel Keep: battle HUD, heroes and the secret boss"></a>
 <a href="gui-styles/tip-off/README.md#the-screens"><img src="gui-styles/tip-off/preview/cover.webp" width="100%" alt="Tip Off: basketball match HUD, title and shop"></a>
+<a href="gui-styles/neon-arena/README.md#the-screens"><img src="gui-styles/neon-arena/preview/cover.webp" width="100%" alt="Neon Arena: match HUD, spins and the choice of six sports"></a>
 
 Take one: [all presets](gui-styles/README.md) · [GUI styles](docs/playbook/39-GUI-STYLES.md) · `gamekit gui`
 

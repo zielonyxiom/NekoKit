@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 (December 26, 2026)
+A sixth GUI preset, Neon Arena: one anime sports GUI for volleyball, soccer, basketball, tennis, football and baseball, choose the sport and the whole GUI changes with it.
+- Eleven screens, from the lobby over the match HUD to the best player. A sport is one entry in `Demo.luau`, a new one needs no new code.
+- 18 poses and six balls that fit together in any mix, so every move of every sport has its own card.
+- Spins show the chance of every single name, and hide what is sold where the rules of a country don't allow it.
+- `play.mjs` waits for fonts before each picture and shows lists where they are scrolled to.
+- Two new lessons in `12-MISTAKES.md`.
+
 ## 2.3.0 (December 26, 2026)
 A fifth GUI preset, Tip Off: a whole sports game with anime energy, from the loading screen over the match HUD to the vote for the next match.
 - Match HUD with shot meter, shot clock, sparks, stamina, aura, cooldowns and thumb buttons for phones, all called with one line each.

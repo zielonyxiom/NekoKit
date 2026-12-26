@@ -42,6 +42,14 @@ Dark metal with cut corners, big narrow letters and rays. A whole sports game, f
 - **Screens:** loading, title, lobby, place on the court, match HUD with shot meter and aura, result with a vote, styles and auras with open chances, shop with preview, locker with emote wheel, player stats, codes
 - **[See every screen](tip-off/README.md#the-screens)**, or take it: `gamekit gui tip-off ../MyGame`
 
+## [Neon Arena](neon-arena/README.md)
+[![Neon Arena](neon-arena/preview/cover.webp)](neon-arena/README.md)
+
+Black frames with lines of light and an aura of fire. One GUI for every ball game: choose the sport, and moves, ball and words follow.
+- **For:** volleyball, soccer, basketball, tennis, football, baseball and other ball games with an anime feeling
+- **Screens:** lobby with tasks, play with six sports, match HUD, best player, abilities and styles with open chances, inventory, shop, career with ranks and your card, clans, settings
+- **[See every screen](neon-arena/README.md#the-screens)**, or take it: `gamekit gui neon-arena ../MyGame`
+
 ## How to use one
 **Into Studio:** drag the `.rbxmx` of the preset into ReplicatedStorage and press Play. One folder, nothing else to place.
 **Into a game folder:** `gamekit gui` shows the list, `gamekit gui jelly-pop ../MyGame` copies code and pictures.

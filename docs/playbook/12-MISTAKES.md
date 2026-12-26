@@ -59,6 +59,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A chart showed more than 100% | Tutorial steps were renamed, old players stayed under the old names | New meaning, new number |
 | Pop-ups could not be clicked in first person | The camera script locked the mouse again every frame | `Kit/Mouse` until the answer is there |
 | Taps landed on the wrong button | An invisible touch area lay above its neighbor | Bigger areas go under the neighbors |
+| After a shake, a button did the job of another one | Motion and clicks used the same attribute name for two things | Each module has its own attribute names. Click a few hundred buttons by script, a person does not find this |
+| A rebuilt style looked flat, although every place and color was right | Only the lines were copied, not the light around and inside them | Lay a small piece of both pictures side by side, four times as big, and compare edges, light and icons |
 
 ## Play
 | What happened | Why | Rule |

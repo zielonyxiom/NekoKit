@@ -32,6 +32,6 @@ await st.loadstring(src,'play',true)()
 for(const [t,n] of seen)console.log(`ERROR x${n}: ${t}`)
 if(shots.length){const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),pg=await b.newPage()
 pg.on('console',m=>console.log(m.text()));pg.on('pageerror',e=>console.log('ERR',e.message));await pg.setViewport({width:+W,height:+H});await pg.goto('file://'+H0+'page.html');await pg.evaluate((a,b,c)=>{window.IMG=a;window.SHEETS=b;window.WORLD=c},'file://'+R+'images/',fs.readdirSync(R+'images').map(f=>f.replace('.png','')),process.env.WORLD)
-for(const [n,T] of shots){const on=Object.keys(T).filter(k=>T[k].p.Enabled!==false).sort((a,b)=>(T[a].p.DisplayOrder||0)-(T[b].p.DisplayOrder||0));await pg.evaluate((T,n,W,H)=>draw(T,n,[],W,H),T,on,+W,+H);await new Promise(r=>setTimeout(r,120));await pg.screenshot({path:`${out}/${n}.png`})}
+for(const [n,T] of shots){const on=Object.keys(T).filter(k=>T[k].p.Enabled!==false).sort((a,b)=>(T[a].p.DisplayOrder||0)-(T[b].p.DisplayOrder||0));await pg.evaluate((T,n,W,H)=>draw(T,n,[],W,H),T,on,+W,+H);await new Promise(r=>setTimeout(r,120));{await pg.evaluate(async(T,n,W,H)=>{await document.fonts.ready;await draw(T,n,[],W,H)},T,on,+W,+H)}await pg.screenshot({path:`${out}/${n}.png`})}
 await b.close()}
 process.exit(seen.size?1:0)

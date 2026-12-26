@@ -81,10 +81,10 @@ async function draw(T,names,opt,W,H){
   g.restore();g.save()
   if(p.Rotation&&n.c!='ImageLabel'){g.translate(B.x+B.w/2,B.y+B.h/2);g.rotate(p.Rotation*Math.PI/180);g.translate(-B.x-B.w/2,-B.y-B.h/2)}
   if(p.ClipsDescendants||n.c=='ScrollingFrame'){g.beginPath();g.rect(B.x,B.y,B.w,B.h);g.clip()}
-  let I={...B};const sc=n.a.__scroll||0;if(n.c=='ScrollingFrame'){if(p.ScrollingDirection?.Name=='X')I.x-=(window.SCROLL||0)*s;else I.y-=(window.SCROLL||0)*s;const ch=(p.CanvasSize?.yo||0)*s;if(ch>B.h){g.fillStyle='rgba(140,144,152,.65)';g.fill(rr(B.x+B.w-8*s,B.y+B.h*((window.SCROLL||0)*s/ch),8*s,B.h*B.h/ch,4))}}
+  let I={...B};const sc=n.a.__scroll||0;if(n.c=='ScrollingFrame'){if(p.ScrollingDirection?.Name=='X')I.x-=(window.SCROLL||p.CanvasPosition?.x||0)*s;else I.y-=(window.SCROLL||p.CanvasPosition?.y||0)*s;const ch=(p.CanvasSize?.yo||0)*s;if(ch>B.h){g.fillStyle='rgba(140,144,152,.65)';g.fill(rr(B.x+B.w-8*s,B.y+B.h*((window.SCROLL||p.CanvasPosition?.y||0)*s/ch),8*s,B.h*B.h/ch,4))}}
   const kids=n.ch.filter(c=>['Frame','TextLabel','TextButton','ImageLabel','ScrollingFrame','TextBox'].includes(c.c)).map((c,i)=>[c,i]).sort((a,b)=>(V(a[0].p,'ZIndex',1)-V(b[0].p,'ZIndex',1))||a[1]-b[1]).map(a=>a[0])
   const ll=get(n,'UIListLayout'),gl=get(n,'UIGridLayout'),vis=kids.filter(k=>k.p.Visible!==false).sort((a,b)=>V(a.p,'LayoutOrder',0)-V(b.p,'LayoutOrder',0)),G=new Map
-  if(ll){const gap=ll.p.Padding.o*s,bs=vis.map(k=>box(k,I,s)),tot=bs.reduce((a,b)=>a+b.w,0)+gap*(vis.length-1);let x=I.x+({Center:.5,Right:1}[ll.p.HorizontalAlignment.Name]||0)*(I.w-tot);vis.forEach((k,i)=>{G.set(k,{x,y:ll.p.VerticalAlignment?.Name=='Center'?I.y+(I.h-bs[i].h)/2:I.y,w:bs[i].w,h:bs[i].h});x+=bs[i].w+gap})}
+  if(ll){const gap=(ll.p.Padding?.o||0)*s,bs=vis.map(k=>box(k,I,s)),tot=bs.reduce((a,b)=>a+b.w,0)+gap*(vis.length-1);let x=I.x+({Center:.5,Right:1}[ll.p.HorizontalAlignment?.Name]||0)*(I.w-tot);vis.forEach((k,i)=>{G.set(k,{x,y:ll.p.VerticalAlignment?.Name=='Center'?I.y+(I.h-bs[i].h)/2:I.y,w:bs[i].w,h:bs[i].h});x+=bs[i].w+gap})}
   if(gl){const pd=get(n,'UIPadding'),px=(pd?.p.PaddingLeft.o||0)*s,cw=gl.p.CellSize.xo*s,chh=gl.p.CellSize.yo*s,gp=gl.p.CellPadding.xo*s,c=Math.floor((I.w-px+gp)/(cw+gp));vis.forEach((k,i)=>G.set(k,{x:I.x+px+i%c*(cw+gp),y:I.y+px+Math.floor(i/c)*(chh+gp),w:cw,h:chh}))}
   for(const k of kids)node(k,I,s,G.get(k));g.restore()}
  window.SCROLL=0
