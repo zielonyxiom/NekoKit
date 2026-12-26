@@ -102,6 +102,13 @@ Prompt: *"Use roblox-ads. Here is my campaign table and my step counts. Tell me 
 
 Keep a log in `docs/LAUNCH.md`: date, goal, spent, views, plays, minute 3, came back, what you changed after.
 
+## What our own campaigns taught us
+- **Don't judge the first day.** The table is late by up to two days, and time per player is the last number that becomes right. Compare it with what your own game counts.
+- **The start of the game decides, not the ad.** When many leave in the first half minute, more money only buys more people who leave. Fix the first minute, then spend.
+- **Choose the goal slowly.** It can't be changed after publishing. Need a certain kind of player for a Roblox program? Then "all plays" is the wrong goal, even if each play is cheaper.
+- **Pause, don't cancel.** Cancel is final. Look at "auto-reload" and the daily budget before you press Publish.
+- **Write down before you start:** which number must be reached, by when, or it stops. Later you will find a reason to go on.
+
 <!-- nekokit -->
 ```text
  /\_/\   *

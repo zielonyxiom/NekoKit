@@ -6,25 +6,24 @@
 _/  >  <
 ```
 
-This kit teaches your AI how to make good Roblox games with you. It has rules, guides, skills, helper agents, a starter project and tools.
+This kit makes your AI work like a small game studio, and like a friend. It has rules, guides, skills, 14 studio roles, ready systems, a starter project and tools.
 It fits any game. Our own games were a car crash game, a tree clicker and a co-op survival game. Your game can be completely different.
 
 You need: Windows, Roblox Studio and one AI coding tool: Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot, OpenCode, Windsurf, Cline or another that can read files. About 15 minutes.
 What each of them reads: `docs/playbook/36-ANY-AI.md`.
 
 ## 1. Unpack
-Unpack the zip to a simple place, for example `Documents\NekoKit`. Open that folder, click into the address bar, type `powershell`, press Enter.
+Unpack the zip to a simple place, for example `Documents\NekoKit`.
 
 ## 2. Install the tools
-First only look. This changes nothing:
-```powershell
-powershell -ExecutionPolicy Bypass -File setup\setup-windows.ps1 -DryRun
-```
-Then install. It asks before each part, answer `y` or `n`:
-```powershell
-powershell -ExecutionPolicy Bypass -File setup\setup-windows.ps1
-```
-It asks which AI you use first. Without the question: `-Ai claude`, `-Ai codex`, `-Ai claude,codex` or `-Ai other`.
+Double click **`INSTALL.cmd`**. Windows may warn about a file from the internet: "More info", "Run anyway". Read the script first if you like, it is `setup\setup-windows.ps1`.
+
+It asks which AI you use and how much you want:
+| Answer | What you get |
+|---|---|
+| 1 easy | what everybody needs, without more questions |
+| 2 choose | it asks before each part |
+| 3 all | also research tools, icon plugin, PrepKit. It still asks before Honcho, Blender and all repositories |
 
 | Part | Do you need it? |
 |---|---|
@@ -35,32 +34,33 @@ It asks which AI you use first. Without the question: `-Ai claude`, `-Ai codex`,
 | Honcho memory | Recommended, but read this: it sends your chats to Honcho's cloud |
 | All other repositories | To learn from. Takes the most space |
 
-Close the window and open a new one afterwards. Then check:
+Only look, without changing anything: open PowerShell in this folder and type
 ```powershell
-.\gamekit.cmd doctor
+powershell -ExecutionPolicy Bypass -File setup\setup-windows.ps1 -DryRun
 ```
 
-## 3a. New game
+## 3. Your game
+Double click **`NekoKit.cmd`**.
+
+**A new game:** number 1. Name, folder, your AI. Done.
+**A game you have:** number 2. It makes a safety copy, never overwrites your files and doesn't touch your code. Game only in Studio? Make an empty folder, save the place into it (File, Save to File), and use that folder.
+
+Then start your AI **in the game's folder**: type `claude`, `codex` or `gemini` there, or open the folder in your editor. Say yes when it asks whether you trust the folder. In Codex also type `/hooks` once and approve them, so the checks can run.
+
+Write:
+> Hello!
+
+It shows the NekoKit sign, tells you what it can do, and asks what you want: a new game, renovate yours, a new GUI, repair something, or anything else.
+
+**Is it on?** The answer starts with `(=^.^=) NekoKit ... is ON` and a code. In `NekoKit.cmd`, "my games", you see the same code. No sign? Write: "Run the NekoKit check."
+
+New game with files (Rojo), in the game's folder:
 ```powershell
-.\gamekit.cmd new "My Game" ..\MyGame
-cd ..\MyGame
-git init
 rokit install
 wally install
 rojo serve
 ```
-Leave this window open. In Studio: new Baseplate, save it, Plugins, Rojo, **Connect**. Open a second PowerShell window in `MyGame` and start your AI there (`claude`, `codex`, `gemini`), or open the folder in your editor.
-Say yes when it asks whether you trust the folder, otherwise it ignores part of the kit. Then write:
-> Use the roblox-start-game skill. My game: ... Games I like: ... because ...
-
-## 3b. You already have a game
-Make a copy of your place file first. Then:
-```powershell
-.\gamekit.cmd add ..\MyExistingGame
-cd ..\MyExistingGame
-```
-Start your AI in this folder. Game only in Studio? Make an empty folder for it and use that. `add` never overwrites your files and doesn't touch your code. Then write:
-> Use the roblox-adopt-game skill. Look at the game that is open in Studio. Don't change anything yet.
+Leave this window open. In Studio: new Baseplate, save it, Plugins, Rojo, **Connect**.
 
 ## 4. Connect your AI with Studio
 - **Claude Code:** `/plugin`, search **Roblox Studio**, install, new session, then write "Get me set up with Roblox Studio."
@@ -96,12 +96,17 @@ Ready prompts for everything: `docs/playbook/19-PROMPTS.md`.
 | a trailer or a Short | `roblox-video` |
 | to know if cheaters can get in | `roblox-security-review` |
 | ads | `roblox-ads` |
+| quests, daily gifts, trading, waves | `.\gamekit.cmd system`, guide `42-READY-SYSTEMS.md` |
+| an answer to a big question | `roblox-deep-analysis` |
+| newest kit for a game | `.\gamekit.cmd update ..\MyGame` |
 | one place for ideas and lessons of all games | `.\gamekit.cmd brain "..\Second Brain"`, then `docs/playbook/33-SECOND-BRAIN.md` |
 
 ## Honest list: what we have not tested
 - The kit was checked on Linux: installer flow with stand-in programs, starter project build, tools and tests. **Not** on a fresh Windows PC.
 - The starter project builds with Rojo. The packages from Wally could not be downloaded in our test, so the first `wally install` and the first Play in Studio are yours. Parts of it come from games that run.
 - We use Claude Code every day. The files for the other tools follow their docs from December 2026, but we have not worked with this kit in each of them. Codex, Gemini CLI and OpenCode do find the skills of a new game.
+- The self-checks were tested with the messages each AI tool sends, not inside all of these tools.
+- The fifteen ready systems pass their tests outside of the engine. In this form they were not played in Studio yet.
 - The film camera (`Film.luau`), auras (`Aura.luau`) and the newest light setups were checked as code, but not played in Studio.
 - The Obsidian skills inside the AI tools. The vault itself is plain text files.
 - Honcho runs for us with Claude Code, not with other tools.
@@ -110,7 +115,7 @@ If something doesn't work, show your AI this folder and the error. It has its ow
 
 <!-- nekokit -->
 ```text
-          z Z
- /\_/\___
-( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

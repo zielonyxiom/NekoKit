@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 (December 26, 2026)
+NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
+- **Sign:** `gamekit on` tests rules, skills, roles, guides and checks, and shows a code made from today's date and your files.
+- **Checks that run by themselves** in Claude Code, Codex, Gemini CLI, Cursor and Antigravity, and at every git commit for all others. The rules an AI must always read are half as long, for small models and small plans.
+- **Studio:** 14 roles, three depths for every job, new guides 40 to 46 on the studio, deep analysis, ready systems, sound, level design, the checks and playing together.
+- **Fifteen ready systems:** quests, daily gift, loot, bag, trade, waves, rounds, upgrades, enemy brain and more, with tests.
+- **Easy start:** `INSTALL.cmd` shows every step with a cat, `NekoKit.cmd` opens a menu, and your AI says hello and asks what you want to make or renovate.
+- **New commands:** `on`, `check`, `update`, `backup`, `system`, `economy`, `find`, `menu`. `add` makes a safety copy first.
+- Four new thumbnails in the showcase, rendered from our own models by script.
+- Nine more repositories, 3D thumbnails by script, lessons from our own ads and Shorts, and the new avatar joints.
+
 ## 1.11.2 (December 25, 2026)
 Every GUI preset shows its screens now: a cover in the list and on the front page, and one Studio picture per screen on its own page.
 
@@ -63,7 +74,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
- /\_/\ /\_/\ /\_/\
-( o.o | ^.^ | -.- )   NekoKit
- > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
 ```

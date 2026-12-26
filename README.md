@@ -14,19 +14,19 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-NekoKit turns **your AI** into a careful Roblox teammate. It works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf, Cline, and any other tool that can read files. You bring the idea. The kit gives the agent rules, working methods, tools and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
+NekoKit turns **your AI** into a small Roblox game studio on your PC. It works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf, Cline, and any other tool that can read files. You bring the idea. The kit gives the agent rules, 14 studio roles, working methods, tools, ready systems and a starter game, so it plans first, looks at what it built, tests it, and avoids the mistakes we already made.
 
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 1.11.2** · changed December 25, 2026 · 40 guides · 31 skills · 10 agents · 21 commands · 69 genre sheets
+**Version 2.0.0** · changed December 25, 2026 · 47 guides · 35 skills · 14 agents · 29 commands · 69 genre sheets
 <!-- /auto -->
 
 **What is new**
 <!-- auto:news -->
+- **2.0.0** NekoKit is a small game studio now: it shows a sign that proves it is on, checks its own rules by script, and greets you as a friend.
 - **1.11.2** Every GUI preset shows its screens now: a cover in the list and on the front page, and one Studio picture per screen on its own page.
 - **1.11.1** Night Harbor and Sunny Patch were played through in Studio with their pictures, and the previews show them as they really look.
-- **1.11.0** A third GUI preset: Sunny Patch, black glass windows over a bright garden, comic letters and an upgrade tree of hexagons you can drag.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -38,7 +38,7 @@ It is for people who make Roblox games with an AI agent, alone or with friends, 
 
 ## What it can make
 
-One real example for each kind of work. All of it is from our own game, built by an AI agent with the methods in this kit. Only the thumbnails and the game icon were drawn by ChatGPT, from an art pack like the one this kit makes.
+One real example for each kind of work. All of it is from our own game, built by an AI agent with the methods in this kit. Only the game icon was drawn by ChatGPT, from an art pack like the one this kit makes.
 
 ### Videos
 
@@ -55,18 +55,20 @@ One real example for each kind of work. All of it is from our own game, built by
 
 Make yours: [trailers, Shorts and clips](docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) · `roblox-video` · `gamekit video`
 
-### Thumbnails and game icon
+### Thumbnails
 
 <table>
   <tr>
-    <td width="50%"><img src="showcase/thumbnail-1.webp" width="100%" alt="Thumbnail: a lumberjack lifts the axe, a pale monster looks from behind the tree"></td>
-    <td width="50%"><img src="showcase/thumbnail-2.webp" width="100%" alt="Thumbnail: scared lumberjack at the campfire, a werewolf behind him"></td>
+    <td width="50%"><img src="showcase/thumbnail-1.webp" width="100%" alt="Thumbnail in two halves: a crying lumberjack with a zero dollar axe, then the same one grinning with a glowing rainbow axe and a truck"></td>
+    <td width="50%"><img src="showcase/thumbnail-2.webp" width="100%" alt="Thumbnail: a grinning lumberjack chops a tree, a thin monster with a black hat waits right behind it, a red arrow points at it"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="showcase/thumbnail-3.webp" width="100%" alt="Thumbnail: the axe hits the tree, wood flies, the monster waits"></td>
-    <td width="50%"><p align="center"><img src="showcase/game-icon.webp" width="56%" alt="Game icon: first person view of the axe and the monster"></p></td>
+    <td width="50%"><img src="showcase/thumbnail-3.webp" width="100%" alt="Thumbnail: four friends at a campfire, a red arrow points at the one with claws, text 1 is fake"></td>
+    <td width="50%"><img src="showcase/thumbnail-4.webp" width="100%" alt="Thumbnail: two scared lumberjacks flee on a red truck at night, a werewolf and other monsters behind them, text Night 10"></td>
   </tr>
 </table>
+
+Built by an AI agent from our game's own models, posed, lit and rendered in Blender by script. The other way works too: `gamekit pack` makes an art pack, and a picture model draws from it, like [our game icon](showcase/game-icon.webp).
 
 Make yours: [thumbnails and art packs](docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) · `roblox-thumbnail-pack` · `gamekit pack` · [what an art pack looks like](showcase/art-pack.webp)
 
@@ -149,17 +151,36 @@ Make yours: [UI](docs/playbook/08-UI.md) · [release](docs/playbook/15-LAUNCH-AD
 
 ## Start
 
-You need Windows, Roblox Studio and one AI coding tool. [START-HERE.md](START-HERE.md) goes through the setup step by step.
+You need Windows, Roblox Studio and one AI coding tool. No experience needed.
 
-**New game**
+1. **[Download the kit](https://github.com/zielonyxiom/NekoKit/archive/refs/heads/main.zip)** and unpack it, for example to `Documents\NekoKit`.
+2. Double click **`INSTALL.cmd`**. It shows every step and what it installs.
+3. Double click **`NekoKit.cmd`** and pick "make a new game" or "work on a game I already have". An old game gets a safety copy first.
+4. Start your AI in the game's folder and **say hello**. It tells you what it can do and asks what you want to make.
+
+[START-HERE.md](START-HERE.md) explains each step. Do you like commands more?
 ```console
 gamekit.cmd new "My Game" ..\MyGame
+gamekit.cmd add ..\GameIAlreadyHave
 ```
-**A game you already have.** Nothing gets overwritten.
-```console
-gamekit.cmd add ..\MyGame
+On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourself.
+
+## Is it really on?
+
+Your AI starts its first answer with a sign like this:
+```text
+(=^.^=) NekoKit 2.0.0 is ON - 35 skills, team of 14 - sign 7F3A
 ```
-Start your AI in that folder and write "Use the roblox-start-game skill" or "Use the roblox-adopt-game skill". On Mac and Linux the command is `./gamekit.sh`.
+It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
+
+**Rules that check themselves.** A small model forgets rules, so scripts look at the work: Luau traps, keys in files, unsafe network code, numbers you said you love. They cost nothing from your AI plan, and only what they find is read by the AI.
+
+| Your AI | What happens |
+|---|---|
+| Claude Code, Codex, Gemini CLI, Cursor, Antigravity | Checked by itself while it works, before it stops, and at every commit. Codex needs your yes once: type `/hooks` |
+| Copilot, OpenCode, Windsurf, Cline, others | Asked to run the checks. Git refuses a commit with new mistakes |
+
+Scripts can't check fun or taste. [How the checks work](docs/playbook/45-CHECKS-IN-EVERY-AI.md) · [How the studio works](docs/playbook/40-THE-STUDIO.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-flow-dark.webp">
@@ -171,7 +192,7 @@ Start your AI in that folder and write "Use the roblox-start-game skill" or "Use
 1. **Ask.** Your AI asks about the idea, the players and games you like.
 2. **Write.** Design, state and decisions go into `docs/` of your game. The next session reads them and goes on from there.
 3. **Show.** You get pictures of the look and a small playable piece before the big work starts.
-4. **Build.** One feature at a time. Big jobs can be split between helper agents.
+4. **Build.** One feature at a time, quick for small things, with a [deep analysis](docs/playbook/41-DEEP-ANALYSIS.md) before the expensive ones.
 5. **Prove.** Screenshots and tests, not only "done".
 6. **Learn.** A mistake becomes a rule in your game's docs.
 
@@ -186,7 +207,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->40<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->47<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, statistics, UI, light and color presets, tests.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -199,7 +220,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-looks.webp" width="72" alt=""><br><b>Looks and screens</b><br>14 styles, <!-- auto:palettes -->20<!-- /auto --> palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
-    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer that asks before each part, and <!-- auto:repos -->66<!-- /auto --> checked repositories.<br><a href="START-HERE.md">Start here</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer with visible steps, a menu, and <!-- auto:repos -->75<!-- /auto --> checked repositories.<br><a href="START-HERE.md">Start here</a></td>
   </tr>
 </table>
 
@@ -248,6 +269,23 @@ gamekit.cmd swirl "#07132E" "#0B4F8C" "#12A5C9" "#7CF5D8" --seed 7 --out swirl.p
 
 The [simple axe](tools/blender/example_axe.py) shows the same method for everyday things. The tool pictures every model from six sides before it goes into a game.
 
+## Ready systems
+
+The rules of things that many games need, tested, without a look of their own. Your AI connects them with your saving and draws the screen in your style.
+
+| For | Systems |
+|---|---|
+| Coming back | `Daily` · `Quests` · `Codes` |
+| Getting better | `Upgrades` · `Inventory` · `Boosts` |
+| Luck and trade | `Loot` · `Trade` |
+| Action | `Waves` · `Rounds` · `Hits` · `Brain` |
+| Building, long rounds, vehicles | `Placement` · `Runs` · `Suspension` |
+
+```console
+gamekit.cmd system Quests,Daily,Loot ..\MyGame
+```
+[What each one does, and sets for your genre](docs/playbook/42-READY-SYSTEMS.md). With `gamekit economy` you see after how many minutes a player can buy what, before you build it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-memory-dark.webp">
   <img src="brand/line-memory-light.webp" width="100%" alt="">
@@ -268,7 +306,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, in any order.
+There are <!-- auto:guides -->47<!-- /auto --> short pages. Read what you need, in any order.
 
 **Begin here**
 
@@ -280,6 +318,9 @@ There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, 
 | [03 Workflow: from idea to live game](docs/playbook/03-WORKFLOW.md) | From idea to live game, step by step, with a stop after each |
 | [35 Studio method](docs/playbook/35-STUDIO-METHOD.md) | One round of questions, one-page brief, first playable, keep, cut, gates |
 | [36 Works with every AI](docs/playbook/36-ANY-AI.md) | What Claude Code, Codex, Cursor, Gemini, Copilot and others read, and two AIs on one game |
+| [40 The studio](docs/playbook/40-THE-STUDIO.md) | 14 roles, how deep a job goes, how work gets checked |
+| [45 Checks that run by themselves](docs/playbook/45-CHECKS-IN-EVERY-AI.md) | The sign, what scripts check, which AI can be forced |
+| [Map](docs/playbook/MAP.md) | Every guide, skill, role, system and command in one line each, made for AIs |
 | [12 Our mistakes](docs/playbook/12-MISTAKES.md) | What went wrong for us: what happened, cause, rule |
 | [19 Prompts to paste](docs/playbook/19-PROMPTS.md) | Prompts to copy for every kind of work |
 
@@ -293,6 +334,9 @@ There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, 
 | [26 Genre recipes](docs/playbook/26-GENRE-RECIPES.md) | 15 groups of genres: what carries each one and what kills it |
 | [Genre sheets](docs/genre-sheets/README.md) | <!-- auto:sheets -->69<!-- /auto --> genres in detail, by [Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT), with a key for reading them on Roblox |
 | [21 Deep game dev](docs/playbook/21-DEEP-GAME-DEV.md) | Numbers for jumps, hits, cameras, enemies, progress, generated worlds |
+| [41 Deep analysis](docs/playbook/41-DEEP-ANALYSIS.md) | Think like engineers before an expensive step: requirements, budgets, what can fail |
+| [44 Level design](docs/playbook/44-LEVEL-DESIGN.md) | Ways, measures, tension, grey blocks first |
+| [46 Playing together](docs/playbook/46-PLAYING-TOGETHER.md) | Co-op, invites, strangers, trading |
 
 **Look and sound**
 
@@ -308,6 +352,7 @@ There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, 
 | [08 UI](docs/playbook/08-UI.md) | HUD, menus, shops and icons that fit a phone |
 | [09 World, performance and loading](docs/playbook/09-WORLD-AND-LOADING.md) | Maps, light, streaming, loading, frame rate |
 | [10 Game feel: motion, sound, camera, creatures](docs/playbook/10-GAME-FEEL.md) | Motion, sound, camera, creatures |
+| [43 Sound and music](docs/playbook/43-SOUND-AND-MUSIC.md) | What needs a sound, loudness, music that follows the game, licenses |
 
 **Build it safely**
 
@@ -316,6 +361,7 @@ There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, 
 | [11 Code, data, security](docs/playbook/11-CODE-DATA-SECURITY.md) | Structure, saving, network messages, receipts |
 | [28 Security](docs/playbook/28-SECURITY.md) | Attacks and defenses, from remotes to free models to your own account |
 | [38 Let a run go on](docs/playbook/38-CONTINUE-A-RUN.md) | Long rounds survive a restart or a lost connection |
+| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Fifteen tested parts, and how to connect them |
 | [39 GUI styles](docs/playbook/39-GUI-STYLES.md) | Rebuild a look from screenshots, with ready screens to take |
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
 | [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |
@@ -338,7 +384,7 @@ There are <!-- auto:guides -->40<!-- /auto --> short pages. Read what you need, 
 |---|---|
 | [17 Memory between sessions](docs/playbook/17-MEMORY.md) | What a new session must know, and where it is written |
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
-| [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->66<!-- /auto --> checked repositories with license and purpose |
+| [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->75<!-- /auto --> checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 <!-- auto:new-guides --><!-- /auto -->
 
@@ -354,9 +400,11 @@ Write "Use the roblox-ui skill" and say what you want. Shorter: `/roblox-ui` in 
 | | Skill | What it does |
 |---|---|---|
 | **Plan** | [`roblox-start-game`](agent/.agents/skills/roblox-start-game/SKILL.md) | asks a few questions, sets the direction, writes the first docs |
+|  | [`neko-hello`](agent/.agents/skills/neko-hello/SKILL.md) | the first hello: what it can do, what do you want to make |
 |  | [`roblox-prototype`](agent/.agents/skills/roblox-prototype/SKILL.md) | from an idea to a first playable, then safe changes |
 |  | [`roblox-adopt-game`](agent/.agents/skills/roblox-adopt-game/SKILL.md) | learns a game you already have, before it changes anything |
 |  | [`roblox-deep-research`](agent/.agents/skills/roblox-deep-research/SKILL.md) | finds and tests ideas, ends with one decision page |
+|  | [`roblox-deep-analysis`](agent/.agents/skills/roblox-deep-analysis/SKILL.md) | one page before money, saving or a big change |
 |  | [`roblox-game-teardown`](agent/.agents/skills/roblox-game-teardown/SKILL.md) | takes one game or genre apart |
 |  | [`roblox-references`](agent/.agents/skills/roblox-references/SKILL.md) | turns pictures and videos into rules for your game |
 |  | [`roblox-project-docs`](agent/.agents/skills/roblox-project-docs/SKILL.md) | writes and cleans up the game's docs |
@@ -364,9 +412,11 @@ Write "Use the roblox-ui skill" and say what you want. Shorter: `/roblox-ui` in 
 |  | [`roblox-modeling`](agent/.agents/skills/roblox-modeling/SKILL.md) | props, vehicles, creatures, buildings |
 |  | [`blockforge-model`](agent/.agents/skills/blockforge-model/SKILL.md) | block models from a picture |
 |  | [`roblox-world`](agent/.agents/skills/roblox-world/SKILL.md) | maps, lobby, terrain, light |
+|  | [`roblox-level-design`](agent/.agents/skills/roblox-level-design/SKILL.md) | ways, places and tension, in grey blocks first |
 |  | [`roblox-ui`](agent/.agents/skills/roblox-ui/SKILL.md) | screens for phone, PC and controller |
 |  | [`roblox-system`](agent/.agents/skills/roblox-system/SKILL.md) | a feature with saving, checks and a cheat test |
 |  | [`roblox-game-feel`](agent/.agents/skills/roblox-game-feel/SKILL.md) | hits, sound, camera, animation |
+|  | [`roblox-sound`](agent/.agents/skills/roblox-sound/SKILL.md) | which sound, how loud, when music changes |
 |  | [`roblox-asset-prep`](agent/.agents/skills/roblox-asset-prep/SKILL.md) | pictures and sounds ready for upload |
 | **Check** | [`roblox-bug-hunt`](agent/.agents/skills/roblox-bug-hunt/SKILL.md) | finds the cause first, then fixes it |
 |  | [`roblox-playtest`](agent/.agents/skills/roblox-playtest/SKILL.md) | plays it and brings proof |
@@ -398,14 +448,18 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | Agent | Job |
 |---|---|
 | `researcher` | finds facts and sources before a decision |
-| `designer` | loop, first minutes, economy, balance |
+| `designer` | loop, first minutes, goals |
+| `economist` | prices, income, odds, walls |
+| `level_designer` | ways, places, tension |
 | `scripter` | server and shared code, saving, purchases |
+| `engineer` | structure, speed, load, what can fail |
 | `ui_engineer` | everything the player reads or taps |
 | `modeler` | one model or a small set per task |
 | `world_builder` | maps, terrain, light, paths |
 | `vfx_audio` | animation, effects, sound, camera |
 | `qa` | plays and reports with proof, fixes nothing |
 | `reviewer` | finds bugs, cheats and data loss, read only |
+| `analyst` | reads live numbers and says what they don't prove |
 | `growth` | page text, pictures, videos, ad plans, publishes nothing |
 <!-- auto:new-agents --><!-- /auto -->
 
@@ -420,7 +474,14 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 
 | Command | What it does |
 |---|---|
+| `menu` | all of it with numbers to pick, also by a double click on `NekoKit.cmd` |
 | `new` · `add` | new game folder, or the kit for a game you have |
+| `on` | is NekoKit on and working? Shows the sign |
+| `check` | mistakes in the files you changed |
+| `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
+| `system` | lists the ready systems, or puts some into your game |
+| `economy` | plays a price list and shows walls ([example](tools/gamekit/example-economy.json)) |
+| `find` | searches the whole kit |
 | `frames` · `board` | video or screenshots become one sheet your AI can read |
 | `icon` · `thumb` | right size for Roblox, small preview, safe areas, checks |
 | `pack` | art pack zip of your models for a picture model |
@@ -472,6 +533,8 @@ With it: a Rojo project, tests, and empty forms for design, state, decisions, mi
 docs/playbook/    the guides
 docs/genre-sheets/  what players expect, one page per genre
 agent/            what your AI reads in your game: AGENTS.md, skills, agents
+systems/          ready game systems with tests
+gui-styles/       ready GUI presets
 base/             the starter game
 brain/            empty Obsidian vault
 tools/gamekit/    command line
@@ -507,6 +570,8 @@ python -m unittest discover -s tools/gamekit/tests
 python tools/sign.py --check
 python tools/readme.py --check
 luau tests/icon.luau
+python tools/kitmap.py --check
+luau systems/run.luau
 cd base && luau tests/run.luau
 ```
 

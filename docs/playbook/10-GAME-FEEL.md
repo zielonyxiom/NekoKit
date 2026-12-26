@@ -30,6 +30,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Ambience per zone and time of day. Silence is a tool.
 - An agent can't hear. It can measure loudness and length: an `AudioAnalyzer` wired to the player gives `RmsLevel`, so you see that a sound plays and how loud it is next to the others. If it sounds good, only a person can say.
 - Only sounds you may use: Creator Store, own, or licensed.
+- Everything else about sound and music: `43-SOUND-AND-MUSIC.md`.
 
 ## Particles and effects
 - Shape first: a few big readable pieces beat 300 dots.
@@ -101,6 +102,13 @@ up = (up + dt * (k * press - gravity)) / (1 + dt * c + dt * dt * k)
 ## Scares, big moments, endings
 Build up, silence, moment, release. Rare and short. Offer a switch for jumpscares. Never flash fast (more than 3 per second).
 Big reward: rays, burst, sound, your number, 1 to 3 seconds, can be skipped.
+
+## Scripts that turn heads, arms or bodies
+Roblox is replacing the `Motor6D` joints of R15 avatars with `AnimationConstraint` joints, and has announced to switch all games over ([announcement](https://devforum.roblox.com/t/avatar-joint-upgrade-aju-phase-2-rollout-updated-migration-recommendations/4656414), read December 2026).
+- Setting `C0` or `C1` on the new joints is an error. Looking for `Motor6D` finds nothing. Handle both kinds.
+- Turn a joint with its `Transform`, on the client, in `RunService.PreSimulation`. To look or reach at something: `IKControl`.
+- Send the direction, not the pose: an attribute with the aim, and each client turns the figure.
+- Old scripts for recoil, leaning or carried things: test them now with `StarterPlayer.AvatarJointUpgrade`, before the switch does it.
 
 <!-- nekokit -->
 ```text

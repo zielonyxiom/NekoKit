@@ -94,7 +94,10 @@ def _strip_strings_and_comments(line: str, in_block: bool) -> tuple[str, bool]:
 
 def lint_file(path: Path, root: Path) -> list[Finding]:
     rel = str(path.relative_to(root)) if path.is_relative_to(root) else str(path)
-    text = path.read_text(encoding="utf-8", errors="replace")
+    return lint_text(path.read_text(encoding="utf-8", errors="replace"), rel)
+
+
+def lint_text(text: str, rel: str) -> list[Finding]:
     lines = text.splitlines()
     found: list[Finding] = []
 

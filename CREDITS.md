@@ -14,11 +14,13 @@ Downloaded by Wally or the installer, not in the zip: Vide and the other package
 
 The commands `pixel-fix` and `audio` do the same jobs as [PrepKit by nyaridev](https://github.com/nyaridev/prepkit) (MIT). That is a separate program with a similar name, and we recommend it.
 
+Ideas that we wrote in our own words after reading: short fact files for small models ([roblox-brain](https://github.com/TabooHarmony/roblox-brain), MIT), lessons from shipped games ([roblox-hub](https://github.com/rodrigo-guerraa/roblox-hub), MIT), stages with a check between them ([roblox-agentic-boilerplate](https://github.com/ferdiokt/roblox-agentic-boilerplate), MIT). No code of theirs is in the kit.
+
 Not made by or connected with Roblox or OpenAI.
 
 <!-- nekokit -->
 ```text
-   /\_/\
- _( o.o )_    NekoKit
-|__u___u__|   github.com/zielonyxiom/NekoKit
+ /\_/\   *
+( ^.^ ) /   NekoKit
+ > # </     github.com/zielonyxiom/NekoKit
 ```

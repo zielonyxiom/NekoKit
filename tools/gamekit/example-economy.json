@@ -1,0 +1,38 @@
+{
+  "income": 35,
+  "active": 0.7,
+  "minutes": 120,
+  "wall": 12,
+  "items": [
+    {
+      "name": "Tool 2",
+      "price": 60,
+      "income": 25
+    },
+    {
+      "name": "Bag",
+      "price": 40,
+      "growth": 1.4,
+      "times": 8,
+      "income": 2
+    },
+    {
+      "name": "Tool 3",
+      "price": 400,
+      "income": 60,
+      "needs": "Tool 2"
+    },
+    {
+      "name": "Second island",
+      "price": 2500,
+      "needs": "Tool 3",
+      "multiply": 2
+    },
+    {
+      "name": "Tool 4",
+      "price": 9000,
+      "income": 250,
+      "needs": "Second island"
+    }
+  ]
+}

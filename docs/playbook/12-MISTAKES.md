@@ -126,6 +126,15 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Two good new players were thrown out | Servers restarted while they played | Look at the live count first |
 | The team stood on top of the leaderboard | Own accounts were counted | Leave the team out of boards and numbers |
 
+## The AI and the kit
+| What happened | Why | Rule |
+|---|---|---|
+| The model knew a rule and broke it anyway | It was one of a hundred lines, read hours ago | Short text, and a script that looks (`45-CHECKS-IN-EVERY-AI.md`) |
+| "The kit is on", but half of the files were missing | It was a sentence, not a test | A sign that is calculated from the files |
+| A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
+| The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
+| An update of the kit nearly removed the owner's own changes | Files were compared by name only | Remember how each file looked, never overwrite a changed one |
+
 ## The five that cost the most
 1. Building before the look and the loop were agreed.
 2. Saying "done" without looking.

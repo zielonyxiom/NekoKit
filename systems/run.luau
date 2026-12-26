@@ -1,0 +1,529 @@
+--!strict
+-- ~ nekokit ~
+--    /\_/\
+--   ( o.o )    @Zielonyziomek
+--    > ^ <     NekoKit
+--   /|   |\    github.com/zielonyxiom/NekoKit
+--  (_|   |_)
+-- ~ ~ ~
+-- Tests of the ready systems. No Studio needed:   luau systems/run.luau
+local Boosts = require("./src/Boosts")
+local Brain = require("./src/Brain")
+local Codes = require("./src/Codes")
+local Daily = require("./src/Daily")
+local Hits = require("./src/Hits")
+local Inventory = require("./src/Inventory")
+local Loot = require("./src/Loot")
+local Placement = require("./src/Placement")
+local Quests = require("./src/Quests")
+local Rounds = require("./src/Rounds")
+local Runs = require("./src/Runs")
+local Suspension = require("./src/Suspension")
+local Trade = require("./src/Trade")
+local Upgrades = require("./src/Upgrades")
+local Waves = require("./src/Waves")
+
+local passed, failed = 0, 0
+local function test(name: string, fn: () -> ())
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+	else
+		failed += 1
+		print(`FAIL {name}: {err}`)
+	end
+end
+local function eq(a: any, b: any)
+	if a ~= b then
+		error(`expected {tostring(b)}, got {tostring(a)}`, 2)
+	end
+end
+local function near(a: number, b: number, by: number)
+	if not (math.abs(a - b) <= by) then
+		error(`expected about {b}, got {a}`, 2)
+	end
+end
+local DAY = 86400
+
+test("Daily: once a day, a missed day doesn't reset, starts again after the last", function()
+	local s = Daily.new()
+	local r, gift = Daily.claim(s, 10 * DAY + 5, 3)
+	eq(r, "ok")
+	eq(gift, 1)
+	eq((Daily.claim(s, 10 * DAY + 80000, 3)), "already")
+	eq(Daily.wait(s, 10 * DAY + 80000), DAY - 80000)
+	eq(select(2, Daily.claim(s, 11 * DAY, 3)), 2)
+	eq(select(2, Daily.claim(s, 20 * DAY, 3)), 3)
+	eq(select(2, Daily.claim(s, 21 * DAY, 3)), 1)
+end)
+
+test("Daily: a clock that goes back gives nothing", function()
+	local s = Daily.new()
+	Daily.claim(s, 10 * DAY, 7)
+	eq((Daily.claim(s, 9 * DAY, 7)), "already")
+end)
+
+local QUESTS: Quests.Defs = {
+	chop_10 = { event = "chop", goal = 10, reward = 1 },
+	chop_50 = { event = "chop", goal = 50, reward = 1 },
+	fish_3 = { event = "fish", goal = 3, reward = 1 },
+	win_1 = { event = "win", goal = 1, reward = 1 },
+	boss = { event = "boss", goal = 1, needs = 20, reward = 1 },
+}
+
+test("Quests: same day same quests, no two for one event, level is respected", function()
+	local seen: { [string]: number } = {}
+	for user = 1, 200 do
+		local a, b = Quests.new(), Quests.new()
+		Quests.refresh(a, QUESTS, 20000, user, 3, 5)
+		Quests.refresh(b, QUESTS, 20000, user, 3, 5)
+		eq(#a.list, 3)
+		local events = {}
+		for i, q in a.list do
+			eq(q.id, b.list[i].id)
+			eq(q.id ~= "boss", true)
+			eq(events[QUESTS[q.id].event], nil)
+			events[QUESTS[q.id].event] = true
+			seen[q.id] = (seen[q.id] or 0) + 1
+		end
+	end
+	near(seen.chop_10, seen.chop_50, 60)
+end)
+
+test("Quests: progress, claim once, new day", function()
+	local s = Quests.new()
+	Quests.refresh(s, QUESTS, 1, 7, 3)
+	eq(Quests.refresh(s, QUESTS, 1, 7, 3), false)
+	eq(Quests.claim(s, QUESTS, "fish_3"), "not_yet")
+	eq(#Quests.event(s, QUESTS, "fish", 2), 0)
+	eq(Quests.event(s, QUESTS, "fish", 5)[1], "fish_3")
+	eq(#Quests.event(s, QUESTS, "fish", 5), 0)
+	eq(#Quests.event(s, QUESTS, "win", 0 / 0), 0)
+	eq(#Quests.event(s, QUESTS, "win", -5), 0)
+	eq(Quests.claim(s, QUESTS, "fish_3"), "ok")
+	eq(Quests.claim(s, QUESTS, "fish_3"), "already")
+	eq(Quests.claim(s, QUESTS, "nonsense"), "unknown")
+	eq(Quests.refresh(s, QUESTS, 2, 7, 3), true)
+end)
+
+test("Codes", function()
+	local s: Codes.State = {}
+	local defs = { WINTER = { reward = 1, from = 100, to = 200 }, HI = { reward = 1 } }
+	eq((Codes.redeem(s, defs, "  win ter ", 150)), "ok")
+	eq((Codes.redeem(s, defs, "WINTER", 151)), "already")
+	eq((Codes.redeem({}, defs, "winter", 50)), "too_early")
+	eq((Codes.redeem({}, defs, "winter", 200)), "over")
+	eq((Codes.redeem(s, defs, "nope", 1)), "unknown")
+	eq((Codes.redeem(s, defs, "", 1)), "unknown")
+end)
+
+test("Boosts: time adds, kinds stay apart, 2x and 3x are 4x", function()
+	local s: Boosts.State = {}
+	Boosts.add(s, "a", "coins", 2, 10)
+	Boosts.add(s, "a", "coins", 2, 10, 15)
+	eq(s[1].left, 15)
+	Boosts.add(s, "b", "coins", 3, 5)
+	Boosts.add(s, "c", "xp", 5, 100)
+	eq(Boosts.of(s, "coins"), 4)
+	eq(Boosts.of(s, "coins", "multiply"), 6)
+	eq(#Boosts.tick(s, 6), 1)
+	eq(Boosts.of(s, "coins"), 2)
+	eq(Boosts.of(s, "nothing"), 1)
+end)
+
+local ITEMS: Inventory.Items = { wood = { stack = 10 }, nail = { stack = 99 }, chair = {} }
+
+test("Inventory: all or nothing", function()
+	local bag = Inventory.new(3)
+	eq(Inventory.add(bag, ITEMS, "wood", 25), true)
+	eq(Inventory.count(bag, "wood"), 25)
+	eq(Inventory.add(bag, ITEMS, "wood", 6), false)
+	eq(Inventory.count(bag, "wood"), 25)
+	eq(Inventory.add(bag, ITEMS, "wood", 5), true)
+	eq(Inventory.add(bag, ITEMS, "chair", 1), false)
+	eq(Inventory.swap(bag, ITEMS, { wood = 10 }, { chair = 1 }), true)
+	eq(Inventory.count(bag, "wood"), 20)
+	eq(Inventory.count(bag, "chair"), 1)
+	eq(Inventory.remove(bag, ITEMS, "wood", 21), false)
+	for _, bad in { -1, 0, 0.5, 0 / 0, math.huge } do
+		eq(Inventory.add(bag, ITEMS, "nail", bad), false)
+		eq(Inventory.remove(bag, ITEMS, "wood", bad), false)
+	end
+	eq(Inventory.add(bag, ITEMS, "unknown", 1), false)
+end)
+
+test("Inventory: nothing appears or gets lost in 20,000 random moves", function()
+	local bag = Inventory.new(8)
+	local want = { wood = 0, nail = 0, chair = 0 } :: { [string]: number }
+	local ids = { "wood", "nail", "chair" }
+	math.randomseed(5)
+	for _ = 1, 20000 do
+		local id, n, what = ids[math.random(3)], math.random(1, 30), math.random(3)
+		if what == 1 and Inventory.add(bag, ITEMS, id, n) then
+			want[id] += n
+		elseif what == 2 and Inventory.remove(bag, ITEMS, id, n) then
+			want[id] -= n
+		else
+			Inventory.move(bag, ITEMS, math.random(0, 9), math.random(0, 9))
+		end
+		for _, slot in bag.slots do
+			assert(slot.n >= 0 and (slot.n == 0 or slot.n <= (ITEMS[slot.id].stack or 1)))
+			assert((slot.n == 0) == (slot.id == ""))
+		end
+	end
+	for id, n in want do
+		eq(Inventory.count(bag, id), n)
+	end
+end)
+
+local CHEST: { Loot.Entry } =
+	{ { id = "wood", weight = 90 }, { id = "gem", weight = 9 }, { id = "crown", weight = 1, rare = true } }
+
+test("Loot: the shown odds are the real odds", function()
+	math.randomseed(1)
+	local odds, got = Loot.odds(CHEST, 5), {} :: { [string]: number }
+	local state = Loot.new()
+	for _ = 1, 200000 do
+		local id = Loot.roll(CHEST, state, math.random(), nil, 5)
+		got[id] = (got[id] or 0) + 1
+	end
+	for id, chance in odds do
+		near(got[id] / 200000, chance, 0.004)
+	end
+end)
+
+test("Loot: the promise holds", function()
+	local state, longest, dry = Loot.new(), 0, 0
+	for _ = 1, 20000 do
+		if Loot.roll(CHEST, state, math.random(), 50) == "crown" then
+			dry = 0
+		else
+			dry += 1
+			longest = math.max(longest, dry)
+		end
+	end
+	eq(longest, 50)
+end)
+
+test("Upgrades: many cost the same as one by one", function()
+	local def: Upgrades.Def = { base = 10, growth = 1.15, most = 30, value = 1, add = 0.5 }
+	local n, cost = Upgrades.many(def, 3, 1000)
+	local one = 0
+	for level = 3, 3 + n - 1 do
+		one += Upgrades.price(def, level)
+	end
+	eq(cost, one)
+	eq(cost <= 1000 and cost + Upgrades.price(def, 3 + n) > 1000, true)
+	eq((Upgrades.many(def, 28, 1e12)), 2)
+	eq((Upgrades.many(def, 0, 1e12, 5)), 5)
+	eq((Upgrades.many(def, 0, 0 / 0)) <= 30, true)
+	eq(Upgrades.value(def, 2), 2)
+end)
+
+test("Rounds: a whole evening", function()
+	local r = Rounds.new({ least = 2, pause = 10, length = 60, result = 5, full = 8, short = 3 })
+	eq(Rounds.tick(r, 1, 1), nil)
+	eq(Rounds.tick(r, 1, 2), "pause")
+	eq(Rounds.tick(r, 1, 1), "wait")
+	Rounds.tick(r, 1, 2)
+	eq(Rounds.tick(r, 1, 8), nil)
+	eq(r.left, 3)
+	eq(Rounds.tick(r, 3, 8), "play")
+	eq(r.round, 1)
+	eq(Rounds.finish(r), true)
+	eq(Rounds.tick(r, 0.1, 8), "result")
+	eq(Rounds.finish(r), false)
+	eq(Rounds.tick(r, 5, 8), "pause")
+	Rounds.tick(r, 10, 8)
+	eq(r.phase, "play")
+	eq(Rounds.tick(r, 0.1, 0), "result")
+	eq(Rounds.tick(r, 5, 0), "wait")
+end)
+
+local KINDS: { [string]: Waves.Kind } = {
+	zombie = { cost = 1, from = 1, weight = 3 },
+	runner = { cost = 2, from = 3 },
+	tank = { cost = 8, from = 6, most = 2 },
+}
+
+test("Waves: inside the budget, new kinds show up, limits hold", function()
+	math.randomseed(3)
+	for wave = 1, 40 do
+		for players = 1, 6 do
+			local cost, have = 0, {} :: { [string]: number }
+			for _, id in Waves.make(KINDS, wave, players, math.random) do
+				cost += KINDS[id].cost
+				have[id] = (have[id] or 0) + 1
+				assert(KINDS[id].from <= wave)
+			end
+			eq(cost, Waves.budget(wave, players))
+			assert((have.tank or 0) <= 2)
+			if wave == 3 then
+				assert(have.runner)
+			end
+			if wave == 6 then
+				assert(have.tank)
+			end
+		end
+	end
+	assert(Waves.budget(5, 1) > Waves.budget(6, 1))
+end)
+
+local WOLF: Brain.Rules = { see = 60, lose = 90, reach = 6, notice = 0.8, windup = 0.5, rest = 1.2, home = 150 }
+
+test("Brain: notices, runs, lifts the arm, strikes, rests", function()
+	local b = Brain.new(WOLF)
+	local moods, when, time = {}, {} :: { [string]: number }, 0
+	local far = 50
+	for _ = 1, 100 do
+		time += 0.1
+		if b.mood == "chase" then
+			far -= 2
+		end
+		local change = Brain.think(b, 0.1, { target = far, sees = true, home = 10 })
+		if change then
+			table.insert(moods, change)
+			when[change] = when[change] or time
+		end
+		if change == "rest" then
+			break
+		end
+	end
+	eq(table.concat(moods, " "), "notice chase windup strike rest")
+	near(when.chase - when.notice, 0.8, 0.11)
+	near(when.strike - when.windup, 0.5, 0.11)
+end)
+
+test("Brain: gives up out of sight, goes home, a vanished player is no problem", function()
+	local b = Brain.new(WOLF)
+	b.mood = "chase"
+	for _ = 1, 45 do
+		Brain.think(b, 0.1, { target = 30, sees = false, home = 40 })
+	end
+	eq(b.mood, "return")
+	Brain.think(b, 0.1, { target = nil, sees = false, home = 2 })
+	eq(b.mood, "idle")
+	b.mood = "chase"
+	eq(Brain.think(b, 0.1, { target = nil, sees = false, home = 2 }), "return")
+	b.mood = "chase"
+	eq(Brain.think(b, 0.1, { target = 5, sees = true, home = 151 }), "return")
+end)
+
+local SWORD: Hits.Weapon = { reach = 8, every = 0.5 }
+local function at(x: number, y: number, z: number): any
+	return { X = x, Y = y, Z = z }
+end
+
+test("Hits: near and in front yes, everything else no", function()
+	local s = Hits.new()
+	local me, look = at(0, 0, 0), at(0, 0, -1)
+	eq((Hits.check(s, SWORD, 0, me, look, at(0, 0, -5), "a")), false)
+	eq(Hits.swing(s, SWORD, 1), true)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(0, 0, -30), "a")), false)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(0, 0, 8), "a")), false)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(0 / 0, 0, 0), "a")), false)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(0, 0, -7), "a")), true)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(0, 0, -7), "a")), false)
+	eq((Hits.check(s, SWORD, 1.1, me, look, at(1, 0, -7), "b")), false)
+	eq(Hits.swing(s, SWORD, 1.2), false)
+end)
+
+test("Hits: always pressing early gives no extra swings", function()
+	local s, n = Hits.new(), 0
+	for i = 0, 1000 do
+		if Hits.swing(s, SWORD, i / 100) then
+			n += 1
+		end
+	end
+	assert(n <= 21, `{n} swings in 10 seconds`)
+end)
+
+local SIZES: Placement.Sizes = { sofa = { x = 3, z = 1 }, lamp = { x = 1, z = 1 } }
+
+test("Placement: edges, turning, moving, saving", function()
+	local plot = Placement.new(5, 5)
+	local sofa = Placement.put(plot, SIZES, "sofa", 3, 5, 0) :: number
+	eq(sofa, 1)
+	eq(Placement.put(plot, SIZES, "sofa", 4, 1, 0), nil)
+	eq(Placement.put(plot, SIZES, "lamp", 5, 5, 0), nil)
+	eq(Placement.put(plot, SIZES, "sofa", 1, 1, 1), 2)
+	eq(Placement.put(plot, SIZES, "lamp", 1, 3, 0), nil)
+	eq(Placement.move(plot, SIZES, sofa, 2, 5, 0), true)
+	eq(Placement.move(plot, SIZES, sofa, 1, 3, 0), false)
+	eq(Placement.fits(plot, SIZES, "lamp", 5, 5, 0), true)
+	eq(Placement.fits(plot, SIZES, "lamp", 0 / 0, 1, 0), false)
+	eq(Placement.fits(plot, SIZES, "lamp", 1.5, 1, 0), false)
+	eq(Placement.fits(plot, SIZES, "lamp", math.huge, 1, 0), false)
+	eq(Placement.fits(plot, SIZES, "ghost", 1, 1, 0), false)
+	local saved = Placement.save(plot)
+	local again, lost = Placement.load(5, 5, SIZES, saved)
+	eq(#lost, 0)
+	eq(#Placement.save(again), 2)
+	local _, gone = Placement.load(2, 2, SIZES, saved)
+	eq(#gone, 2)
+	Placement.take(plot, SIZES, sofa)
+	eq(Placement.fits(plot, SIZES, "sofa", 2, 5, 0), true)
+end)
+
+test("Trade: every change takes the yes away", function()
+	local t = Trade.new(1, 2, 5)
+	Trade.offer(t, 1, { sword = 1 })
+	eq(Trade.accept(t, 1, true, t.version), true)
+	eq(Trade.accept(t, 2, true, t.version), true)
+	eq(Trade.tick(t, 4.9), nil)
+	local seen = t.version
+	Trade.offer(t, 1, {})
+	eq(Trade.tick(t, 10), nil)
+	eq(Trade.accept(t, 2, true, seen), false)
+	Trade.accept(t, 1, true, t.version)
+	Trade.accept(t, 2, true, t.version)
+	eq(Trade.tick(t, 5), "done")
+	eq(Trade.tick(t, 5), nil)
+	eq(Trade.offer(t, 1, { sword = 1 }), false)
+	Trade.stop(t)
+	eq(t.phase, "done")
+end)
+
+test("Trade: strangers and nonsense", function()
+	local t = Trade.new(1, 2)
+	eq(Trade.offer(t, 3, { a = 1 }), false)
+	eq(Trade.accept(t, 3, true, 1), false)
+	for _, n in { -1, 0, 0.5, 0 / 0, math.huge } do
+		eq(Trade.offer(t, 1, { a = n }), false)
+	end
+	Trade.stop(t)
+	eq(Trade.offer(t, 1, { a = 1 }), false)
+	eq(Trade.tick(t, 100), nil)
+end)
+
+test("Suspension: a parked car stands still at every frame rate", function()
+	for _, fps in { 240, 60, 30, 20, 15, 10 } do
+		for _, load in { 0, 1.5 } do
+			local k = 196.2 / 4 / 0.4
+			local setup = { gravity = 196.2, k = k, c = math.sqrt(k), pitch = 14, roll = 4 }
+			local up, pitch, roll = 0, 0, 0
+			local h, a, b = 0.3, 0.03, -0.04 -- height above rest, nose up, right side up
+			local dt, moved = 1 / fps, 0
+			for i = 1, fps * 8 do
+				local wheels = {}
+				for _, w in { { 3, 6 + load }, { -3, 6 + load }, { 3, -6 }, { -3, -6 } } do
+					table.insert(wheels, { x = w[1], z = w[2], press = 0.4 - h - a * w[2] - b * w[1] })
+				end
+				up, pitch, roll = Suspension.step(wheels, up, pitch, roll, dt, setup)
+				h += up * dt
+				a += pitch * dt
+				b += roll * dt
+				if i > fps * 6 then
+					moved = math.max(moved, math.abs(up), math.abs(pitch), math.abs(roll))
+				end
+			end
+			assert(moved < 0.02, `{fps} fps still moves {moved}`)
+			assert(math.abs(b) < 0.01 and math.abs(h) < 0.5, `{fps} fps stands wrong: {h} {b}`)
+		end
+	end
+end)
+
+test("Suspension: no wheel pulls, no push in the air", function()
+	local setup = { gravity = 100, k = 60, c = 8, pitch = 14, roll = 4 }
+	local up, pitch, roll, push =
+		Suspension.step({ { x = 1, z = 1, press = 0 }, { x = -1, z = 1, press = 0.1 } }, 50, 0, 0, 1 / 60, setup)
+	eq(push[1], 0)
+	eq(push[2], 0)
+	near(up, 50 - 100 / 60, 1e-9)
+	eq(pitch, 0)
+	eq(roll, 0)
+end)
+
+-- A made-up store that calls the function twice, like the real one does when servers collide
+local clock = 1000
+local data: { [string]: any } = {}
+local down = false
+local store = {
+	UpdateAsync = function(_: any, key: string, change: (any) -> any)
+		if down then
+			error("store is down")
+		end
+		change(data[key])
+		local new = change(data[key])
+		if new then
+			data[key] = new
+		end
+	end,
+}
+local function server(name: string): (any, any)
+	local world = { night = 0, wood = 0 }
+	local runs = Runs.new({
+		store = store,
+		server = name,
+		clock = function()
+			return clock
+		end,
+		fresh = 90,
+	})
+	runs:part("night", function()
+		return world.night
+	end, function(saved)
+		world.night = saved or 1
+	end)
+	runs:part("wood", function()
+		assert(world.wood >= 0, "broken")
+		return world.wood
+	end, function(saved)
+		world.wood = saved or 0
+	end)
+	return runs, world
+end
+
+test("Runs: goes on in another server, one at a time", function()
+	data, clock, down = {}, 1000, false
+	local a, wa = server("A")
+	local b, wb = server("B")
+	eq(a:open("x"), "ok")
+	eq(wa.night, 1)
+	wa.night, wa.wood = 4, 30
+	eq(a:save({ 11, 12 }), "ok")
+	eq(b:open("x"), "taken")
+	eq(a:close({ 11 }), "ok")
+	eq(b:open("x"), "ok")
+	eq(wb.night, 4)
+	eq(wb.wood, 30)
+	eq(b.people[1], 11)
+	eq(a:save({}), "down") -- a has no run any more
+end)
+
+test("Runs: a silent server loses the run and can't write over the new one", function()
+	data, clock, down = {}, 1000, false
+	local a, wa = server("A")
+	local b = server("B")
+	a:open("x")
+	wa.night = 2
+	a:save({})
+	clock += 91
+	eq(b:open("x"), "ok")
+	wa.night = 99
+	eq(a:save({}), "taken")
+	eq(data.rx.parts.night, 2)
+end)
+
+test("Runs: store down, broken part, finished run", function()
+	data, clock, down = {}, 1000, false
+	local a, wa = server("A")
+	down = true
+	eq(a:open("x"), "down")
+	down = false
+	a:open("x")
+	wa.wood = 7
+	a:save({})
+	wa.wood, wa.night = -1, 5
+	eq(a:save({}), "ok")
+	eq(data.rx.parts.wood, 7)
+	eq(data.rx.parts.night, 5)
+	eq(a:finish(), "ok")
+	eq(a:open("x"), "over")
+	eq(a:quiet(), true)
+end)
+
+print(`{passed} passed, {failed} failed`)
+if failed > 0 then
+	error("tests failed", 0)
+end

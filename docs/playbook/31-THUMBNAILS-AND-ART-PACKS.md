@@ -1,9 +1,9 @@
 # 31 · Thumbnails, icons and art packs for other AI models
 
-**Example from our game** (first the art pack we gave to ChatGPT, then what came back):
+**Example from our game** (the art pack we gave to ChatGPT, a thumbnail our agent rendered by script, and the icon ChatGPT drew from the pack):
 
 [![The art pack we gave to ChatGPT](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/art-pack.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/art-pack.webp)
-[![Thumbnail that came back](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/thumbnail-1.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/thumbnail-1.webp)
+[![Thumbnail rendered in Blender by script](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/thumbnail-1.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/thumbnail-1.webp)
 [![Game icon that came back](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/showcase/game-icon.webp)](https://github.com/zielonyxiom/NekoKit/blob/main/showcase/game-icon.webp)
 
 The agent that writes your code is usually not the one that paints best. So your agent makes an **art pack**: a zip with clean pictures of your real models and a text with the rules.
@@ -143,6 +143,19 @@ A picture that is better than the game costs players: they come, look around, an
 
 ## Without AI
 A real screenshot is often stronger. Build the scene in Studio: pose the characters, one light behind, one on the face, field of view 35 to 50, fog behind, `ThumbnailPop` light. Capture large, then raise contrast a little and paint the outline light by hand.
+
+## A 3D picture without a picture model
+Blender can be driven by a script (`pip install bpy`), so your AI can build, light and render a whole thumbnail from your own models. Every detail is under control, and the next one in the series takes minutes.
+1. **One story in one second:** small to big, safe to lost, before to after. Two halves with a slanted white line and an arrow tell it without words.
+2. **Block it first:** a tiny render in 10 s. Camera low and wide, hero in the front, danger behind and much bigger than in reality.
+3. **Light:** bright from the front, a strong rim from behind, blue sky, ground in one clean strong color. Dark pictures disappear between bright ones.
+4. **Real materials:** cloth, skin and stone are not the same plastic. A little roughness and small bumps change everything.
+5. **Outlines:** render a second picture in which every object has its own flat color, find the borders between the colors, draw them dark and thick. Characters get a thicker line than things.
+6. **Faces big:** eyes and mouth larger than you think. Hands do something.
+7. **Text last, as a layer:** at most three words or one number. Heavy font, thick dark edge. The small number small and white, the big one huge and colorful. Never over the eyes, never in the corners.
+8. Look at it at 300 pixels, next to five thumbnails of your genre. Not seen first? Change the idea, not the filter.
+
+Use only your own models. The avatar parts of Roblox belong to Roblox and other creators: look up what is allowed before you use them, and don't put them into a public repository.
 
 <!-- nekokit -->
 ```text

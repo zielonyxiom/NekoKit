@@ -13,14 +13,17 @@
   Everything without questions:  ... -Yes          Leave parts out: ... -Skip honcho,blender,repos
 
   Which AI, without the question:   ... -Ai claude       or codex, or claude,codex, or other
+  How much, without the question:   ... -Mode easy       or choose, or all
 
-  It asks before each group. It never asks for passwords and never uploads anything.
+  Or double click INSTALL.cmd in the folder above.
+  easy installs what everybody needs, choose asks before each part, all takes everything and asks only about Honcho and the big things. It never asks for passwords and never uploads anything.
 #>
 param(
     [switch]$DryRun,
     [switch]$Yes,
     [string[]]$Skip = @(),
     [string[]]$Ai = @(),
+    [ValidateSet("", "easy", "choose", "all")][string]$Mode = "",
     [string]$ToolsFolder = (Join-Path $HOME "RobloxTools")
 )
 
@@ -32,9 +35,14 @@ $Skip = @($Skip | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim().
 
 Write-Host @'
 
-   /\_/\
-  ( o.o )/    NekoKit setup
-_/  >  <
+        /\_____/\
+       /  o   o  \        N E K O K I T
+      ( ==  ^  == )       your own little game studio
+       )         (
+      (           )       I install the tools now.
+     ( (  )   (  ) )      You can watch every step.
+    (__(__)___(__)__)     I never ask for a password.
+
 '@ -ForegroundColor Cyan
 
 # "claude,codex" also arrives as one text
@@ -43,6 +51,17 @@ if ($Ai.Count -eq 0) {
     if ($DryRun -or $Yes) { $Ai = @("claude", "codex") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } }
     else { $Ai = @((Read-Host "Which AI do you use? claude, codex, claude,codex or other") -split "[, ]+" | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ }) }
 }
+if ($Mode -eq "") {
+    if ($DryRun -or $Yes) { $Mode = "all" }
+    else {
+        Write-Host ""
+        Write-Host "  1  easy: what everybody needs, without more questions (recommended)"
+        Write-Host "  2  choose: I ask before each part"
+        Write-Host "  3  all: everything, also the big things"
+        $Mode = switch ((Read-Host "How much? 1, 2 or 3").Trim()) { "2" { "choose" } "3" { "all" } default { "easy" } }
+    }
+}
+$easy = @("base", "claude", "codex", "rokit", "studio", "modelkit", "skills")
 $claude = $Ai -contains "claude"
 $codex = $Ai -contains "codex"
 $other = [bool]($Ai | Where-Object { $_ -notin @("claude", "codex") }) -or -not ($claude -or $codex)
@@ -69,13 +88,32 @@ function Run([string]$what, [scriptblock]$action) {
     }
 }
 
-function AskFor([string]$key, [string]$title, [string]$why) {
-    if ($Skip -contains $key) { return $false }
+# the parts of this run, so the bar knows how far we are
+$parts = @("base", "rokit", "studio", "modelkit", "prepkit", "skills", "research", "icons", "honcho", "blender", "repos")
+if ($claude) { $parts += "claude" }
+if ($codex) { $parts += "codex" }
+$parts = @($parts | Where-Object { $Skip -notcontains $_ -and ($Mode -ne "easy" -or $easy -contains $_) })
+$script:step = 0
+
+function ShowStep([string]$title, [string]$why) {
+    $script:step++
+    $total = $parts.Count
+    $wide = 30
+    $full = [int][Math]::Floor($wide * ($script:step - 1) / $total)
+    $face = @("( o.o )", "( ^.^ )", "( -.- )", "( >.< )")[$script:step % 4]
     Write-Host ""
-    Write-Host "== $title" -ForegroundColor Green
-    Write-Host "   $why"
+    Write-Host ("  /\_/\    [" + ("#" * $full) + ("." * ($wide - $full)) + "]  step $($script:step) of $total") -ForegroundColor Cyan
+    Write-Host " $face   $title" -ForegroundColor Green
+    Write-Host "  > ^ <    $why"
+}
+
+function AskFor([string]$key, [string]$title, [string]$why) {
+    if ($parts -notcontains $key) { return $false }
+    ShowStep $title $why
     if ($DryRun -or $Yes) { return $true }
-    return ((Read-Host "   Install this? (y/n)") -match "^(y|yes)$")
+    # Honcho sends chats to a cloud, Blender and the repositories are big: these are never installed without a yes
+    if ($Mode -ne "choose" -and @("honcho", "blender", "repos") -notcontains $key) { return $true }
+    return ((Read-Host "           Install this? (y/n)") -match "^(y|yes)$")
 }
 
 function InstallApp([string]$command, [string]$id) {
@@ -217,7 +255,7 @@ if (AskFor "blender" "Blender" "For models built by script and for renders. Abou
     InstallApp "blender" "BlenderFoundation.Blender"
 }
 
-if (AskFor "repos" "All other repositories" "Clones 64 repositories to $ToolsFolder\repos, to read and learn from. Your game doesn't need them.") {
+if (AskFor "repos" "All other repositories" "Clones 72 repositories to $ToolsFolder\repos, to read and learn from. Your game doesn't need them.") {
     $clone = Join-Path $PSScriptRoot "clone-repos.ps1"
     if ($DryRun) { & $clone -Folder (Join-Path $ToolsFolder "repos") -DryRun }
     else { & $clone -Folder (Join-Path $ToolsFolder "repos") }
@@ -229,14 +267,25 @@ if ($failed.Count -gt 0) {
     foreach ($f in $failed) { Write-Host "  - $f" }
     Write-Host "Close this window, open a new one and start the script again. What is there already is skipped."
 }
+Write-Host ("           [" + ("#" * 30) + "]  all steps done") -ForegroundColor Cyan
+if ($DryRun) {
+    Write-Host ""
+    Write-Host "This was only a look. Nothing was changed."
+    exit 0
+}
 if ($failed.Count -eq 0) {
     Write-Host @'
- /\_/\
-( ^.^ )   done
- > ^ <
+
+      /\_/\      /\_/\
+     ( ^.^ )    ( ^.^ )     Everything is ready!
+     /> * <\    /> * <\
+
 '@ -ForegroundColor Cyan
 }
-Write-Host "Next: open a new terminal, then"
-Write-Host "  .\gamekit.cmd doctor                       check the tools"
-Write-Host "  .\gamekit.cmd new ""My Game"" ..\MyGame      new game"
-Write-Host "  .\gamekit.cmd add ..\ExistingGame          add the rules to a game you have"
+Write-Host "What now?"
+Write-Host "  Double click NekoKit.cmd, or type  .\gamekit.cmd"
+Write-Host "  Pick 'make a new game' or 'work on a game I already have'."
+Write-Host "  Then start your AI in the game's folder and say hello. It asks you what you want to make."
+if (-not $Yes) {
+    if ((Read-Host "Open the menu now? (y/n)") -match "^(y|yes)$") { & (Join-Path $kit "gamekit.cmd") menu }
+}

@@ -9,7 +9,7 @@ The kit has one set of rules, and each AI tool gets it in the form it reads. Use
 | `.agents/agents/` | the helper agents |
 | `docs/` | guides, and what your game is. Plain text, every AI can read it |
 
-`gamekit new` and `gamekit add` write the rest. Only for some tools: add `--ai claude,codex`.
+`gamekit new` and `gamekit add` write the rest, and also the settings that let five of these tools start our checks by themselves (`45-CHECKS-IN-EVERY-AI.md`). Only for some tools: add `--ai claude,codex`.
 
 ## Your tool
 | Tool | Rules | Skills | Helper agents | Start a skill |
@@ -35,7 +35,7 @@ Read in each tool's own docs in December 2026. These things change: if a skill d
 **A chat without files** (ChatGPT, Claude, Gemini or another in the browser): it can't see your game or change it. Good for ideas, pictures and single scripts.
 Upload `AGENTS.md`, `docs/GDD.md`, `docs/STATE.md`, the one guide you need and a screenshot. Copy the result back yourself.
 
-**A small or local model:** one small task at a time, name the exact guide, no helper agents, and check more often. The rules cost space, so close what isn't needed.
+**A small or local model, or a small plan:** one small task per chat, name the exact skill and file, no helper agents. The rules in `AGENTS.md` are short for this reason, and scripts check what they can: guide 45. More in guide 40, part 6.
 
 ## You changed a skill or a role?
 Change it in `.agents/`, then:

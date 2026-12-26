@@ -18,6 +18,7 @@ export type ProfileData = {
 	Funnel: { Onboarding: number },
 	Purchases: { Passes: { [string]: boolean }, Receipts: { string } },
 	NextSerial: number,
+	Systems: { [string]: any },
 }
 
 -- Public service results never throw across the boundary.

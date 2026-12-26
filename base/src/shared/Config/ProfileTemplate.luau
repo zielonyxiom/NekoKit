@@ -23,4 +23,5 @@ return freeze({
 	Funnel = { Onboarding = 0 },
 	Purchases = { Passes = {} :: { [string]: boolean }, Receipts = {} :: { string } },
 	NextSerial = 1,
+	Systems = {} :: { [string]: any }, -- SystemsService: quests, daily gift, bag ...
 })

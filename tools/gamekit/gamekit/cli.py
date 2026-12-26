@@ -145,6 +145,8 @@ def cmd_new(a: argparse.Namespace) -> int:
 def cmd_add(a: argparse.Namespace) -> int:
     from .scaffold import add_to_game
     try:
+        if Path(a.dest).is_dir() and any(Path(a.dest).iterdir()) and not a.no_backup:
+            _backup(Path(a.dest))
         made, kept, steps = add_to_game(Path(a.dest), a.ai)
     except (OSError, ValueError) as e:
         print(f"  ✗ {e}")
@@ -293,6 +295,10 @@ def cmd_ai(a: argparse.Namespace) -> int:
                 rep.fail(c, "missing or old. Run it without --check")
         else:
             rep.ok += changed
+            from .check import install_git
+            extra = install_git(Path(a.folder).resolve())
+            if extra:
+                rep.notes.append(extra)
     except (OSError, ValueError) as e:
         rep.fail(a.folder, str(e))
     return rep.emit(a.json)
@@ -323,6 +329,149 @@ def cmd_doctor(a: argparse.Namespace) -> int:
             mark = "✓" if r["ok"] else "✗"
             print(f"  {mark} {r['tool']:<9} {r['job']:<34} {r['version'] or r['fix']}")
     return 0 if all(r["ok"] for r in rows) else 1
+
+
+def _backup(game: Path, out: Path | None = None) -> None:
+    from .state import backup
+    path, count = backup(game, out)
+    print(f"safety copy: {path} ({count} files)")
+
+
+def cmd_backup(a: argparse.Namespace) -> int:
+    try:
+        _backup(Path(a.folder), Path(a.out) if a.out else None)
+    except (OSError, ValueError) as e:
+        print(f"  ✗ {e}")
+        return 1
+    return 0
+
+
+def cmd_update(a: argparse.Namespace) -> int:
+    from .scaffold import update_game
+    try:
+        if Path(a.dest).is_dir() and not a.no_backup:
+            _backup(Path(a.dest))
+        new, renewed, kept, notes = update_game(Path(a.dest), a.ai)
+    except (OSError, ValueError) as e:
+        print(f"  ✗ {e}")
+        return 1
+    print(f"{a.dest} has NekoKit {__version__} now: {len(new)} new files, {len(renewed)} renewed, {len(kept)} kept because you changed them")
+    for k in kept[:20]:
+        print(f"  kept {k}")
+    if kept:
+        print("  the new versions of these are in .nekokit/new, let your AI compare them")
+    for n in notes:
+        print(f"  ! {n}")
+    return cmd_on(argparse.Namespace(folder=a.dest, short=False, checks=None, hello=False, json=False))
+
+
+def cmd_on(a: argparse.Namespace) -> int:
+    from . import on, state
+    game = Path(a.folder).resolve()
+    if a.checks:
+        know = state.load(game)
+        if not know["files"]:
+            print("  ✗ no NekoKit in this folder")
+            return 1
+        know["checks"] = a.checks
+        state.save(game, know)
+    if a.hello:
+        (game / ".nekokit").mkdir(exist_ok=True)
+        (game / ".nekokit/hello").write_text("we have met\n", encoding="utf-8")
+    rows = on.look(game, deep=not a.short)
+    good, line, wrong = on.sign(game, rows)
+    if a.json:
+        print(json.dumps({"on": good, "line": line, "rows": rows}, indent=2))
+    elif a.short:
+        print("\n".join([line, *(f"  ✗ {w}" for w in wrong)]))
+    else:
+        for mark, part, seen in rows:
+            print(f"  {dict(ok='✓', bad='✗', todo='·')[mark]} {part:<14} {seen}")
+        print(f"\n{line}")
+        if good:
+            print("Your AI must show this same line in its first answer. Another sign, or none: it didn't check.")
+    return 0 if good else 1
+
+
+def cmd_check(a: argparse.Namespace) -> int:
+    from . import check
+    rep = Report("check")
+    game = Path(a.folder).resolve()
+    files = None if a.all else check.uncommitted(game, a.staged)
+    if files is None:
+        files = check.code_files(game)
+    for e in check.errors(game, files, a.staged):
+        rep.fail("fix", e)
+    rep.ok = [f"{len(files)} files looked at"] if not rep.failed else []
+    rep.notes = [check.KINDS[k][1] for k in check.kinds([f for f in files if f.suffix in (".lua", ".luau")])] if not a.staged else []
+    return rep.emit(a.json)
+
+
+def cmd_system(a: argparse.Namespace) -> int:
+    from .systems import SETS, every, put
+    rep = Report("system")
+    try:
+        if a.names:
+            made, kept, rep.notes = put(a.names, Path(a.dest or "."))
+            rep.ok, rep.skipped = made, kept
+        else:
+            rep.data = {"systems": every(), "sets": SETS}
+            rep.ok = [f"{k:<11} {v}" for k, v in rep.data["systems"].items()]
+            rep.notes = ["sets: " + " · ".join(SETS), "take some: gamekit system Quests,Daily <your game>   or a set: gamekit system tycoon <your game>"]
+    except (OSError, ValueError) as e:
+        rep.fail(a.names or "systems", str(e))
+    return rep.emit(a.json)
+
+
+def _step(s: dict, every: bool) -> str:
+    return f"{s['name']} {s['level']}" if every else s["name"]
+
+
+def cmd_economy(a: argparse.Namespace) -> int:
+    from .economy import WAYS, judge, play, read
+    rep = Report("economy")
+    try:
+        plan = read(Path(a.plan))
+        for way in [a.way] if a.way else WAYS:
+            got = play(plan, way)
+            hints = judge(plan, got)
+            rep.data[way] = {**got, "look_at": hints}
+            if a.json:
+                continue
+            print(f"  {way}: {WAYS[way]}")
+            firsts = [s for s in got["steps"] if s["level"] == 1]
+            for s in got["steps"] if a.every else firsts:
+                print(f"    {s['minute']:>7g} min  {_step(s, a.every):<28} waited {s['waited']:>6g}   then {s['income']:g} per minute")
+            for h in hints:
+                print(f"    ! {h}")
+        rep.ok.append(a.plan)
+        rep.notes.append("this is arithmetic, not a player. Compare it with real times from a test")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        rep.fail(a.plan, str(e))
+    return rep.emit(a.json)
+
+
+def cmd_find(a: argparse.Namespace) -> int:
+    from .find import search
+    rep = Report("find")
+    try:
+        rows = search(" ".join(a.words), a.most)
+        rep.data["found"] = rows
+        rep.ok = [f"{r['path']}:{r['line']}  {r['title']}" for r in rows]
+        if not rows:
+            rep.notes.append("nothing. Try another word, or read docs/playbook/MAP.md")
+    except ValueError as e:
+        rep.fail("find", str(e))
+    return rep.emit(a.json)
+
+
+def cmd_menu(_a: argparse.Namespace) -> int:
+    from .menu import main as menu
+
+    def run(words: list[str]) -> int:
+        args = build_parser().parse_args(words)
+        return args.fn(args)
+    return menu(run)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -397,7 +546,56 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("add", help="add rules, skills, agents, docs and tools to a game you already have (never overwrites)")
     s.add_argument("dest")
     s.add_argument("--ai", default="all", help=ais)
+    s.add_argument("--no-backup", action="store_true", help="without the safety copy of the folder")
     s.set_defaults(fn=cmd_add)
+
+    s = sub.add_parser("on", help="is NekoKit really working here? tests rules, skills, roles, self-checks, and shows the sign")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--short", action="store_true", help="only the line for the AI's first answer")
+    s.add_argument("--checks", choices=["full", "light", "off"], help="light: only errors, for small AI plans")
+    s.add_argument("--hello", action="store_true", help="the AI and the person have met, don't introduce yourself again")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_on)
+
+    s = sub.add_parser("check", help="rules a script can prove, for the files you changed: Luau traps, keys, loved numbers")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--all", action="store_true", help="every code file, not only changed ones")
+    s.add_argument("--staged", action="store_true", help="what the next commit contains")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("update", help="newer rules, skills, guides and tools for a game with an older kit. What you changed stays")
+    s.add_argument("dest", help="folder of your game")
+    s.add_argument("--ai", default="", help=f"only to change it: {ais}")
+    s.add_argument("--no-backup", action="store_true")
+    s.set_defaults(fn=cmd_update)
+
+    s = sub.add_parser("backup", help="safety copy of a game as a zip next to it")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--out", help="another folder for the zip")
+    s.set_defaults(fn=cmd_backup)
+
+    s = sub.add_parser("system", help="ready game systems: list them, or put some into a game (never overwrites)")
+    s.add_argument("names", nargs="?", help="Quests,Daily or a set like tycoon; without it you get the list")
+    s.add_argument("dest", nargs="?", help="folder of your game, normally the one you are in")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_system)
+
+    s = sub.add_parser("economy", help="price list (json) -> minutes until each thing, and where players hit a wall")
+    s.add_argument("plan")
+    s.add_argument("--way", choices=["cheap", "clever", "order"], help="only one kind of player")
+    s.add_argument("--every", action="store_true", help="every single purchase")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_economy)
+
+    s = sub.add_parser("find", help="where does the kit say something about this?")
+    s.add_argument("words", nargs="+")
+    s.add_argument("--most", type=int, default=8)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_find)
+
+    s = sub.add_parser("menu", help="everything with numbers to pick from")
+    s.set_defaults(fn=cmd_menu)
 
     s = sub.add_parser("ai", help="same rules, skills and helper agents for Claude Code, Codex, Cursor, Gemini and others")
     s.add_argument("folder", nargs="?", default=".")
@@ -491,8 +689,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # box-drawing and ✓ on Windows consoles
-    args = build_parser().parse_args(argv)
-    if not getattr(args, "json", False) and args.cmd not in ("lint",):
+    words = sys.argv[1:] if argv is None else argv
+    if not words and sys.stdin.isatty():
+        words = ["menu"]
+    args = build_parser().parse_args(words)
+    if not getattr(args, "json", False) and args.cmd not in ("lint", "menu", "check") and not getattr(args, "short", False):
         print(banner())
     return args.fn(args)
 

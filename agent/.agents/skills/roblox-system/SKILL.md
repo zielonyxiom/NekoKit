@@ -5,7 +5,7 @@ description: "Add or change a gameplay system in Roblox Luau: features, remotes,
 # Build a system
 Page: `docs/playbook/11-CODE-DATA-SECURITY.md`.
 
-1. **Look.** Does something like it exist already? How does this project name, load and connect modules? Follow that.
+1. **Look.** Is there a ready one? `python tools/gamekit/run.py system` lists quests, daily gift, loot, bag, trade, waves, rounds and more (`docs/playbook/42-READY-SYSTEMS.md`). Does something like it exist in the game already? How does this project name, load and connect modules? Follow that.
 2. **Spec.** More than one script, money or saving: `docs/systems/<Name>.md` from the template, one page, with failure cases and cheats. Small thing: five lines in your answer.
 3. **Config.** All numbers in one place.
 4. **Server.** State and decisions. For each client message: type, known id, range, distance, owner, cooldown. No waiting between check and change.

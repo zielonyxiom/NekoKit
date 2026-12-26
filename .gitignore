@@ -15,3 +15,6 @@ ServerPackages/
 *.rbxl
 *.rbxlx
 brand/out/
+my-games.json
+NekoKit-Backups/
+.nekokit/

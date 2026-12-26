@@ -39,6 +39,13 @@ Put all TweenService moves in one file and use the same few everywhere: open and
 ## Make it better, not only the same
 Fill empty states, show progress inside the bars, give each window a fitting icon, make the one useful button loud, and add phone sizes. Then change the head colors and the icon set, or it still looks like the other game.
 
+## Let your AI redo your GUI
+1. Safety copy (`gamekit backup`), and a picture of **every** old screen. Write down what each button does.
+2. Show the look you like: two or three screenshots, and what you like about each.
+3. One screen first, the shop or the HUD, next to the old one at the same size. Go on only after your yes.
+4. Then colors, buttons and motion into shared files, and the other screens from them. Functions stay, only the look changes.
+5. Turn the old screens off, not away, until everything was clicked once on PC and phone.
+
 <!-- nekokit -->
 ```text
    /\_/\

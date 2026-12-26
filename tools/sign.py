@@ -25,8 +25,8 @@ from gamekit.cats import LINE, cat, small  # noqa: E402
 MARK = {".luau": "--", ".py": "#", ".ps1": "#", ".sh": "#", ".cmd": "::", ".cjs": "//", ".toml": "#", ".gitignore": "#", ".html": "", ".svg": ""}
 ALSO = {"setup/repos.txt": "#"}
 WHERE = [("base/", "sit"), ("tools/client/", "peek"), ("tools/studio/", "build"), ("tools/blender/", "build"),
-         ("tools/", "walk"), ("tests/", "walk"), ("setup/", "sleep"), ("brand/", "sleep"), ("agent/", "sit"), ("", "sit")]
-GUIDES = ["docs/playbook/*.md", "docs/genre-sheets/README.md", "showcase/README.md", "brand/README.md", "brain/Home.md", "START-HERE.md", "CREDITS.md", "CHANGELOG.md"]
+         ("systems/", "sit"), ("tools/", "walk"), ("tests/", "walk"), ("setup/", "sleep"), ("brand/", "sleep"), ("agent/", "sit"), ("", "sit")]
+GUIDES = ["docs/playbook/[0-9][0-9]-*.md", "docs/genre-sheets/README.md", "showcase/README.md", "brand/README.md", "brain/Home.md", "systems/README.md", "START-HERE.md", "CREDITS.md", "CHANGELOG.md"]
 SHORT = ["agent/AGENTS.md", "agent/.agents/skills/*/SKILL.md", "agent/.agents/agents/*.md", "AGENTS.md", "brain/AGENTS.md", "base/assets/*/README.md"]
 FOOT = "<!-- nekokit -->"
 SKIP = {"vendor", ".git", "Packages", "ServerPackages", "node_modules", "__pycache__", "licenses", "out"}

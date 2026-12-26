@@ -8,14 +8,18 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import math
+import os
 import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import wave
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +27,9 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gamekit import audio, brain, color, frames, images, lint, pack, pixelfix, scaffold, video  # noqa: E402
+from gamekit import (  # noqa: E402
+    ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pixelfix, scaffold, state, systems, video,
+)
 
 
 class PixelFix(unittest.TestCase):
@@ -408,6 +414,204 @@ class FrontPage(unittest.TestCase):
         for text in ("changed January 1, 2027", "| [36 ", "| `qa` | ", "| `keep` | "):
             self.assertIn(text, fresh)
         self.assertEqual(readme.build(fresh), fresh)
+
+
+class Checks(unittest.TestCase):
+    """The part that must work without the memory of a model"""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.games = state.GAMES
+        state.GAMES = self.tmp / "games.json"
+        self.game = self.tmp / "My Game"  # with a space, like on real PCs
+        scaffold.new_game(self.game, "My Game", 34872)
+
+    def tearDown(self):
+        state.GAMES = self.games
+        shutil.rmtree(self.tmp)
+
+    def hook(self, what, tool="claude", **event):
+        run = subprocess.run([sys.executable, str(self.game / "tools/gamekit/hook.py"), what, tool], input=json.dumps({"session_id": "s", **event}),
+                             capture_output=True, text=True, timeout=30, cwd=self.tmp)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout or "{}")
+
+    def write(self, text, name="Bad"):
+        f = self.game / f"src/server/Services/{name}.luau"
+        f.write_text(text, encoding="utf-8")
+        later = time.time() + 2  # the clock of some disks is coarse
+        os.utime(f, (later, later))
+        return f
+
+    def test_the_sign_is_a_test_and_not_a_claim(self):
+        rows = on.look(self.game)
+        self.assertEqual([r for r in rows if r[0] == "bad"], [])
+        good, line, _ = on.sign(self.game)
+        self.assertTrue(good)
+        self.assertEqual(self.hook("start")["systemMessage"], line, "person and AI must see the same sign")
+        (self.game / ".agents/skills/roblox-ui/SKILL.md").unlink()
+        good, line, wrong = on.sign(self.game)
+        self.assertFalse(good)
+        self.assertIn("roblox-ui", " ".join(wrong))
+        self.assertNotIn("is ON", line)
+
+    def test_hello_comes_once(self):
+        self.assertIn("neko-hello", self.hook("start")["hookSpecificOutput"]["additionalContext"])
+        (self.game / ".nekokit/hello").write_text("x")
+        self.assertNotIn("neko-hello", self.hook("start")["hookSpecificOutput"]["additionalContext"])
+
+    def test_a_mistake_comes_back_at_once_and_ends_after_three_tries(self):
+        self.hook("start")
+        self.assertEqual(self.hook("edit"), {}, "nothing changed, nothing to say")
+        self.write("--!strict\nwhile true do\n\tlocal a = 1\nend\n")
+        said = self.hook("edit")
+        self.assertEqual(said["decision"], "block")
+        self.assertIn("Bad.luau:2", said["reason"])
+        self.assertEqual(self.hook("stop")["decision"], "block")
+        self.assertEqual(self.hook("stop")["decision"], "block")
+        self.assertIn("a person has to look", self.hook("stop").get("systemMessage", ""))
+        self.assertEqual(self.hook("stop"), {}, "no endless loop, no endless talk")
+
+    def test_state_and_review_are_asked_for_once(self):
+        self.hook("start")
+        self.write("--!strict\nlocal store = DataStoreService\nreturn store\n", "Saver")
+        self.assertIn("migration", self.hook("edit")["hookSpecificOutput"]["additionalContext"])
+        said = self.hook("stop")["reason"]
+        self.assertIn("STATE.md", said)
+        self.assertIn("reviewer", said)
+        self.assertEqual(self.hook("stop"), {})
+
+    def test_light_and_off(self):
+        self.hook("start")
+        self.write("--!strict\nlocal store = DataStoreService\nreturn store\n", "Saver")
+        know = state.load(self.game)
+        know["checks"] = "light"
+        state.save(self.game, know)
+        self.assertEqual(self.hook("stop"), {}, "light never asks for more work")
+        know["checks"] = "off"
+        state.save(self.game, know)
+        self.assertEqual(self.hook("start"), {})
+
+    def test_every_tool_gets_its_own_form(self):
+        self.write("--!strict\nloadstring(x)()\n")
+        self.assertIn("additional_context", self.hook("start", "cursor"))
+        self.assertIn("injectSteps", self.hook("start", "antigravity"))
+        self.write("--!strict\nloadstring(x)()\n")
+        self.assertIn("followup_message", self.hook("stop", "cursor", session_id="c") or self.fresh("cursor"))
+        self.assertEqual(self.fresh("gemini")["decision"], "deny")
+        self.assertEqual(self.fresh("antigravity")["decision"], "continue")
+
+    def fresh(self, tool):
+        self.hook("start", tool, session_id=tool)
+        self.write("--!strict\nloadstring(x)()\n")
+        return self.hook("stop", tool, session_id=tool)
+
+    def test_own_settings_stay(self):
+        path = self.game / ".claude/settings.json"
+        path.write_text(json.dumps({"model": "mine", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "bell"}]}]}}))
+        ai.sync(self.game, ["claude"])
+        ai.sync(self.game, ["claude"])
+        now = json.loads(path.read_text())
+        self.assertEqual(now["model"], "mine")
+        self.assertEqual(len(now["hooks"]["Stop"]), 2)
+        self.assertIn("bell", json.dumps(now))
+        path.write_text("{ // a comment\n}")
+        _, _, notes = ai.sync(self.game, ["claude"])
+        self.assertEqual(path.read_text(), "{ // a comment\n}")
+        self.assertTrue(notes)
+
+    def test_old_mistakes_and_keys(self):
+        f = self.write("--!strict\nloadstring(x)()\n")
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=a", "-c", "user.email=a@b.c", *a], cwd=self.game, check=False, capture_output=True, text=True)  # noqa: E731
+        git("add", "-A")
+        done = git("commit", "-qm", "a")
+        self.assertNotEqual(done.returncode, 0, "git must refuse it")
+        self.assertIn("dynamic code", done.stdout + done.stderr)
+        git("commit", "-qnm", "a")
+        f.write_text(f.read_text() + "local b = 2\nreturn b\n")
+        self.assertEqual(check.errors(self.game, [f]), [], "a mistake from before is not today's fault")
+        note = self.game / "docs/note.md"
+        note.write_text("key ghp_" + "a" * 36)
+        self.assertTrue(check.errors(self.game, [note]))
+
+    def test_update_keeps_what_is_yours(self):
+        mine = self.game / "docs/playbook/08-UI.md"
+        mine.write_text("mine")
+        gone = self.game / "docs/playbook/22-WEBSITE.md"
+        gone.unlink()
+        old = self.game / "docs/playbook/09-WORLD-AND-LOADING.md"
+        old.write_text("an older kit")
+        know = state.load(self.game)
+        know["files"]["docs/playbook/09-WORLD-AND-LOADING.md"] = state.digest(b"an older kit")
+        state.save(self.game, know)
+        _, renewed, kept, _ = scaffold.update_game(self.game)
+        self.assertEqual(kept, ["docs/playbook/08-UI.md"])
+        self.assertEqual(renewed, ["docs/playbook/09-WORLD-AND-LOADING.md"])
+        self.assertEqual(mine.read_text(), "mine")
+        self.assertFalse(gone.exists(), "what you deleted stays deleted")
+        self.assertTrue((self.game / ".nekokit/new/docs/playbook/08-UI.md").is_file())
+
+    def test_backup_can_be_opened(self):
+        path, count = state.backup(self.game)
+        with zipfile.ZipFile(path) as z:
+            self.assertEqual(len(z.namelist()), count)
+            self.assertIn("AGENTS.md", z.namelist())
+        with self.assertRaises(ValueError):
+            state.backup(self.game, self.game / "inside")
+
+
+@unittest.skipUnless(FULL_KIT, "only in the full kit folder, not inside a game")
+class Map(unittest.TestCase):
+    def test_map_is_fresh(self):
+        from gamekit import gui
+        got = subprocess.run([sys.executable, str(gui.KIT / "tools/kitmap.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+    def test_example_economy(self):
+        from gamekit import economy, gui
+        self.assertTrue(economy.play(economy.read(gui.KIT / "tools/gamekit/example-economy.json")))
+
+
+class Studio(unittest.TestCase):
+    def test_every_system_and_set_exists(self):
+        have = systems.every()
+        self.assertTrue(all(have.values()))
+        for name, parts in systems.SETS.items():
+            self.assertLessEqual(set(parts), set(have), name)
+
+    def test_put_never_overwrites(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            made, _, steps = systems.put("tycoon,quests", tmp)
+            self.assertIn("src/shared/Systems/Quests.luau", made)
+            again, kept, _ = systems.put("Quests", tmp)
+            self.assertEqual((again, kept), ([], ["src/shared/Systems/Quests.luau"]))
+            with self.assertRaises(ValueError):
+                systems.put("nonsense", tmp)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_economy_by_hand(self):
+        plan = {"income": 10, "active": 0.5, "minutes": 100, "wall": 12,
+                "items": [{"name": "A", "price": 20, "income": 10}, {"name": "B", "price": 200, "needs": "A"}]}
+        got = economy.play(plan)
+        # 20 money at 5 a minute = 4 minutes, then 200 at 10 a minute = 20 more
+        self.assertEqual([(s["name"], s["minute"]) for s in got["steps"]], [("A", 4.0), ("B", 24.0)])
+        self.assertTrue(any("wall" in h for h in economy.judge(plan, got)))
+
+    def test_economy_refuses_nonsense(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            for bad in ({"income": 0, "items": [{"name": "A", "price": 1}]}, {"income": 1, "items": []}, {"income": 1, "items": [{"name": "A", "price": 1, "needs": "C"}]}):
+                (tmp / "p.json").write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    economy.read(tmp / "p.json")
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_find(self):
+        self.assertIn("security", find.search("exploit remote")[0]["path"].lower())
+        self.assertEqual(find.search("qqqqzzzz"), [])
 
 
 if __name__ == "__main__":

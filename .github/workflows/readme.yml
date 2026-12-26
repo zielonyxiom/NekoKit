@@ -21,10 +21,11 @@ jobs:
           ref: main
           fetch-depth: 0
       - run: python3 tools/readme.py
+      - run: python3 tools/kitmap.py
       - name: Save the page if it changed
         run: |
-          git diff --quiet -- README.md && exit 0
+          git diff --quiet -- README.md docs/playbook/MAP.md && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "README: counts, version and news" -- README.md
+          git commit -m "README: counts, version, news and map" -- README.md docs/playbook/MAP.md
           git push

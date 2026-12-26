@@ -2,6 +2,12 @@
 
 These work in every AI. Shorter: `$name` in Codex, `/name` in Claude Code, Cursor, Copilot and Cline. Change the words in < >.
 
+**Is NekoKit on?**
+> Run the NekoKit check and show me the sign.
+
+**Hello**
+> Hello! What can you do?
+
 **First start, new game**
 > Use the roblox-start-game skill. My game: <one sentence>. Games I like: <two or three>, because <what>. Main device: <phone or PC>. Ask me only what you really need, then write the docs.
 
@@ -31,6 +37,24 @@ These work in every AI. Shorter: `$name` in Codex, `/name` in Claude Code, Curso
 
 **Bug**
 > Use the roblox-bug-hunt skill. <what happened, where, when>. Red lines: <paste>. Find the cause first and tell me. Then fix it and look for the same mistake elsewhere.
+
+**Think first**
+> Use the roblox-deep-analysis skill. Should our game get <trading>? One page, the strongest reason against it, then your recommendation. Don't build yet.
+
+**Ready parts**
+> Which ready systems of the kit fit our game? Put in <Quests and Daily>, connect them with our saving, make the screen in our look.
+
+**Prices**
+> Write our prices as a list for gamekit economy and run it. Where does a new player wait too long? Suggest three numbers to change.
+
+**Sound**
+> Use the roblox-sound skill. Which actions in the first five minutes are silent? Make the table first, then the five most important ones.
+
+**Level**
+> Use the roblox-level-design skill. Plan <the first island> from above, then build it in grey blocks. I play it before it gets pretty.
+
+**Small plan**
+> Only this one job: <...>. File: <...>. Quick, no other changes.
 
 **Team**
 > Use separate agents: modeler for <3 models>, ui_engineer for <shop>, scripter for <saving>. No two write the same file, only one uses Studio at a time. Wait for all, then let reviewer and qa check. Give me one summary.

@@ -48,6 +48,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 |---|---|---|
 | [zielonyxiom/modelkit](https://github.com/zielonyxiom/modelkit) | MIT | BlockForge, now ModelKit: picture to block model, MCP server for AI agents |
 | [nyaridev/prepkit](https://github.com/nyaridev/prepkit) | MIT | PrepKit: Pixel Fix and Audio Convert, Windows app and command line for agents |
+| [Chrrxs/robloxstudio-mcp](https://github.com/Chrrxs/robloxstudio-mcp) | MIT | other Studio connection: breakpoints, several players, profiler, video. Not together with the official one on the same job |
 
 ## Skills and plugins for your AI
 | Repo | License | What for |
@@ -68,6 +69,9 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [SaifMHAlrefay/game-design-studio](https://github.com/SaifMHAlrefay/game-design-studio) | MIT | deep game design: feel, levels, economy, playtesting, case studies (our first choice for design) |
 | [excaldev/ro-engineer](https://github.com/excaldev/ro-engineer) | MIT | project-aware engineering skill |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | more than 80 game skills for many engines, with a router |
+| [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) | MIT | 23 skills, every code example is type-checked against the current engine |
+| [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | MIT | only the facts an AI gets wrong about Roblox, 23 short files, good for small models |
+| [PROROBLOX43/roblox-devkit-ai](https://github.com/PROROBLOX43/roblox-devkit-ai) | MIT | audits a project for cheats and coming engine changes, for Claude Code |
 
 ## Deep game dev: read and learn
 | Repo | License | What for |
@@ -81,6 +85,8 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [JonahPWR/Open-Source-Roblox-Games](https://github.com/JonahPWR/Open-Source-Roblox-Games) | MIT | small complete place files to open and read |
 | [awesome-roblox/awesome-roblox](https://github.com/awesome-roblox/awesome-roblox) | no license: read only | link list for Roblox developers |
 | [ellisonleao/magictools](https://github.com/ellisonleao/magictools) | MIT | huge link list: art, sound, tools, engines |
+| [rodrigo-guerraa/roblox-hub](https://github.com/rodrigo-guerraa/roblox-hub) | MIT | lessons from shipped games: UI traps, rigs, saving, Open Cloud, with drop-in systems |
+| [ferdiokt/roblox-agentic-boilerplate](https://github.com/ferdiokt/roblox-agentic-boilerplate) | MIT | a stricter agent team with fixed stages, good to compare with guide 40 |
 
 ## Libraries for the game
 | Repo | License | What for |
@@ -107,6 +113,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [stravant/goodsignal](https://github.com/stravant/goodsignal) | MIT | the classic signal module |
 | [osyrisrblx/t](https://github.com/osyrisrblx/t) | MIT | runtime type checks |
 | [boatbomber/BoatTEST](https://github.com/boatbomber/BoatTEST) | MPL-2.0 | test runner |
+| [Intelfy-Co/rbx-headless](https://github.com/Intelfy-Co/rbx-headless) | MIT | run Luau tests with simulated players without Studio (needs Rust to build) |
 
 ## Market and research
 | Repo | License | What for |
@@ -125,6 +132,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0) | CC0 | free low-poly dungeon models, good to study proportions |
 | [KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 | free rigged low-poly characters |
 | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | GPL | MCP server that lets an AI drive an open Blender |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | MIT | 28 Blender skills with tools that render and check the export |
 
 ## Video, voice and pictures
 | Repo | License | What for |
@@ -134,6 +142,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | MIT | computer voice on your own PC, check the license of the voice model too |
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense | cuts silent parts out of long recordings |
 | [danielgatis/rembg](https://github.com/danielgatis/rembg) | MIT | removes picture backgrounds, each of its models has its own license |
+| [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | MIT | animated Shorts made by code, without footage |
 
 Not in the list: [Remotion](https://github.com/remotion-dev/remotion) makes videos from code, but has its own license that is not free for every company.
 
@@ -155,10 +164,13 @@ Not in the list: [Remotion](https://github.com/remotion-dev/remotion) makes vide
 | "Is the player in this area" | ZonePlus, or a simple distance check |
 | Block models from pictures | ModelKit |
 | Fringes on icons, sounds not equally loud | PrepKit or `gamekit` |
-| Agent writes outdated Roblox code | roblox-dev-skill, creator-docs |
+| Agent writes outdated Roblox code | roblox-dev-skill, EL4CTEO/roblox-skills, creator-docs |
+| Small model that gets Roblox facts wrong | roblox-brain |
+| Test with 50 players, or a save that fails, without Studio | rbx-headless |
 | Tune feel while playing | Iris sliders |
 
 ## What we left out on purpose
+More than one big skill pack at the same time: five packs that all say something about saving confuse a model and cost space. Take **one** companion pack, and only if you miss something.
 Knit and ProfileService (older, replaced by simpler or newer ones), big multi-agent frameworks (the AI tools have subagents), and every "free full game kit" with unknown origin.
 
 <!-- nekokit -->

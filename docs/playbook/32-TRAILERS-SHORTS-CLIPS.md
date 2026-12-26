@@ -155,6 +155,14 @@ One evening of filming gives 5 to 10 Shorts: same material, other first shot, ot
 - [ ] Loud enough, not distorted, checked on a phone speaker by a person
 - [ ] Page video: length, size, no voice, music allowed
 
+## What our own Shorts taught us
+Three Shorts are few, so take this as a hint and measure yours.
+- **About 20 seconds** were watched almost to the end by those who stayed. Twice as long: a bit more than half.
+- **The first second decides** if they swipe. Show the whole idea in the first frame, with something moving. Story and voice only help those who stay.
+- **Views come in waves,** with quiet hours between. Don't delete or change it because it stands still for a while.
+- Compare the same three numbers each time: stayed instead of swiped, average part watched, shares. Views alone say little.
+- One moment of the game per Short. If you can't find one, that says something about the game.
+
 <!-- nekokit -->
 ```text
           z Z

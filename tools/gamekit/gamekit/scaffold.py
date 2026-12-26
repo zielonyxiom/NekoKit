@@ -12,14 +12,14 @@ import re
 import shutil
 from pathlib import Path
 
-from . import ai
+from . import __version__, ai, check, state
 
 IGNORE = shutil.ignore_patterns("Packages", "ServerPackages", "sourcemap.json", "*.rbxl*", ".git", "__pycache__", "*.pyc")
-KIT = Path(__file__).resolve().parents[3]
+KIT = state.KIT
 
 
 def need_kit() -> None:
-    for part in ("base", "agent", "docs/playbook", "docs/genre-sheets", "tools"):
+    for part in ("base", "agent", "docs/playbook", "docs/genre-sheets", "systems", "tools"):
         if not (KIT / part).exists():
             raise FileNotFoundError(f"{KIT / part} is missing. Run this from the full NekoKit folder, not from inside a game.")
 
@@ -39,16 +39,63 @@ def _copy(src: Path, dst: Path, made: list[str], kept: list[str], root: Path) ->
         made.append(rel)
 
 
-def _agent_files(dest: Path) -> tuple[list[str], list[str]]:
-    made: list[str] = []
+def kit_files(dest: Path) -> list[tuple[Path, str]]:
+    """Every file the kit owns in a game: (where it is in the kit, where it goes). The game's own code and docs are not in here."""
+    client = "src/client/Kit" if (dest / "src/client/Kit").is_dir() else "tools/client"
+    parts = [("agent", ""), ("docs/playbook", "docs/playbook"), ("docs/genre-sheets", "docs/genre-sheets"), ("licenses", "docs/playbook/licenses"),
+             ("tools/gamekit", "tools/gamekit"), ("tools/studio", "tools/studio"), ("tools/blender", "tools/blender"), ("systems", "tools/systems"), ("tools/client", client)]
+    out = []
+    for src, where in parts:
+        home = KIT / src
+        for f in sorted(home.rglob("*")):
+            if f.is_file() and not {"__pycache__", "tests"} & set(f.relative_to(home).parts):
+                out.append((f, "/".join(x for x in (where, f.relative_to(home).as_posix()) if x)))
+    return out
+
+
+def _put(dest: Path, tools: list[str]) -> tuple[list[str], list[str], list[str], list[str]]:
+    """Give a game the kit's files, or renew them. (new, renewed, kept because somebody changed them, notes)
+
+    .nekokit/kit.json knows how each file looked when we wrote it. Still the same: it may be renewed. Different: it is yours now, it stays, and
+    the new version lies in .nekokit/new. Deleted by you: it stays deleted.
+    """
+    know = state.load(dest)
+    first = not know["files"]
+    before = state.known() if first else set()
+    new: list[str] = []
+    renewed: list[str] = []
     kept: list[str] = []
-    _copy(KIT / "agent", dest, made, kept, dest)
-    _copy(KIT / "docs/playbook", dest / "docs/playbook", made, kept, dest)
-    _copy(KIT / "docs/genre-sheets", dest / "docs/genre-sheets", made, kept, dest)
-    _copy(KIT / "licenses", dest / "docs/playbook/licenses", made, kept, dest)
-    for part in ("gamekit", "studio", "blender"):
-        _copy(KIT / "tools" / part, dest / "tools" / part, made, kept, dest)
-    return made, kept
+    files = dict(know["files"])
+    for src, rel in kit_files(dest):
+        data = src.read_bytes()
+        want = state.digest(data)
+        out = dest / rel
+        if out.is_file():
+            now = state.digest(out.read_bytes())
+            if now != want:
+                if now != files.get(rel) and now not in before:
+                    kept.append(rel)
+                    side = dest / ".nekokit/new" / rel
+                    side.parent.mkdir(parents=True, exist_ok=True)
+                    side.write_bytes(data)
+                    continue
+                out.write_bytes(data)
+                renewed.append(rel)
+        elif rel in files:
+            continue
+        else:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, out)
+            new.append(rel)
+        files[rel] = want
+    chosen = tools or know["ai"]
+    state.save(dest, {"version": __version__, "ai": chosen, "checks": know["checks"], "files": files})
+    written, _, notes = ai.sync(dest, chosen)
+    extra = check.install_git(dest)
+    if extra and "no git" not in extra:
+        notes.append(extra)
+    state.remember(dest)
+    return new + [w for w in written if w not in renewed], renewed, kept, notes
 
 
 def new_game(dest: Path, name: str, port: int, tools: str = "all") -> list[str]:
@@ -59,9 +106,9 @@ def new_game(dest: Path, name: str, port: int, tools: str = "all") -> list[str]:
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9 _-]{1,40}", name):
         raise ValueError("name: letters, digits, space, _ or -, 2-41 chars, starting with a letter")
     shutil.copytree(KIT / "base", dest, ignore=IGNORE, dirs_exist_ok=True)
-    _agent_files(dest)
-    ai.sync(dest, chosen)
-    shutil.copytree(KIT / "tools/client", dest / "src/client/Kit", ignore=IGNORE, dirs_exist_ok=True)
+    (dest / "src/client/Kit").mkdir(parents=True)
+    git = check._git(dest, "rev-parse", "--git-dir") is not None or check._git(dest, "init", "-q") is not None
+    _put(dest, chosen)
     proj = dest / "default.project.json"
     data = json.loads(proj.read_text(encoding="utf-8"))
     safe = re.sub(r"[^A-Za-z0-9]", "", name)
@@ -74,8 +121,8 @@ def new_game(dest: Path, name: str, port: int, tools: str = "all") -> list[str]:
             doc.write_text(text.replace("<Game>", name), encoding="utf-8")
     store = dest / "src/shared/Config/Game.luau"
     store.write_text(store.read_text(encoding="utf-8").replace('"PlayerData_v1"', f'"{safe}_PlayerData_v1"'), encoding="utf-8")
-    return [f'cd "{dest}"', "git init", "rokit install", "wally install", "rojo serve   (then press Connect in Studio's Rojo plugin)",
-            ai.first_words(chosen, "roblox-start-game")]
+    return [f'cd "{dest}"', *([] if git else ["git init", "python tools/gamekit/run.py ai   (adds the check before each commit)"]), "rokit install", "wally install", "rojo serve   (then press Connect in Studio's Rojo plugin)",
+            ai.first_words(chosen)]
 
 
 def add_to_game(dest: Path, tools: str = "all") -> tuple[list[str], list[str], list[str]]:
@@ -87,10 +134,7 @@ def add_to_game(dest: Path, tools: str = "all") -> tuple[list[str], list[str], l
     if dest.resolve() == KIT:
         raise ValueError("that is the kit itself; give the folder of your game")
     own_rules = (dest / "AGENTS.md").exists()
-    made, kept = _agent_files(dest)
-    written, _, notes = ai.sync(dest, chosen)
-    made += written
-    _copy(KIT / "tools/client", dest / "tools/client", made, kept, dest)
+    made, _, kept, notes = _put(dest, chosen)
     for f in sorted((KIT / "base/docs").rglob("*.md")):
         out = dest / "docs" / f.relative_to(KIT / "base/docs")
         rel = out.relative_to(dest).as_posix()
@@ -100,10 +144,27 @@ def add_to_game(dest: Path, tools: str = "all") -> tuple[list[str], list[str], l
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, out)
             made.append(rel)
-    steps = [f'cd "{dest}"', ai.first_words(chosen, "roblox-adopt-game")] + notes
+    steps = [f'cd "{dest}"', ai.first_words(chosen)] + notes
     if own_rules:
         extra = dest / "docs/playbook/AGENTS-TO-MERGE.md"
         shutil.copy2(KIT / "agent/AGENTS.md", extra)
         made.append(extra.relative_to(dest).as_posix())
         steps.insert(1, "your AGENTS.md was kept; ask your AI to merge docs/playbook/AGENTS-TO-MERGE.md into it")
     return made, kept, steps
+
+
+def update_game(dest: Path, tools: str = "") -> tuple[list[str], list[str], list[str], list[str]]:
+    """Newer rules, skills, guides and tools for a game that has an older kit. (new, renewed, kept, notes)"""
+    need_kit()
+    if not (dest / ".agents/skills").is_dir():
+        raise FileNotFoundError(f"{dest} has no NekoKit yet. First: gamekit add")
+    if dest.resolve() == KIT:
+        raise ValueError("that is the kit itself. A newer kit: git pull, or download it again")
+    chosen = ai.pick(tools) if tools else state.load(dest)["ai"] or _guess(dest)
+    return _put(dest, chosen)
+
+
+def _guess(dest: Path) -> list[str]:
+    """Which AI an older game was made for"""
+    signs = {"claude": "CLAUDE.md", "codex": ".codex/agents", "gemini": ".gemini", "copilot": ".github/agents", "opencode": ".opencode/agents"}
+    return [t for t, path in signs.items() if (dest / path).exists()] or list(ai.NEEDS)

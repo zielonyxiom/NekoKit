@@ -73,3 +73,12 @@ auto-editor|WyattBlue/auto-editor|Unlicense|video|cuts silent parts out of long 
 rembg|danielgatis/rembg|MIT|video|removes picture backgrounds, each of its models has its own license
 obsidian-skills|obsidianmd/obsidian-skills|MIT|skills|official Obsidian skills: links, fields, tables, command line (install as plugin)
 game-studios|Donchitos/Claude-Code-Game-Studios|MIT|skills|studio method and genre sheets for Claude Code and browser games (clone to read, don't pour it over a game)
+roblox-skills-el4cteo|EL4CTEO/roblox-skills|MIT|skills|23 skills, every code example is type-checked against the current engine
+roblox-brain|TabooHarmony/roblox-brain|MIT|skills|only the facts an AI gets wrong about Roblox, 23 short files, good for small models
+blender-skills|EL4CTEO/blender-skills|MIT|art|28 Blender skills with tools that render and check the export
+roblox-hub|rodrigo-guerraa/roblox-hub|MIT|deep|lessons from shipped games: UI traps, rigs, saving, Open Cloud, with drop-in systems
+rbx-headless|Intelfy-Co/rbx-headless|MIT|code|run Luau tests with simulated players without Studio (needs Rust to build)
+robloxstudio-mcp|Chrrxs/robloxstudio-mcp|MIT|tool|other Studio connection: breakpoints, several players, profiler, video. Not together with the official one on the same job
+roblox-devkit-ai|PROROBLOX43/roblox-devkit-ai|MIT|skills|audits a project for cheats and coming engine changes, for Claude Code
+agentic-boilerplate|ferdiokt/roblox-agentic-boilerplate|MIT|deep|a stricter agent team with fixed stages, good to compare with guide 40
+animation-skills|artemnovitckii/claude-animation-skills|MIT|video|animated Shorts made by code, without footage

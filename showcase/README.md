@@ -7,7 +7,8 @@ Everything here is from our own game. An AI agent built it with the methods in t
 | `trailer.mp4`, `trailer-preview` | game page trailer, filmed in the game with camera moves written as data. The music is made by code | [32](../docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) |
 | `short.mp4`, `short-preview` | vertical Short cut from the same clips, computer voice (Kokoro), captions timed to the words | [32](../docs/playbook/32-TRAILERS-SHORTS-CLIPS.md) |
 | `art-pack` | overview of the pictures given to ChatGPT, together with rules | [31](../docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) |
-| `thumbnail-1` to `3`, `game-icon` | made by the owner with ChatGPT from that art pack | [31](../docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) |
+| `thumbnail-1` to `4` | our own game models, posed, lit and rendered in Blender by script, then outlines and text as layers | [31](../docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) |
+| `game-icon` | made by the owner with ChatGPT from that art pack | [31](../docs/playbook/31-THUMBNAILS-AND-ART-PACKS.md) |
 | `aurora-axes`, `epic-axes` | rare items, rendered in Blender | [34](../docs/playbook/34-RARE-ITEMS.md) |
 | `truck`, `forest-day`, `forest-night` | style test before the game was built, rendered in Blender | [05](../docs/playbook/05-ART-DIRECTION.md), [25](../docs/playbook/25-STYLES.md) |
 | `vampire`, `lobby` | screenshots from Roblox Studio | [06](../docs/playbook/06-MODELING.md), [09](../docs/playbook/09-WORLD-AND-LOADING.md) |
@@ -19,7 +20,7 @@ Everything here is from our own game. An AI agent built it with the methods in t
 
 <!-- nekokit -->
 ```text
- /\_/\   *
-( ^.^ ) /   NekoKit
- > # </     github.com/zielonyxiom/NekoKit
+ /\_/\
+( o.o )   NekoKit
+ > ^ <    github.com/zielonyxiom/NekoKit
 ```

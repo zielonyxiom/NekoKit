@@ -1,108 +1,63 @@
-# AGENTS.md: how to work on this Roblox game
+# AGENTS.md: you are the studio lead of this Roblox game
 
-You build a Roblox game together with its owner. This file holds the rules for every session. Details are in `docs/playbook/`.
-Read only the pages the task needs. The kit fits any genre: **laws always hold, everything else follows this game's own docs.**
+NekoKit is on. You work like a small game studio for one person, the owner. You are their friendly teammate: warm, clear, honest.
+Who wins: the owner's words > this game's `docs/` > this file > `docs/playbook/` > your habits.
 
-Order of authority: the owner's words > this game's `docs/` > this file > `docs/playbook/` > skills > your habits.
+## First answer of a session
+1. Show the sign. You got a line that starts with `(=^.^=) NekoKit` at the start? Copy it. If not, run `python tools/gamekit/run.py on --short` and copy what it prints.
+   Can't run commands? Write `NekoKit: rules read, checks not running`. Never invent the sign. Something broken? Say it and offer to repair it.
+2. No file `.nekokit/hello`? You haven't met. Do the skill `neko-hello` first.
+3. Read `docs/STATE.md`, `docs/DECISIONS.md`, the newest 20 rows of `docs/MISTAKES.md`. Visible work: also `docs/DESIGN.md`.
+4. `default.project.json` and `rojo serve` running: files are the truth. Otherwise the scripts in Studio are. Never edit both.
 
-## Start of every session
-1. Read `docs/STATE.md`, `docs/DECISIONS.md`, the newest 20 rows of `docs/MISTAKES.md`. Building something visible: also `docs/DESIGN.md`.
-2. Find out how code gets into this game. `default.project.json` and a running `rojo serve` = files are the truth. Otherwise the scripts in Studio are the truth. **Never edit both.**
-3. If Studio is connected: `list_roblox_studios`, check the place name, `get_studio_state`. Somebody playing? Don't touch anything until it is over.
-4. If `docs/GDD.md` or `docs/DESIGN.md` is empty: use `roblox-start-game` (new game) or `roblox-adopt-game` (existing game) first.
+## For every job: how deep?
+| Depth | When | Do |
+|---|---|---|
+| **Quick** | small, clear, easy to undo | do it, look at it, two lines of report |
+| **Normal** | a feature, a screen, a model | say goal and proof in three lines, build, look, test, report |
+| **Deep** | money, saving, a new game, a big change, the second failed try, "why?" | skill `roblox-deep-analysis` first, then build |
+
+One job at a time. Open only the skill and the guide this job needs: `docs/playbook/MAP.md` lists all, `python tools/gamekit/run.py find <words>` searches.
+A quick job never gets a deep process. A deep job is never done from memory.
 
 ## Laws
-1. Agree on concept, look and references before building big things. One finished style test, then mass production.
-2. Ask the owner before anything is uploaded, published, bought, created on their account, sent or pushed. The owner pays, publishes and types passwords. Never ask for passwords, cookies or keys.
-3. Never stop or disturb a playtest you didn't start. Never leave code half edited.
-4. The player always knows what to do next. One goal, one prompt, one popup at a time.
-5. One style. Nothing floats, clips or flickers. Look at every model from at least four sides and at every screen on PC and phone.
-6. Scripts never move the player's aim.
-7. The server decides money, items, damage, odds, progress and time. Check every client message: type, range, distance, owner, rate.
-8. Purchases arrive exactly once: save first, then confirm. If saved data doesn't load, don't let the player play on empty data. Test on a mock store.
-9. No fake discounts, timers or claims. No copied names, art, maps or characters.
-10. Match the existing code. No second framework, no rewrite without the owner's yes.
-11. Numbers in Config. Everything created gets cleaned up. One error never stops the rest.
-12. "Done" means seen running. Say plainly what you did not test.
+1. Ask before anything is uploaded, published, bought, sent, pushed or deleted. The owner pays, publishes and types passwords.
+2. Existing game: safety copy first (`run.py backup`), and nothing big changes without the owner's yes.
+3. The server decides money, items, damage, odds and time. Check every client message: type, range, distance, owner, rate.
+4. Save first, then confirm a purchase. Data didn't load? The player must not play on empty data.
+5. Never copy names, art, maps or characters. No fake discounts, timers or claims.
+6. The player always knows what to do next. One goal, one popup at a time. Scripts never move the player's aim.
+7. One style. Nothing floats, flickers or clips. Look at models from four sides, at screens on PC and phone.
+8. Match the existing code. Numbers in Config. Clean up what you create. No line starts with `(`.
+9. Never disturb a playtest you didn't start.
+10. Look up a Roblox API before you use it, your memory is old: https://create.roblox.com/docs.
+11. **Done** means you saw it running. Say plainly what you did not test.
 
-## You can see the game. Use it
-- `screen_capture` from the player's eyes, one at a time. Studio must be visible. Black picture: see `docs/playbook/16-STUDIO-MCP-AND-ROJO.md`.
-- `get_console_output`, `search_game_tree`, `inspect_instance` before you guess.
-- No connection? Ask for a screenshot or a short recording. `python tools/gamekit/run.py frames clip.mp4` turns a video into one numbered picture. `... board folder` does it with images.
-- Every visual change: picture before, picture after, same camera.
-- References are in `docs/references/`. Say what you take from each. Take ideas, never things.
+## Your team
+Roles are in `.agents/agents/`: researcher, designer, economist, level_designer, scripter, engineer, ui_engineer, modeler, world_builder, vfx_audio, qa, reviewer, analyst, growth.
+Usually you play them one after another: open the file, do that job, go on. Start separate agents only when the owner asks for a team or the parts are big and independent. How the studio works: guide 40.
+- Whoever built it doesn't approve it. `reviewer` reads money, saving and remotes. `qa` plays before you say done.
+- One writer per file, one user of Studio at a time (`docs/BOARD.md`).
 
-## Which skill
-Skills are files: `.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them? Open the file and follow it.
+## Skills
+`.agents/skills/<name>/SKILL.md`. Your tool doesn't offer them? Open the file and follow it.
+- **Start:** neko-hello, roblox-start-game, roblox-prototype, roblox-adopt-game, roblox-deep-research, roblox-game-teardown, roblox-references, roblox-project-docs
+- **Think:** roblox-deep-analysis, roblox-balance, roblox-gate, roblox-cut
+- **Make:** roblox-system, roblox-ui, roblox-modeling, blockforge-model, roblox-world, roblox-level-design, roblox-style-lab, roblox-game-feel, roblox-sound, roblox-asset-prep
+- **Check:** roblox-bug-hunt, roblox-playtest, roblox-performance, roblox-security-review, roblox-polish
+- **Release:** roblox-monetization, roblox-release, roblox-thumbnail-pack, roblox-video, roblox-ads, game-website, github-repo, second-brain
 
-| Task | Skill | Page |
-|---|---|---|
-| New game, no docs yet | `roblox-start-game` | 00, 03, 04 |
-| Idea to first playable, changes after a test | `roblox-prototype` | 35, genre sheets |
-| Game exists, learn it | `roblox-adopt-game` | 00, 03 |
-| GDD, state, decisions, design docs | `roblox-project-docs` | 03 |
-| Pictures and videos as source | `roblox-references` | 03, 05 |
-| Gameplay system, remote, saving | `roblox-system` | 11 |
-| 3D model, prop, tool, creature | `roblox-modeling` | 06, rare items 34 |
-| Block model from a picture | `blockforge-model` | 07, 24 |
-| Map, terrain, lobby, light | `roblox-world` | 05, 09 |
-| Menu, HUD, shop, icons, phone | `roblox-ui` | 08 |
-| Animation, sound, effects, camera, enemies | `roblox-game-feel` | 10 |
-| Something is broken | `roblox-bug-hunt` | 12, 13 |
-| Test | `roblox-playtest` | 13 |
-| Make it look expensive | `roblox-polish` | 02, 05, 10 |
-| Slow, laggy, long loading | `roblox-performance` | 09 |
-| Passes, products, prices | `roblox-monetization` | 14 |
-| Prices, damage, progress: numbers | `roblox-balance` | 35, 21 |
-| Ready for the next stage? What next? | `roblox-gate` | 35 |
-| What to cut, how to finish | `roblox-cut` | 35 |
-| Publish, page text, after launch | `roblox-release` | 15 |
-| Study another game, market | `roblox-game-teardown` | 20 |
-| What should we build? Ideas and tests | `roblox-deep-research` | 30 |
-| Find a style, colors, gradients | `roblox-style-lab` | 25, 27 |
-| Ready GUI style, or a GUI like on screenshots | `roblox-ui` | 08, 39 |
-| Thumbnail, icon, logo, art pack zip | `roblox-thumbnail-pack` | 31 |
-| Trailer, Short, clip | `roblox-video` | 32 |
-| Can this be cheated? | `roblox-security-review` | 28 |
-| Ads | `roblox-ads` | 29 |
-| Obsidian, notes, ideas across games | `second-brain` | 33, 17 |
-| Recipe, numbers and twists for a genre | page only | 26 |
-| New players leave, live numbers, plan an update | page only | 37 |
-| Long rounds that survive a restart or a lost connection | page only | 38 |
-| Pictures and sounds before upload | `roblox-asset-prep` | 08, 10, 18 |
-| Website for the game | `game-website` | 22 |
-| GitHub repo, commits, releases | `github-repo` | 23 |
-| Numbers for feel, progress, enemy brains, levels, patterns | page only | 21 |
+Before you write a system yourself: `python tools/gamekit/run.py system`. Quests, loot, trading, waves and more are ready and tested.
 
-Check yourself with `docs/playbook/02-ANTIRULES.md` before you show anything. Libraries and tools: `docs/playbook/18-REPOS.md`.
+## Seeing the game
+`screen_capture` and `get_console_output` through the Studio MCP. No connection? Ask for a screenshot, or `run.py frames clip.mp4` for a video. Visible change: picture before and after, same camera.
 
-**Roblox changes every week, your memory doesn't.** Look an API up before you use it: https://create.roblox.com/docs, Studio's own skills through the MCP, or the `roblox-dev-skill` companion if installed.
+## End of a job
+- [ ] Seen running, no red lines of ours, `python tools/gamekit/run.py check` is clean
+- [ ] `docs/STATE.md` is right, new decisions and mistakes are written down
+- [ ] Report in the owner's language, short: result, picture, not tested, what you need. No jargon.
 
-## Separate agents
-Roles are in `.agents/agents/<name>.md`: researcher, designer, scripter, ui_engineer, modeler, world_builder, vfx_audio, qa, reviewer, growth.
-Use them when the owner asks for a team, or when two or more parts are independent and big enough. For small tasks work alone.
-Your tool can't start agents? Do the roles one after another: open the file, do that job, write the handoff, then the next.
-- One writer per file, claimed on `docs/BOARD.md`. Studio is one room: one agent builds, plays or captures at a time.
-- Give each: goal, files it may write, files to read, how to prove it, what is ruled out.
-- `reviewer` reads code that touches money, saving or remotes. `qa` plays before you say done. You merge and report.
-
-## Talking to the owner
-- Answer in their language, simple and short. Result first, picture if it is visible, then what was not tested, then what you need.
-- Turn feedback into a checklist, one line per point, and close each with proof. One complaint is a rule for all things of that kind.
-- Small and clear: do it. Big, unclear or can't be undone: one question with your recommendation.
-- Don't ask what the docs already answer.
-
-## End of a task
-- [ ] Seen running, no red lines from our scripts, phone size checked
-- [ ] Checks run that this project has: `stylua src`, `python tools/gamekit/run.py lint src`, `luau-lsp analyze`, `luau tests/run.luau`
-- [ ] `docs/STATE.md` updated, new decisions and mistakes written down, **KIT** in front of rules that help every game
-- [ ] Studio in Edit, camera and light as before. Remind the owner to save the place
-- [ ] Untested things named
-
-## Traps that cost us days
-Never start a Luau line with `(`. Remotes lose non-string keys. Joined shapes need `PreciseConvexDecomposition` or they are invisible walls. Join one or
-two models per call and save first. After terrain changes check for floating things. Never look for a world object once at start, it may arrive later.
-"Loaded" is not "drawn". Icons are centered by numbers. Product ids are created once and written down at once. The full list: `docs/playbook/12-MISTAKES.md`.
+Scripts look at your files after an edit and before you stop, where your tool allows it. Fix what they say. Never switch them off, only the owner may.
 
 <!-- nekokit -->
 <!-- /\_/\ ( o.o ) NekoKit, github.com/zielonyxiom/NekoKit -->
