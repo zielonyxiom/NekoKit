@@ -7,8 +7,8 @@ Repairing an old game goes faster: what to look for first, and one palette over 
 - Five new lines in "Our mistakes". One fix is marked as not played yet.
 
 ## 2.5.2 (December 26, 2026)
-Four new lessons from building a 3D menu, and the preview shows every font.
-- **Four new lines in "Our mistakes":** buttons on 3D windows that ignore the mouse, cut shapes with gaps, greyish white, and a new GUI that nobody recognized.
+Five new lessons from building a 3D menu, and the preview shows every font.
+- **Five new lines in "Our mistakes":** an X that works only sometimes, buttons on 3D windows that ignore the mouse, cut shapes with gaps, greyish white, and a new GUI that nobody recognized.
 - **Fixed:** the preview page for GUI presets skipped its first font.
 
 ## 2.5.1 (December 26, 2026)

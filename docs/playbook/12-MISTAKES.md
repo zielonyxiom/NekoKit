@@ -74,6 +74,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | After a shake, a button did the job of another one | Motion and clicks used the same attribute name for two things | Each module has its own attribute names. Click a few hundred buttons by script, a person does not find this |
 | A rebuilt style looked flat, although every place and color was right | Only the lines were copied, not the light around and inside them | Lay a small piece of both pictures side by side, four times as big, and compare edges, light and icons |
 | Buttons on a 3D window ignored the mouse | The part that carries the `SurfaceGui` had `CanQuery = false` | That part needs `CanQuery = true`, the gui `Active = true`. Click it with the real mouse once |
+| The X of a 3D window worked only sometimes | A closed window, or an empty part of another one, still lay in front with `CanQuery = true` | Only open windows with buttons get `CanQuery = true`, and a front part is no bigger than what it shows |
 | A closed 3D window still caught the mouse | Its part stayed in front of the camera | When it starts to close: `CanQuery` and `Active` off, and move the part away (our fix, not played yet) |
 | A new player saw a goal bar, a card, an order list and messages at once | Each feature explained itself | One line with the next step, the rest only when asked for |
 | A new version of a GUI was refused as "the wrong one" | It was built from zero, nobody could recognize the old one | Start from the real files, and show old and new side by side before building the rest |
