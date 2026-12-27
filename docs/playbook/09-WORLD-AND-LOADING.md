@@ -12,7 +12,8 @@
 4. Loops, not dead ends. Two ways to every important place.
 5. Signs at forks, light at entrances, paths where people really walk.
 6. Lobby: simple. Clear start, few stands, open space. The start pads or button always say what they do and how many players wait.
-7. Block out with grey boxes and walk it. Then art.
+7. Small and dense beats big and empty. Measure trips in seconds with the slowest vehicle, and fill what you have before you add land.
+8. Block out with grey boxes and walk it. Then art.
 
 ## Terrain and props
 - After each terrain change: check trees, houses, paths, spawn points and enemies for floating or buried. `WorldCheck.report`.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.4 (December 27, 2026)
+More from renovating a real old game: plan before polish, and test like somebody who never played.
+- The skill for existing games looks for test flags that hide a broken tutorial, and asks for a plan before a big renovation.
+- Six new lines in "Our mistakes", and tips for map size, menus that cost frames, and setting fonts by family.
+
 ## 2.5.3 (December 26, 2026)
 Repairing an old game goes faster: what to look for first, and one palette over a whole map.
 - The skill for games that already exist looks for leftover test tools, scripts that rebuild the world, too many colors, too much text and a long way to the first job.

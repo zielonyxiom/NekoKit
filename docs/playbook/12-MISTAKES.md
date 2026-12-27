@@ -10,6 +10,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Second plan was rejected as too complicated | The plan was written for developers, not players | One sentence, one verb, one page |
 | Models went from too blocky to too smooth before they were right | "Low-poly" meant different things to owner and agent | Agree on a picture, not on a word. Try it on one model |
 | Many things were built at once, all half good | Speed looked like progress | One element at a time, polished, then the next |
+| The first renovation of an old game was rejected | The old map was polished before anybody asked if it was the right map | Plan first: loop, first five minutes, map size, screen. Then build |
 | Feedback list came back with the same points again | Points were lost in a long message | Every point gets its own checkbox and a proof |
 | One icon was fixed, twenty others had the same fault | Feedback was read as a single case | Feedback on one is a rule for all of its kind |
 | An agent stopped a playtest the owner was in | It didn't check the state | Check Studio's state before each action |
@@ -96,6 +97,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Straw dolls started the danger music | Counted as monsters | Tag decoration as decoration |
 | New players left on the drive to the first shop. In another game the first job could be a kilometer away | A long way with nothing to do or see | Measure the way to the first job. Shorten it, help steering, put something on the way |
 | Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
+| Players undid their own step | E loaded the box, and E again took it out | One key, one meaning. The next E does the next step |
 | A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
 | Most new players left before the first danger | Too many errands on the first day | Teach the loop only, the rest on day two |
 | The guided car raced past its goal into a tree | Help ended with the text, not with the movement | Help until it stands still |
@@ -108,6 +110,10 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
 | Some players missed a step of the match | A state lasted less than a frame, the client waited to see it | React to the new state, never require that the one before was seen |
+| The broken tutorial was never noticed | A flag for Studio marked every tester as finished with it | Test as a brand new player, and search for such flags |
+| A vehicle lay in the sea and nobody helped | "In the water" was measured by the height of the driver, and a tall truck floats | Also cast a ray down and look at what is below |
+| A repair changed nothing | The new function was written, but never called | After a fix, search for its call and see the effect once |
+| A search for parts in an area missed some | `GetPartBoundsInBox` and friends skip parts with `CanQuery` off | Walk through the folder when you need all of them |
 | Test runs overwrote the real save | Studio used the live store | Mock store, or copy and put back |
 | Play time was not saved | Written after the session had ended | Write in a hook before the final save |
 | Impact speed was always about 0 | Read inside `Touched` | Compare speed between frames |
