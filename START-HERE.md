@@ -116,7 +116,7 @@ Two things you start yourself, also in the menu of `NekoKit.cmd`:
 - The starter game was played in Studio on a PC and as a phone, alone and not published. Not tested: real saving and coming back, two players, buying something for real, and the live switches of a published game.
 - We use Claude Code every day. The files for the other tools follow their docs from December 2026, but we have not worked with this kit in each of them. Codex, Gemini CLI and OpenCode do find the skills of a new game.
 - The self-checks were tested with the messages each AI tool sends, not inside all of these tools.
-- The ready systems pass their tests, and all but the newest (`Events`) ran in Studio. They were not played inside a finished game with many players yet.
+- The ready systems pass their tests, and all but the newest (`Events`, `Together`, `Wishes`) ran in Studio. They were not played inside a finished game with many players yet.
 - The film camera (`Film.luau`), auras (`Aura.luau`) and the newest light setups were checked as code, but not played in Studio.
 - The Obsidian skills inside the AI tools. The vault itself is plain text files.
 - Honcho runs for us with Claude Code, not with other tools.

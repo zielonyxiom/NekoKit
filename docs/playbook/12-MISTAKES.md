@@ -123,6 +123,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | Server crashed at start | Line began with `(` | Assign to a local first |
 | A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
+| Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |

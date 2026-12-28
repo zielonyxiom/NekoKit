@@ -20,6 +20,7 @@
 --	Events.stop(state)                                             -- by hand, and in game:BindToClose
 --
 -- One event at a time, so two of them never save each other's changes as "before". start may not wait.
+-- Shows that overlap, or a value that other things change too: set it through Wishes and undo with Wishes.drop.
 
 local Events = {}
 export type Def = { seconds: number, start: (undo: (back: () -> ()) -> ()) -> () }

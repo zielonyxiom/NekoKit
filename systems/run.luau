@@ -24,9 +24,11 @@ local Quests = require("./src/Quests")
 local Rounds = require("./src/Rounds")
 local Runs = require("./src/Runs")
 local Suspension = require("./src/Suspension")
+local Together = require("./src/Together")
 local Trade = require("./src/Trade")
 local Upgrades = require("./src/Upgrades")
 local Waves = require("./src/Waves")
+local Wishes = require("./src/Wishes")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -1002,6 +1004,74 @@ test("Events: everything goes back, in the opposite order, also when the event b
 	eq(world.light, 2)
 	eq(#s.errors, 2)
 	eq(Events.stop(s), nil)
+end)
+
+test("Wishes: the strongest counts, any order of leaving ends at the normal value", function()
+	local normal = { Gravity = 196, Music = 0.5 }
+	for _, order in { { "a", "b", "c" }, { "c", "b", "a" }, { "b", "c", "a" } } do
+		local s = Wishes.new(normal)
+		eq(Wishes.of(s, "Gravity"), 196)
+		Wishes.want(s, "Gravity", "a", 60)
+		Wishes.want(s, "Gravity", "b", 150, 2)
+		eq(Wishes.of(s, "Gravity"), 150)
+		Wishes.want(s, "Gravity", "c", 90)
+		eq(Wishes.of(s, "Gravity"), 150)
+		Wishes.want(s, "Music", "a", 0)
+		eq(Wishes.of(s, "Music"), 0)
+		for _, who in order do
+			local keys = Wishes.drop(s, who)
+			eq(table.concat(keys, " "), if who == "a" then "Gravity Music" else "Gravity")
+		end
+		eq(Wishes.of(s, "Gravity"), 196)
+		eq(Wishes.of(s, "Music"), 0.5)
+	end
+	local s = Wishes.new(normal)
+	Wishes.want(s, "Gravity", "a", 60)
+	Wishes.want(s, "Gravity", "c", 90)
+	eq(Wishes.of(s, "Gravity"), 90) -- equally strong: the newer one
+	Wishes.want(s, "Gravity", "a", 70)
+	eq(Wishes.of(s, "Gravity"), 70)
+	Wishes.drop(s, "a")
+	eq(Wishes.of(s, "Gravity"), 90)
+	eq(#Wishes.drop(s, "a"), 0)
+	eq((pcall(Wishes.want, s, "Gravty", "a", 1)), false)
+end)
+
+test("Together: grows and shrinks with the players, ends once, leaving never ends it", function()
+	local goal = Together.new(function(players)
+		return 10 * players
+	end)
+	eq(goal.need, 10)
+	eq(Together.help(goal, 1, 1), false) -- not here yet
+	eq(goal.done, 0)
+	for id = 1, 3 do
+		Together.join(goal, id)
+	end
+	eq(goal.need, 30)
+	eq(Together.help(goal, 1, 14), false)
+	eq(Together.help(goal, 2, 9), false)
+	eq(Together.help(goal, 2, -5), false)
+	eq(Together.help(goal, 2, 0 / 0), false)
+	eq(#Together.winners(goal), 0)
+	-- 23 are done, for one player 10 would be enough: still one more hit
+	Together.leave(goal, 2)
+	eq(goal.need, 24)
+	Together.leave(goal, 3)
+	eq(goal.need, 24)
+	eq(goal.over, false)
+	Together.join(goal, 3)
+	Together.join(goal, 4)
+	eq(goal.need, 30)
+	eq(Together.help(goal, 3, 1), false)
+	eq(Together.help(goal, 3, 99), true)
+	eq(goal.done, 30)
+	eq(Together.help(goal, 1, 1), false)
+	Together.join(goal, 5)
+	eq(goal.need, 30)
+	-- 2 helped but left, 4 and 5 only watched
+	eq(table.concat(Together.winners(goal), " "), "1 3")
+	eq(table.concat(Together.winners(goal, 7), " "), "1 3")
+	eq(table.concat(Together.winners(goal, 8), " "), "1")
 end)
 
 test("Moments: one after the other, small gains add up, big ones wait for a calm second", function()

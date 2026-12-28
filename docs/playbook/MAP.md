@@ -138,9 +138,11 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `Rounds`: The clock of a round game
 - `Runs`: A long run goes on after a restart or a lost connection
 - `Suspension`: Wheels on springs that stand still at 15 frames a second too
+- `Together`: A goal for the whole server
 - `Trade`: A trade between two players that can't be used to cheat
 - `Upgrades`: Prices that grow, buying many at once, and what a level is worth
 - `Waves`: Buys enemies for a wave from a budget
+- `Wishes`: One value, many who want to change it
 
 ## Commands
 `python tools/gamekit/run.py <command> --help`

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.11.0 (December 28, 2026)
+Everything for a live event: a goal for the whole server, and effects that never get stuck.
+- **New ready system `Together`:** a goal that grows with every player and shrinks when one leaves. The prize goes once, to those who helped.
+- **New ready system `Wishes`:** several shows may change gravity, light or music at the same time. The strongest counts, and at the end the normal value is back.
+- **Guide 47:** what makes an event worth talking about, how to build it and how to test it. Both systems are tested outside of Studio, not played yet.
+
 ## 2.10.1 (December 28, 2026)
 Reward moments were tried in a real game in Studio, and long maps get their own check.
 - **`Moments`:** longer times that felt right in the game, and `first = true` for something the player just asked for.

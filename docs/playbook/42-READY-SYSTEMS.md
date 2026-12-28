@@ -1,6 +1,6 @@
 # 42 · Ready systems
 
-Twenty parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
+Twenty-two parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
 In a game: `tools/systems/`. In the kit: `systems/`.
 
 ```console
@@ -18,6 +18,8 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Playtime` | gifts for minutes played | gifts that start again on a rejoin |
 | `Board` | the best players of all servers | too many saves, and then none works |
 | `Events` | live events, golden hour, boss night | an event that breaks and leaves low gravity behind |
+| `Together` | a goal for the whole server | a goal that nobody can reach any more after half have left |
+| `Wishes` | gravity, light, music that several things change | the low gravity that stays forever |
 | `Moments` | showing gains, unlocks and purchases | five popups at once, and thanks before the item is there |
 | `Boosts` | 2x for ten minutes | boosts that multiply each other until the economy breaks |
 | `Loot` | drops and chances | the unlucky player who never gets it |
@@ -58,7 +60,7 @@ end)
 
 Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `lune run tools/systems/run.luau`.
 
-**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events` was only tested outside of Studio. They have not been played inside a finished game with many players yet. Play yours before you believe it.
+**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events`, `Together` and `Wishes` were only tested outside of Studio. They have not been played inside a finished game with many players yet. Play yours before you believe it.
 
 <!-- nekokit -->
 ```text

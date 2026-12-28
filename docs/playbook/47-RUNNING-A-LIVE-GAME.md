@@ -31,8 +31,18 @@ local health = if ok then snapshot:GetValue("bossHealth") or BOSS_HEALTH else BO
 ## Live events and the admin panel
 Low gravity, golden hour, boss night: an event is easy to start and hard to end cleanly.
 - **One engine starts and ends all of them.** It promises the end, also when the event's own code breaks in the middle. `Events` in the ready systems does that: every change first says how to go back.
-- One event at a time, or the second saves the changes of the first as "normal".
-- Test each: write down speed, gravity, light and boosts, start it, end it, compare. All must be as before.
+- Never "remember what I found, put it back later" when two things can change the same value (gravity, light, music). The second one finds the change of the first and brings that back forever. Either one event at a time, or `Wishes` in the ready systems: a list of who wants what, the strongest counts, the normal value comes from Config.
+- One queue for all titles and one sign at the top. A show that was started by another show stays silent.
+- Places come from Config, never from numbers of the first map.
+- Hits are checked by the server: a direction of length 1, reach, a little slack for the network (`Hits`).
+- Test each: write down speed, gravity, light and boosts, start it, end it, compare. All must be as before. Also stop it in the middle, run the longest one from start to end, and let a player leave while the goal is open.
+
+**What makes people talk about an event** (seen in popular games, not measured by us):
+the whole map changes its look, the maker appears in person as a giant, everybody breaks one thing together, a villain with a story, a concert, creatures that come only now, a gift for everyone who is there, a countdown.
+- **A goal for everybody** grows with each player and shrinks when one leaves, but never ends by leaving: at least one more hit is needed. The prize goes once, to those who helped. `Together` in the ready systems does the counting.
+- A festival, not a daily thing. Boosts that are too big or too often make the normal game feel slow afterwards.
+
+**The admin panel**
 - Admin actions are checked on the server like any other message, by user id, and written into a log.
 - **"Start this player over"** keeps everything that can be paid with Robux, and makes a safety copy of the save first.
 

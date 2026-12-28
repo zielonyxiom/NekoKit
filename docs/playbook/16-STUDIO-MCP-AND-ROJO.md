@@ -48,7 +48,7 @@ No files, no git? Then deliver changes as a list, not as loose snippets:
 1. The list has the script, the old text and the new text of every change.
 2. A small program applies it to a **copy** of the game's scripts. A change whose old text isn't there exactly once gets named, and then nothing is written at all.
 3. Type check and tests run on that copy.
-4. The steps for a person who does it by hand are printed from the same list, so both always say the same.
+4. The steps for a person who does it by hand are printed from the same list, so both always say the same. Before you hand them over, count each old text in the place that is open now: exactly one match.
 5. Before you trust a copy as a backup, search it for the mark of cut-off output ("truncated", "...").
 
 ## Rojo
