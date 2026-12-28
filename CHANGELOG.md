@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.6 (December 28, 2026)
+Icons stay sharp when a reward screen shows them big.
+- **UI guide:** a sheet for small icons, an own picture of 1024 for each big one, with room for the shadow.
+
 ## 2.11.5 (December 28, 2026)
 Icons that should match a reference are measured now, not guessed.
 - **UI guide:** what to measure on a reference button, how to render the real model in passes, how to compare. A working method, not proven yet. Icons from flat vectors stay for simple own styles.

@@ -19,7 +19,7 @@ A shiny card from back to front: glow, foot, line, face with gradient, darker si
 
 - Keep colors in one file, building blocks in a second, screens in a third, motion in a fourth.
 - `UIStroke` with `BorderStrokePosition` Inner and a `UIGradient` with transparency makes the light rim.
-- Pack icons on sheets of 1024 with `ImageRectOffset`: 16 icons are one upload. Repeating patterns need their own file.
+- Pack icons on sheets of 1024 with `ImageRectOffset`: 16 icons are one upload. Icons that are shown big need their own picture (`08-UI.md`). Repeating patterns need their own file.
 - Draw icons at the size of the sheet, but look at them at the size of the HUD. At 74 pixels the outline must still be 3 wide.
 - `UIShadow` makes the soft shadow below a window, the colored glow around a card and the dark inside of a well. No blurred pictures needed.
 - The Robux sign is a letter: `utf8.char(0xE002)`.
