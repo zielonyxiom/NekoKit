@@ -2,7 +2,7 @@
 
 ## 2.9.1 (December 28, 2026)
 Modeling lessons for things that open, like eggs and chests.
-- **Modeling guide:** look at a model open and closed, flat pieces without dark streaks, textures the right way up, colors for Neon (a guess so far).
+- **Modeling guide:** look at a model open and closed, flat pieces without dark streaks, textures the right way up, colors for Neon (a guess so far), limbs under thick clothes, heads on see-through bodies.
 
 ## 2.9.0 (December 28, 2026)
 What an owner corrected again and again while a real game was built is now in the rules: calm windows, bigger cards, rewards that feel good.

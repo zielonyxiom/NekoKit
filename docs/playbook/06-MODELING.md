@@ -130,6 +130,8 @@ Go through every sign on a skin and ask what else it means. Real runes and symbo
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.
 - A crowd that only stands and cheers from afar needs no joints and no attachments. Taking them out cut our instances about in half.
 - Try each model in every place where it will stand or move: ground, slope, water, a stand, a hand. One height doesn't fit all of them.
+- Thick clothes swallow arms and wings. Move the limbs out by the thickness of the clothes, then look at the moved pose again.
+- A see-through body (glass, slime, ghost) shows the neck of the head inside it. Cut the neck off at the body and hide the edge with a collar.
 - Give weight: body drops on each step, head follows late, feet stay where they stand.
 - Real animal references for how it walks. Bad animation looks worse on a good model. If it can't be made good, replace the creature.
 - Scary: silhouette, stillness, eyes, wrong proportions. No blood and gore, and keep the age rating in mind.
