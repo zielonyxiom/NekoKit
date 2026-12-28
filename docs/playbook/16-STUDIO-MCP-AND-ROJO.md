@@ -37,6 +37,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | The camera jumps back in a playtest, but only while you test | The command tool resets the camera type after each command. Look for "changed camera type" in the log before you hunt a bug in your camera |
 | A click lands on nothing | Click by the path of the button, not by screen coordinates you guessed |
 | Long output or a long script comes back cut (seen at about 100,000 letters) | Read and write in parts, then compare the length with the file |
+| A backup of scripts from Studio | Compare length and a checksum of every script with the live one after each copy. "Take the newest file" once picked old ones |
 | Settings can't be written | Some properties need the owner's hand. Ask for exactly that one click |
 | Studio is slow | Fewer windows, no big joins, save, restart it only after the owner agrees |
 

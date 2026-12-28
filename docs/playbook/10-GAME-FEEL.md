@@ -22,6 +22,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Third person with a locked mouse: players can tilt until only the ceiling is on the screen. Limit how far up the camera looks, right after the camera step, but not during a scene.
 - Cutscenes: check the camera path against houses and trees. Always skippable. Give control back exactly where it was.
 - Held items stay in the lower third and never hide the center.
+- **Fixed camera behind the player:** hide the player's own body on their own screen and keep the tool. Avatars differ too much in size to leave the view free.
 
 ## Sound
 - Every important event has one. Layer: body, detail, space.

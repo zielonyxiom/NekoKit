@@ -42,6 +42,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
+| Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |
 | Uploaded models looked grey and dull | The importer set the part color to grey, it multiplies with the painted colors | Part color white, check one upload before the rest |
 | Parts of the light model sat in the wrong place | Removing hidden faces moved the middle of the mesh | Place by the positions of the light file itself |
 | "That hole is hidden inside the body": two of three could be seen | Guessed, not measured | An open edge is a fault until about 40 directions show that nobody sees it |
@@ -179,6 +180,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
+| A backup held old scripts | "The newest file" was the wrong one | Length and checksum of every script against the live one |
 | We hunted a camera bug that wasn't there | The test tool itself reset the camera after each command | Read the log for what the tool changes, before you search your own code |
 | Our own check stopped correct code | The rule was written from memory, never compared with the real compiler | Try each rule on code that is right too, and ask the real tool first. An alarm that is wrong twice gets ignored |
 | An update of the kit nearly removed the owner's own changes | Files were compared by name only | Remember how each file looked, never overwrite a changed one |

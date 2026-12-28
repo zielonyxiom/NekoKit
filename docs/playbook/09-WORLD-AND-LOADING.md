@@ -21,6 +21,9 @@
 - No tree on a road, in a doorway, or between a vehicle camera and the vehicle.
 - Waterfalls start at a rock lip and end in foam. A sheet of water that begins in the air looks broken.
 - Walk around every piece once, also behind it. That finds what floats.
+- Things that bob on water: the lowest point of the movement stays above the surface, or they flicker on and off.
+- A long view over many areas looks like one crowd. Draw moving things only in the near areas, further ones when the player zooms in or walks there.
+- A big creature enters: keep its lane free of small ones, or nobody sees it come.
 - Match a reference picture by measuring: read the colors at the same spots in both pictures. Correct the light first, textures second.
 - Scatter by script with rules (minimum distance, slope, not on paths) and a fixed seed, so it can be repeated.
 

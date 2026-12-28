@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1 (December 28, 2026)
+Small lessons from polishing a real game: clear views, calm labels and models that keep their colors.
+- **Guides:** washed out models, things that bob on water, long views without a crowd, name labels that don't cover each other, a fixed camera behind the player, checked backups of scripts.
+
 ## 2.8.0 (December 28, 2026)
 The mistake check now finds variables that are used before they exist, a fault that Roblox never reports.
 - **New check V015:** a `local` below its first use is an empty global up there. Tried on 619 files of well known open Roblox code, no false alarm.

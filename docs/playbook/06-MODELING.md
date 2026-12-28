@@ -89,7 +89,7 @@ Walk through every door with a real avatar.
 - **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.
 - **UVs** a hair inside the picture, 0.001 to 0.999. At the very edge a pattern folds over.
 - **After the upload** load the asset without placing it in the world, and compare the middle of each part with the numbers from the file. Take a part that is not symmetrical (a bolt, a handle on one side): it shows if the model arrived mirrored or turned.
-  Measure direction, scale and part color on the real asset before you write code for it. The importer can set the part color to grey, which makes painted colors dull: set it to white.
+  Measure direction, scale and part color on the real asset before you write code for it. The importer can set the part color to grey, which makes painted colors dull: set it to white. Still washed out under a bright sky? `Reflectance` to 0 and a light grey instead of pure white.
 - **One file first.** Upload one as a test, check it in the game, then the rest.
 
 ### Soft edges without holes
