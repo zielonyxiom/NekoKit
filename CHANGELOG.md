@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.2 (December 28, 2026)
+How to make a light version of a 3D model without losing its look.
+- **Modeling guide:** count first, remove hidden faces, then reduce, keep eyes and color borders, compare side by side, place parts by the new file. And try a model in every place where it will stand.
+
 ## 2.7.1 (December 28, 2026)
 Your AI finds pieces of a 3D model that hang in the air, before you upload it.
 - **`gamekit mesh --loose`:** names every piece that touches nothing. On a set of 60 characters a check like this found 19 with faults that looked fine in pictures.

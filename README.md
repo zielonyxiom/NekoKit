@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.7.1** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
+**Version 2.7.2** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.7.2** How to make a light version of a 3D model without losing its look.
 - **2.7.1** Your AI finds pieces of a 3D model that hang in the air, before you upload it.
 - **2.7.0** Your AI now reads every exported 3D model back and finds missing faces, lost colors and heavy parts before you upload it.
-- **2.6.0** Your AI can improve code with proof, teach you scripting, and check if your tests would notice a mistake.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -63,7 +63,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.7.1 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.7.2 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 

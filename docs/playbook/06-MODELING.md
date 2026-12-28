@@ -24,8 +24,8 @@ Never mix detail levels. If AI meshes are smooth and your world is blocky, resty
 4. **Story detail**: two or three details that say who made it, who uses it, how old it is. A wrapped grip, a patched roof.
 5. **Color**: main, second, accent. Test in the game's light.
 6. **Check** with numbers: `Audit` for flicker, `WorldCheck` for floating, triangles and parts against the budget.
-   A collection: look at all of them in thumbnail size on their rarity color. Weak silhouettes show at once.
 7. **Look** at front, right, back, left, three-quarter and top. Fix what you see. Look again.
+   A collection: look at all of them in thumbnail size on their rarity color. Weak silhouettes show at once.
 8. **In the game**: next to a player, in the hand, at the real distance, on a phone.
 9. Show the owner the picture. Only then the next model.
 
@@ -98,6 +98,13 @@ Walk through every door with a real avatar.
 - Round only sharp corners (more than about 25 degrees), and only on plates thick enough to show it. Gentle arcs and thin plates gain nothing.
 - Where two round shapes meet, let one go in short and steep. Two surfaces that meet slowly make a saw edge.
 
+### Light versions of a model
+First count: triangles of one model x how many are on screen. Do it before you build details, then maybe no light version is needed.
+1. Remove what nobody can see: faces inside the body, under hats, where parts overlap. In one set of characters that was 15 to 40 percent, with no visible change.
+2. Then reduce the rest. Keep eyes and the borders between colors out of it, they break first.
+3. Put the detailed and the light one side by side, for every model. A busy model gets a bigger budget than a plain one.
+4. The middle of a mesh moves when faces go. Place the parts by the numbers of the light file (`gamekit mesh` shows them), not by the old ones.
+
 ### Many skins for a set
 Give all items of the set the same picture layout (barrel here, grip there). Then one skin is one upload and fits every item.
 Draw all pictures first, then render. A render that reads a picture while it is being written shows black parts.
@@ -118,6 +125,7 @@ Go through every sign on a skin and ask what else it means. Real runes and symbo
 - Look at a moved pose too, not only at rest: neck turned 40 degrees, wings or arms 60, one leg forward. Holes and collisions hide at rest.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.
 - A crowd that only stands and cheers from afar needs no joints and no attachments. Taking them out cut our instances about in half.
+- Try each model in every place where it will stand or move: ground, slope, water, a stand, a hand. One height doesn't fit all of them.
 - Give weight: body drops on each step, head follows late, feet stay where they stand.
 - Real animal references for how it walks. Bad animation looks worse on a good model. If it can't be made good, replace the creature.
 - Scary: silhouette, stillness, eyes, wrong proportions. No blood and gore, and keep the age rating in mind.
