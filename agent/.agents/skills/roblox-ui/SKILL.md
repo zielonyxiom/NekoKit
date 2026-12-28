@@ -15,7 +15,7 @@ Page: `docs/playbook/08-UI.md`. Look: `docs/DESIGN.md`. Screenshots to follow, o
 7. **Measure**: icon center against badge center under 1 px, everything inside its frame and inside the screen. Print the numbers.
 8. **Pictures** at 1920x1080, 1366x768, 844x390, 667x375. Look at each. Then touch, mouse, controller.
 9. Fix what looks cheap: `docs/playbook/02-ANTIRULES.md`.
-   Icons unclear at button size? Draw them from code: "Icons drawn from code" in `docs/playbook/08-UI.md`.
+   Icons unclear at button size? "Icons drawn from code" in `docs/playbook/08-UI.md`. There is a reference? Measure it first, the section below that one.
 10. The same fault elsewhere? Search and fix all.
 
 The UI never computes a price or reward, it shows what the server says.

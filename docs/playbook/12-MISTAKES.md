@@ -65,6 +65,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | "Sloppy", twice for the same model | We added detail each time | Take things away, better shape, better texture, then show it |
 | "Select all" could sell the rarest things too | It took every row | Rarest and favorites only by a single tap |
+| Icons were sent back three times | "Similar" was judged by eye | Measure lines, tones and gradient of the reference first, compare enlarged side by side |
 | Item cards touched each other, six in a row | As many as fit | Four in a row, a gap you can see, also on hover |
 | Popups, goals, prompts and talk on top of each other | Every feature showed itself | One gate decides (`Stage`) |
 | Icons off center or cut off, many times | Placed by eye | Measure centers, use measured outlines (`Outline`, `Icon`) |

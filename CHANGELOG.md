@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.5 (December 28, 2026)
+Icons that should match a reference are measured now, not guessed.
+- **UI guide:** what to measure on a reference button, how to render the real model in passes, how to compare. A working method, not proven yet. Icons from flat vectors stay for simple own styles.
+
 ## 2.11.4 (December 28, 2026)
 How to edit a script that builds your map without losing the map.
 - **Studio guide:** copy and checksum first, never run a damaged builder, bring back only the lost parts from an older version.
