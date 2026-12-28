@@ -79,6 +79,25 @@ Walk through every door with a real avatar.
 - Generate in Edit mode, not while the game is playing.
 - Look at generated hair, hats and helmets from the front, side and back, **on the head**. They can bring a white head or loose crumbs along. Crumbs: read the mesh with `EditableMesh`, find the pieces that hang together, remove the small ones below the hair, save it as a new mesh.
 
+### Read the file back before you upload
+`gamekit mesh model.glb --budget 3000` reads what was really exported, from any 3D program. A picture hides most of these.
+- **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Only a flat sheet, or a rim that hides inside another part, may have some.
+- **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24.
+- **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.
+- **UVs** a hair inside the picture, 0.001 to 0.999. At the very edge a pattern folds over.
+- **After the upload** load the asset without placing it in the world, and compare the middle of each part with the numbers from the file. Take a part that is not symmetrical (a bolt, a handle on one side): it shows if the model arrived mirrored.
+
+### Soft edges without holes
+- A corner must be rounder than the soft edge is wide. Otherwise the inner outline crosses itself and faces disappear. Tips the same: wider than two soft edges.
+- Holes: a smaller soft edge than outside (half is good), and some flat space between two holes and up to the rim.
+- Round only sharp corners (more than about 25 degrees), and only on plates thick enough to show it. Gentle arcs and thin plates gain nothing.
+- Where two round shapes meet, let one go in short and steep. Two surfaces that meet slowly make a saw edge.
+
+### Many skins for a set
+Give all items of the set the same picture layout (barrel here, grip there). Then one skin is one upload and fits every item.
+Draw all pictures first, then render. A render that reads a picture while it is being written shows black parts.
+Go through every sign on a skin and ask what else it means. Real runes and symbols are not decoration. Use moons, diamonds, dots.
+
 **Swords, axes, pets and other things that should look rare:** shapes, a swirl finish and auras are in `34-RARE-ITEMS.md`.
 
 ## Characters and animals

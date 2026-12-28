@@ -100,6 +100,40 @@ class Lint(unittest.TestCase):
         self.assertEqual(rules, ["V001", "V002", "V003", "V004", "V005", "V006", "V008"])
         shutil.rmtree(tmp)
 
+    def test_mesh_finds_a_missing_face(self):
+        import json
+        import struct
+        from gamekit import glb
+        tmp = Path(tempfile.mkdtemp())
+        corners = [(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
+        sides = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+
+        def write(name, faces):
+            # every face brings its own four points, the way exports split hard edges
+            points = [corners[i] for f in faces for i in f]
+            order = [k * 4 + i for k in range(len(faces)) for i in (0, 1, 2, 0, 2, 3)]
+            a, b = b"".join(struct.pack("<3f", *p) for p in points), struct.pack(f"<{len(order)}I", *order)
+            doc = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(a + b)}],
+                   "bufferViews": [{"buffer": 0, "byteLength": len(a)}, {"buffer": 0, "byteOffset": len(a), "byteLength": len(b)}],
+                   "accessors": [{"bufferView": 0, "componentType": 5126, "count": len(points), "type": "VEC3"},
+                                 {"bufferView": 1, "componentType": 5125, "count": len(order), "type": "SCALAR"}],
+                   "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+                   "nodes": [{"name": "group", "translation": [10, 0, 0], "children": [1]}, {"name": "cube", "mesh": 0, "scale": [2, 2, 2]}]}
+            text = json.dumps(doc).encode()
+            text += b" " * (-len(text) % 4)
+            body = struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(a + b), b"BIN\0") + a + b
+            (tmp / name).write_bytes(struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body)
+            return tmp / name
+
+        whole, broken = glb.read(write("whole.glb", sides))[0], glb.read(write("broken.glb", sides[:-1]))[0]
+        self.assertEqual((whole["name"], whole["triangles"], whole["open"]), ("cube", 12, 0))
+        self.assertEqual((whole["size"], whole["middle"]), ([2, 2, 2], [11, 1, 1]))
+        self.assertEqual((broken["triangles"], broken["open"]), (10, 4))
+        (tmp / "no.glb").write_text("this is not a model at all")
+        with self.assertRaises(ValueError):
+            glb.read(tmp / "no.glb")
+        shutil.rmtree(tmp)
+
     def test_faults_finds_what_no_test_notices(self):
         from gamekit import faults
         tmp = Path(tempfile.mkdtemp())

@@ -168,6 +168,7 @@ def plate(name: str, outline: list[tuple[float, float]], y0: float, y1: float, m
 
 
 def join(name: str, parts: list[bpy.types.Object]) -> bpy.types.Object:
+    small = sorted(((p.name, triangles(p), open_edges(p)) for p in parts), key=lambda x: -x[1])
     bpy.ops.object.select_all(action="DESELECT")
     for p in parts:
         p.select_set(True)
@@ -175,6 +176,7 @@ def join(name: str, parts: list[bpy.types.Object]) -> bpy.types.Object:
     bpy.ops.object.join()
     o = parts[0]
     o.name = o.data.name = name
+    o["parts"] = json.dumps(small)
     return o
 
 
@@ -183,10 +185,24 @@ def triangles(o: bpy.types.Object) -> int:
     return len(o.data.loop_triangles)
 
 
+def open_edges(o: bpy.types.Object) -> int:
+    """Edges with a face on one side only: a face is missing there. A picture from the front hides that."""
+    count: dict = {}
+    for p in o.data.polygons:
+        for e in p.edge_keys:
+            count[e] = count.get(e, 0) + 1
+    return sum(1 for n in count.values() if n == 1)
+
+
 def check(o: bpy.types.Object, budget: int = 5000) -> dict:
-    """Numbers instead of a feeling: triangles, size, does it stand on the ground."""
+    """Numbers instead of a feeling: triangles (also of the biggest parts), missing faces, size, does it stand on the ground."""
     low = min((o.matrix_world @ v.co).z for v in o.data.vertices)
     info = {"name": o.name, "triangles": triangles(o), "size": [round(x, 2) for x in o.dimensions], "lowest_z": round(low, 3), "problems": []}
+    parts = json.loads(o.get("parts", "[]"))
+    info["biggest_parts"] = {f"{i + 1} {n}": t for i, (n, t, _) in enumerate(parts[:4])}
+    holes = [f"{n} ({k})" for n, _, k in parts if k] or ([f"{o.name} ({open_edges(o)})"] if open_edges(o) else [])
+    if holes:
+        info["problems"].append(f"open edges, faces are missing: {', '.join(holes)}")
     if info["triangles"] > budget:
         info["problems"].append(f"over the budget of {budget} triangles")
     if info["triangles"] > 20000:

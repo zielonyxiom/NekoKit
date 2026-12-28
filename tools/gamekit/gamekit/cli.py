@@ -151,6 +151,45 @@ def cmd_faults(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_mesh(a: argparse.Namespace) -> int:
+    from .glb import MOST, read
+    rep, rep.data = Report("mesh"), {}
+    for p in map(Path, a.paths):
+        try:
+            rows = read(p)
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            rep.fail(str(p), str(e) or type(e).__name__)
+            continue
+        rep.data[p.name] = rows
+        total = sum(r["triangles"] for r in rows)
+        rep.ok.append(f"{p.name}: {len(rows)} parts, {total:,} triangles")
+        for r in rows if a.all else rows[:8]:
+            say = " x ".join(f"{x:g}" for x in r["size"])
+            rep.ok.append(f"  {r['name']}: {r['triangles']:,} triangles, {say}, middle at {', '.join(f'{x:g}' for x in r['middle'])}")
+        if len(rows) > 8 and not a.all:
+            rep.ok.append(f"  and {len(rows) - 8} smaller ones (--all shows them)")
+        if not rows:
+            rep.fail(p.name, "no mesh inside")
+        if a.budget and total > a.budget:
+            rep.notes.append(f"{p.name}: over the budget of {a.budget:,} triangles, start with the biggest parts above")
+        for r in rows:
+            if r["triangles"] > MOST:
+                rep.fail(f"{p.name}: {r['name']}", f"{r['triangles']:,} triangles, Roblox refuses more than {MOST:,}")
+            if r["open"]:
+                rep.notes.append(f"{p.name}: {r['name']} has {r['open']} open edges: faces are missing. Fine only for a flat sheet, or a rim that hides inside another part")
+            if r["some_colors"] and not r["colors"]:
+                rep.notes.append(f"{p.name}: {r['name']} has vertex colors on some of its pieces only")
+            if r["uv"] and (r["uv"][0] < -0.0001 or r["uv"][1] > 1.0001):
+                rep.notes.append(f"{p.name}: {r['name']} leaves its picture (UV {r['uv'][0]:g} to {r['uv'][1]:g}). Right only for a pattern that repeats")
+        without = [r["name"] for r in rows if not r["some_colors"]]
+        if a.colors and without:
+            rep.fail(p.name, f"no vertex colors on {', '.join(without[:6])}")
+        double = sorted({r["name"] for r in rows if sum(x["name"] == r["name"] for x in rows) > 1})
+        if double:
+            rep.notes.append(f"{p.name}: the same name more than once: {', '.join(double[:6])}")
+    return rep.emit(a.json)
+
+
 def cmd_new(a: argparse.Namespace) -> int:
     from .scaffold import new_game
     try:
@@ -568,6 +607,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--root", default=".")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_lint)
+
+    s = sub.add_parser("mesh", help="reads an exported .glb back: triangles per part, missing faces, colors, UVs, places")
+    s.add_argument("paths", nargs="+", help=".glb files")
+    s.add_argument("--budget", type=int, default=0, help="triangles for the whole file")
+    s.add_argument("--colors", action="store_true", help="fail when a part has no vertex colors")
+    s.add_argument("--all", action="store_true", help="show every part, not only the eight biggest")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_mesh)
 
     s = sub.add_parser("faults", help="hides small mistakes in a copy of your code and shows which ones no test notices")
     s.add_argument("paths", nargs="+", help="Luau files or folders with logic that your tests cover")

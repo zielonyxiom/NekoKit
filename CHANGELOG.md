@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.0 (December 28, 2026)
+Your AI now reads every exported 3D model back and finds missing faces, lost colors and heavy parts before you upload it.
+- **New command `gamekit mesh`:** works on a `.glb` from any 3D program, without Blender. Triangles, open edges, colors, UVs, size and place of every part.
+- **`chunky.py`** names the biggest parts and says where faces are missing.
+- **Modeling guide:** soft edges without holes, one picture layout for a whole set of skins, checking a model after the upload. Learned while making a set of weapons with many skins.
+
 ## 2.6.0 (December 28, 2026)
 Your AI can improve code with proof, teach you scripting, and check if your tests would notice a mistake.
 - **New skill, one improvement with proof:** "clean up the code", "too many remotes". It chooses one thing, measures before and after, and takes its change back when nothing got better. The idea comes from [improve](https://github.com/danielwh2/improve) by danielwh2, written new for Roblox.

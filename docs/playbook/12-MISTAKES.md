@@ -39,6 +39,10 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
+| Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
+| 8,900 triangles instead of 6,000 | Many tiny round things in full detail | Look at triangles per part, small things get 5 to 8 sides |
+| Colors were gone in the exported file | The program left out vertex colors that no material used | Read the exported file back (`gamekit mesh --colors`) |
+| An item was black in one picture | Pictures were rewritten while the render read them | First draw, then render, never both at once |
 | Generated hair had a white head inside, or crumbs in the air | Looked at from one side, without the head | Front, side, back, on the head. Remove loose pieces |
 | Shapes cut with `IntersectAsync` had gaps | The result keeps the middle of the first block, not its own | Read the middle of the result (`ExtentsCFrame`) and place it by that |
 | Repairs on the map were gone after the start | A script builds that part anew each time | Look for builders first, change their numbers |

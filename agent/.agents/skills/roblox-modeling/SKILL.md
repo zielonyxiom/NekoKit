@@ -10,7 +10,7 @@ Page: `docs/playbook/06-MODELING.md`. Style: `docs/DESIGN.md`. No style there ye
 3. **Silhouette** first, in one color. Exaggerate the important part. Taper, bend, vary sizes.
 4. Shapes, then two or three story details, then color. Texture only where it means something.
 5. **Look yourself** at front, right, back, left, three-quarter, top. Write down three weaknesses, fix them, look again. At least one such round.
-6. **Numbers**: `Audit.run` finds flicker, parts and triangles against the budget, stands on the ground, pivot right.
+6. **Numbers**: `Audit.run` finds flicker, parts and triangles against the budget, stands on the ground, pivot right. An exported file: `gamekit mesh model.glb` finds missing faces, lost colors and heavy parts. Before every upload.
 7. **In the game**: next to a player or in the hand, in the game's light, on phone size. Collision: walk against it, through it, into it.
 8. Show the picture. After the yes: next model. Uploads only after the owner's yes.
 

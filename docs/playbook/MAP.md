@@ -162,6 +162,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `keep`: did a number change that the owner loves? docs/BRIEF.md against src/shared/Config
 - `lint`: Roblox-specific Luau checks (strict, remotes, yields, deprecated)
 - `menu`: everything with numbers to pick from
+- `mesh`: reads an exported .glb back: triangles per part, missing faces, colors, UVs, places
 - `new`: create a new game folder: code, rules, skills, agents, docs, tools
 - `on`: is NekoKit really working here? tests rules, skills, roles, self-checks, and shows the sign
 - `pack`: folders of model pictures -> art pack for a picture model: overview, readme, zip
