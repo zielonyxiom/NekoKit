@@ -1,6 +1,6 @@
 # 42 · Ready systems
 
-Eighteen parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
+Nineteen parts that many games need. Each is one file with rules only: no parts, no screens, no saving of its own. So they fit into any structure, and they can be tested without Studio.
 In a game: `tools/systems/`. In the kit: `systems/`.
 
 ```console
@@ -17,6 +17,7 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Offline` | coins for the time away | a clock on the player's PC that gets turned forward |
 | `Playtime` | gifts for minutes played | gifts that start again on a rejoin |
 | `Board` | the best players of all servers | too many saves, and then none works |
+| `Moments` | showing gains, unlocks and purchases | five popups at once, and thanks before the item is there |
 | `Boosts` | 2x for ten minutes | boosts that multiply each other until the economy breaks |
 | `Loot` | drops and chances | the unlucky player who never gets it |
 | `Inventory` | bag, stacks, crafting | half a trade when the bag is full |
@@ -56,7 +57,7 @@ end)
 
 Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `lune run tools/systems/run.luau`.
 
-**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). They have not been played inside a finished game with many players yet. Play yours before you believe it.
+**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and was only tested outside of Studio. They have not been played inside a finished game with many players yet. Play yours before you believe it.
 
 <!-- nekokit -->
 ```text

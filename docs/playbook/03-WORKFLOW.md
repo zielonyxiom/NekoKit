@@ -36,6 +36,9 @@ An agent that doesn't look at the game builds blind. Use all of these:
 Good feedback from the owner has three parts: **where** (picture or place), **what is wrong**, **what it should be like**.
 Agent: if one part is missing, take the most likely reading, do it, and say which reading you took.
 
+**Show early, show large.** Most owners judge on a phone. Send one picture per screen in full size, not eight in a collage, also of unfinished things (say what is missing). Fresh ones after each change.
+Short messages come one after another: start with the first, collect the rest, don't wait for a finished list.
+
 Before and after: for every visual change keep two pictures from the same camera. Compare them side by side.
 
 ## 4. Use references well

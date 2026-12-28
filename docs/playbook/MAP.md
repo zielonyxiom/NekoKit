@@ -129,6 +129,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `Hits`: The server's check of a hit
 - `Inventory`: A bag with slots, stacks and a limit
 - `Loot`: Weighted drops with a promise
+- `Moments`: Reward moments in three sizes, one after the other
 - `Offline`: What a player earned while they were away
 - `Placement`: Building on a grid
 - `Playtime`: Gifts for minutes played today

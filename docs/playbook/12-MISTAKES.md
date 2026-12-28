@@ -58,7 +58,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 ## UI
 | What happened | Why | Rule |
 |---|---|---|
+| "Sloppy", twice for the same model | We added detail each time | Take things away, better shape, better texture, then show it |
 | "Select all" could sell the rarest things too | It took every row | Rarest and favorites only by a single tap |
+| Item cards touched each other, six in a row | As many as fit | Four in a row, a gap you can see, also on hover |
 | Popups, goals, prompts and talk on top of each other | Every feature showed itself | One gate decides (`Stage`) |
 | Icons off center or cut off, many times | Placed by eye | Measure centers, use measured outlines (`Outline`, `Icon`) |
 | Words overlapped in rows | `TextBounds` used for layout | `UIListLayout` with automatic size |

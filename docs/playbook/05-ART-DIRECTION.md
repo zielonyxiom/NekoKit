@@ -19,6 +19,7 @@ one axe. Doing those rounds on 40 models would have cost a week.
 - Big shapes first, then medium, then a few small. Rule of thumb 70 / 20 / 10.
 - Ground is never one flat plane: height, a second color, edges, a few stones or plants in groups of 3 and 5.
 - Leave empty space. A packed lobby reads as chaos.
+- **"It looks sloppy" usually means three things:** too many objects in one place, plain shapes, weak textures. Adding more makes it worse. Take half away, make the rest well, leave open ground around it.
 - Background layers: near things detailed, far things simple and bluer.
 
 ## Color
@@ -31,6 +32,7 @@ one axe. Doing those rounds on 40 models would have cost a week.
 - One main light direction. Every lamp has a visible source.
 - Night needs contrast, not blackness: moon rim, warm lights, readable ground.
 - `Lighting.LightingStyle` decides the base: **Realistic**, or **Soft** for a flat, retro Roblox look. `ShadowSoftness` only works in Realistic. Choose first, then tune.
+- Moon, sun and stars belong into the `Sky`. A giant ball as a moon model can look near and vanish in the fog.
 - Shared Lighting is touched by one person at a time and restored after captures.
 
 ## Words in the world

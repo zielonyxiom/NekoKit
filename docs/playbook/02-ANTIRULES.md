@@ -29,6 +29,8 @@ Short list to check yourself against. Left: the habit. Right: what to do.
 | Default font, tiny text, pure black boxes | One font family, size by device, soft shadow |
 | Text like "Unleash your ultimate adventure!" | Say what it does: "Chop 5 trees" |
 | Emoji as icons | Own drawn icon or a picture of the real model |
+| Many small things packed together, all of them plain | Few pieces, each well made, open space between them |
+| A window over a HUD that is still there | HUD hidden, game behind blurred and darker |
 | UI that pops in without motion | Short open, close and press animation |
 | Buttons that lead nowhere, "Coming soon" | Leave it out until it works |
 | Ten currencies | One, maybe two |

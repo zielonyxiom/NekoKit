@@ -19,7 +19,9 @@ Decide in `GDD.md` whether the game sells anything, and what it never sells.
 - No fake "was 999". No timer that restarts. A thing sold as limited really leaves on its date.
 - Paid random items: don't. If you must, read Roblox's current policy, show the odds, respect regions where they are blocked.
 - Offers show in calm moments and in the shop, never over a fight or the tutorial.
-- Small, clear starter offer. A few price steps. Not forty buttons.
+- Small, clear starter offer. A few price steps. Not forty buttons in one heap: one large offer first, then sections.
+- An offer on the HUD is small, sits at the edge and goes away while the main action runs.
+- Thanks for a purchase comes when the server has granted it, never when the Roblox window closes. The player may have cancelled, or it is still on its way.
 - One-time buys are hidden once bought. What was bought survives rejoin, death and updates.
 - A revive offer also has a free way: a friend, waiting, or a restart.
 

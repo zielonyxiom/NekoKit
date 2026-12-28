@@ -1,6 +1,6 @@
 # Ready systems
 
-Rules for things that many games need, without parts, screens or saving. Eighteen files, no libraries, each with its use in the first lines.
+Rules for things that many games need, without parts, screens or saving. Nineteen files, no libraries, each with its use in the first lines.
 What they are for, how to connect them, sets per genre: [guide 42](https://github.com/zielonyxiom/NekoKit/blob/main/docs/playbook/42-READY-SYSTEMS.md).
 
 ```console

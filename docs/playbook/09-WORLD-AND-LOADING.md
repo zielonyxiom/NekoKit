@@ -19,7 +19,7 @@
 - After each terrain change: check trees, houses, paths, spawn points and enemies for floating or buried. `WorldCheck.report`.
 - Raycasts see a terrain change about a second later.
 - No tree on a road, in a doorway, or between a vehicle camera and the vehicle.
-- Waterfalls start at a rock lip and end in foam. A sheet of water that begins in the air looks broken.
+- Waterfalls need a source above, rock behind them and foam below. A sheet of water that begins in the air looks broken.
 - Walk around every piece once, also behind it. That finds what floats.
 - Things that bob on water: the lowest point of the movement stays above the surface, or they flicker on and off.
 - A long view over many areas looks like one crowd. Draw moving things only in the near areas, further ones when the player zooms in or walks there.

@@ -41,6 +41,19 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Limits on phones: about 200 living particles, few lights.
 - Premium effects are bigger and special, not a white screen.
 
+## The moment you get something
+Every gain, unlock and purchase goes through **one** system, not through a new popup per feature. `Moments` in the ready systems (`42-READY-SYSTEMS.md`) keeps the order, you draw it:
+
+| Size | For | Looks like |
+|---|---|---|
+| small | coins, wood, points | line at the HUD, the same thing adds up instead of piling up |
+| medium | new item, level, daily gift | a card with the picture, one sound |
+| big | rare thing, opened egg, bought with Robux | dark and blurred behind, the thing large and turning, confetti, a thank you |
+
+- One after the other. Medium and big wait while the player aims, fights or watches a scene.
+- A tap skips one, but not in the first 0.4 seconds: that tap still belonged to the game.
+- Keep big rare. When everything explodes, nothing is special.
+
 ## Creatures and enemies
 State machine: idle, notice, chase, attack, lose track, return. Write each change down.
 - **Notice** is shown: head turns, sound, then it moves. That second is what makes it scary and fair.

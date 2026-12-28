@@ -15,13 +15,13 @@ from .state import KIT, is_kit
 
 # what a genre usually needs first. The game's own docs decide, this is a start
 SETS = {
-    "simulator": ["Upgrades", "Boosts", "Quests", "Daily", "Codes", "Loot", "Offline", "Playtime", "Board"],
+    "simulator": ["Moments", "Upgrades", "Boosts", "Quests", "Daily", "Codes", "Loot", "Offline", "Playtime", "Board"],
     "tycoon": ["Placement", "Upgrades", "Boosts", "Daily", "Codes", "Offline", "Board"],
     "survival": ["Inventory", "Waves", "Brain", "Hits", "Runs", "Loot"],
     "rpg": ["Inventory", "Loot", "Quests", "Brain", "Hits", "Trade"],
     "round-game": ["Rounds", "Hits", "Quests", "Daily", "Board"],
     "tower-defense": ["Waves", "Upgrades", "Placement", "Rounds", "Loot"],
-    "pets": ["Loot", "Inventory", "Trade", "Boosts", "Daily", "Codes"],
+    "pets": ["Moments", "Loot", "Inventory", "Trade", "Boosts", "Daily", "Codes"],
     "farm": ["Placement", "Inventory", "Upgrades", "Quests", "Daily", "Trade"],
     "driving": ["Suspension", "Upgrades", "Rounds", "Daily"],
     "horror": ["Brain", "Rounds", "Runs", "Inventory"],

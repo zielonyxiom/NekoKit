@@ -12,6 +12,9 @@ verb → reward → upgrade → bigger verb. Write the length in seconds. Then a
 - **Session** (10 to 30 minutes): a goal that finishes, for example a round, a night, a floor.
 - **Weeks**: a collection, a rank, a home, a friend group.
 
+**One simple loop first.** Extras (pets, eggs, second currency, events) show up one by one, each after the player has done the one before. All of them on the first screen feel like work.
+An action that belongs to a place (training, crafting, fishing) works only while the player stands there. Leaving the place ends it, with a sign that it ended.
+
 ## First five minutes
 | Time | Must happen |
 |---|---|
@@ -23,6 +26,8 @@ verb → reward → upgrade → bigger verb. Write the length in seconds. Then a
 
 Tutorial rules: one step at a time. Say the action and the count ("Bring 3 logs 1/3"). Point at the place. Wait for the player,
 never for a timer. Our first tutorial was "way too fast": the text was gone before it was read. A skip button, asked once.
+Something points at the next place: a big 3D arrow in front of the player that turns toward the goal beats a text.
+Count every step (`37-FIRST-MINUTES-AND-UPDATES.md`), or you never learn where they leave. A welcome gift is good when it is part of the path, not a window before it.
 End it clearly. Test it with somebody who has never seen the game and don't help them.
 
 ## Goals and guidance
