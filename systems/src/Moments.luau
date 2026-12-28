@@ -46,12 +46,16 @@ function Moments.add(state: State, moment: Moment)
 	table.insert(state.queue, table.clone(moment))
 end
 
+local function length(rules: Rules, size: Size): number
+	return if size == "small" then rules.small elseif size == "medium" then rules.medium else rules.big
+end
+
 -- Returns the moment that starts now, and the one that just ended
 function Moments.step(state: State, now: number, busy: boolean): (Moment?, Moment?)
 	local over: Moment? = nil
 	local current = state.now
 	if current then
-		if not state.skipped and now - state.since < state.rules[current.size] then
+		if not state.skipped and now - state.since < length(state.rules, current.size) then
 			return nil, nil
 		end
 		over, state.now, state.skipped = current, nil, false
