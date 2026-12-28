@@ -24,6 +24,16 @@ function Quests.new(): State
 end
 
 -- Small number generator, so the choice doesn't depend on Random or on the server
+-- Days and players are close numbers. Without mixing, the choice walks through the list in steps instead of jumping
+local function mixed(day: number, userId: number): number
+	local h = bit32.bxor(day * 1664525 % 2 ^ 32, userId % 2 ^ 32)
+	for _ = 1, 3 do
+		h = bit32.bxor(h, bit32.rshift(h, 15)) * 1103515 % 2 ^ 32
+		h = bit32.bxor(h, bit32.rshift(h, 13))
+	end
+	return h
+end
+
 local function numbers(seed: number): () -> number
 	local s = seed % 2147483647
 	if s <= 0 then
@@ -48,9 +58,7 @@ function Quests.refresh(state: State, defs: Defs, day: number, userId: number, c
 		end
 	end
 	table.sort(pool)
-	local roll = numbers(day * 7919 + userId % 1000003 * 31 + 17)
-	roll() -- the first number of close seeds is close too
-	roll()
+	local roll = numbers(mixed(day, userId))
 	state.day, state.list = day, {}
 	while #state.list < count and #pool > 0 do
 		local sum = 0

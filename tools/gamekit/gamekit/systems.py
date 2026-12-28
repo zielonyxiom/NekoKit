@@ -15,7 +15,7 @@ from .state import KIT, is_kit
 
 # what a genre usually needs first. The game's own docs decide, this is a start
 SETS = {
-    "simulator": ["Moments", "Upgrades", "Boosts", "Quests", "Daily", "Codes", "Loot", "Offline", "Playtime", "Board"],
+    "simulator": ["Moments", "Upgrades", "Boosts", "Quests", "Daily", "Codes", "Loot", "Offline", "Playtime", "Board", "Events"],
     "tycoon": ["Placement", "Upgrades", "Boosts", "Daily", "Codes", "Offline", "Board"],
     "survival": ["Inventory", "Waves", "Brain", "Hits", "Runs", "Loot"],
     "rpg": ["Inventory", "Loot", "Quests", "Brain", "Hits", "Trade"],

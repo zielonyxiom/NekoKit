@@ -1,6 +1,6 @@
 # Ready systems
 
-Rules for things that many games need, without parts, screens or saving. Nineteen files, no libraries, each with its use in the first lines.
+Rules for things that many games need, without parts, screens or saving. Twenty files, no libraries, each with its use in the first lines.
 What they are for, how to connect them, sets per genre: [guide 42](https://github.com/zielonyxiom/NekoKit/blob/main/docs/playbook/42-READY-SYSTEMS.md).
 
 ```console
@@ -11,7 +11,7 @@ cd base && lune run ../systems/run.luau         the tests
 
 `SystemsService.luau` connects them with the saving of the starter game.
 
-Tested outside of the engine, and every one ran in Studio, one by one (December 26, 2026). Not yet played in a finished game with many players.
+Tested outside of the engine, and all but `Moments` and `Events` ran in Studio, one by one (December 26, 2026). Not yet played in a finished game with many players.
 
 <!-- nekokit -->
 ```text

@@ -61,6 +61,14 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 
 *Example:* in our own ready systems 129 of 473 were not noticed at first, among them that one yes is not enough for a trade. The code was right, but nothing would have warned us.
 
+- Fresh test? Break the code on purpose once and see it turn red. One of ours read an old copy and stayed green on code that no longer existed.
+- For functions that take something away, check **which** item is left, not only how many.
+- "Random" that comes from a formula (seed, day, user id): check that the step from one to the next doesn't repeat. `seed + n * big number` puts things in rows. Mix the bits first. Our own daily quests had exactly this fault, 712 of 800 steps were the same.
+
+## Test the real server script
+Modules can all be right and still not fit together. Put the real server script into a mock outside of Studio: small stand-ins for the services it asks for and a fake save library, a table is enough. Then let a player join, do the main thing, leave and come back. It runs in about a second and finds mistakes **between** modules.
+What the engine does itself (physics, streaming, real saving) stays a test in Studio.
+
 ## On GitHub, by itself
 A new game brings `.github/workflows/check.yml`. After every push GitHub installs the tools, builds the game, runs the tests, and checks types, usual mistakes and format. A red cross means: open it, the first red line is the reason.
 - Free in a public repository. In a private one it uses the free minutes of your account, about one per run.

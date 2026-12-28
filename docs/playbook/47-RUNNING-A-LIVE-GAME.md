@@ -28,6 +28,14 @@ local health = if ok then snapshot:GetValue("bossHealth") or BOSS_HEALTH else BO
 - Write what you changed and why into the publish message. The History page can bring the old value back.
 - **Good for configs:** event on or off, drop rates, prices in game money, difficulty. **Not for configs:** secrets, prices in Robux, anything saved in a player's data.
 
+## Live events and the admin panel
+Low gravity, golden hour, boss night: an event is easy to start and hard to end cleanly.
+- **One engine starts and ends all of them.** It promises the end, also when the event's own code breaks in the middle. `Events` in the ready systems does that: every change first says how to go back.
+- One event at a time, or the second saves the changes of the first as "normal".
+- Test each: write down speed, gravity, light and boosts, start it, end it, compare. All must be as before.
+- Admin actions are checked on the server like any other message, by user id, and written into a log.
+- **"Start this player over"** keeps everything that can be paid with Robux, and makes a safety copy of the save first.
+
 ## 3. Errors you don't see yourself
 Creator Hub > your game > Monitoring > **Error Report**: errors and warnings of all servers and players, with count, first time and first version.
 - Look after every update, and once a week.

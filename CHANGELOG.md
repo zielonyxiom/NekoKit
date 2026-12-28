@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0 (December 28, 2026)
+Live events now always end cleanly, and daily quests are really mixed.
+- **New ready system `Events`:** low gravity, golden hour, boss night. Everything goes back at the end, also when the event's own code breaks. Tested outside of Studio, not played yet.
+- **Fixed in `Quests`:** the choice walked through the list one step per day, 712 of 800 steps were the same. Now it is mixed, with a test. If your game has this system, copy the file again. Players keep today's quests.
+- **Guides:** testing the whole server script outside of Studio, delivering changes for a game without files, admin panel and events, tests that can turn red.
+
 ## 2.9.1 (December 28, 2026)
 Modeling lessons for things that open, like eggs and chests.
 - **Modeling guide:** look at a model open and closed, flat pieces without dark streaks, textures the right way up, colors for Neon (a guess so far), limbs under thick clothes, heads on see-through bodies.

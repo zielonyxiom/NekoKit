@@ -122,6 +122,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | Server crashed at start | Line began with `(` | Assign to a local first |
 | A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
+| Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
@@ -184,6 +185,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
+| A test stayed green on code that was gone | It read an old copy | Break the code once on purpose after writing a test |
 | A backup held old scripts | "The newest file" was the wrong one | Length and checksum of every script against the live one |
 | We hunted a camera bug that wasn't there | The test tool itself reset the camera after each command | Read the log for what the tool changes, before you search your own code |
 | Our own check stopped correct code | The rule was written from memory, never compared with the real compiler | Try each rule on code that is right too, and ask the real tool first. An alarm that is wrong twice gets ignored |

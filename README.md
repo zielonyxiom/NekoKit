@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.9.1** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
+**Version 2.10.0** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.10.0** Live events now always end cleanly, and daily quests are really mixed.
 - **2.9.1** Modeling lessons for things that open, like eggs and chests.
 - **2.9.0** What an owner corrected again and again while a real game was built is now in the rules: calm windows, bigger cards, rewards that feel good.
-- **2.8.1** Small lessons from polishing a real game: clear views, calm labels and models that keep their colors.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -63,7 +63,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.9.1 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.10.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
@@ -389,7 +389,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [11 Code, data, security](docs/playbook/11-CODE-DATA-SECURITY.md) | Structure, saving, network messages, receipts |
 | [28 Security](docs/playbook/28-SECURITY.md) | Attacks and defenses, from remotes to free models to your own account |
 | [38 Let a run go on](docs/playbook/38-CONTINUE-A-RUN.md) | Long rounds survive a restart or a lost connection |
-| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Nineteen tested parts, and how to connect them |
+| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Twenty tested parts, and how to connect them |
 | [39 GUI styles](docs/playbook/39-GUI-STYLES.md) | Rebuild a look from screenshots, with ready screens to take |
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
 | [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |

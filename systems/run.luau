@@ -12,6 +12,7 @@ local Boosts = require("./src/Boosts")
 local Brain = require("./src/Brain")
 local Codes = require("./src/Codes")
 local Daily = require("./src/Daily")
+local Events = require("./src/Events")
 local Hits = require("./src/Hits")
 local Inventory = require("./src/Inventory")
 local Loot = require("./src/Loot")
@@ -92,6 +93,41 @@ test("Quests: same day same quests, no two for one event, level is respected", f
 		end
 	end
 	near(seen.chop_10, seen.chop_50, 60)
+end)
+
+test("Quests: no pattern from day to day and from player to player", function()
+	local defs: Quests.Defs = {}
+	for i = 0, 7 do
+		defs[`q{i}`] = { event = `e{i}`, goal = 1, reward = 1 }
+	end
+	local function first(day: number, user: number): number
+		local s = Quests.new()
+		Quests.refresh(s, defs, day, user, 1)
+		eq(#s.list, 1)
+		return tonumber(string.sub(s.list[1].id, 2)) :: number
+	end
+	-- the step from one to the next must not repeat. By pure chance each step comes 1 in 8 times
+	for _, pick in
+		{
+			function(n: number)
+				return first(20000 + n, 12345)
+			end,
+			function(n: number)
+				return first(20000, 12345 + n)
+			end,
+		} :: { (number) -> number }
+	do
+		local steps, seen = table.create(8, 0), table.create(8, 0)
+		for n = 1, 800 do
+			local a, b = pick(n), pick(n + 1)
+			steps[(b - a) % 8 + 1] += 1
+			seen[a + 1] += 1
+		end
+		for i = 1, 8 do
+			near(steps[i], 100, 45)
+			near(seen[i], 100, 45)
+		end
+	end
 end)
 
 test("Quests: progress, claim once, new day", function()
@@ -907,6 +943,65 @@ test("Board: one call per step, the newest number wins, a broken store loses not
 	eq(rows[2].place, 1)
 	eq(rows[3].place, 3)
 	eq(rows[3].id, 3)
+end)
+
+test("Events: everything goes back, in the opposite order, also when the event breaks", function()
+	local world = { gravity = 196, light = 2, log = "" }
+	local all: any = world
+	local function set(key: string, value: number, undo: (() -> ()) -> ())
+		local before = all[key]
+		undo(function()
+			all[key] = before
+			world.log ..= key .. " "
+		end)
+		all[key] = value
+	end
+	local defs: Events.Defs = {
+		Calm = {
+			seconds = 60,
+			start = function(undo)
+				set("gravity", 60, undo)
+				set("light", 5, undo)
+				set("gravity", 30, undo)
+			end,
+		},
+		Broken = {
+			seconds = 60,
+			start = function(undo)
+				set("light", 9, undo)
+				error("oh no")
+			end,
+		},
+		BadBack = {
+			seconds = 5,
+			start = function(undo)
+				set("light", 7, undo)
+				undo(function()
+					error("stuck")
+				end)
+			end,
+		},
+	}
+	local s = Events.new()
+	eq(Events.start(s, defs, "Nothing", 0), "unknown")
+	eq(Events.start(s, defs, "Calm", 100), "ok")
+	eq(world.gravity, 30)
+	eq(Events.start(s, defs, "BadBack", 101), "busy")
+	eq(Events.step(s, 159), nil)
+	eq(world.light, 5)
+	eq(Events.step(s, 160), "Calm")
+	eq(world.gravity, 196)
+	eq(world.light, 2)
+	eq(world.log, "gravity light gravity ")
+	eq(Events.step(s, 161), nil)
+	eq(Events.start(s, defs, "Broken", 200), "broken")
+	eq(world.light, 2)
+	eq(#s.errors, 1)
+	eq(Events.start(s, defs, "BadBack", 300), "ok")
+	eq(Events.step(s, 305), "BadBack")
+	eq(world.light, 2)
+	eq(#s.errors, 2)
+	eq(Events.stop(s), nil)
 end)
 
 test("Moments: one after the other, small gains add up, big ones wait for a calm second", function()
