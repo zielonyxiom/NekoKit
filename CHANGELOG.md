@@ -4,6 +4,7 @@
 The mistake check now finds variables that are used before they exist, a fault that Roblox never reports.
 - **New check V015:** a `local` below its first use is an empty global up there. Tried on 619 files of well known open Roblox code, no false alarm.
 - **Fixed:** the check called an own function named `wait` old Roblox code.
+- **The check on GitHub** tries downloads again when GitHub is busy, here and in new games.
 - **Guides:** testing in Studio without chasing ghosts, phone layout on a PC, fewer shadows, safe "select all", messages beside windows, waterfalls, matching a reference by measured colors.
 
 ## 2.7.3 (December 28, 2026)
