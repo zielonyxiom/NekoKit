@@ -51,6 +51,13 @@ No files, no git? Then deliver changes as a list, not as loose snippets:
 4. The steps for a person who does it by hand are printed from the same list, so both always say the same. Before you hand them over, count each old text in the place that is open now: exactly one match.
 5. Before you trust a copy as a backup, search it for the mark of cut-off output ("truncated", "...").
 
+## A script that builds the map
+Such a script is a tool and a danger: running a broken one clears the finished map and builds nothing in its place.
+1. Before every larger edit export a copy of the script and compare its checksum with the live one.
+2. The edit removed more than you wanted? **Stop.** Don't run the builder. Restore the script from the copy or from the last saved version first.
+3. The builder should build into a new folder, count the parts, and only then replace the old one.
+4. **Bringing something back:** open the older saved version, take only the lost parts and put them into the open place. Going back to the old version as a whole throws away everything made since.
+
 ## Rojo
 Files on disk ↔ scripts in Studio. Good for new projects, git and several agents.
 ```console

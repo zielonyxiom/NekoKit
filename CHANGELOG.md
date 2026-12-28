@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.4 (December 28, 2026)
+How to edit a script that builds your map without losing the map.
+- **Studio guide:** copy and checksum first, never run a damaged builder, bring back only the lost parts from an older version.
+- **Modeling guide:** length and triangles right after the first rough build.
+
 ## 2.11.3 (December 28, 2026)
 Glowing parts keep their color instead of turning white.
 - **Rule for Neon:** one color channel at 0.2 or less. The glow preset of the starter game follows it now, its new color was not looked at in Studio yet.

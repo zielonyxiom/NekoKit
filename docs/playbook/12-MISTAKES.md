@@ -43,6 +43,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
 | The far end of a long map was missing, things there seemed to float | Streaming sends only 1,024 studs around the player | Count the parts per area on the client from the spawn |
+| The finished map was empty | The script that builds it was damaged by an edit and ran again | Copy and checksum before the edit, build into a new folder, then swap |
 | Dark streaks on a flat ground piece | Shade per vertex on one big face | Build it from rings |
 | Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
 | Pale glowing parts were just white | Neon pushes color channels above about half to full | One channel at 0.2 or less, pale shapes without Neon |

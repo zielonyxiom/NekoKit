@@ -21,6 +21,7 @@ Never mix detail levels. If AI meshes are smooth and your world is blocky, resty
 1. **Card**: name, what it is for, how close the player gets, size in studs, palette, two references, budget.
 2. **Silhouette**: only big shapes, one grey color. Shrink the picture to 64 pixels. Still clear? Go on.
    Check the one proportion that makes the thing what it is, by itself and with a number. A sniper rifle is at least 2.5 times as long as it is high, or it reads as a toy pistol.
+   Right after this first rough build: set the total length in studs and count the triangles per mesh. Both are cheap to change now and expensive after the details.
 3. **Shapes**: medium forms, bends, tapers, chamfers.
 4. **Story detail**: two or three details that say who made it, who uses it, how old it is. A wrapped grip, a patched roof.
 5. **Color**: main, second, accent. Test in the game's light.
@@ -87,7 +88,7 @@ Walk through every door with a real avatar.
 ### Read the file back before you upload
 `gamekit mesh model.glb --budget 3000` reads what was really exported, from any 3D program. A picture hides most of these.
 - **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Treat each one as a fault until it is measured, "that rim is hidden anyway" was wrong for two of three parts. Measure: paint the inside of the faces in a loud color and render the part alone from about 40 directions. `chunky.py` does the same with rays (`inside_seen`).
-- **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24.
+- **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24. Save on round tubes and rings, not on thin curved shapes: those need small steps or the bend gets corners.
 - **Loose pieces**: `--loose` names pieces that touch nothing, for a file with one model. A check like this found faults on 19 of 60 characters that looked fine in pictures: drops, tools and hands hung in the air next to the body.
 - **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.
 - **Pictures the right way up.** Load the exported file into an empty scene and look at it once: a texture can arrive upside down, and in the original scene you never see that.
