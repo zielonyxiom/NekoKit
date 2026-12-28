@@ -45,6 +45,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | The far end of a long map was missing, things there seemed to float | Streaming sends only 1,024 studs around the player | Count the parts per area on the client from the spawn |
 | Dark streaks on a flat ground piece | Shade per vertex on one big face | Build it from rings |
 | Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
+| Pale glowing parts were just white | Neon pushes color channels above about half to full | One channel at 0.2 or less, pale shapes without Neon |
 | Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |
 | Uploaded models looked grey and dull | The importer set the part color to grey, it multiplies with the painted colors | Part color white, check one upload before the rest |
 | Parts of the light model sat in the wrong place | Removing hidden faces moved the middle of the mesh | Place by the positions of the light file itself |

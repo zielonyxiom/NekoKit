@@ -31,7 +31,8 @@ local Materials: { [string]: Recipe } = {
 	Glass = { material = "Glass", color = "#CFEFFF", transparency = 0.55, castShadow = false },
 	Ice = { material = "Ice", color = "#BDE0FE", transparency = 0.15 },
 	Crystal = { material = "Glass", color = "#C9A8FF", transparency = 0.3, reflectance = 0.2 },
-	NeonGlow = { material = "Neon", color = "#FF7AA8", castShadow = false },
+	-- Neon pushes channels above about half to full: one of the three must stay at 0.2 or less, or it turns white
+	NeonGlow = { material = "Neon", color = "#FF1F78", castShadow = false },
 	Gold = { material = "Foil", color = "#F1C40F", reflectance = 0.1 },
 	Chrome = { material = "Metal", color = "#D9DCE3", reflectance = 0.3 },
 	DarkSteel = { material = "DiamondPlate", color = "#3A3F4A" },

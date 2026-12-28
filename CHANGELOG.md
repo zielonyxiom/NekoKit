@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.3 (December 28, 2026)
+Glowing parts keep their color instead of turning white.
+- **Rule for Neon:** one color channel at 0.2 or less. The glow preset of the starter game follows it now, its new color was not looked at in Studio yet.
+
 ## 2.11.2 (December 28, 2026)
 Your AI can draw clear cartoon icons from code, without Blender.
 - **UI guide:** an example icon as SVG with ink line, hard shadow and light edge, and the rules that keep it readable at 40 pixels.
