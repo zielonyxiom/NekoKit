@@ -20,6 +20,7 @@ Never mix detail levels. If AI meshes are smooth and your world is blocky, resty
 ## Pipeline for every model
 1. **Card**: name, what it is for, how close the player gets, size in studs, palette, two references, budget.
 2. **Silhouette**: only big shapes, one grey color. Shrink the picture to 64 pixels. Still clear? Go on.
+   Check the one proportion that makes the thing what it is, by itself and with a number. A sniper rifle is at least 2.5 times as long as it is high, or it reads as a toy pistol.
 3. **Shapes**: medium forms, bends, tapers, chamfers.
 4. **Story detail**: two or three details that say who made it, who uses it, how old it is. A wrapped grip, a patched roof.
 5. **Color**: main, second, accent. Test in the game's light.
@@ -108,9 +109,14 @@ First count: triangles of one model x how many are on screen. Do it before you b
 3. Put the detailed and the light one side by side, for every model. A busy model gets a bigger budget than a plain one.
 4. The middle of a mesh moves when faces go. Place the parts by the numbers of the light file (`gamekit mesh` shows them), not by the old ones.
 
+### A cheap black outline
+A second copy of each part, a little larger along its normals, black, with its faces turned inside out. Only the far side of the shell is drawn, so a line stays around the part. It also works inside a `ViewportFrame`.
+The shell must close over holes in the part, or the line breaks there. Count its triangles too: it doubles the part.
+
 ### Many skins for a set
 Give all items of the set the same picture layout (barrel here, grip there). Then one skin is one upload and fits every item.
 Draw all pictures first, then render. A render that reads a picture while it is being written shows black parts.
+Judge a skin only on the model, never as a flat picture: stretching, seams and a pattern on the wrong spot show up there. Render every one.
 Go through every sign on a skin and ask what else it means. Real runes and symbols are not decoration. Use moons, diamonds, dots.
 
 ### Placing parts
