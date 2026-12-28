@@ -197,6 +197,20 @@ def cmd_mesh(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_bundle(a: argparse.Namespace) -> int:
+    from .bundle import bundle
+    rep = Report("bundle")
+    try:
+        info = bundle(Path(a.folder), Path(a.out), a.most)
+        rep.data, rep.notes = info, info["notes"]
+        rep.ok += [f"{f['file']}: {f['pictures']} pictures" for f in info["files"]]
+        rep.ok.append(f"{info['read']}: run this in Studio after the upload, it prints the picture ids")
+        rep.notes.append("upload each .glb as a Model, after the owner's yes")
+    except (OSError, ValueError) as e:
+        rep.fail(a.folder, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_new(a: argparse.Namespace) -> int:
     from .scaffold import new_game
     try:
@@ -614,6 +628,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--root", default=".")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_lint)
+
+    s = sub.add_parser("bundle", help="hundreds of pictures in a few uploads: packs PNGs into .glb files, Studio reads the ids")
+    s.add_argument("folder", help="folder with .png files, the file name becomes the key")
+    s.add_argument("--out", default="pictures.glb", help="gets a number per file: pictures_1.glb")
+    s.add_argument("--most", type=int, default=35, help="pictures per file (default 35)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_bundle)
 
     s = sub.add_parser("mesh", help="reads an exported .glb back: triangles per part, missing faces, colors, UVs, places")
     s.add_argument("paths", nargs="+", help=".glb files")

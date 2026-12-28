@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.12.0 (December 28, 2026)
+Hundreds of icons go into Roblox with a handful of uploads.
+- **New command `gamekit bundle`:** packs PNGs into a few `.glb` files and writes the script that reads all picture ids in Studio. The way was used for 203 pictures in 6 uploads. The command itself has not been through an upload yet.
+- **UI guide:** still pictures instead of many turning 3D models in cards.
+
 ## 2.11.6 (December 28, 2026)
 Icons stay sharp when a reward screen shows them big.
 - **UI guide:** a sheet for small icons, an own picture of 1024 for each big one, with room for the shadow.

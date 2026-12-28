@@ -65,6 +65,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | "Sloppy", twice for the same model | We added detail each time | Take things away, better shape, better texture, then show it |
 | "Select all" could sell the rarest things too | It took every row | Rarest and favorites only by a single tap |
+| Turning 3D models in item cards looked buggy | Many `ViewportFrame`s with fake shadows | One still picture per model, shadow baked in |
 | Icons were blurry on the reward screen | A small cell of a sheet was stretched | Own picture of 1024 for each icon that is shown big |
 | Icons were sent back three times | "Similar" was judged by eye | Measure lines, tones and gradient of the reference first, compare enlarged side by side |
 | Item cards touched each other, six in a row | As many as fit | Four in a row, a gap you can see, also on hover |

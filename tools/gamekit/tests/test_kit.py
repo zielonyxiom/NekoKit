@@ -144,6 +144,38 @@ class Lint(unittest.TestCase):
             glb.read(tmp / "no.glb")
         shutil.rmtree(tmp)
 
+    def test_bundle_packs_pictures_by_name(self):
+        import struct
+        import zlib
+        from gamekit import bundle, glb
+        tmp = Path(tempfile.mkdtemp())
+
+        def png(name, side=2):
+            def chunk(kind, data):
+                return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+            rows = b"".join(b"\0" + bytes([len(name), 0, 0, 128]) * side for _ in range(side))
+            f = tmp / "in" / name
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", side, side, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+            return f
+
+        files = [png(f"icon_{i}.png") for i in range(5)] + [png("wide.png", 1030)]
+        said = bundle.bundle(tmp / "in", tmp / "out/pics.glb", most=4)
+        self.assertEqual([f["pictures"] for f in said["files"]], [4, 2])
+        self.assertEqual(len(said["notes"]), 1)
+        self.assertEqual({r["name"] for f in said["files"] for r in glb.read(Path(f["file"]))}, {p.stem for p in files})
+        # every plane still has its own picture, byte for byte
+        for f in said["files"]:
+            doc, body = glb.load(Path(f["file"]))
+            for node in doc["nodes"]:
+                material = doc["materials"][doc["meshes"][node["mesh"]]["primitives"][0]["material"]]
+                view = doc["bufferViews"][doc["images"][material["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["bufferView"]]
+                self.assertEqual(body[view["byteOffset"]:view["byteOffset"] + view["byteLength"]], (tmp / "in" / f"{node['name']}.png").read_bytes())
+        png("more/icon_1.png")
+        with self.assertRaises(ValueError):
+            bundle.bundle(tmp / "in", tmp / "out/pics.glb")
+        shutil.rmtree(tmp)
+
     def test_faults_finds_what_no_test_notices(self):
         from gamekit import faults
         tmp = Path(tempfile.mkdtemp())

@@ -153,6 +153,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `backup`: safety copy of a game as a zip next to it
 - `board`: screenshots or references -> one numbered contact sheet
 - `brain`: second brain for Obsidian: copy the empty vault, or --check the links of yours
+- `bundle`: hundreds of pictures in a few uploads: packs PNGs into .glb files, Studio reads the ids
 - `check`: rules a script can prove, for the files you changed: Luau traps, keys, loved numbers
 - `contrast`: can this text be read on this background? (give both ends of a gradient)
 - `doctor`: check the toolchain on this machine
