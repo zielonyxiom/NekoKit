@@ -129,6 +129,28 @@ def cmd_lint(a: argparse.Namespace) -> int:
     return 1 if errors else 0
 
 
+def cmd_faults(a: argparse.Namespace) -> int:
+    from .faults import probe
+    rep = Report("faults")
+    files: list[Path] = []
+    for p in map(Path, a.paths):
+        files += sorted(p.rglob("*.luau")) if p.is_dir() else [p]
+    try:
+        info = probe(Path(a.root), files, a.run, a.most, a.seed)
+    except (OSError, ValueError) as e:
+        rep.fail(", ".join(a.paths), str(e))
+        return rep.emit(a.json)
+    rep.data = info
+    if info["tried"]:
+        rep.ok.append(f"{info['caught']} of {info['tried']} small mistakes were noticed by the tests ({info['possible']} are possible here)")
+    else:
+        rep.notes.append("nothing in these files can be changed for a test")
+    rep.notes += [f"nobody noticed: {m['file']}:{m['line']}  {m['change']}   {m['code'][:90]}" for m in info["missed"]]
+    if info["missed"]:
+        rep.notes.append("Not each of these needs a test: some changes make no difference. Money, saving, trading and limits first.")
+    return rep.emit(a.json)
+
+
 def cmd_new(a: argparse.Namespace) -> int:
     from .scaffold import new_game
     try:
@@ -546,6 +568,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--root", default=".")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_lint)
+
+    s = sub.add_parser("faults", help="hides small mistakes in a copy of your code and shows which ones no test notices")
+    s.add_argument("paths", nargs="+", help="Luau files or folders with logic that your tests cover")
+    s.add_argument("--run", default="lune run tests/run.luau", help="the command that runs the tests, it must fail when a test fails")
+    s.add_argument("--root", default=".", help="the folder in which that command works")
+    s.add_argument("--most", type=int, default=60, help="how many mistakes to try at most (default 60)")
+    s.add_argument("--seed", type=int, default=1, help="another number picks other mistakes")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_faults)
 
     ais = "all, or a list like claude,codex,cursor,gemini,antigravity,copilot,opencode,windsurf,cline"
     s = sub.add_parser("new", help="create a new game folder: code, rules, skills, agents, docs, tools")

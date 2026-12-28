@@ -167,6 +167,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | "The kit is on", but half of the files were missing | It was a sentence, not a test | A sign that is calculated from the files |
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
+| Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
 | Our own check stopped correct code | The rule was written from memory, never compared with the real compiler | Try each rule on code that is right too, and ask the real tool first. An alarm that is wrong twice gets ignored |
 | An update of the kit nearly removed the owner's own changes | Files were compared by name only | Remember how each file looked, never overwrite a changed one |
 | The starter game had no floor. Every new player fell forever, and nobody knew for days | Tests, types and builds were green, but nobody had pressed Play in an empty place | Play the empty starter after each change to it. A green test is not a game |

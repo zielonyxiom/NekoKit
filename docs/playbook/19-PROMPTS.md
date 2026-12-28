@@ -66,6 +66,12 @@ Do you want to force one skill? Add "Use the roblox-ui skill", or type `/roblox-
 **Polish round**
 > Make the first five minutes better. Find the ten things that look or feel cheapest. Show pictures. Fix the top three, show before and after.
 
+**One improvement, with proof**
+> Find one thing in the code that is worth fixing. Only look first. Show me the number before, and what you would change.
+
+**Learn it yourself**
+> Teach me scripting with my own game. Ask me questions, give me small tasks, don't just tell me the answers.
+
 **Release**
 > I want to publish. Are we ready? Go through the list and show proof for each point. Don't publish anything.
 

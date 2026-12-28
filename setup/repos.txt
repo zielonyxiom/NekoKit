@@ -82,3 +82,4 @@ robloxstudio-mcp|Chrrxs/robloxstudio-mcp|MIT|tool|other Studio connection: break
 roblox-devkit-ai|PROROBLOX43/roblox-devkit-ai|MIT|skills|audits a project for cheats and coming engine changes, for Claude Code
 agentic-boilerplate|ferdiokt/roblox-agentic-boilerplate|MIT|deep|a stricter agent team with fixed stages, good to compare with guide 40
 animation-skills|artemnovitckii/claude-animation-skills|MIT|video|animated Shorts made by code, without footage
+agent-skills-janestreet|janestreet/agent_skills|MIT|skills|a strict tutor that teaches by asking. Our skill neko-teacher is made from it, for Roblox

@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.5.4** · changed December 27, 2026 · 48 guides · 35 skills · 14 agents · 30 commands · 69 genre sheets
+**Version 2.6.0** · changed December 27, 2026 · 48 guides · 37 skills · 14 agents · 31 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.6.0** Your AI can improve code with proof, teach you scripting, and check if your tests would notice a mistake.
 - **2.5.4** More from renovating a real old game: plan before polish, and test like somebody who never played.
 - **2.5.3** Repairing an old game goes faster: what to look for first, and one palette over a whole map.
-- **2.5.2** Five new lessons from building a 3D menu, and the preview shows every font.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -63,7 +63,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.5.1 is ON - 35 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.6.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
@@ -238,7 +238,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="brand/tile-looks.webp" width="72" alt=""><br><b>Looks and screens</b><br>14 styles, <!-- auto:palettes -->20<!-- /auto --> palettes, menus that fit a phone, thumbnails that show the real game.<br><a href="docs/playbook/25-STYLES.md">Style lab</a></td>
-    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer with visible steps, a menu, and <!-- auto:repos -->75<!-- /auto --> checked repositories.<br><a href="START-HERE.md">Start here</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-setup.webp" width="72" alt=""><br><b>Setup</b><br>A Windows installer with visible steps, a menu, and <!-- auto:repos -->76<!-- /auto --> checked repositories.<br><a href="START-HERE.md">Start here</a></td>
   </tr>
 </table>
 
@@ -419,7 +419,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 |---|---|
 | [17 Memory between sessions](docs/playbook/17-MEMORY.md) | What a new session must know, and where it is written |
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
-| [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->75<!-- /auto --> checked repositories with license and purpose |
+| [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->76<!-- /auto --> checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
 <!-- auto:new-guides --><!-- /auto -->
 
@@ -435,7 +435,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 **You never have to type these names.** Write what you want in normal words, like "the shop overlaps on my phone" or "make me a cool sword", and your AI picks the right skill by itself. In most tools a small script on your PC helps it choose. The list is only here so you see what it can do. [Example wishes](docs/playbook/19-PROMPTS.md)
 
 <details>
-<summary><b>All <!-- auto:skills -->35<!-- /auto --> skills</b></summary>
+<summary><b>All <!-- auto:skills -->37<!-- /auto --> skills</b></summary>
 
 | | Skill | What it does |
 |---|---|---|
@@ -465,6 +465,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 |  | [`roblox-gate`](agent/.agents/skills/roblox-gate/SKILL.md) | ready for the next stage? Names one next step |
 |  | [`roblox-security-review`](agent/.agents/skills/roblox-security-review/SKILL.md) | attacks your own game |
 |  | [`roblox-polish`](agent/.agents/skills/roblox-polish/SKILL.md) | finds what looks cheap, fixes the worst first |
+|  | [`roblox-improve`](agent/.agents/skills/roblox-improve/SKILL.md) | one improvement in the code, proven with a number before and after |
 | **Release** | [`roblox-cut`](agent/.agents/skills/roblox-cut/SKILL.md) | what to leave out, what to polish |
 |  | [`roblox-monetization`](agent/.agents/skills/roblox-monetization/SKILL.md) | fair shop and safe receipts |
 |  | [`roblox-release`](agent/.agents/skills/roblox-release/SKILL.md) | everything before you press Publish |
@@ -472,6 +473,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 |  | [`roblox-video`](agent/.agents/skills/roblox-video/SKILL.md) | trailer, Short or clip from real gameplay |
 |  | [`roblox-ads`](agent/.agents/skills/roblox-ads/SKILL.md) | plans and reads campaigns |
 | **Around it** | [`second-brain`](agent/.agents/skills/second-brain/SKILL.md) | works with your Obsidian notes |
+|  | [`neko-teacher`](agent/.agents/skills/neko-teacher/SKILL.md) | teaches you scripting with questions and small tasks, if you want to learn |
 |  | [`game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
 |  | [`github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
 <!-- auto:new-skills --><!-- /auto -->
@@ -541,6 +543,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `swirl` | your colors become a seamless swirl finish |
 | `pixel-fix` · `sheet` · `audio` | no dark fringes, sprite sheets, equal loudness |
 | `lint` | Roblox mistakes in Luau code |
+| `faults` | hides small mistakes in a copy of your code: would your tests notice? |
 | `brain` | second brain: copy the vault, find dead links |
 | `ai` | rules, skills and agents in the form each AI tool reads |
 | `gui` | lists the ready GUI presets, or puts one into your game |

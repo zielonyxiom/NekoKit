@@ -54,10 +54,11 @@ The owner writes normal words and never has to know a skill's name. For every jo
 | map, lobby, light · obby, race track, arena | roblox-world · roblox-level-design |
 | own look, colors · feels weak or stiff · silent or loud | roblox-style-lab · roblox-game-feel · roblox-sound |
 | something broken · lag, slow loading · cheaters | roblox-bug-hunt · roblox-performance · roblox-security-review |
-| test it · ugly, "make it better" | roblox-playtest · roblox-polish |
+| test it · ugly, "make it better" · clean up the code, waste, weak tests | roblox-playtest · roblox-polish · roblox-improve |
 | sell for Robux · publish, update · ads | roblox-monetization · roblox-release · roblox-ads |
 | thumbnail, icon, logo · trailer, Short · files for upload | roblox-thumbnail-pack · roblox-video · roblox-asset-prep |
-| website · GitHub · their notes · docs · "what can you do?" | game-website · github-repo · second-brain · roblox-project-docs · neko-hello |
+| website · GitHub · their notes · docs | game-website · github-repo · second-brain · roblox-project-docs |
+| "what can you do?" · "teach me" | neko-hello · neko-teacher |
 
 **Also without being asked:** money, saving or trading: roblox-deep-analysis before, roblox-security-review after. Every feature or screen: the short check of roblox-playtest. Second failed fix: roblox-deep-analysis. End of the day: roblox-project-docs.
 Big research, a full test or separate agents use up the owner's plan: say so in one line first.

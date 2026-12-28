@@ -67,6 +67,7 @@ RoDesignerAI (effects, Blender export, NPCs) or kogical (audio, input, server au
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT | official Obsidian skills: links, fields, tables, command line (install as plugin) |
 | [MSayib/roblox-dev-skill](https://github.com/MSayib/roblox-dev-skill) | MIT | current engine facts, 20 guides, checked against a dated Studio version (our first choice for API facts) |
 | [SaifMHAlrefay/game-design-studio](https://github.com/SaifMHAlrefay/game-design-studio) | MIT | deep game design: feel, levels, economy, playtesting, case studies (our first choice for design) |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | MIT | a strict tutor that teaches by asking. Our skill `neko-teacher` is made from it, for Roblox |
 | [excaldev/ro-engineer](https://github.com/excaldev/ro-engineer) | MIT | project-aware engineering skill |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | more than 80 game skills for many engines, with a router |
 | [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) | MIT | 23 skills, every code example is type-checked against the current engine |

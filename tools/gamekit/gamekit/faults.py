@@ -1,0 +1,107 @@
+# ~ nekokit ~
+#   /\_/\ ________
+#  ( o.o )        \_/     @Zielonyziomek
+#   \_=_/  ______  \      NekoKit
+#     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
+# ~ ~ ~
+"""gamekit faults: would the tests notice a real mistake?
+
+Puts one small mistake at a time into a copy of the code and runs the tests. A mistake that no test notices
+shows where a test is missing. Your own files are never changed.
+"""
+from __future__ import annotations
+
+import random
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+SWAPS = [
+    (r"==", "~="), (r"~=", "=="), (r"<=", "<"), (r">=", ">"), (r"(?<![-<=>~])<(?![=<])", "<="), (r"(?<![-<=>~])>(?![=>])", ">="),
+    (r"\+=", "-="), (r"-=", "+="), (r"(?<= )\+(?= )", "-"), (r"(?<= )-(?= )", "+"), (r"(?<= )\*(?= )", "/"),
+    (r"\band\b", "or"), (r"\bor\b", "and"), (r"\btrue\b", "false"), (r"\bfalse\b", "true"),
+    (r"\bmath\.min\b", "math.max"), (r"\bmath\.max\b", "math.min"), (r"\bmath\.floor\b", "math.ceil"),
+]
+KEEP = {".luau", ".lua", ".json", ".toml", ".py", ".txt", ".luaurc", ".yml", ".csv"}
+SKIP = {".git", "node_modules", "Packages", "ServerPackages", ".nekokit", "__pycache__"}
+RE_TYPES = re.compile(r"^\s*(export\s+)?type\s|^\s*(local\s+)?function\b|^\s*\w+\s*:\s*[^=]*,?$")
+
+
+@dataclass
+class Fault:
+    line: int
+    at: int
+    old: str
+    new: str
+    text: str
+
+
+def _blank(text: str) -> str:
+    """The same text with spaces where strings and comments are, so every place keeps its number"""
+    gone = re.compile(r"--\[(=*)\[.*?\]\1\]|--[^\n]*|\[(=*)\[.*?\]\2\]|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`", re.S)
+    return gone.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), text)
+
+
+def find(text: str) -> list[Fault]:
+    lines, out, at = text.split("\n"), [], 0
+    depth = 0  # inside `type X = { ... }`
+    for n, code in enumerate(_blank(text).split("\n"), 1):
+        types = depth > 0 or bool(re.match(r"\s*(export\s+)?type\s", code))
+        if types:
+            depth += code.count("{") + code.count("(") - code.count("}") - code.count(")")
+        elif not RE_TYPES.match(code):
+            for rule, new in SWAPS:
+                for m in re.finditer(rule, code):
+                    out.append(Fault(n, at + m.start(), m[0], new, lines[n - 1].strip()))
+        at += len(code) + 1
+    return sorted(out, key=lambda f: f.at)
+
+
+def _run(command: str, where: Path, seconds: float) -> tuple[int, str]:
+    try:
+        r = subprocess.run(command, cwd=where, shell=True, capture_output=True, timeout=seconds)  # noqa: S602 - the owner's own test command
+        return r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        return -1, "ran forever"
+
+
+def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int = 1) -> dict:
+    root = root.resolve()
+    work = Path(tempfile.mkdtemp(prefix="gamekit-faults-"))
+    try:
+        copy = work / "copy"
+        shutil.copytree(root, copy, ignore=lambda d, names: [
+            x for x in names if x in SKIP or ((Path(d) / x).is_file() and Path(x).suffix.lower() not in KEEP and x != ".luaurc")])
+        start = time.monotonic()
+        code, said = _run(command, copy, 300)
+        took = time.monotonic() - start
+        if code != 0:
+            raise ValueError(f"the tests fail already, before any mistake: {said.strip()[-300:]}")
+        todo = []
+        for f in files:
+            rel = f.resolve().relative_to(root)
+            text = (copy / rel).read_bytes().decode("utf-8")
+            todo += [(rel, text, x) for x in find(text)]
+        total = len(todo)
+        if total > most:
+            todo = random.Random(seed).sample(todo, most)
+            todo.sort(key=lambda t: (str(t[0]), t[2].at))
+        caught, missed, void = 0, [], 0
+        for rel, text, x in todo:
+            place = copy / rel
+            place.write_bytes((text[:x.at] + x.new + text[x.at + len(x.old):]).encode("utf-8"))
+            code, said = _run(command, copy, took * 10 + 5)
+            place.write_bytes(text.encode("utf-8"))
+            if "syntax error" in said.lower():
+                void += 1  # not a mistake a person could ship
+            elif code != 0:
+                caught += 1
+            else:
+                missed.append({"file": rel.as_posix(), "line": x.line, "change": f"{x.old} to {x.new}", "code": x.text})
+        return {"possible": total, "tried": caught + len(missed), "caught": caught, "missed": missed, "void": void}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)

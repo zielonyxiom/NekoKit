@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0 (December 28, 2026)
+Your AI can improve code with proof, teach you scripting, and check if your tests would notice a mistake.
+- **New skill, one improvement with proof:** "clean up the code", "too many remotes". It chooses one thing, measures before and after, and takes its change back when nothing got better. The idea comes from [improve](https://github.com/danielwh2/improve) by danielwh2, written new for Roblox.
+- **New skill, the teacher:** "teach me scripting". Questions and small tasks in your own game, a map of what you can do already, and it goes on next time where you stopped. Adapted from the tutor by [Jane Street](https://github.com/janestreet/agent_skills) (MIT). Not tried with a real beginner yet.
+- **New command `gamekit faults`:** hides small mistakes in a copy of your code and lists the ones that no test noticed.
+- **Used on ourselves:** our ready systems missed 129 of 473 such mistakes. After nine new tests it is 59, mostly exact edges and choices that make no difference. The systems themselves were right, no need to copy them again.
+
 ## 2.5.4 (December 27, 2026)
 More from renovating a real old game: plan before polish, and test like somebody who never played.
 - The skill for existing games looks for test flags that hide a broken tutorial, and asks for a plan before a big renovation.

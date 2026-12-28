@@ -647,6 +647,201 @@ test("Board: a player leaves, or gets a new number, while the store is still wri
 	eq(#board.queue, 0)
 end)
 
+-- The tests below close holes that `gamekit faults` found: small mistakes that no other test noticed
+
+test("Trade: one yes is not enough, and bad offers change nothing", function()
+	local fresh = Trade.new(1, 2)
+	Trade.accept(fresh, 2, true, fresh.version)
+	eq(fresh.phase, "open")
+	local t = Trade.new(1, 2)
+	eq(Trade.accept(t, 1, true, t.version), true)
+	eq(t.phase, "open")
+	eq(Trade.tick(t, 99), nil)
+	eq(Trade.accept(t, 2, true, t.version), true)
+	eq(t.phase, "count")
+	eq(t.left, 5) -- the usual pause
+	-- an offer takes both yes away and makes a new version
+	local seen = t.version
+	eq(Trade.offer(t, 1, { sword = 1 }), true)
+	eq(t.version, seen + 1)
+	eq(t.yes[1] or t.yes[2], false)
+	eq(Trade.accept(t, 1, true, seen), false)
+	for _, bad in { 0, -1, 1.5, 0 / 0, math.huge, 1e6 + 1, "5" } :: { any } do
+		eq(Trade.offer(t, 1, { gem = bad }), false)
+	end
+	eq(Trade.offer(t, 1, { [7] = 1 } :: any), false)
+	local many: { [string]: number } = {}
+	for k = 1, 20 do
+		many["i" .. k] = 1
+	end
+	eq(Trade.offer(t, 1, many), true)
+	many.one_more = 1
+	eq(Trade.offer(t, 1, many), false)
+	eq(t.offers[1].one_more, nil)
+	eq(Trade.offer(t, 1, { gem = 1e6 }), true)
+	eq(Trade.offer(t, 3, { gem = 1 }), false) -- a stranger
+end)
+
+test("Hits: real places, reach to the stud, the edge of the opening, nobody twice", function()
+	local sword = { reach = 6, every = 1, slack = 0, wide = 90, most = 3 }
+	local from, look = { X = 100, Y = 50, Z = -20 }, { X = 0, Y = 0, Z = -1 }
+	local function try(x: number, y: number, z: number): string
+		local s = Hits.new()
+		Hits.swing(s, sword, 10)
+		local ok, why = Hits.check(s, sword, 10, from, look, { X = 100 + x, Y = 50 + y, Z = -20 + z }, "a")
+		return if ok then "ok" else why :: string
+	end
+	eq(try(0, 0, -6), "ok")
+	eq(try(0, 0, -6.1), "too_far")
+	eq(try(0, 5, -5), "too_far")
+	eq(try(0, 0, 5), "behind")
+	eq(try(0, 0, 2.5), "ok") -- so close that the angle means nothing
+	eq(try(4, 0, -4), "ok") -- 45 degrees
+	eq(try(5, 0, -2), "behind") -- 68 degrees, 45 + 15 are allowed
+	local s = Hits.new()
+	eq(Hits.swing(s, sword, 10), true)
+	eq(Hits.swing(s, sword, 10.5), false)
+	eq(Hits.swing(s, sword, 10.95), true)
+	local here = { X = 100, Y = 50, Z = -22 }
+	eq((Hits.check(s, sword, 11, from, look, here, "a")), true)
+	eq(select(2, Hits.check(s, sword, 11, from, look, here, "a")), "twice")
+	eq((Hits.check(s, sword, 11, from, look, here, nil)), false)
+	eq(select(2, Hits.check(s, sword, 13, from, look, here, "b")), "no_swing")
+end)
+
+test("Inventory: moving says what happened and never makes things out of nothing", function()
+	local items = { wood = { stack = 10 }, axe = {} }
+	local bag = Inventory.new(3)
+	eq(Inventory.add(bag, items, "wood", 10), true)
+	eq(Inventory.add(bag, items, "axe", 1), true)
+	eq(Inventory.move(bag, items, 1, 1), false)
+	eq(Inventory.move(bag, items, 3, 1), false) -- an empty hand
+	eq(Inventory.move(bag, items, 1, 4), false)
+	eq(Inventory.move(bag, items, 1, 3), true)
+	eq(bag.slots[3].id, "wood")
+	eq(Inventory.add(bag, items, "wood", 4), true)
+	eq(Inventory.move(bag, items, 1, 3), false) -- the other stack is full
+	eq(Inventory.move(bag, items, 3, 1), true)
+	eq(bag.slots[1].n, 10)
+	eq(bag.slots[3].n, 4)
+	eq(Inventory.count(bag, "wood"), 14)
+	eq(Inventory.add(bag, items, "wood", 2 ^ 31), false)
+end)
+
+test("Daily, Playtime and Codes: the change of day can be moved, waits are exact, a code starts on time", function()
+	local s = Daily.new()
+	eq(Daily.today(5 * DAY, -5), 4)
+	eq(Daily.today(5 * DAY - 3600, 2), 5)
+	Daily.claim(s, 5 * DAY + 100, 7, -5) -- still day 4 there
+	eq(Daily.wait(s, 5 * DAY + 100, -5), 5 * 3600 - 100)
+	local p = Playtime.new()
+	Playtime.tick(p, 100, 1)
+	eq(Playtime.wait(p, { 300 }, 1), 200)
+	local codes = { NEW = { reward = 1, from = 100, to = 200 } }
+	eq((Codes.redeem({}, codes, "new", 99)), "too_early")
+	eq((Codes.redeem({}, codes, "new", 100)), "ok")
+	eq((Codes.redeem({}, codes, "new", 199)), "ok")
+	eq((Codes.redeem({}, codes, "new", 200)), "over")
+end)
+
+test("Placement: each edge of a plot that is not square", function()
+	local sizes = { sofa = { x = 2, z = 1 } }
+	local plot = Placement.new(4, 3)
+	for _, bad in { { 0, 1 }, { 1, 0 }, { 4, 1 }, { 1, 4 } } do
+		eq(Placement.fits(plot, sizes, "sofa", bad[1], bad[2], 0), false)
+	end
+	-- fills the plot with single rows: any wrong cell number would collide
+	for z = 1, 3 do
+		for _, x in { 1, 3 } do
+			eq(type(Placement.put(plot, sizes, "sofa", x, z, 0)), "number")
+		end
+	end
+	for x = 1, 3 do
+		for z = 1, 3 do
+			eq(Placement.fits(plot, sizes, "sofa", x, z, 0), false)
+		end
+	end
+end)
+
+test("Upgrades, Waves, Offline: the exact numbers", function()
+	local def = { base = 10, growth = 1.5, value = 2, add = 1, times = 2 }
+	eq(Upgrades.price(def, 0), 10)
+	eq(Upgrades.price(def, 1), 15)
+	eq(Upgrades.price(def, 2), 23) -- 22.5
+	eq(Upgrades.price(def, 3), 34) -- 33.75
+	eq(Upgrades.value(def, 3), 40) -- (2 + 3) * 2 ^ 3
+	eq((Upgrades.many(def, 0, 25)), 2) -- exactly enough
+	local r = { start = 10, more = 4, player = 0.5, hard = 5 }
+	eq(Waves.budget(1, 1, r), 10)
+	eq(Waves.budget(3, 1, r), 18)
+	eq(Waves.budget(3, 3, r), 36)
+	eq(Waves.budget(3, 0, r), 18) -- never less than one player
+	eq(Waves.budget(5, 1, r), 36) -- 26 * 1.4 = 36.4
+	eq(Waves.budget(6, 1, r), 21) -- 30 * 0.7, the rest after the hard one
+	eq(Waves.budget(7, 1, r), 34)
+	local o = Offline.new()
+	Offline.leave(o, 1000)
+	local coins = Offline.back(o, 1000 + 61, 0.5, { most = 100, least = 61 })
+	eq(coins, 30) -- 30.5, rounded down
+end)
+
+test("Waves: a new kind always shows up, a limit holds, and mixing loses nobody", function()
+	local kinds =
+		{ zombie = { cost = 1, from = 1 }, boss = { cost = 10, from = 3, most = 1 }, ghost = { cost = 0, from = 1 } }
+	local r = { start = 10, more = 0, player = 0 }
+	for seed = 0, 9 do
+		local at = seed / 10
+		local function random(): number
+			at = (at * 7 + 0.137) % 1
+			return at
+		end
+		local list = Waves.make(kinds, 3, 1, random, r)
+		eq(#list, 1)
+		eq(list[1], "boss")
+		eq(#Waves.make(kinds, 4, 1, function()
+			return 0.99
+		end, r), 10)
+		local mixed = Waves.make({ a = { cost = 1, from = 1, most = 3 }, b = { cost = 1, from = 1 } }, 2, 1, random, r)
+		eq(#mixed, 10)
+		for i = 1, 10 do
+			eq(mixed[i] == "a" or mixed[i] == "b", true)
+		end
+	end
+	-- the weight decides: 9 of 10 are heavy ones
+	local at, heavy = 0, 0
+	for _ = 1, 100 do
+		at += 0.0099
+		local one = Waves.make({ a = { cost = 6, from = 1, weight = 9 }, b = { cost = 6, from = 1 } }, 2, 1, function()
+			return at
+		end, r)
+		heavy += if one[1] == "a" then 1 else 0
+	end
+	near(heavy, 90, 2)
+end)
+
+test("Rounds: a full server starts sooner, a server with too few waits", function()
+	local round = Rounds.new({ least = 2, pause = 15, length = 100, result = 5, full = 4, short = 3 })
+	eq(Rounds.tick(round, 1, 2), "pause")
+	Rounds.tick(round, 1, 2)
+	eq(round.left, 14)
+	Rounds.tick(round, 1, 4)
+	eq(round.left, 3)
+	eq(Rounds.tick(round, 3, 2), "play")
+	Rounds.finish(round)
+	eq(Rounds.tick(round, 1, 2), "result")
+	eq(Rounds.tick(round, 5, 2), "pause")
+	eq(Rounds.tick(round, 1, 1), "wait")
+	local simple = Rounds.new({ least = 1, pause = 15, length = 100, result = 5 })
+	eq(Rounds.tick(simple, 1, 1), "pause")
+	Rounds.tick(simple, 1, 50)
+	eq(simple.left, 14)
+end)
+
+test("Loot: luck makes the rare one heavier, not lighter", function()
+	local chest = { { id = "wood", weight = 98 }, { id = "crown", weight = 1, rare = true } }
+	near(Loot.odds(chest, 2).crown, 0.02, 1e-9)
+end)
+
 test("Board: one call per step, the newest number wins, a broken store loses nothing", function()
 	local saved: { [string]: number }, calls, broken = {}, 0, false
 	local time = 0
@@ -658,8 +853,9 @@ test("Board: one call per step, the newest number wins, a broken store loses not
 		end
 		saved[key] = value
 	end
-	function store.GetSortedAsync(_: any, _up: boolean, top: number)
+	function store.GetSortedAsync(_: any, up: boolean, top: number)
 		calls += 1
+		assert(not up, "the best come first")
 		local list = {}
 		for key, value in saved do
 			table.insert(list, { key = key, value = value })

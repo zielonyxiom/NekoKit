@@ -49,6 +49,18 @@ owner a list with one line each: what to do, what should happen.
 - One command that prints the state: phase, players, counts.
 Take them out, or make sure they can't run in the live game.
 
+## Test your tests
+A green test only helps if it can turn red.
+```
+python tools/gamekit/run.py faults src/shared/Util/Format.luau
+```
+It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes minus, yes becomes no), runs your tests and lists every mistake that nobody noticed. Your files stay as they are. Another test command: `--run "..."`. More than 60 tries: `--most 300`.
+- Write tests for the ones that hurt first: money, saving, trading, limits, who may do what.
+- Some changes make no difference in the game. They need no test, so don't chase 100%.
+- Works for modules without Roblox objects. The rest is tested in Studio.
+
+*Example:* in our own ready systems 129 of 473 were not noticed at first, among them that one yes is not enough for a trade. The code was right, but nothing would have warned us.
+
 ## On GitHub, by itself
 A new game brings `.github/workflows/check.yml`. After every push GitHub installs the tools, builds the game, runs the tests, and checks types, usual mistakes and format. A red cross means: open it, the first red line is the reason.
 - Free in a public repository. In a private one it uses the free minutes of your account, about one per run.

@@ -100,6 +100,22 @@ class Lint(unittest.TestCase):
         self.assertEqual(rules, ["V001", "V002", "V003", "V004", "V005", "V006", "V008"])
         shutil.rmtree(tmp)
 
+    def test_faults_finds_what_no_test_notices(self):
+        from gamekit import faults
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "logic.lua").write_text('-- a < b\ntype A = { x: number }\nlocal s = "1 == 1"\nif gold >= price then return true end\n', encoding="utf-8")
+        found = faults.find((tmp / "logic.lua").read_text(encoding="utf-8"))
+        self.assertEqual([(f.line, f.old, f.new) for f in found], [(4, ">=", ">"), (4, "true", "false")])
+        # a "test" that only looks at the first of the two
+        (tmp / "t.py").write_text('import sys\nsys.exit(">=" not in open("logic.lua").read())\n', encoding="utf-8")
+        said = faults.probe(tmp, [tmp / "logic.lua"], f'"{sys.executable}" t.py')
+        self.assertEqual((said["tried"], said["caught"]), (2, 1))
+        self.assertEqual(said["missed"][0]["change"], "true to false")
+        self.assertIn(">=", (tmp / "logic.lua").read_text(encoding="utf-8"))
+        with self.assertRaises(ValueError):
+            faults.probe(tmp, [tmp / "logic.lua"], f'"{sys.executable}" -c "raise SystemExit(1)"')
+        shutil.rmtree(tmp)
+
     def test_open_bracket_like_luau_reads_it(self):
         def bad(before):
             return "V002" in [f.rule for f in lint.lint_text(f"--!strict\n{before}\n(x :: any).y = 1\n", "A.luau")]

@@ -66,6 +66,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `game-website`: Design, build and check a website for a Roblox game or studio - landing page, press page, patch notes, wiki
 - `github-repo`: Set up or clean a GitHub repo for a game, tool or kit - first commit, private repo, README, license, releases, issues, secret check before going public
 - `neko-hello`: The very first meeting with the owner: say hello as a friend, explain NekoKit in a few words, ask what they want to make or renovate
+- `neko-teacher`: Teach the owner Luau, Roblox Studio or game design step by step, with questions and small tasks in their own game, until they can do it alone
 - `roblox-adopt-game`: Learn an existing Roblox game before changing it
 - `roblox-ads`: Plan and read Roblox Ads Manager campaigns: goal, audience, budget, picture tests, results, when to pause
 - `roblox-asset-prep`: Prepare pictures and sounds for Roblox before upload - fix dark fringes on icons, check sizes, make sounds equally loud, convert to ogg
@@ -77,6 +78,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `roblox-game-feel`: Improve how actions feel in Roblox: hits, swings, animation, sound, particles, camera, vehicles, enemy behavior, scares, rewards
 - `roblox-game-teardown`: Study one Roblox game or a genre: numbers, first minute, loop, reasons to return, selling, look, weak spots, and what our game can learn without copying
 - `roblox-gate`: Decide whether a Roblox game may go to the next stage (build, content, polish, release) and name the one next step
+- `roblox-improve`: Find one thing in the code of a working Roblox game that is worth fixing, and prove the gain with a number from before and after
 - `roblox-level-design`: Design where players go: levels, obbies, arenas, dungeons, race tracks, lobbies, open maps
 - `roblox-modeling`: Make 3D models for Roblox: props, tools, weapons, vehicles, creatures, buildings, trees
 - `roblox-monetization`: Plan, build and check fair Roblox passes, developer products, shops, prices and receipts
@@ -151,6 +153,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `contrast`: can this text be read on this background? (give both ends of a gradient)
 - `doctor`: check the toolchain on this machine
 - `economy`: price list (json) -> minutes until each thing, and where players hit a wall
+- `faults`: hides small mistakes in a copy of your code and shows which ones no test notices
 - `find`: where does the kit say something about this?
 - `frames`: video -> numbered frames + one contact sheet the agent can look at (ffmpeg)
 - `gradient`: two colors -> steps that don't turn grey in the middle (OKLab), as a Luau line
