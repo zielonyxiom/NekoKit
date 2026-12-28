@@ -83,7 +83,7 @@ Walk through every door with a real avatar.
 
 ### Read the file back before you upload
 `gamekit mesh model.glb --budget 3000` reads what was really exported, from any 3D program. A picture hides most of these.
-- **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Only a flat sheet, or a rim that hides inside another part, may have some.
+- **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Treat each one as a fault until it is measured, "that rim is hidden anyway" was wrong for two of three parts. Measure: paint the inside of the faces in a loud color and render the part alone from about 40 directions. `chunky.py` does the same with rays (`inside_seen`).
 - **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24.
 - **Loose pieces**: `--loose` names pieces that touch nothing, for a file with one model. A check like this found faults on 19 of 60 characters that looked fine in pictures: drops, tools and hands hung in the air next to the body.
 - **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.

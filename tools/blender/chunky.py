@@ -168,7 +168,7 @@ def plate(name: str, outline: list[tuple[float, float]], y0: float, y1: float, m
 
 
 def join(name: str, parts: list[bpy.types.Object]) -> bpy.types.Object:
-    small = sorted(((p.name, triangles(p), open_edges(p)) for p in parts), key=lambda x: -x[1])
+    small = sorted(((p.name, triangles(p), open_edges(p), inside_seen(p) if open_edges(p) else 0) for p in parts), key=lambda x: -x[1])
     bpy.ops.object.select_all(action="DESELECT")
     for p in parts:
         p.select_set(True)
@@ -194,13 +194,37 @@ def open_edges(o: bpy.types.Object) -> int:
     return sum(1 for n in count.values() if n == 1)
 
 
+def inside_seen(o: bpy.types.Object, directions: int = 40, rays: int = 90) -> int:
+    """Looks at a part alone from many sides and counts how often it sees the inside of a face through a hole. 0 = nobody can see it."""
+    from mathutils.bvhtree import BVHTree
+    me = o.data
+    tree = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    mid = sum((Vector(c) for c in o.bound_box), Vector()) / 8
+    far = max((v.co - mid).length for v in me.vertices)
+    seen = 0
+    for i in range(directions):
+        z = 1 - (2 * i + 1) / directions
+        r, turn = math.sqrt(1 - z * z), i * math.pi * (3 - math.sqrt(5))
+        look = -Vector((r * math.cos(turn), r * math.sin(turn), z))
+        side = look.orthogonal().normalized()
+        up = look.cross(side)
+        for a in range(rays):
+            for b in range(rays):
+                start = mid - look * far * 2 + side * far * ((2 * a + 1) / rays - 1) + up * far * ((2 * b + 1) / rays - 1)
+                hit, normal, _, _ = tree.ray_cast(start, look)
+                seen += hit is not None and normal.dot(look) > 1e-4
+    return seen
+
+
 def check(o: bpy.types.Object, budget: int = 5000) -> dict:
     """Numbers instead of a feeling: triangles (also of the biggest parts), missing faces, size, does it stand on the ground."""
     low = min((o.matrix_world @ v.co).z for v in o.data.vertices)
     info = {"name": o.name, "triangles": triangles(o), "size": [round(x, 2) for x in o.dimensions], "lowest_z": round(low, 3), "problems": []}
     parts = json.loads(o.get("parts", "[]"))
-    info["biggest_parts"] = {f"{i + 1} {n}": t for i, (n, t, _) in enumerate(parts[:4])}
-    holes = [f"{n} ({k})" for n, _, k in parts if k] or ([f"{o.name} ({open_edges(o)})"] if open_edges(o) else [])
+    info["biggest_parts"] = {f"{i + 1} {n}": t for i, (n, t, *_) in enumerate(parts[:4])}
+    if not parts and open_edges(o):
+        parts = [(o.name, 0, open_edges(o), inside_seen(o))]
+    holes = [f"{n} ({k}, {'the inside can be seen' if seen else 'the inside was not seen from 40 sides'})" for n, _, k, seen in parts if k]
     if holes:
         info["problems"].append(f"open edges, faces are missing: {', '.join(holes)}")
     if info["triangles"] > budget:

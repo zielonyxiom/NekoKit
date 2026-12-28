@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.3 (December 28, 2026)
+A hole in a 3D model now counts as a fault until it is measured that nobody can see it.
+- **`chunky.py`** looks at every part with missing faces from 40 sides and says if the inside can be seen. `gamekit mesh` and the modeling guide follow the same rule.
+
 ## 2.7.2 (December 28, 2026)
 How to make a light version of a 3D model without losing its look.
 - **Modeling guide:** count first, remove hidden faces, then reduce, keep eyes and color borders, compare side by side, place parts by the new file. And try a model in every place where it will stand.

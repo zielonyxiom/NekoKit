@@ -177,7 +177,7 @@ def cmd_mesh(a: argparse.Namespace) -> int:
             if r["triangles"] > MOST:
                 rep.fail(f"{p.name}: {r['name']}", f"{r['triangles']:,} triangles, Roblox refuses more than {MOST:,}")
             if r["open"]:
-                rep.notes.append(f"{p.name}: {r['name']} has {r['open']} open edges: faces are missing. Fine only for a flat sheet, or a rim that hides inside another part")
+                rep.notes.append(f"{p.name}: {r['name']} has {r['open']} open edges: faces are missing. A fault until you measured that nobody can see it")
             if r["some_colors"] and not r["colors"]:
                 rep.notes.append(f"{p.name}: {r['name']} has vertex colors on some of its pieces only")
             if r["uv"] and (r["uv"][0] < -0.0001 or r["uv"][1] > 1.0001):
