@@ -51,6 +51,8 @@ Walk through every door with a real avatar.
 - Texture only where it says something: grain on wood, not on metal, paint or snow.
 - Large plank textures on thin parts look like bricks.
 - Lighter on top, darker below makes simple shapes read well.
+- Soft shade painted per vertex needs vertices. On one big flat face it turns into dark streaks: build flat ground pieces from rings.
+- Neon parts: take a darker, richer color, pale ones turn white. (A guess so far, not looked at in Studio.)
 - Pure white glow and almost black base colors swallow the shape. Tint the glow, take a lighter dark and keep the darkest tone for the gaps.
 - Neon only for things that glow. Glass only where you look through.
 - Transparent layers behind each other sort badly. Use few.
@@ -87,6 +89,7 @@ Walk through every door with a real avatar.
 - **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24.
 - **Loose pieces**: `--loose` names pieces that touch nothing, for a file with one model. A check like this found faults on 19 of 60 characters that looked fine in pictures: drops, tools and hands hung in the air next to the body.
 - **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.
+- **Pictures the right way up.** Load the exported file into an empty scene and look at it once: a texture can arrive upside down, and in the original scene you never see that.
 - **UVs** a hair inside the picture, 0.001 to 0.999. At the very edge a pattern folds over.
 - **After the upload** load the asset without placing it in the world, and compare the middle of each part with the numbers from the file. Take a part that is not symmetrical (a bolt, a handle on one side): it shows if the model arrived mirrored or turned.
   Measure direction, scale and part color on the real asset before you write code for it. The importer can set the part color to grey, which makes painted colors dull: set it to white. Still washed out under a bright sky? `Reflectance` to 0 and a light grey instead of pure white.
@@ -115,6 +118,7 @@ Go through every sign on a skin and ask what else it means. Real runes and symbo
 - Held things: move the grip to the nearest point of the hand or wing, then add a small hand around it.
 - Give color regions before you move a part. Afterwards the color rule looks at the wrong place.
 - One function places each part, once. Moved twice, a chest plate lands on the head.
+- A model that opens or breaks (egg, chest, shell): every prop touches the piece it belongs to. Closed, it looks right anyway. Open, it hangs in the air. Look at it open, and check each half as its own file with `gamekit mesh --loose`.
 - Thin stripes and straps: a tube along the surface, or subdivide first. Cut out of a coarse mesh they get torn edges.
 
 **Swords, axes, pets and other things that should look rare:** shapes, a swirl finish and auras are in `34-RARE-ITEMS.md`.

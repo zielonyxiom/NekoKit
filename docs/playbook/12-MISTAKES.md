@@ -42,6 +42,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
+| Dark streaks on a flat ground piece | Shade per vertex on one big face | Build it from rings |
+| Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
 | Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |
 | Uploaded models looked grey and dull | The importer set the part color to grey, it multiplies with the painted colors | Part color white, check one upload before the rest |
 | Parts of the light model sat in the wrong place | Removing hidden faces moved the middle of the mesh | Place by the positions of the light file itself |

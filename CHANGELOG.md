@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.1 (December 28, 2026)
+Modeling lessons for things that open, like eggs and chests.
+- **Modeling guide:** look at a model open and closed, flat pieces without dark streaks, textures the right way up, colors for Neon (a guess so far).
+
 ## 2.9.0 (December 28, 2026)
 What an owner corrected again and again while a real game was built is now in the rules: calm windows, bigger cards, rewards that feel good.
 - **New ready system `Moments`:** gains, unlocks and purchases in three sizes, one after the other. Small ones add up, big ones wait until the player is free, a tap skips one. Its tests run outside of Studio, it has not been played yet.

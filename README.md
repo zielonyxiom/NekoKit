@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.9.0** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
+**Version 2.9.1** · changed December 28, 2026 · 48 guides · 37 skills · 14 agents · 32 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.9.1** Modeling lessons for things that open, like eggs and chests.
 - **2.9.0** What an owner corrected again and again while a real game was built is now in the rules: calm windows, bigger cards, rewards that feel good.
 - **2.8.1** Small lessons from polishing a real game: clear views, calm labels and models that keep their colors.
-- **2.8.0** The mistake check now finds variables that are used before they exist, a fault that Roblox never reports.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -63,7 +63,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.9.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.9.1 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
