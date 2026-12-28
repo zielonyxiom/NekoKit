@@ -24,6 +24,7 @@ Never mix detail levels. If AI meshes are smooth and your world is blocky, resty
 4. **Story detail**: two or three details that say who made it, who uses it, how old it is. A wrapped grip, a patched roof.
 5. **Color**: main, second, accent. Test in the game's light.
 6. **Check** with numbers: `Audit` for flicker, `WorldCheck` for floating, triangles and parts against the budget.
+   A collection: look at all of them in thumbnail size on their rarity color. Weak silhouettes show at once.
 7. **Look** at front, right, back, left, three-quarter and top. Fix what you see. Look again.
 8. **In the game**: next to a player, in the hand, at the real distance, on a phone.
 9. Show the owner the picture. Only then the next model.
@@ -50,6 +51,7 @@ Walk through every door with a real avatar.
 - Texture only where it says something: grain on wood, not on metal, paint or snow.
 - Large plank textures on thin parts look like bricks.
 - Lighter on top, darker below makes simple shapes read well.
+- Pure white glow and almost black base colors swallow the shape. Tint the glow, take a lighter dark and keep the darkest tone for the gaps.
 - Neon only for things that glow. Glass only where you look through.
 - Transparent layers behind each other sort badly. Use few.
 - A joined part (union) keeps one color only if `UsePartColor` is on. Head and body meshes can ignore Material.
@@ -83,9 +85,12 @@ Walk through every door with a real avatar.
 `gamekit mesh model.glb --budget 3000` reads what was really exported, from any 3D program. A picture hides most of these.
 - **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Only a flat sheet, or a rim that hides inside another part, may have some.
 - **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24.
+- **Loose pieces**: `--loose` names pieces that touch nothing, for a file with one model. A check like this found faults on 19 of 60 characters that looked fine in pictures: drops, tools and hands hung in the air next to the body.
 - **Vertex colors** (`--colors` fails without them). Seen in Blender 4.1: the export wrote them only when the material uses them, so connect a Color Attribute node to the base color.
 - **UVs** a hair inside the picture, 0.001 to 0.999. At the very edge a pattern folds over.
-- **After the upload** load the asset without placing it in the world, and compare the middle of each part with the numbers from the file. Take a part that is not symmetrical (a bolt, a handle on one side): it shows if the model arrived mirrored.
+- **After the upload** load the asset without placing it in the world, and compare the middle of each part with the numbers from the file. Take a part that is not symmetrical (a bolt, a handle on one side): it shows if the model arrived mirrored or turned.
+  Measure direction, scale and part color on the real asset before you write code for it. The importer can set the part color to grey, which makes painted colors dull: set it to white.
+- **One file first.** Upload one as a test, check it in the game, then the rest.
 
 ### Soft edges without holes
 - A corner must be rounder than the soft edge is wide. Otherwise the inner outline crosses itself and faces disappear. Tips the same: wider than two soft edges.
@@ -98,11 +103,19 @@ Give all items of the set the same picture layout (barrel here, grip there). The
 Draw all pictures first, then render. A render that reads a picture while it is being written shows black parts.
 Go through every sign on a skin and ask what else it means. Real runes and symbols are not decoration. Use moons, diamonds, dots.
 
+### Placing parts
+- Never by guessed numbers. Shoot a ray at the body and put the part where it hits. Shoot from outside inwards: a ray that starts inside a face plate puts the eyes behind it.
+- Held things: move the grip to the nearest point of the hand or wing, then add a small hand around it.
+- Give color regions before you move a part. Afterwards the color rule looks at the wrong place.
+- One function places each part, once. Moved twice, a chest plate lands on the head.
+- Thin stripes and straps: a tube along the surface, or subdivide first. Cut out of a coarse mesh they get torn edges.
+
 **Swords, axes, pets and other things that should look rare:** shapes, a swirl finish and auras are in `34-RARE-ITEMS.md`.
 
 ## Characters and animals
 - Rig before detail: Motor6Ds or bones with names. Joints at hip, knee, shoulder, elbow, neck.
 - The `PrimaryPart` of an R6 avatar can be the head. For place and direction always take `HumanoidRootPart`.
+- Look at a moved pose too, not only at rest: neck turned 40 degrees, wings or arms 60, one leg forward. Holes and collisions hide at rest.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.
 - A crowd that only stands and cheers from afar needs no joints and no attachments. Taking them out cut our instances about in half.
 - Give weight: body drops on each step, head follows late, feet stay where they stand.
@@ -127,6 +140,8 @@ images: they show at once, live 3D views load late and cost phones a lot.
 | Pet or enemy | up to 80 | 5,000 |
 | Hero building | up to 400 before joining | 20,000 |
 | What the camera sees at once on a phone | - | about 300,000 to 500,000 |
+
+**Agree on the budget for a full server before the first model.** Models a player owns x players x what is in view. Write triangles per rarity on the card. A set of characters came out at about twice the plan because nobody had divided it down.
 
 Stud and voxel games use more parts and fewer triangles. Then stream, join by color and turn off shadows on small parts.
 

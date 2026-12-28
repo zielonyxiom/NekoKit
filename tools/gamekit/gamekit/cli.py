@@ -152,11 +152,12 @@ def cmd_faults(a: argparse.Namespace) -> int:
 
 
 def cmd_mesh(a: argparse.Namespace) -> int:
-    from .glb import MOST, read
+    from .glb import MOST, loose, read
     rep, rep.data = Report("mesh"), {}
     for p in map(Path, a.paths):
         try:
-            rows = read(p)
+            whole: list = []
+            rows = read(p, whole)
         except (OSError, ValueError, KeyError, IndexError) as e:
             rep.fail(str(p), str(e) or type(e).__name__)
             continue
@@ -181,6 +182,12 @@ def cmd_mesh(a: argparse.Namespace) -> int:
                 rep.notes.append(f"{p.name}: {r['name']} has vertex colors on some of its pieces only")
             if r["uv"] and (r["uv"][0] < -0.0001 or r["uv"][1] > 1.0001):
                 rep.notes.append(f"{p.name}: {r['name']} leaves its picture (UV {r['uv'][0]:g} to {r['uv'][1]:g}). Right only for a pattern that repeats")
+        if a.loose:
+            alone = loose([t for t, _ in whole], [n for _, n in whole])
+            for x in alone:
+                rep.notes.append(f"{p.name}: loose piece of {', '.join(x['parts'][:4])} at {', '.join(f'{v:g}' for v in x['middle'])} ({x['triangles']} triangles) touches nothing")
+            if not alone:
+                rep.ok.append(f"{p.name}: everything hangs together")
         without = [r["name"] for r in rows if not r["some_colors"]]
         if a.colors and without:
             rep.fail(p.name, f"no vertex colors on {', '.join(without[:6])}")
@@ -611,6 +618,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("mesh", help="reads an exported .glb back: triangles per part, missing faces, colors, UVs, places")
     s.add_argument("paths", nargs="+", help=".glb files")
     s.add_argument("--budget", type=int, default=0, help="triangles for the whole file")
+    s.add_argument("--loose", action="store_true", help="the file is one model: name pieces that hang in the air")
     s.add_argument("--colors", action="store_true", help="fail when a part has no vertex colors")
     s.add_argument("--all", action="store_true", help="show every part, not only the eight biggest")
     s.add_argument("--json", action="store_true")

@@ -78,8 +78,96 @@ def open_edges(points: list[tuple], tris: list[tuple[int, int, int]]) -> int:
     return sum(1 for n in count.values() if n == 1)
 
 
-def read(path: Path) -> list[dict]:
-    """One row per part, biggest first."""
+def _box(points) -> tuple[list[float], list[float]]:
+    return [min(p[k] for p in points) for k in range(3)], [max(p[k] for p in points) for k in range(3)]
+
+
+def _meet(a, b, gap: float) -> bool:
+    return all(a[0][k] <= b[1][k] + gap and b[0][k] <= a[1][k] + gap for k in range(3))
+
+
+def _inside(p, tris) -> bool:
+    """Shoots a ray along x and counts the walls."""
+    hits = 0
+    y, z = p[1] + 1.3e-6, p[2] + 1.7e-6
+    for a, b, c in tris:
+        area = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2])
+        if not area:
+            continue
+        u = ((y - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (z - a[2])) / area
+        v = ((b[1] - a[1]) * (z - a[2]) - (y - a[1]) * (b[2] - a[2])) / area
+        if u >= 0 and v >= 0 and u + v <= 1 and a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0]) > p[0]:
+            hits += 1
+    return hits % 2 == 1
+
+
+def loose(tris: list[tuple], names: list[str]) -> list[dict]:
+    """tris = three points each, names = the part of each. Pieces that touch nothing of the rest, seen as one model.
+    Compares the boxes around single triangles, so it can miss a very small gap, but what it names really hangs in the air."""
+    if not tris:
+        return []
+    low, high = _box([p for t in tris for p in t])
+    size = max(high[k] - low[k] for k in range(3)) or 1
+    grid, gap = size * 1e-5, size * 0.002
+    root: list[int] = []
+
+    def top(i: int) -> int:
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+
+    ids: dict[tuple, int] = {}
+    corner = []
+    for t in tris:
+        three = []
+        for p in t:
+            key = tuple(round(x / grid) for x in p)
+            if key not in ids:
+                ids[key] = len(root)
+                root.append(len(root))
+            three.append(ids[key])
+        root[top(three[1])] = top(three[0])
+        root[top(three[2])] = top(three[0])
+        corner.append(three[0])
+    pieces: dict[int, list[int]] = {}
+    for i, c in enumerate(corner):
+        pieces.setdefault(top(c), []).append(i)
+    groups = list(pieces.values())
+    boxes = [_box(t) for t in tris]
+    around = [_box([p for i in g for p in tris[i]]) for g in groups]
+    root[:] = range(len(groups))
+    for a in range(len(groups)):
+        for b in range(a + 1, len(groups)):
+            if top(a) == top(b) or not _meet(around[a], around[b], gap):
+                continue
+            near_a = [boxes[i] for i in groups[a] if _meet(boxes[i], around[b], gap)]
+            near_b = sorted((boxes[i] for i in groups[b] if _meet(boxes[i], around[a], gap)), key=lambda x: x[0][0])
+            touch = False
+            for x in near_a:
+                for y in near_b:
+                    if y[0][0] > x[1][0] + gap:
+                        break
+                    if _meet(x, y, gap):
+                        touch = True
+                        break
+                if touch:
+                    break
+            touch = touch or _inside(tris[groups[a][0]][0], [tris[i] for i in groups[b]]) or _inside(tris[groups[b][0]][0], [tris[i] for i in groups[a]])
+            if touch:
+                root[top(b)] = top(a)
+    crowds: dict[int, list[int]] = {}
+    for i in range(len(groups)):
+        crowds.setdefault(top(i), []).extend(groups[i])
+    out = []
+    for g in sorted(crowds.values(), key=len, reverse=True)[1:]:
+        lo, hi = _box([p for i in g for p in tris[i]])
+        out.append({"parts": sorted({names[i] for i in g}), "triangles": len(g), "middle": [round((lo[k] + hi[k]) / 2, 3) for k in range(3)]})
+    return out
+
+
+def read(path: Path, whole: list | None = None) -> list[dict]:
+    """One row per part, biggest first. whole gets (three points, name of the part) for every triangle."""
     doc, body = load(path)
     nodes, rows = doc.get("nodes", []), []
     children = {c for n in nodes for c in n.get("children", [])}
@@ -104,6 +192,9 @@ def read(path: Path) -> list[dict]:
         if not points:
             continue
         world = [[sum(m[r][k] * q[k] for k in range(3)) + m[r][3] for q in points] for r in range(3)]
+        if whole is not None:
+            name = node.get("name", f"part {i}")
+            whole += [(tuple(tuple(world[r][q] for r in range(3)) for q in t), name) for t in tris]
         rows.append({
             "name": node.get("name", f"part {i}"), "triangles": len(tris), "open": open_edges(points, tris), "pieces": len(pieces),
             "size": [round(max(w) - min(w), 3) for w in world], "middle": [round((max(w) + min(w)) / 2, 3) for w in world],

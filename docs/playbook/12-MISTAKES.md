@@ -40,6 +40,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
+| Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
+| Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
+| Uploaded models looked grey and dull | The importer set the part color to grey, it multiplies with the painted colors | Part color white, check one upload before the rest |
 | 8,900 triangles instead of 6,000 | Many tiny round things in full detail | Look at triangles per part, small things get 5 to 8 sides |
 | Colors were gone in the exported file | The program left out vertex colors that no material used | Read the exported file back (`gamekit mesh --colors`) |
 | An item was black in one picture | Pictures were rewritten while the render read them | First draw, then render, never both at once |

@@ -129,6 +129,16 @@ class Lint(unittest.TestCase):
         self.assertEqual((whole["name"], whole["triangles"], whole["open"]), ("cube", 12, 0))
         self.assertEqual((whole["size"], whole["middle"]), ([2, 2, 2], [11, 1, 1]))
         self.assertEqual((broken["triangles"], broken["open"]), (10, 4))
+
+        def cube(size, x):
+            points = [tuple(size * k for k in c) for c in corners]
+            points = [(p[0] + x, p[1] + (4 - size) / 2, p[2] + (4 - size) / 2) for p in points]
+            return [tuple(points[i] for i in t) for f in sides for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))]
+
+        # one inside the other, one that touches, one in the air
+        model = [("body", cube(4, 0)), ("heart", cube(1, 1.5)), ("hat", cube(2, 4)), ("drop", cube(1, 9))]
+        said = glb.loose([t for _, c in model for t in c], [n for n, c in model for _ in c])
+        self.assertEqual([(x["parts"], x["middle"]) for x in said], [(["drop"], [9.5, 2, 2])])
         (tmp / "no.glb").write_text("this is not a model at all")
         with self.assertRaises(ValueError):
             glb.read(tmp / "no.glb")

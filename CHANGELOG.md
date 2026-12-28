@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1 (December 28, 2026)
+Your AI finds pieces of a 3D model that hang in the air, before you upload it.
+- **`gamekit mesh --loose`:** names every piece that touches nothing. On a set of 60 characters a check like this found 19 with faults that looked fine in pictures.
+- **Modeling guide:** placing parts without guessing, looking at a moved pose, glow and dark colors that keep the shape, one budget for a full server before the first model, one test upload before the rest.
+
 ## 2.7.0 (December 28, 2026)
 Your AI now reads every exported 3D model back and finds missing faces, lost colors and heavy parts before you upload it.
 - **New command `gamekit mesh`:** works on a `.glb` from any 3D program, without Blender. Triangles, open edges, colors, UVs, size and place of every part.
