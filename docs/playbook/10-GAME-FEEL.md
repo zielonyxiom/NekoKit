@@ -22,6 +22,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Third person with a locked mouse: players can tilt until only the ceiling is on the screen. Limit how far up the camera looks, right after the camera step, but not during a scene.
 - Cutscenes: check the camera path against houses and trees. Always skippable. Give control back exactly where it was.
 - Held items stay in the lower third and never hide the center.
+- One tidy-up function per scene: camera, HUD, hidden bodies, sound. It also runs when the player resets, dies or leaves, and when the scene breaks with an error.
 - **Fixed camera behind the player:** hide the player's own body on their own screen and keep the tool. Avatars differ too much in size to leave the view free.
 
 ## Sound
@@ -51,6 +52,8 @@ Every gain, unlock and purchase goes through **one** system, not through a new p
 | big | rare thing, opened egg, bought with Robux | dark and blurred behind, the thing large and turning, confetti, a thank you |
 
 - One after the other. Medium and big wait while the player aims, fights or watches a scene.
+- "X got a rare Y" for the whole server skips the one who got it until their own reveal is over. Otherwise the chat tells them first.
+- Hide the HUD behind the big size.
 - A tap skips one, but not in the first 0.4 seconds: that tap still belonged to the game.
 - Keep big rare. When everything explodes, nothing is special.
 

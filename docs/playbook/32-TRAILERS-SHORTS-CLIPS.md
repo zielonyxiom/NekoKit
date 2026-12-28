@@ -85,6 +85,7 @@ A shot is position, look point, field of view. `frame` measures the thing itself
 - Record far more than you need: 5 to 10 tries per moment. Keep 2 s before and after.
 - OBS on the PC: 1920x1080, 60 pictures per second, quality before file size. For vertical film with room left and right.
 - Studio recording by tool gave us 1456x816 at 30 fps. Wait 3 to 5 s after the start, run nothing else, look at the file afterwards.
+- First use up every window that opens only once (gift, tutorial, news), or it pops up in your best take. Look at the file size of each clip at once: almost nothing means the recording failed.
 - Highest graphics setting, no names, no chat, no admin buttons, no error text.
 - Record game sound alone as a second pass. It saves the mix.
 

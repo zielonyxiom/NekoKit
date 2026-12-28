@@ -11,7 +11,7 @@ cd base && lune run ../systems/run.luau         the tests
 
 `SystemsService.luau` connects them with the saving of the starter game.
 
-Tested outside of the engine, and all but `Moments` and `Events` ran in Studio, one by one (December 26, 2026). Not yet played in a finished game with many players.
+Tested outside of the engine, and all but `Events` ran in Studio (December 2026). Not yet played in a finished game with many players.
 
 <!-- nekokit -->
 ```text

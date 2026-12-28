@@ -45,6 +45,7 @@ Measure before and after with the MicroProfiler or `Stats`, otherwise you are gu
 `StreamingEnabled` is on in most games. Then:
 - On the client nothing far away exists. Use `WaitForChild` with a time limit, `ChildAdded`, or CollectionService tags. Never index once at start.
 - Models that must arrive whole: `ModelStreamingMode = Atomic`. Always needed: `Persistent`, for few things.
+- **Long maps:** the world arrives only up to `StreamingTargetRadius`, 1,024 studs if you never changed it. The far end is missing at the start, while things that your own client code draws there still show and seem to float. Check: stand at the spawn, count the parts of each area on the client, look at the far end. A small map (under about 2,000 parts) can switch streaming off.
 - Teleports: call `RequestStreamAroundAsync` first.
 
 ## Loading order

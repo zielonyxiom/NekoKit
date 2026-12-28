@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.1 (December 28, 2026)
+Reward moments were tried in a real game in Studio, and long maps get their own check.
+- **`Moments`:** longer times that felt right in the game, and `first = true` for something the player just asked for.
+- **Guides:** the missing far end of long maps, names over many things, news that spoil a reveal, scenes that always tidy up, recording clips.
+
 ## 2.10.0 (December 28, 2026)
 Live events now always end cleanly, and daily quests are really mixed.
 - **New ready system `Events`:** low gravity, golden hour, boss night. Everything goes back at the end, also when the event's own code breaks. Tested outside of Studio, not played yet.

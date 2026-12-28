@@ -42,6 +42,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
+| The far end of a long map was missing, things there seemed to float | Streaming sends only 1,024 studs around the player | Count the parts per area on the client from the spawn |
 | Dark streaks on a flat ground piece | Shade per vertex on one big face | Build it from rings |
 | Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
 | Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |

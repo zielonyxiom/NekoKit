@@ -15,11 +15,12 @@
 --	if now then show(now) end                                              -- comes once per moment: sound, picture, confetti
 --	Moments.skip(state, os.clock())                                        -- a tap
 --
+-- first = true: comes next and doesn't wait for a calm second, for something the player just asked for.
 -- small: a line on the HUD, also while busy. medium: a card. big: the whole screen, dark and blurred behind. Both wait until the player is free.
 
 local Moments = {}
 export type Size = "small" | "medium" | "big"
-export type Moment = { size: Size, key: string, amount: number, thanks: boolean?, data: any? }
+export type Moment = { size: Size, key: string, amount: number, thanks: boolean?, first: boolean?, data: any? }
 export type Rules = { small: number, medium: number, big: number, hold: number }
 export type State = { queue: { Moment }, now: Moment?, since: number, rules: Rules, skipped: boolean }
 
@@ -29,7 +30,7 @@ function Moments.new(rules: Rules?): State
 		now = nil :: Moment?,
 		since = 0,
 		-- seconds on the screen. hold: this long a tap does nothing, it still belonged to the game
-		rules = rules or { small = 1.2, medium = 2.2, big = 4, hold = 0.4 },
+		rules = rules or { small = 1.2, medium = 2.6, big = 6, hold = 0.4 },
 		skipped = false,
 	}
 end
@@ -43,7 +44,7 @@ function Moments.add(state: State, moment: Moment)
 			end
 		end
 	end
-	table.insert(state.queue, table.clone(moment))
+	table.insert(state.queue, if moment.first then 1 else #state.queue + 1, table.clone(moment))
 end
 
 local function length(rules: Rules, size: Size): number
@@ -61,7 +62,7 @@ function Moments.step(state: State, now: number, busy: boolean): (Moment?, Momen
 		over, state.now, state.skipped = current, nil, false
 	end
 	for i, waiting in state.queue do
-		if waiting.size == "small" or not busy then
+		if waiting.size == "small" or waiting.first or not busy then
 			table.remove(state.queue, i)
 			state.now, state.since = waiting, now
 			return waiting, over
