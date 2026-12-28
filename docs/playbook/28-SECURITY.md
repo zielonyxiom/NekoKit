@@ -44,6 +44,7 @@ end)
 - **NaN** is a number, and every comparison with it is false. `if amount < 0 or amount > 99` lets it through, and then it poisons the save. Check it first.
 - Instances: `typeof(x) == "Instance"` **and** `x:IsDescendantOf(folder)`. A table can pretend to be an object with a `Price`. Better: send an id.
 - Tables: limit depth, count and keys. Unknown keys: refuse.
+- Calls that only **read** need a rate per player too, most of all when the answer is a big list.
 - Never `yield` between check and change. If you must (a data store, a purchase), lock the player for that action and check again afterwards.
 - Never send errors with details back. Say no, or nothing.
 - `RemoteFunction` from server to client: don't. The client can hang forever.

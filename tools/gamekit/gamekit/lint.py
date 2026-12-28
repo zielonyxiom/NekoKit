@@ -44,6 +44,7 @@ RULES = {
     "V012": ("warn", "old Roblox API"),
     "V013": ("error", "a client script asks for something that exists only on the server"),
     "V014": ("error", "LocalPlayer is nil on the server: take the player from the event"),
+    "V015": ("error", "used above the line that declares it, there it is an empty global (nil): move the 'local' up"),
 }
 
 # old name -> what to write today
@@ -84,6 +85,50 @@ RE_OLD_NEW = re.compile(r'Instance\.new\(\s*["\'](Body\w+)["\']')
 RE_OLD_CALL = re.compile(r":(FindPartOnRay\w*|SetPrimaryPartCFrame|connect)\s*\(")
 RE_SERVER_ONLY = re.compile(r'GetService\(\s*["\'](ServerStorage|ServerScriptService|DataStoreService|ConfigService|MemoryStoreService)["\']')
 RE_ATTR_MONEY = re.compile(r":GetAttribute\(\s*\"(Coins|Gems|Cash|Money|Level|Damage|Robux)\"", re.I)
+
+
+RE_BINDS = re.compile(r"\blocal\s+function\s+(\w+)|\blocal\s+([\w\s,:.?]+)|\bfor\s+([\w\s,:.?]+?)\s+in\b|\bfor\s+(\w+)|\bfunction\s+(\w+)\s*[(<]")
+RE_PARAMS = re.compile(r"\bfunction\b[^()]*\(([^)]*)")
+RE_TOP_LOCAL = re.compile(r"local\s+(?:function\s+)?(\w+)")
+ALWAYS_THERE = set("game workspace script plugin shared math table string task os debug coroutine utf8 buffer bit32 vector print warn error assert type typeof "
+                   "pairs ipairs next select unpack tostring tonumber pcall xpcall require wait spawn delay tick time newproxy rawget rawset rawequal rawlen "
+                   "setmetatable getmetatable Enum Instance Vector2 Vector3 CFrame Color3 UDim UDim2 TweenInfo Random Ray RaycastParams NumberRange "
+                   "NumberSequence ColorSequence Rect Region3 BrickColor DateTime Font".split())
+
+
+def _names(code: str) -> set[str]:
+    """names that this line declares: local, function, for, and what a function takes"""
+    out: set[str] = set()
+    for m in RE_BINDS.finditer(code):
+        for part in next(g for g in m.groups() if g is not None).split(","):
+            word = re.match(r"\s*(\w+)", part)
+            if word:
+                out.add(word.group(1))
+    for m in RE_PARAMS.finditer(code):
+        out.update(re.findall(r"(?:^|,)\s*(\w+)", m.group(1)))
+    return out
+
+
+def _too_early(codes: list[str]) -> list[tuple[int, str]]:
+    """(line, name) for a `local` of the file itself that is already used further up. Any other declaration of that name above it: silent."""
+    declared: set[str] = set()
+    used: dict[str, int] = {}
+    found, taking = [], False
+    for n, code in enumerate(codes, 1):
+        top = RE_TOP_LOCAL.match(code)
+        if top and top.group(1) in used and top.group(1) not in declared | ALWAYS_THERE:
+            found.append((used[top.group(1)], top.group(1)))
+        declared |= _names(code)
+        if taking:  # one parameter per line
+            declared.update(re.findall(r"(?:^|,)\s*(\w+)", code))
+        taking = bool(re.search(r"\bfunction\b[^()]*\([^()]*$", code)) or (taking and ")" not in code)
+        # not a field (.x), a method or a type (: x), a key (x =) or the name of a type
+        if "->" in code or re.match(r"\s*(export\s+)?type\s", code):
+            continue
+        for m in re.finditer(r"(?<![\w.])([A-Za-z_]\w*)(?=\s*(\(|\[|\.\w|:\w|\)|,|$|[-+*/<>~]|==|then\b|and\b|or\b|do\b))", code):
+            if not re.search(r"(:|->|\||&|<)\s*$", code[:m.start()]):
+                used.setdefault(m.group(1), n)
+    return found
 
 
 def _strip_strings_and_comments(line: str, in_block: bool) -> tuple[str, bool]:
@@ -138,11 +183,14 @@ def lint_text(text: str, rel: str) -> list[Finding]:
     has_pcall = "pcall" in text
     is_net = rel.replace("\\", "/").endswith("Net/init.luau")
     in_block = False
+    codes: list[str] = []
+    old_calls: list[tuple[int, str]] = []
     prev_code = ""  # last non-blank code line, to tell a new statement from a continued expression
     for idx, raw in enumerate(lines, 1):
         if re.search(r"--.*\b(TODO|FIXME)\b", raw):
             add("V008", idx)
         code, in_block = _strip_strings_and_comments(raw, in_block)
+        codes.append(code)
         stripped = code.strip()
         if not stripped:
             continue
@@ -152,8 +200,9 @@ def lint_text(text: str, rel: str) -> list[Finding]:
         if stripped.startswith("(") and _ends_callable(prev_code):
             add("V002", idx)
         prev_code = stripped
-        if RE_DEPRECATED.search(code):
-            add("V004", idx)
+        old_global = RE_DEPRECATED.search(code)
+        if old_global and not re.search(r"\bfunction\s+$", code[:old_global.start()]):
+            old_calls.append((idx, old_global.group(1)))
         if not is_net and RE_REMOTE_NEW.search(raw):
             add("V003", idx)
         if not is_net and RE_FIRE.search(code):
@@ -184,7 +233,13 @@ def lint_text(text: str, rel: str) -> list[Finding]:
                     break
             if not body_yields:
                 add("V005", idx)
-    return found
+    own = set().union(*map(_names, codes)) if codes else set()  # a function of the file itself may be called wait
+    for ln, name in old_calls:
+        if name not in own:
+            add("V004", ln)
+    for ln, name in _too_early(codes):
+        add("V015", ln, f": {name}")
+    return sorted(found, key=lambda f: f.line)
 
 
 def lint(paths: list[Path], root: Path, skip: tuple[str, ...] = ("Packages", "vendor", "ServerPackages", "node_modules")) -> list[Finding]:

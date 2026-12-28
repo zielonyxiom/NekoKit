@@ -196,6 +196,16 @@ class Lint(unittest.TestCase):
         self.assertEqual(rules('local s = game:GetService("ServerStorage")\n-- Players.LocalPlayer\n', "src/server/A.luau"), [])
         self.assertEqual(rules("local me = Players.LocalPlayer\n", "src/server/A.luau"), ["V014"])
         self.assertEqual(rules("local me = Players.LocalPlayer\n", "src\\server\\A.luau"), ["V014"])
+        # a variable below its first use
+        self.assertEqual(rules("local function show()\n\tprint(coins)\nend\nlocal coins = 0\nshow()\n", "src/A.luau"), ["V015"])
+        self.assertEqual(rules("local function a()\n\tb()\nend\nlocal function b() end\na()\n", "src/A.luau"), ["V015"])
+        for fine in ("local coins\nlocal function show()\n\tprint(coins)\nend\ncoins = 0\n", "local function f(coins)\n\tprint(coins)\nend\nlocal coins = 0\n",
+                     "print(x.coins, { coins = 1 })\nlocal coins = 0\n", "local function f(\n\tcoins: number,\n\tb: any\n)\n\tprint(coins)\nend\nlocal coins = 0\n",
+                     "type T = { make: (Coins) -> () }\nlocal t = {\n\tgo = nil :: ((Coins) -> ())?,\n}\nlocal Coins = {}\n", "print('coins') -- coins\nlocal coins = 0\n"):
+            self.assertEqual(rules(fine, "src/A.luau"), [], fine)
+        # an own function may be called wait, Roblox's old one not
+        self.assertEqual(rules("local function wait(n: number)\n\ttask.wait(n)\nend\nwait(1)\n", "src/A.luau"), [])
+        self.assertEqual(rules("wait(1)\n", "src/A.luau"), ["V004"])
         self.assertEqual(rules("local me = Players.LocalPlayer\n", "src/client/A.luau"), [])
 
     def test_paren_argument_is_not_a_statement(self):

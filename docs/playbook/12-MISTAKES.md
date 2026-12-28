@@ -57,6 +57,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 ## UI
 | What happened | Why | Rule |
 |---|---|---|
+| "Select all" could sell the rarest things too | It took every row | Rarest and favorites only by a single tap |
 | Popups, goals, prompts and talk on top of each other | Every feature showed itself | One gate decides (`Stage`) |
 | Icons off center or cut off, many times | Placed by eye | Measure centers, use measured outlines (`Outline`, `Icon`) |
 | Words overlapped in rows | `TextBounds` used for layout | `UIListLayout` with automatic size |
@@ -115,6 +116,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | What happened | Why | Rule |
 |---|---|---|
 | Server crashed at start | Line began with `(` | Assign to a local first |
+| A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
@@ -177,6 +179,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
+| We hunted a camera bug that wasn't there | The test tool itself reset the camera after each command | Read the log for what the tool changes, before you search your own code |
 | Our own check stopped correct code | The rule was written from memory, never compared with the real compiler | Try each rule on code that is right too, and ask the real tool first. An alarm that is wrong twice gets ignored |
 | An update of the kit nearly removed the owner's own changes | Files were compared by name only | Remember how each file looked, never overwrite a changed one |
 | The starter game had no floor. Every new player fell forever, and nobody knew for days | Tests, types and builds were green, but nobody had pressed Play in an empty place | Play the empty starter after each change to it. A green test is not a game |

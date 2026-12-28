@@ -54,6 +54,8 @@ State machine: idle, notice, chase, attack, lose track, return. Write each chang
 
 ## People (NPCs)
 Face the player, have an idle, move their arms when they talk, a short name, one job. When hit, they react.
+A player who is held or frozen needs a standing height computed from the body (R15: `HipHeight` plus half the root part. R6 has `HipHeight` 0, add the leg). Keep the height of the moment, and whoever was jumping floats.
+
 Avatars and their copies hang on `Motor6D` **or** on `AnimationConstraint`. Code that turns joints must know both, or the figure stands stiff:
 ```luau
 local function joint(model: Model, name: string): ((turn: CFrame) -> ())?

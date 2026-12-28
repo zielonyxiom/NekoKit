@@ -24,7 +24,7 @@ Too much for a one-room obby? Then use less. A small game may be five scripts. T
 ## Luau
 - `--!strict`, types on public functions. `task.wait`, `task.spawn`, `task.delay`.
 - Never start a line with `(`. It is read as a call on the line before.
-- `local x = ...` before use. A `nil` in the middle of a table breaks `#`.
+- `local x = ...` before use. Declared below, the name is an empty global further up, with no error (`gamekit lint` finds it). Take the editor's hint "shadows a global" as an error too. A `nil` in the middle of a table breaks `#`.
 - Bindables and remotes lose non-string keys and mixed tables, and copy everything. Send arrays or string keys.
 - No table or function creation in per-frame code. One Heartbeat per system.
 - Files over about 400 lines get split by job.

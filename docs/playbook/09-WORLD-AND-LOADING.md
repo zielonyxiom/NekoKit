@@ -19,6 +19,9 @@
 - After each terrain change: check trees, houses, paths, spawn points and enemies for floating or buried. `WorldCheck.report`.
 - Raycasts see a terrain change about a second later.
 - No tree on a road, in a doorway, or between a vehicle camera and the vehicle.
+- Waterfalls start at a rock lip and end in foam. A sheet of water that begins in the air looks broken.
+- Walk around every piece once, also behind it. That finds what floats.
+- Match a reference picture by measuring: read the colors at the same spots in both pictures. Correct the light first, textures second.
 - Scatter by script with rules (minimum distance, slope, not on paths) and a fixed seed, so it can be repeated.
 
 ## Performance
@@ -32,6 +35,7 @@
 
 Most useful fixes, in order: fewer different meshes and materials, join by color, `CastShadow = false` on small things, collision
 off on decoration, fewer transparent layers, fewer lights with shadows, streaming, fewer per-frame scripts.
+Shadows draw everything a second time. In one game only parts of 4 studs and more near the player kept their shadow: shadow draws went from 968 to 522, and nobody saw a difference.
 Measure before and after with the MicroProfiler or `Stats`, otherwise you are guessing.
 
 ## Streaming
