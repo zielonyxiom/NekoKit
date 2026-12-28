@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.2 (December 28, 2026)
+Your AI can draw clear cartoon icons from code, without Blender.
+- **UI guide:** an example icon as SVG with ink line, hard shadow and light edge, and the rules that keep it readable at 40 pixels.
+
 ## 2.11.1 (December 28, 2026)
 Three lessons from modeling weapons: the right proportion, a cheap outline, and skins judged on the model.
 - **Modeling guide:** check the main proportion with a number, a black outline from an inside-out shell, every skin rendered on the model.
