@@ -76,6 +76,14 @@ local stop = Aura.attach(axe, {
 - It must never tell the server anything. Damage and reach are decided there.
 - Only while the item is held, eight at once at most, off when far away. The tool does the last two.
 
+### Auras around characters and pets
+- **Judge it in the fullest scene, not on one model alone.** An aura that looked right alone became a wall of light with many side by side. One number for the size and one for the strength of **all** effects (`Aura.Size`, `Aura.Strong`), then a correction takes a minute.
+- **Strong and cheap:** one big flipbook picture behind the character (4 x 4 pictures, 12 a second), a turning ring as a decal on the ground, two or three small emitters. Six full areas of these cost us 2 frames a second on one PC (101 without, 99 with). Weak devices show only ring and picture.
+- A standing picture that starts at the ground is cut off by ground or water in a straight line. Leave its lowest sixth empty, fade it in slowly, and test it in water.
+- No strong `Highlight` fill: details vanish and it looks cheap. Thin outline, light tint, even less on the face.
+- Big versions: let the effect grow less than the model. Size to the power of 0.6 worked, but never under 80% of the full growth.
+- Emitters run only while they are on the screen. For a picture in the editor aim the camera first, then wait about 8 seconds. Fresh uploads can fail to load for a minute, even when they are approved.
+
 ## 5. Selling them
 Show the exact item, from every side, with its aura. Say what it does. Nothing random, unless you follow Roblox's rules for random items and show the odds. A strong paid item in a competitive game makes everybody else leave: sell looks there. More: `14-MONETIZATION.md`.
 
@@ -84,6 +92,7 @@ Show the exact item, from every side, with its aura. Say what it does. Nothing r
 - [ ] Different from its neighbors without color
 - [ ] Six sides looked at, the front is not paper
 - [ ] In the hand it hides neither the aim nor the enemy
+- [ ] The fullest scene of the game: still a picture, not a wall of light
 - [ ] Phone with eight players and eight auras still runs well
 - [ ] Aura gone after putting it away, dying and leaving
 - [ ] Icon made from the real model

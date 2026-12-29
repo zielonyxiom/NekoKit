@@ -23,6 +23,9 @@ local RunService = game:GetService("RunService")
 
 local Aura = {}
 local TAU = math.pi * 2
+-- One look at the fullest scene of the game, then correct all auras at once with these two
+Aura.Size = 1 -- of the circle, the sparkles and the reach of the light
+Aura.Strong = 1 -- 0 to 1: how clearly trails, sparkles and light are seen
 Aura.Far = 110 -- further away it is switched off
 Aura.Most = 8 -- never more than this many at once, your own always works
 
@@ -72,7 +75,7 @@ end
 -- Where bit i of n is after t seconds, seen from the pivot of the item.
 function Aura.spot(look: Look, i: number, n: number, t: number): Vector3
 	local a = i / n * TAU + t * (look.Pace or 0.25) * TAU
-	local lean, r = look.Lean or 0.3, look.Around * (if look.Own then 0.8 else 1)
+	local lean, r = look.Lean or 0.3, look.Around * Aura.Size * (if look.Own then 0.8 else 1)
 	local p = CFrame.Angles(0, 0, lean * 0.6)
 		* CFrame.Angles(lean, 0, 0)
 		* Vector3.new(math.cos(a) * r, 0, math.sin(a) * r)
@@ -165,7 +168,7 @@ function Aura.attach(host: PVInstance, look: Look): () -> ()
 		trail.Color = ColorSequence.new(look.Color)
 		trail.Lifetime, trail.MinLength, trail.LightEmission, trail.LightInfluence, trail.FaceCamera =
 			look.TrailTime or 0.7, 0.02, 0.6, 0, true
-		trail.Transparency = NumberSequence.new(0.3, 1)
+		trail.Transparency = NumberSequence.new(1 - 0.7 * Aura.Strong, 1)
 		trail.WidthScale = NumberSequence.new(1, 0)
 		trail.Parent = part
 		bit.Parent = folder
@@ -178,16 +181,17 @@ function Aura.attach(host: PVInstance, look: Look): () -> ()
 	head.WorldPosition = host:GetPivot() * Vector3.new(0, look.High, 0)
 	local light = Instance.new("PointLight")
 	light.Color, light.Range, light.Brightness, light.Shadows =
-		look.Color, if look.Own then 9 else 12, if look.Own then 0.7 else 1.2, false
+		look.Color, (if look.Own then 9 else 12) * Aura.Size, (if look.Own then 0.7 else 1.2) * Aura.Strong, false
 	light.Parent = head
 	local dots = Instance.new("ParticleEmitter")
 	dots.Texture = "rbxasset://textures/particles/sparkles_main.dds"
 	dots.Color = ColorSequence.new(look.Color:Lerp(Color3.new(1, 1, 1), 0.7), look.Color)
 	dots.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0),
-		NumberSequenceKeypoint.new(0.25, 0.27),
+		NumberSequenceKeypoint.new(0.25, 0.27 * Aura.Size),
 		NumberSequenceKeypoint.new(1, 0),
 	})
+	dots.Transparency = NumberSequence.new(1 - Aura.Strong)
 	dots.Lifetime, dots.Rate = NumberRange.new(0.6, 1.2), (look.Sparkles or 12) * (if look.Own then 0.6 else 1)
 	dots.Speed, dots.SpreadAngle = NumberRange.new(0.6, 2), Vector2.new(180, 180)
 	dots.LightEmission, dots.LockedToPart = 0.6, look.Own == true

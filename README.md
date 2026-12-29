@@ -24,16 +24,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.14.3** · changed December 29, 2026 · 48 guides · 37 skills · 14 agents · 33 commands · 69 genre sheets
+**Version 2.14.4** · changed December 29, 2026 · 48 guides · 37 skills · 14 agents · 33 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.14.4** Auras that stay beautiful when twenty of them stand side by side.
 - **2.14.3** No button on the screen is forgotten on a controller any more.
 - **2.14.2** A correction: waiting three minutes does not stop Studio from freezing.
-- **2.14.1** Test the impatient player: lessons from trying out live events.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -63,7 +63,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.14.3 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.14.4 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 

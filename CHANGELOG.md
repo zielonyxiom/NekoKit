@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.14.4 (December 29, 2026)
+Auras that stay beautiful when twenty of them stand side by side.
+- **`Aura.luau`:** one number for the size and one for the strength of all auras. Passed the type check, not played in Studio yet.
+- **Rare items guide:** strong auras that cost almost nothing, auras in water, big versions, and why a strong Highlight looks cheap.
+
 ## 2.14.3 (December 29, 2026)
 No button on the screen is forgotten on a controller any more.
 - **UI guide and skill:** a small table with mouse, touch and controller for every button outside of windows, before the screen counts as done.
