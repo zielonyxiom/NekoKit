@@ -30,7 +30,7 @@ local health = if ok then snapshot:GetValue("bossHealth") or BOSS_HEALTH else BO
 
 ## Live events and the admin panel
 Low gravity, golden hour, boss night: an event is easy to start and hard to end cleanly.
-- **One engine starts and ends all of them.** It promises the end, also when the event's own code breaks in the middle. `Events` in the ready systems does that: every change first says how to go back.
+- **One engine starts and ends all of them.** It promises the end, also when the event's own code breaks in the middle. `Events` in the ready systems does that: every change first says how to go back, and each step back runs on its own, so one error doesn't leave the rest behind.
 - Never "remember what I found, put it back later" when two things can change the same value (gravity, light, music). The second one finds the change of the first and brings that back forever. Either one event at a time, or `Wishes` in the ready systems: a list of who wants what, the strongest counts, the normal value comes from Config.
 - One queue for all titles and one sign at the top. A show that was started by another show stays silent.
 - Places come from Config, never from numbers of the first map.
@@ -39,8 +39,13 @@ Low gravity, golden hour, boss night: an event is easy to start and hard to end 
 
 **What makes people talk about an event** (seen in popular games, not measured by us):
 the whole map changes its look, the maker appears in person as a giant, everybody breaks one thing together, a villain with a story, a concert, creatures that come only now, a gift for everyone who is there, a countdown.
-- **A goal for everybody** grows with each player and shrinks when one leaves, but never ends by leaving: at least one more hit is needed. The prize goes once, to those who helped. `Together` in the ready systems does the counting.
+- **Worth building** when you can say in five words what the player **does**. Build-up, one shared task, a surprise, a reward. Only something to look at? Then it is the surprise inside another event.
+- **A goal for everybody** grows with each one who really helps, not with those who only stand there, and shrinks when a helper leaves. It never ends by leaving: at least one more hit is needed. Hits count double in the last seconds, so a small server can win too. The prize goes once, to those who helped. `Together` in the ready systems does the counting.
 - A festival, not a daily thing. Boosts that are too big or too often make the normal game feel slow afterwards.
+
+- **Games of moving and stopping** ("red light, green light"): half a second of grace plus a short slide for slow connections, and gates on the way, so nobody jumps to the goal. Test with a simulated **fair** runner on a bad line, not only with a cheater.
+- **Add the rewards up** as minutes of normal play, usual and best case. One "small" pay per second turned out to be twenty minutes.
+- A chance says 70%? Count what is on the screen after three seconds. Old things that stayed had made it 30%.
 
 **The admin panel**
 - Admin actions are checked on the server like any other message, by user id, and written into a log.

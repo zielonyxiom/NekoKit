@@ -18,7 +18,7 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Playtime` | gifts for minutes played | gifts that start again on a rejoin |
 | `Board` | the best players of all servers | too many saves, and then none works |
 | `Events` | live events, golden hour, boss night | an event that breaks and leaves low gravity behind |
-| `Together` | a goal for the whole server | a goal that nobody can reach any more after half have left |
+| `Together` | a goal for the whole server | a goal that grows because of people who only watch |
 | `Wishes` | gravity, light, music that several things change | the low gravity that stays forever |
 | `Moments` | showing gains, unlocks and purchases | five popups at once, and thanks before the item is there |
 | `Boosts` | 2x for ten minutes | boosts that multiply each other until the economy breaks |

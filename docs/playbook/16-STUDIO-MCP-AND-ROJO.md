@@ -49,7 +49,8 @@ No files, no git? Then deliver changes as a list, not as loose snippets:
 2. A small program applies it to a **copy** of the game's scripts. A change whose old text isn't there exactly once gets named, and then nothing is written at all.
 3. Type check and tests run on that copy.
 4. The steps for a person who does it by hand are printed from the same list, so both always say the same. Before you hand them over, count each old text in the place that is open now: exactly one match.
-5. Before you trust a copy as a backup, search it for the mark of cut-off output ("truncated", "...").
+5. The game moved on while you worked? Merge three ways (old state, theirs, yours) and run **all** tests again on the new copy. Red tests can also mean that the stand-in for a service is older than the game.
+6. Before you trust a copy as a backup, search it for the mark of cut-off output ("truncated", "...").
 
 ## A script that builds the map
 Such a script is a tool and a danger: running a broken one clears the finished map and builds nothing in its place.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.13.1 (December 29, 2026)
+Live events that small servers can win too.
+- **`Together` changed:** the goal grows with those who really help, not with everybody in the server. Copy the file again if you use it.
+- **Guide 47:** when an event is worth building, fair rules for slow connections, rewards counted in minutes of normal play.
+
 ## 2.13.0 (December 29, 2026)
 Clicks and hits sound at once, and a save test finds the field you forgot.
 - **`Sounds.luau`:** short sounds stay loaded, so they don't start late. `Sounds.missing()` names what didn't load. The method worked in a real game with `Sound`, this file was not run in Studio again after the change.

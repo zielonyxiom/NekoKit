@@ -1037,41 +1037,48 @@ test("Wishes: the strongest counts, any order of leaving ends at the normal valu
 	eq((pcall(Wishes.want, s, "Gravty", "a", 1)), false)
 end)
 
-test("Together: grows and shrinks with the players, ends once, leaving never ends it", function()
-	local goal = Together.new(function(players)
-		return 10 * players
+test("Together: grows and shrinks with those who help, ends once, leaving never ends it", function()
+	local goal = Together.new(function(helpers)
+		return 10 * helpers
 	end)
 	eq(goal.need, 10)
 	eq(Together.help(goal, 1, 1), false) -- not here yet
 	eq(goal.done, 0)
-	for id = 1, 3 do
+	for id = 1, 5 do
 		Together.join(goal, id)
 	end
-	eq(goal.need, 30)
-	eq(Together.help(goal, 1, 14), false)
+	eq(goal.need, 10) -- five watch, nobody helped
+	eq(Together.help(goal, 1, 9), false)
+	eq(goal.need, 10)
 	eq(Together.help(goal, 2, 9), false)
+	eq(goal.need, 20)
 	eq(Together.help(goal, 2, -5), false)
 	eq(Together.help(goal, 2, 0 / 0), false)
 	eq(#Together.winners(goal), 0)
-	-- 23 are done, for one player 10 would be enough: still one more hit
+	eq(Together.help(goal, 3, 5), false)
+	eq(goal.need, 30)
+	-- 23 are done, for one helper 10 would be enough: still one more hit
+	Together.leave(goal, 5) -- only watched
+	eq(goal.need, 30)
 	Together.leave(goal, 2)
 	eq(goal.need, 24)
 	Together.leave(goal, 3)
 	eq(goal.need, 24)
 	eq(goal.over, false)
 	Together.join(goal, 3)
-	Together.join(goal, 4)
+	eq(goal.need, 24)
+	eq(Together.help(goal, 4, 2), false) -- a third helper: 30 again
 	eq(goal.need, 30)
-	eq(Together.help(goal, 3, 1), false)
 	eq(Together.help(goal, 3, 99), true)
 	eq(goal.done, 30)
+	eq(goal.helped[3], 10)
 	eq(Together.help(goal, 1, 1), false)
 	Together.join(goal, 5)
 	eq(goal.need, 30)
-	-- 2 helped but left, 4 and 5 only watched
-	eq(table.concat(Together.winners(goal), " "), "1 3")
-	eq(table.concat(Together.winners(goal, 7), " "), "1 3")
-	eq(table.concat(Together.winners(goal, 8), " "), "1")
+	-- 2 helped but left, 5 only watched
+	eq(table.concat(Together.winners(goal), " "), "1 3 4")
+	eq(table.concat(Together.winners(goal, 9), " "), "1 3")
+	eq(table.concat(Together.winners(goal, 10), " "), "3")
 end)
 
 test("Moments: one after the other, small gains add up, big ones wait for a calm second", function()
