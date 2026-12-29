@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.13.0 (December 29, 2026)
+Clicks and hits sound at once, and a save test finds the field you forgot.
+- **`Sounds.luau`:** short sounds stay loaded, so they don't start late. `Sounds.missing()` names what didn't load. The method worked in a real game with `Sound`, this file was not run in Studio again after the change.
+- **Guides:** the save test that finds the most, one shared number for every limit, badges from saved numbers, taking a paid thing out, hints that end, a way out of every camera mode.
+
 ## 2.12.0 (December 28, 2026)
 Hundreds of icons go into Roblox with a handful of uploads.
 - **New command `gamekit bundle`:** packs PNGs into a few `.glb` files and writes the script that reads all picture ids in Studio. The way was used for 203 pictures in 6 uploads. The command itself has not been through an upload yet.

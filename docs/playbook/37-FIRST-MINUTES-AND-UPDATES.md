@@ -38,7 +38,7 @@ Rules:
 Later players know the lobby and like it. New ones don't. So give the first visit its own way (we built this after our launch, its effect is **not measured yet**):
 1. Start button is the only big thing. It leads straight into the game, or to a friend who is playing.
 2. The first goal is in sight when the screen opens.
-3. Skip shops, updates and daily gifts until the first round is over.
+3. Skip shops, updates and daily gifts until the first round is over. Asking for a like too: once, late, after a good moment.
 4. Hard parts help secretly: the vehicle steers toward the goal while the player holds forward, and lets go as soon as they steer themselves. Help that moves something runs until the thing **stands still**, not until the text changes. Ours let go a little early and the car drove into a tree.
 5. Save "has played" the moment the round starts, so nobody is sent twice.
 6. Playing alone works. Waiting for a second player is a choice, never a wall.

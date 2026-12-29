@@ -29,6 +29,8 @@ Too much for a one-room obby? Then use less. A small game may be five scripts. T
 - No table or function creation in per-frame code. One Heartbeat per system.
 - Files over about 400 lines get split by job.
 - Errors from outside (DataStore, Marketplace, Teleport, HTTP) always in `pcall`, with a retry that waits longer each time, and an end.
+- A limit that players see (wall, locked zone, reach) holds for the camera, the aim helper, the markers **and** the server check. The number lives in one shared function that all of them ask.
+- Badges and other one-time things: decide from the saved numbers ("has 100 or more"), not from the moment it happens. Old players get them on the next visit, and a failed call to Roblox just tries again.
 - `WaitForChild` without a time limit hides bugs. Give it one and handle nil.
 
 ## Security

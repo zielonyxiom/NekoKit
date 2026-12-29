@@ -31,6 +31,10 @@ Decide in `GDD.md` whether the game sells anything, and what it never sells.
 3. Create once. Write ids into Config and `docs/PRODUCTS.md` at once. Never create them again: duplicates can't be cleaned up nicely.
 4. Buy each once with a test receipt: arrives once, saved, works.
 
+**Taking a paid thing out** is one step with five places: shop card, text of bundles that contained it, gifts, the sale switch on Roblox, the test list. Miss one, and somebody pays for nothing. Those who bought it keep it or get something of the same worth.
+
+**Pictures of passes and products** are cut to a circle. Keep the thing inside about 80% of the radius.
+
 ## Friends and members
 Rewards for playing with friends are allowed when both sides win and nobody has to spam. Roblox has its own invite prompt, use that.
 Membership benefits: check the current name and API in the docs, they were changed in 2026.

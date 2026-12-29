@@ -17,6 +17,7 @@
 --	Sounds.at("tree_fall", position)          -- in the world
 --	Sounds.music("calm")                      -- fades over from the old track, nil stops it
 --	Sounds.volume("Music", 0.6)               -- for the settings menu: Master, Music, Sfx, Ambience
+--	print(table.concat(Sounds.missing(), ", "))  -- a few seconds after the start: names that are still not loaded
 --	Sounds.duck(0.4, 2)                       -- music down to 40% for 2 seconds, for a warning
 --
 -- Never the same variant twice in a row, a slightly different speed each time, a limit per kind, and nothing far away is started.
@@ -42,6 +43,7 @@ local faders: { [string]: AudioFader } = {}
 local root: Folder? = nil
 local lastPick: { [string]: number } = {}
 local playing: { [string]: number } = {}
+local held: { [string]: { AudioPlayer } } = {}
 local told: { [string]: boolean } = {}
 local track: { name: string, player: AudioPlayer, fader: AudioFader }? = nil
 local ducks = 0
@@ -93,13 +95,44 @@ local function build(): Folder
 	return folder
 end
 
+-- Roblox unloads a sound that nothing holds, and the next one starts a quarter second late. So one silent copy of each
+-- variant stays, without a wire, and nobody hears it. Not for music: long files, and a late start hides in the fade
+local function hold(name: string, def: Def)
+	for _, player in held[name] or {} do
+		player:Destroy()
+	end
+	held[name] = {}
+	if def.group == "Music" then
+		return
+	end
+	for _, id in def.ids do
+		table.insert(held[name], make("AudioPlayer", build(), { Name = `Hold_{name}`, Asset = id }))
+	end
+end
+
 function Sounds.setup(list: { [string]: Def })
 	build()
 	for name, def in list do
 		assert(#def.ids > 0, `[Sounds] {name} has no ids`)
 		assert(faders[def.group or "Sfx"], `[Sounds] {name}: unknown group {def.group}`)
 		defs[name] = def
+		hold(name, def)
 	end
+end
+
+-- Names with at least one variant that is not loaded. Wrong id, no permission, or simply too early
+function Sounds.missing(): { string }
+	local out: { string } = {}
+	for name, players in held do
+		for _, player in players do
+			if not player.IsReady then
+				table.insert(out, name)
+				break
+			end
+		end
+	end
+	table.sort(out)
+	return out
 end
 
 local function find(name: string): Def?

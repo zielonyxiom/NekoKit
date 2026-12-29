@@ -19,6 +19,7 @@ Two things at once? The upper one wins. Turn the lower ones down for a moment, d
 - **Layers:** a body (low, the weight), a detail (high, the material), a tail (the room). An axe hit is a thud, a crack and a little echo.
 - **Variants:** three to five for what is heard often, never the same twice in a row, speed 0.94 to 1.06.
 - **Start at once:** cut silence at the front. 50 ms of nothing feels like lag.
+- **Keep it loaded:** Roblox unloads a sound that nothing holds, and the next click is a quarter second late. One silent copy of each short sound stays in `SoundService`. `Sounds.luau` does that by itself since 2.13, `Sounds.missing()` names what isn't loaded. Check an old `Sound` right when it starts: `TimeLength` must be over 0.
 - **Grow with success:** the fifth hit in a row a little higher. The rare drop has its own sound that is used for nothing else.
 - **Length:** clicks under 0.15 s, hits under 0.6 s, rewards up to 2 s.
 - **Silence is a tool.** Before the monster comes, take the birds away.

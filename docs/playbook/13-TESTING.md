@@ -69,6 +69,12 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 Modules can all be right and still not fit together. Put the real server script into a mock outside of Studio: small stand-ins for the services it asks for and a fake save library, a table is enough. Then let a player join, do the main thing, leave and come back. It runs in about a second and finds mistakes **between** modules.
 What the engine does itself (physics, streaming, real saving) stays a test in Studio.
 
+## The save test that finds the most
+1. Fill **every** field of the save with a value that is not the default: numbers 7, 8, 9, every list with one entry, every switch the other way.
+2. Leave. Join on another server.
+3. Compare field by field, by a script. A field that was added later and forgotten in the saving, loading or migration shows at once.
+Use a test store or a second account, never a real player's save.
+
 ## On GitHub, by itself
 A new game brings `.github/workflows/check.yml`. After every push GitHub installs the tools, builds the game, runs the tests, and checks types, usual mistakes and format. A red cross means: open it, the first red line is the reason.
 - Free in a public repository. In a private one it uses the free minutes of your account, about one per run.
