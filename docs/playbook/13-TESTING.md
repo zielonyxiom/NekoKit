@@ -35,6 +35,7 @@ The best test: somebody who has never seen it, no help, you say nothing. Write d
 
 ## Bugs
 `docs/QA.md`: where, steps, expected, seen, how bad. Order: loses progress or money > can't play on > confusing > ugly.
+**A fault that comes and goes:** a few good runs prove nothing. Write how often it worked ("5 of 6"), not "fixed", and compare with an empty place and with the last good version.
 Fix the cause, then test the neighbours of the fix. Then run the first steps of the short test again.
 
 ## What an agent can't check

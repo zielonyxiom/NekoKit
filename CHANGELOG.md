@@ -1,8 +1,13 @@
 # Changelog
 
+## 2.14.2 (December 29, 2026)
+A correction: waiting three minutes does not stop Studio from freezing.
+- **Taken out:** that tip from 2.14.1. It froze after eight quiet minutes too, the cause is unknown.
+- **Testing guide:** how to treat faults that come and go. Count the runs, don't write "fixed".
+
 ## 2.14.1 (December 29, 2026)
 Test the impatient player: lessons from trying out live events.
-- **Guides:** minigames with a countdown, decoration that blocks the view from the sides, tints at night, and Studio tests that don't crash.
+- **Guides:** minigames with a countdown, decoration that blocks the view from the sides, and tints at night.
 
 ## 2.14.0 (December 29, 2026)
 A script now looks at your screens too, and finds what a tired eye misses on a phone.

@@ -39,7 +39,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Long output or a long script comes back cut (seen at about 100,000 letters) | Read and write in parts, then compare the length with the file |
 | A backup of scripts from Studio | Compare length and a checksum of every script with the live one after each copy. "Take the newest file" once picked old ones |
 | Settings can't be written | Some properties need the owner's hand. Ask for exactly that one click |
-| Studio crashes when a test starts | Leave it alone for about three minutes after opening a big place or stopping a playtest. Starting earlier crashed ours several times |
+| Studio freezes or crashes when a test starts, but not always | Save first. Then compare: an empty place, and the last good version of yours. Waiting a few minutes looked like a cure for us and wasn't, the cause is still unknown |
 | In a test with two players a window is "not responsive" | It can say so for minutes and still answer. Ask each window directly before you give up |
 | Studio is slow | Fewer windows, no big joins, save, restart it only after the owner agrees |
 

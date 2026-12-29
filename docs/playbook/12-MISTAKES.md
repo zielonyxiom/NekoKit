@@ -198,6 +198,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
+| We wrote down a cure for a crash, and it came back | A few good runs were taken as proof | Count: "5 of 6", and name the cause or say that it is unknown |
 | A test stayed green on code that was gone | It read an old copy | Break the code once on purpose after writing a test |
 | A backup held old scripts | "The newest file" was the wrong one | Length and checksum of every script against the live one |
 | We hunted a camera bug that wasn't there | The test tool itself reset the camera after each command | Read the log for what the tool changes, before you search your own code |
