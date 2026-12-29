@@ -37,6 +37,8 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Everything else about sound and music: `43-SOUND-AND-MUSIC.md`.
 
 ## Particles and effects
+- An effect as large as its object washes out the whole screen when the camera is close. Fade it by distance.
+- `BillboardGui.DistanceLowerLimit` did nothing when we measured it. Set the size by script.
 - Shape first: a few big readable pieces beat 300 dots.
 - Color from the palette. Alive for 0.3 to 1 s. Gravity on chips.
 - Nothing stays: emit a number, then clean up.

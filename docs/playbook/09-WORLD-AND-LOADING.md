@@ -39,6 +39,7 @@
 Most useful fixes, in order: fewer different meshes and materials, join by color, `CastShadow = false` on small things, collision
 off on decoration, fewer transparent layers, fewer lights with shadows, streaming, fewer per-frame scripts.
 Shadows draw everything a second time. In one game only parts of 4 studs and more near the player kept their shadow: shadow draws went from 968 to 522, and nobody saw a difference.
+In a crowded scene, shadows only for what is near **and** in view brought 2.0 down to 1.2 million shadow triangles and 83 up to 103 frames a second.
 Measure before and after with the MicroProfiler or `Stats`, otherwise you are guessing.
 
 ## Streaming

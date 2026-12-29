@@ -65,6 +65,7 @@ jobs:
           ~/bin/rokit install --no-trust-check
           lune run ../systems/run.luau
           lune run ../tests/icon.luau
+          lune run ../tests/uicheck.luau
       - name: Format
         working-directory: base
         run: stylua --check src tests ../tools ../systems ../tests

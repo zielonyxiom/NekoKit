@@ -54,6 +54,9 @@ afar, its own small game, its own reward, a sign that leads there. Hide two or t
 - Vehicles, doors and shops work for the full crew at once.
 - Rewards are per player, not first come first served, unless that is the game.
 
+## Steps between zones
+Don't choose round prices. Simulate the minutes a normal player needs per zone (`gamekit economy`) and let them grow evenly, for example 4, 6, 9, 13. One zone that takes three times as long as the one before feels like a wall.
+
 ## Economy on one page
 Make a table before writing Config: earnings per minute at minute 1, 10, 60 and day 3, price of each unlock, minutes to reach it.
 - Early unlocks: 1 to 3 minutes. Later ones grow, but the next one is always visible.

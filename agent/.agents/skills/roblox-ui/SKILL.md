@@ -13,6 +13,7 @@ Page: `docs/playbook/08-UI.md`. Look: `docs/DESIGN.md`. Screenshots to follow, o
 5. **States**: empty, normal, too poor, owned, locked, loading, huge numbers, long names.
 6. **Feedback**: hover, press, sound, open and close motion, result of the action. Getting something goes through one system (`Moments`).
 7. **Measure**: icon center against badge center under 1 px, everything inside its frame and inside the screen. Print the numbers.
+   Phone: `UiCheck.report(PlayerGui)` in the device emulator, for each window.
 8. **Pictures** at 1920x1080, 1366x768, 844x390, 667x375. Look at each. Then touch, mouse, controller.
 9. Fix what looks cheap: `docs/playbook/02-ANTIRULES.md`.
    Icons unclear at button size? "Icons drawn from code" in `docs/playbook/08-UI.md`. There is a reference? Measure it first, the section below that one.

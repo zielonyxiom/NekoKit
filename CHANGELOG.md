@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.14.0 (December 29, 2026)
+A script now looks at your screens too, and finds what a tired eye misses on a phone.
+- **New tool `UiCheck`:** text and buttons outside the safe part, under Roblox's own buttons, stick or jump button, too small for a thumb, or on top of each other. Its rules are tested, it was not run in Studio yet.
+- **Guides:** the device emulator instead of a small window, marks on notch phones, shadows only near and in view, request limits that allow two quick taps, even steps between zones.
+
 ## 2.13.1 (December 29, 2026)
 Live events that small servers can win too.
 - **`Together` changed:** the goal grows with those who really help, not with everybody in the server. Copy the file again if you use it.
