@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.14.1 (December 29, 2026)
+Test the impatient player: lessons from trying out live events.
+- **Guides:** minigames with a countdown, decoration that blocks the view from the sides, tints at night, and Studio tests that don't crash.
+
 ## 2.14.0 (December 29, 2026)
 A script now looks at your screens too, and finds what a tired eye misses on a phone.
 - **New tool `UiCheck`:** text and buttons outside the safe part, under Roblox's own buttons, stick or jump button, too small for a thumb, or on top of each other. Its rules are tested, it was not run in Studio yet.

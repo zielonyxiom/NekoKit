@@ -86,6 +86,7 @@ It prints a line for `Presets/Gradients.luau` and draws the plain mix above the 
 - **Trails and beams**: strong at the tool, clear at the end. `LightEmission` near 1 for energy in the dark, near 0 for dust. In front of a bright sky 1 loses its color, take about 0.4 by day.
 - **Meshes**: a small palette texture with vertical ramps gives every face a gradient for one draw call. Light top, darker foot, and things stand better on the ground.
 - **Terrain**: material colors 5 to 10% apart, never the default green.
+- A tint on top of a dark night turns water black. The darker the light already is, the weaker the tint.
 - **ColorCorrection** last and small: saturation within ±0.15, contrast within ±0.15. If you need more, the colors below are wrong.
 
 ## Check

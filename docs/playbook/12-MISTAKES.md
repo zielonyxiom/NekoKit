@@ -139,6 +139,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
 | Some players missed a step of the match | A state lasted less than a frame, the client waited to see it | React to the new state, never require that the one before was seen |
+| Players were out of a minigame without knowing why | They ran off during the countdown, we had only tested patient ones | Test the impatient player, longer start field, one hint |
 | The broken tutorial was never noticed | A flag for Studio marked every tester as finished with it | Test as a brand new player, and search for such flags |
 | A vehicle lay in the sea and nobody helped | "In the water" was measured by the height of the driver, and a tall truck floats | Also cast a ray down and look at what is below |
 | A repair changed nothing | The new function was written, but never called | After a fix, search for its call and see the effect once |

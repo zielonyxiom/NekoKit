@@ -43,7 +43,9 @@ the whole map changes its look, the maker appears in person as a giant, everybod
 - **A goal for everybody** grows with each one who really helps, not with those who only stand there, and shrinks when a helper leaves. It never ends by leaving: at least one more hit is needed. Hits count double in the last seconds, so a small server can win too. The prize goes once, to those who helped. `Together` in the ready systems does the counting.
 - A festival, not a daily thing. Boosts that are too big or too often make the normal game feel slow afterwards.
 
-- **Games of moving and stopping** ("red light, green light"): half a second of grace plus a short slide for slow connections, and gates on the way, so nobody jumps to the goal. Test with a simulated **fair** runner on a bad line, not only with a cheater.
+- **Games of moving and stopping** ("red light, green light"): half a second of grace plus a short slide for slow connections, and gates on the way, so nobody jumps to the goal. Test with a simulated **fair** runner on a bad line, not only with a cheater. Compare the way to the goal at full speed with the time of the first danger: ours could be won before the first look.
+- **Test the impatient player.** Whoever ran off during the countdown was out, and nobody told them. Give a longer start field in the first seconds and one short hint for those who come from the side.
+- Look at big decoration from the **outermost** places where players stand, not only from the middle. It blocks the view and the shots of those at the sides.
 - **Add the rewards up** as minutes of normal play, usual and best case. One "small" pay per second turned out to be twenty minutes.
 - A chance says 70%? Count what is on the screen after three seconds. Old things that stayed had made it 30%.
 
