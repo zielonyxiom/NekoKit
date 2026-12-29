@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.14.5 (December 29, 2026)
+Explosions from a few drawn frames instead of round clouds, and they show up on time.
+- **Game feel guide:** how to step through a sheet of frames, and why the first effect often comes late.
+
 ## 2.14.4 (December 29, 2026)
 Auras that stay beautiful when twenty of them stand side by side.
 - **`Aura.luau`:** one number for the size and one for the strength of all auras. Passed the type check, not played in Studio yet.

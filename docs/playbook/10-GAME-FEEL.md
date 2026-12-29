@@ -37,6 +37,15 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Everything else about sound and music: `43-SOUND-AND-MUSIC.md`.
 
 ## Particles and effects
+- **Explosions:** balls and round soft clouds look cheap. A few drawn frames (star, fire, smoke that tears open) on one billboard look far better:
+```lua
+-- sheet: ImageLabel in a BillboardGui, 4 x 4 frames of 256 pixels
+for i = 0, 15 do
+	sheet.ImageRectOffset = Vector2.new(i % 4, i // 4) * 256
+	task.wait(1 / 24)
+end
+```
+- A picture that is shown for the first time can come about 0.2 seconds late, **even after preloading**. Keep each effect sheet on the screen beforehand, one point small and nearly clear.
 - An effect as large as its object washes out the whole screen when the camera is close. Fade it by distance.
 - `BillboardGui.DistanceLowerLimit` did nothing when we measured it. Set the size by script.
 - Shape first: a few big readable pieces beat 300 dots.
