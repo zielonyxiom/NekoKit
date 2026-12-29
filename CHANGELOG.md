@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.14.3 (December 29, 2026)
+No button on the screen is forgotten on a controller any more.
+- **UI guide and skill:** a small table with mouse, touch and controller for every button outside of windows, before the screen counts as done.
+
 ## 2.14.2 (December 29, 2026)
 A correction: waiting three minutes does not stop Studio from freezing.
 - **Taken out:** that tip from 2.14.1. It froze after eight quiet minutes too, the cause is unknown.

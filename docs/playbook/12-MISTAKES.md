@@ -68,6 +68,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Turning 3D models in item cards looked buggy | Many `ViewportFrame`s with fake shadows | One still picture per model, shadow baked in |
 | Window titles lay under Roblox's own buttons on phones | Tested in a small window, not in the emulator | Emulator, `TopbarInset`, `UiCheck` |
 | Marks stood beside their target on notch phones | Two screens with different zero points | Add the offset of the safe part |
+| The main upgrade button had no controller key, for three versions | The controller test only looked at windows | A table of all HUD buttons with key, touch and controller |
 | Clicks sounded a quarter second late | Roblox had unloaded the sound | Keep one silent copy (`Sounds.luau` does) |
 | Icons were blurry on the reward screen | A small cell of a sheet was stretched | Own picture of 1024 for each icon that is shown big |
 | Icons were sent back three times | "Similar" was judged by eye | Measure lines, tones and gradient of the reference first, compare enlarged side by side |
