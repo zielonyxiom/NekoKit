@@ -680,6 +680,34 @@ def cmd_place(a: argparse.Namespace) -> int:
     return rep.emit(False)
 
 
+def cmd_patch(a: argparse.Namespace) -> int:
+    from . import patch
+    rep, root = Report("patch"), Path(a.game)
+    try:
+        if not root.is_dir():
+            raise ValueError(f"{root} is not a folder")
+        got = patch.plan(root, patch.read(Path(a.changes).read_text(encoding="utf-8")))
+        for w in got["wrong"]:
+            rep.fail(f"{w['file']} (change in line {w['line']})", w["why"])
+        files = got["files"]
+        rep.data = {k: got[k] for k in ("done", "already", "wrong")} | {"files": [str(f) for f in files]}
+        rep.skipped = [f"{d['file']} (line {d['line']}) has it already" for d in got["already"]]
+        if got["wrong"]:
+            rep.notes.append(f"nothing was written. {len(got['done'])} changes would fit. The game has changed at the places above: look there, then correct the list")
+        elif not files:
+            rep.notes.append("nothing to do")
+        elif a.write or a.out:
+            patch.write(root, files, Path(a.out) if a.out else None)
+            rep.ok.append(f"{len(got['done'])} changes in {len(files)} files written{' into ' + a.out if a.out else ''}")
+            rep.notes.append("now the type check and the tests" if a.out else f"the old files lie in {patch.UNDO}. Now the type check and the tests")
+        else:
+            rep.ok.append(f"all {len(got['done'])} changes fit, in {len(files)} files")
+            rep.notes.append("only looked. --write does it, --out FOLDER does it in a copy")
+    except (OSError, ValueError) as e:
+        rep.fail(a.changes, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_find(a: argparse.Namespace) -> int:
     from .find import search
     rep = Report("find")
@@ -875,6 +903,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--most", type=int, default=12, help="how many rows of each list")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_place)
+
+    s = sub.add_parser("patch", help="many exact changes in many files, all of them or none, and it says where the game has changed")
+    s.add_argument("changes", help="text file: file name, <<<<<<< SEARCH, old lines, =======, new lines, >>>>>>> REPLACE, and so on")
+    s.add_argument("game", nargs="?", default=".", help="folder with the scripts, also one from gamekit place --scripts")
+    s.add_argument("--write", action="store_true", help="really do it. The old files are kept in .nekokit/before-patch")
+    s.add_argument("--out", metavar="FOLDER", help="write a changed copy instead")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_patch)
 
     s = sub.add_parser("errors", help="the Output window in plain words: what each error means, where it is, what to do")
     s.add_argument("file", nargs="?", help="a text file with the copied lines. Without it: what is piped in")

@@ -58,8 +58,17 @@ It compares names, numbers and scripts, not colors or places of parts.
 
 ## Code changes for a game that lives only in Studio
 No files, no git? Then deliver changes as a list, not as loose snippets:
-1. The list has the script, the old text and the new text of every change.
-2. A small program applies it to a **copy** of the game's scripts. A change whose old text isn't there exactly once gets named, and then nothing is written at all.
+1. Get the scripts as files: `gamekit place Game.rbxl --scripts scripts`. Write one text file with every change, old lines and new lines:
+   ```text
+   ServerScriptService/Main.server.luau
+   <<<<<<< SEARCH
+   local PRICE = 10
+   =======
+   local PRICE = 25
+   >>>>>>> REPLACE
+   ```
+   Whole lines, exactly as they stand there. No old lines: a new file. Nothing below `=======`: the lines go away. `SEARCH x2`: it must be there twice.
+2. `gamekit patch changes.md scripts` looks if all of them fit, `--out copy` writes a changed **copy**, `--write` changes the folder itself. One change that doesn't fit gets named, and then nothing is written at all. A newer copy of the game tomorrow? Run the same file again: it says what is in already and where the game has changed.
 3. Type check and tests run on that copy.
 4. The steps for a person who does it by hand are printed from the same list, so both always say the same. Before you hand them over, count each old text in the place that is open now: exactly one match.
 5. The game moved on while you worked? Merge three ways (old state, theirs, yours) and run **all** tests again on the new copy. Red tests can also mean that the stand-in for a service is older than the game.

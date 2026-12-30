@@ -69,6 +69,7 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 
 ## Test the real server script
 Modules can all be right and still not fit together. Put the real server script into a mock outside of Studio: small stand-ins for the services it asks for and a fake save library, a table is enough. Then let a player join, do the main thing, leave and come back. It runs in about a second and finds mistakes **between** modules.
+Use it for what is slow to try by hand: a player leaves between two hits, midnight, two servers on the same day, a boss that interrupts, a save from last month.
 What the engine does itself (physics, streaming, real saving) stays a test in Studio.
 
 ## The save test that finds the most

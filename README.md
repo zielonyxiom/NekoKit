@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.20.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 37 commands · 69 genre sheets
+**Version 2.21.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 38 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.21.0** Big updates without broken scripts: many exact changes at once, all of them or none.
 - **2.20.0** Look into a saved Studio file without Studio: what got lost, which script was cut off, and code that hides in free models.
 - **2.19.0** Buttons inside Roblox Studio: a NekoKit panel that finds world mistakes and changes light and colors with one click.
-- **2.18.1** Four more lessons from a running game: clear touch buttons, a calm tutorial, one answer per question, and signs missing in screenshots.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.20.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.21.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
@@ -610,6 +610,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `page` | your whole game on one page: what works, what is next, mistakes, prices, last changes |
 | `errors` | the Output window in plain words: what an error means, which line, what to do |
 | `place` | looks into a saved Studio file: what is in it, strange code, all scripts as files, what got lost since an older save |
+| `patch` | many exact changes at once, all of them or none, and it says where the game has changed |
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
 | `plugin` | puts the NekoKit panel into Roblox Studio, `--remove` takes it out |
 | `system` | lists the ready systems, or puts some into your game |

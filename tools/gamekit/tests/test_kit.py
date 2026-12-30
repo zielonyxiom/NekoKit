@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gamekit import (  # noqa: E402
     errors,
     page,
+    patch,
     place,
     plugin,
     unpack,
@@ -207,6 +208,13 @@ class Lint(unittest.TestCase):
         self.assertEqual(said["missed"][0]["change"], "true to false")
         self.assertIn(">=", (tmp / "logic.lua").read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
+            faults.probe(tmp, [tmp / "logic.lua"], f'"{sys.executable}" -c "raise SystemExit(1)"')
+        # a test may start through any script, only heavy files stay behind, and it says which
+        (tmp / "run.sh").write_text("exit 0\n", encoding="utf-8")
+        (tmp / "big.png").write_bytes(b"x")
+        look = f'"{sys.executable}" -c "import os; raise SystemExit(0 if os.path.exists(\'run.sh\') else 1)"'
+        self.assertEqual(faults.probe(tmp, [tmp / "logic.lua"], look)["caught"], 0)
+        with self.assertRaisesRegex(ValueError, "big.png"):
             faults.probe(tmp, [tmp / "logic.lua"], f'"{sys.executable}" -c "raise SystemExit(1)"')
         shutil.rmtree(tmp)
 
@@ -880,6 +888,55 @@ class Studio(unittest.TestCase):
     def _item(cls: str, name: str, inside: str = "", source: str = "", more: str = "") -> str:
         code = f'<ProtectedString name="Source"><![CDATA[{source}]]></ProtectedString>' if source else ""
         return f'<Item class="{cls}"><Properties><string name="Name">{name}</string>{code}{more}</Properties>{inside}</Item>'
+
+    def test_patch_does_all_or_nothing(self):
+        tmp = Path(tempfile.mkdtemp())
+        game = tmp / "game"
+        (game / "Server").mkdir(parents=True)
+        main, config = game / "Server/Main.server.luau", game / "Config.luau"
+        main.write_bytes(b"local a = 1\r\nlocal data = 10\r\nif a then\r\n\tgive()\r\nend\r\ngive2()\r\nx()\r\nx()\r\n")
+        config.write_bytes("return { Name = \"Żółty\" }\n".encode())
+        (game / "SCRIPTS.txt").write_text("file\tchecksum\tlines\tplace\nServer/Main.server.luau\tx\t1\tServerScriptService.Main\n", encoding="utf-8")
+
+        def one(file: str, old: str, new: str, times: str = "") -> str:
+            return f"{file}\n<<<<<<< SEARCH{times}\n{old}{chr(10) if old else ''}=======\n{new}{chr(10) if new else ''}>>>>>>> REPLACE\n"
+
+        def plan(*parts: str) -> dict:
+            return patch.plan(game, patch.read("# My update\n\n" + "\n".join(parts)))
+
+        good = [one("### `Server/Main.server.luau`", "local a = 1", "local a = 2"), one("", "\tgive()", "\tgive()\n\tthank()"), one("ServerScriptService.Main", "x()", "y()", " x2"),
+                one("Server/Main.server.luau", "give2()", ""), one("New/Extra.luau", "", "return {}")]
+        try:
+            before = main.read_bytes()
+            got = plan(*good, one("Config.luau", "return { Name = \"Green\" }", "x"))
+            self.assertEqual((len(got["done"]), len(got["wrong"])), (5, 1))
+            self.assertEqual(main.read_bytes(), before, "planning writes nothing")
+            self.assertIn("different", plan(one("Server/Main.server.luau", "if a then\n\ttake()", "x"))["wrong"][0]["why"])
+            self.assertIn("only spaces", plan(one("Server/Main.server.luau", "  give()", "x"))["wrong"][0]["why"])
+            self.assertIn("found 2 times", plan(one("Server/Main.server.luau", "x()", "y()"))["wrong"][0]["why"])
+            self.assertEqual(len(plan(one("Server/Main.server.luau", "a = 1", "a = 3"))["wrong"]), 1, "whole lines only")
+            # 'end' stands there anyway: that doesn't mean the change is in already
+            self.assertEqual(len(plan(one("Server/Main.server.luau", "\tgive()\nend", "end"))["done"]), 1)
+            got = plan(*good)
+            self.assertFalse(got["wrong"])
+            patch.write(game, got["files"], tmp / "copy")
+            self.assertEqual(main.read_bytes(), before)
+            patch.write(game, got["files"])
+            self.assertEqual(main.read_bytes(), b"local a = 2\r\nlocal data = 10\r\nif a then\r\n\tgive()\r\n\tthank()\r\nend\r\ny()\r\ny()\r\n")
+            self.assertEqual((tmp / "copy/Server/Main.server.luau").read_bytes(), main.read_bytes())
+            self.assertEqual((game / patch.UNDO / "Server/Main.server.luau").read_bytes(), before)
+            self.assertEqual((game / "New/Extra.luau").read_text(encoding="utf-8"), "return {}\n")
+            # a second time: what is in stays, and what was only taken out can't be proven
+            again = plan(*good[:3], good[4])
+            self.assertEqual((len(again["already"]), len(again["done"]), again["files"]), (4, 0, {}))
+            self.assertEqual(len(plan(good[3])["wrong"]), 1)
+            for bad in ("nothing", "a.luau\n<<<<<<< SEARCH\nx\n=======\ny", "a.luau\n<<<<<<< SEARCH\nx\n>>>>>>> REPLACE", "<<<<<<< SEARCH\nx\n=======\ny\n>>>>>>> REPLACE"):
+                with self.assertRaises(ValueError):
+                    patch.read(bad)
+            with self.assertRaises(ValueError):
+                plan(one("../outside.luau", "", "x"))
+        finally:
+            shutil.rmtree(tmp)
 
     def test_place_reads_what_studio_packs(self):
         self.assertEqual(unpack.lz4(b"\x35abc\x03\x00\x10!", 13), b"abcabcabcabc!")

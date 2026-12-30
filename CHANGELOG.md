@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.21.0 (December 30, 2026)
+Big updates without broken scripts: many exact changes at once, all of them or none.
+- **`gamekit patch changes.md game`** reads a list of old and new lines, looks if every change fits, and only then writes. If the game has moved on, it names the line that is different. Run it again on a newer copy, and what is in already is left alone.
+- Fixed: `gamekit faults` tested a copy without `.sh` and other small files, so some tests could not start. Now only pictures, sound and models stay behind, and it says which.
+- Guide 13: what a stand-in for Roblox is good for, midnight and leaving between two hits for example.
+
 ## 2.20.0 (December 30, 2026)
 Look into a saved Studio file without Studio: what got lost, which script was cut off, and code that hides in free models.
 - **`gamekit place Game.rbxl`** says what is in the file, finds the usual tricks of bad free models (code from somebody else's account, code far to the right, texts written as numbers) and scripts that never start where they are.

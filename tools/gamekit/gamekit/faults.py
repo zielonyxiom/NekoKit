@@ -26,7 +26,9 @@ SWAPS = [
     (r"\band\b", "or"), (r"\bor\b", "and"), (r"\btrue\b", "false"), (r"\bfalse\b", "true"),
     (r"\bmath\.min\b", "math.max"), (r"\bmath\.max\b", "math.min"), (r"\bmath\.floor\b", "math.ceil"),
 ]
-KEEP = {".luau", ".lua", ".json", ".toml", ".py", ".txt", ".luaurc", ".yml", ".csv"}
+# pictures, sound and models are not copied: tests of logic don't need them, and they are large
+HEAVY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".psd", ".mp3", ".ogg", ".wav", ".mp4", ".mov", ".webm", ".glb", ".gltf", ".fbx", ".obj", ".blend", ".rbxl", ".rbxlx",
+         ".rbxm", ".rbxmx", ".zip", ".7z", ".exe", ".dll", ".pdf", ".ttf", ".otf"}
 SKIP = {".git", "node_modules", "Packages", "ServerPackages", ".nekokit", "__pycache__"}
 RE_TYPES = re.compile(r"^\s*(export\s+)?type\s|^\s*(local\s+)?function\b|^\s*\w+\s*:\s*[^=]*,?$")
 
@@ -74,13 +76,19 @@ def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int
     work = Path(tempfile.mkdtemp(prefix="gamekit-faults-"))
     try:
         copy = work / "copy"
-        shutil.copytree(root, copy, ignore=lambda d, names: [
-            x for x in names if x in SKIP or ((Path(d) / x).is_file() and Path(x).suffix.lower() not in KEEP and x != ".luaurc")])
+        left: list[str] = []
+
+        def leave(folder: str, names: list[str]) -> list[str]:
+            out = [x for x in names if x in SKIP or ((Path(folder) / x).is_file() and Path(x).suffix.lower() in HEAVY)]
+            left.extend(x for x in out if x != ".git")
+            return out
+        shutil.copytree(root, copy, ignore=leave)
         start = time.monotonic()
         code, said = _run(command, copy, 300)
         took = time.monotonic() - start
         if code != 0:
-            raise ValueError(f"the tests fail already, before any mistake: {said.strip()[-300:]}")
+            raise ValueError(f"the tests fail already, before any mistake: {said.strip()[-300:]}"
+                             + (f"\nThey ran in a copy without these, does a test need one? {', '.join(sorted(set(left))[:12])}" if left else ""))
         todo = []
         for f in files:
             rel = f.resolve().relative_to(root)
