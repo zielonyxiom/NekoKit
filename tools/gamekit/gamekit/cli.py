@@ -599,6 +599,22 @@ def cmd_page(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_plugin(a: argparse.Namespace) -> int:
+    from .plugin import put, remove
+    from .state import KIT
+    rep = Report("plugin")
+    out = Path(a.out) if a.out else None
+    try:
+        if a.remove:
+            (rep.ok if remove(out) else rep.skipped).append("NekoKit panel removed. Restart Studio" if not a.json else "removed")
+        else:
+            rep.ok.append(str(put(KIT, out)))
+            rep.notes.append("restart Roblox Studio, then click NekoKit in the tab Plugins")
+    except (OSError, ValueError) as e:
+        rep.fail("plugin", str(e))
+    return rep.emit(a.json)
+
+
 def cmd_find(a: argparse.Namespace) -> int:
     from .find import search
     rep = Report("find")
@@ -780,6 +796,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-open", action="store_true", help="only write it")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_page)
+
+    s = sub.add_parser("plugin", help="puts the NekoKit panel into Roblox Studio: checks, light and colors as buttons")
+    s.add_argument("--out", help="another folder than Studio's own")
+    s.add_argument("--remove", action="store_true", help="takes it out again")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_plugin)
 
     s = sub.add_parser("errors", help="the Output window in plain words: what each error means, where it is, what to do")
     s.add_argument("file", nargs="?", help="a text file with the copied lines. Without it: what is piped in")

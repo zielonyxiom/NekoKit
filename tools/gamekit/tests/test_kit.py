@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gamekit import (  # noqa: E402
     errors,
     page,
+    plugin,
     ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pick, pixelfix, scaffold, state, systems, video,
 )
 
@@ -855,6 +856,24 @@ class Studio(unittest.TestCase):
         self.assertNotIn(b"Traceback", run.stderr.read())
         run.stderr.close()
         run.wait()
+
+    def test_studio_panel_is_put_together(self):
+        import xml.etree.ElementTree as ET
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            kit = Path(__file__).resolve().parents[3]
+            root = ET.parse(plugin.put(kit, tmp)).getroot()
+            top = root.find("Item")
+            self.assertEqual(top.get("class"), "Script")
+            names = {i.find("Properties/string").text for i in top.iter("Item")}
+            self.assertLessEqual({"NekoKit", "WorldCheck", "Audit", "UiCheck", "Presets", "Hex", "Palettes", "Lighting"}, names)
+            # every module it asks for is inside
+            for want in re.findall(r"require\(script\.(\w+)\)", (kit / "tools/plugin/Panel.server.luau").read_text(encoding="utf-8")):
+                self.assertIn(want, names)
+            self.assertTrue(plugin.remove(tmp))
+            self.assertFalse(plugin.remove(tmp))
+        finally:
+            shutil.rmtree(tmp)
 
     def test_page_shows_the_game(self):
         tmp = Path(tempfile.mkdtemp())
