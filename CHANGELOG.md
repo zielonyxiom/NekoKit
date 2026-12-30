@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.17.1 (December 30, 2026)
+A rule for shops and gifts: test each one against what a player at every stage already owns.
+- In guide 14 and the list of mistakes. It comes from a money simulation and is marked as not confirmed in a running game yet.
+
 ## 2.17.0 (December 30, 2026)
 Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
 - **`gamekit errors output.txt`** knows about 40 kinds of Roblox errors. It counts the same ones, shows the line of code, and keeps the order, because the first error often causes the others. For your AI it works with `--json` or a pipe.

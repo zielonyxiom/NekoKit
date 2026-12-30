@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.17.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.17.1 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 

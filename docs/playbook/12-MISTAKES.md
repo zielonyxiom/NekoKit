@@ -143,6 +143,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
 | Some players missed a step of the match | A state lasted less than a frame, the client waited to see it | React to the new state, never require that the one before was seen |
+| A late player would have paid for nothing | Gifts and paid items gave a fixed amount or multiple, checked only for beginners | Test each one at every stage against what the player owns, tie it to their own income (found in a simulation) |
 | The price table looked fine, players had nothing to buy | Events, boosts and gifts were not in the simulation, and nobody measured the empty time | `extra` in `gamekit economy`, look at "nothing left to buy" |
 | Players were out of a minigame without knowing why | They ran off during the countdown, we had only tested patient ones | Test the impatient player, longer start field, one hint |
 | The broken tutorial was never noticed | A flag for Studio marked every tester as finished with it | Test as a brand new player, and search for such flags |
