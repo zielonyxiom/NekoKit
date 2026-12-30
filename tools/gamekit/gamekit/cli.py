@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import os
 import sys
@@ -825,14 +826,16 @@ def main(argv: list[str] | None = None) -> int:
     if not words and sys.stdin.isatty():
         words = ["menu"]
     args = build_parser().parse_args(words)
-    if not getattr(args, "json", False) and args.cmd not in ("lint", "menu", "check") and not getattr(args, "short", False):
-        print(banner())
     try:
+        if not getattr(args, "json", False) and args.cmd not in ("lint", "menu", "check") and not getattr(args, "short", False):
+            print(banner())
         code = args.fn(args)
         sys.stdout.flush()
         return code
-    except BrokenPipeError:
-        # somebody read only the first lines (| head). That is fine
+    except OSError as e:
+        # somebody read only the first lines (| head). That is fine. Windows calls it EINVAL
+        if not isinstance(e, BrokenPipeError) and not (os.name == "nt" and e.errno == errno.EINVAL):
+            raise
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
 
