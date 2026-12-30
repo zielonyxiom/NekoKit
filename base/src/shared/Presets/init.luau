@@ -75,7 +75,21 @@ end
 function Presets.applyLighting(name: string)
 	local rig = Rigs[name]
 	assert(rig, `[Presets] unknown lighting rig '{name}'`)
-	setProps(Lighting, rig.lighting)
+	local style = rig.lighting.LightingStyle
+	if style and RunService:IsRunning() then
+		-- only Studio may write it, a running game gets an error
+		if Lighting.LightingStyle.Name ~= style then
+			warn(`[Presets] '{name}' wants LightingStyle {style}. Set it in Studio, a running game can't change it`)
+		end
+		local rest = table.clone(rig.lighting)
+		rest.LightingStyle = nil
+		setProps(Lighting, rest)
+	else
+		setProps(Lighting, rig.lighting)
+	end
+	if not Lighting:FindFirstChildWhichIsA("Sky") then
+		owned("Sky", Lighting) -- without a Sky, Roblox doesn't draw the Atmosphere
+	end
 	local sections: { [string]: string } = {
 		atmosphere = "Atmosphere",
 		bloom = "BloomEffect",

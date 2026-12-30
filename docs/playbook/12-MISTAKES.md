@@ -174,6 +174,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Studio connection dropped | Several screenshots at once | One capture at a time |
 | Screenshots were black | Studio was minimized or covered | Keep the window visible, or use `RayCam` |
 | A test ended by itself right after the start, twice | It was started directly after stopping the last one (the cause is a guess) | Wait a few seconds between stop and start |
+| A new game stopped at the start and players fell through the world | A script wrote `LightingStyle` while the game ran. Types and tests were green | Some properties only Studio may write. Every new property gets one real Play |
 | Playtest ran in the wrong light | A capture changed Lighting | Put back what you touch |
 | Changes went into the wrong place | Two places open | Check the name before writing |
 | A test started while the other open place was playing | The question and the start were sent together | First read the answer, then start |

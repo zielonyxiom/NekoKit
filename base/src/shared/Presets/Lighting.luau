@@ -14,7 +14,7 @@
   A rig sets Lighting, Atmosphere and post effects (Bloom, ColorCorrection, SunRays, DepthOfField).
   Colors are hex; Presets.applyLighting converts and creates/updates the effect instances it owns
   (tagged "GamekitPreset") and never touches anything else. LightingStyle is "Realistic" or "Soft"
-  (flat, retro). A rig that doesn't name one leaves yours alone. ShadowSoftness only works in Realistic.
+  (flat, retro) and only Studio can write it. A rig that doesn't name one leaves yours alone. ShadowSoftness only works in Realistic.
 ]]
 export type Rig = {
 	mood: string,
@@ -66,9 +66,9 @@ local Rigs: { [string]: Rig } = {
 	Sunset = {
 		mood = "pink-orange sky, lobby, end-of-round",
 		lighting = {
-			ClockTime = 17.75,
-			Brightness = 2,
-			ExposureCompensation = 0.2,
+			ClockTime = 17.6,
+			Brightness = 2.5,
+			ExposureCompensation = 0.3,
 			EnvironmentDiffuseScale = 0.9,
 			EnvironmentSpecularScale = 0.7,
 			Ambient = "#5A4060",
@@ -76,9 +76,9 @@ local Rigs: { [string]: Rig } = {
 			ShadowSoftness = 0.3,
 			GlobalShadows = true,
 		},
-		atmosphere = { Density = 0.38, Offset = 0.2, Color = "#FFB3C7", Decay = "#7B5CFF", Glare = 0.8, Haze = 2 },
+		atmosphere = { Density = 0.3, Offset = 0.1, Color = "#FFB08A", Decay = "#FF7A8E", Glare = 0.5, Haze = 2.4 },
 		bloom = { Intensity = 0.9, Size = 32, Threshold = 1.3 },
-		color = { Brightness = 0.02, Contrast = 0.1, Saturation = 0.2, TintColor = "#FFE8F0" },
+		color = { Brightness = 0.02, Contrast = 0.1, Saturation = 0.2, TintColor = "#FFE0D6" },
 		sunRays = { Intensity = 0.15, Spread = 0.9 },
 	},
 	MoonNight = {

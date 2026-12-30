@@ -31,7 +31,8 @@ one axe. Doing those rounds on 40 models would have cost a week.
 ## Light
 - One main light direction. Every lamp has a visible source.
 - Night needs contrast, not blackness: moon rim, warm lights, readable ground.
-- `Lighting.LightingStyle` decides the base: **Realistic**, or **Soft** for a flat, retro Roblox look. `ShadowSoftness` only works in Realistic. Choose first, then tune.
+- `Lighting.LightingStyle` decides the base: **Realistic**, or **Soft** for a flat, retro Roblox look. `ShadowSoftness` only works in Realistic. Choose first, then tune. A running game can't write it: set it in Studio, or in `default.project.json` under `Lighting` if you use Rojo.
+- **No `Sky` in Lighting, no haze:** Roblox then doesn't draw the `Atmosphere`. The presets add a Sky when there is none.
 - Moon, sun and stars belong into the `Sky`. A giant ball as a moon model can look near and vanish in the fog.
 - Shared Lighting is touched by one person at a time and restored after captures.
 

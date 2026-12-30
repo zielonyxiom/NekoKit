@@ -10,8 +10,8 @@
 	GroundService: a floor, a spawn and daylight, only while your game has none of its own.
 
 	A fresh game without a world lets every player fall, die and start over. This one stands in until you
-	place a SpawnLocation of your own, then it does nothing. Same for the light: once something lies in
-	Lighting, it stays as you made it. Delete this file when your world is ready.
+	place a SpawnLocation of your own, then it does nothing. Same for the light: once Lighting has
+	an Atmosphere or a Sky, it stays as you made it. Delete this file when your world is ready.
 ]]
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -31,10 +31,10 @@ local function place(part: BasePart, name: string, size: Vector3, at: Vector3, c
 end
 
 function GroundService.Init(_self: typeof(GroundService))
-	if #Lighting:GetChildren() == 0 then
-		-- a place built from files starts in the flat, retro look
-		Lighting.LightingStyle = Enum.LightingStyle.Realistic
-		local grading = Instance.new("ColorGradingEffect")
+	if not Lighting:FindFirstChildWhichIsA("Atmosphere") and not Lighting:FindFirstChildWhichIsA("Sky") then
+		-- a place built from files starts with the flat, retro colors. The style itself stands in default.project.json:
+		-- a running game may not write it
+		local grading = Lighting:FindFirstChildWhichIsA("ColorGradingEffect") or Instance.new("ColorGradingEffect")
 		grading.TonemapperPreset = Enum.TonemapperPreset.Default
 		grading.Parent = Lighting
 		Presets.applyLighting("BrightSim")
