@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.15.0 (December 30, 2026)
+The price check now knows gifts, events and boosts, and tells you how long a player has nothing left to buy.
+- **`gamekit economy`:** a list `extra` for everything else that gives money, `from` for things that a level opens, the share of time with nothing to buy, and the share of money that doesn't come from playing. Old price lists work as before.
+- **UI guide:** repeated actions belong on the screen, buttons in the world are tested in the fullest scene.
+
 ## 2.14.5 (December 29, 2026)
 Explosions from a few drawn frames instead of round clouds, and they show up on time.
 - **Game feel guide:** how to step through a sheet of frames, and why the first effect often comes late.

@@ -61,6 +61,8 @@ Don't choose round prices. Simulate the minutes a normal player needs per zone (
 Make a table before writing Config: earnings per minute at minute 1, 10, 60 and day 3, price of each unlock, minutes to reach it.
 - Early unlocks: 1 to 3 minutes. Later ones grow, but the next one is always visible.
 - Name every source and every sink. More sinks than you think you need.
+- **The simulation needs every source:** events, boosts, gifts, codes, time away. In `gamekit economy` they stand under `extra`. Leave them out and players are much faster than your table.
+- **Measure how much of the time there is nothing left to buy.** Minutes per zone can look fine while a normal player walks around with full pockets most of the time. The command shows that share. New things to buy help more than higher prices.
 - Never cut earnings after launch to push sales. Players notice.
 
 ## Retention without tricks

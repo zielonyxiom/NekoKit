@@ -34,5 +34,23 @@
       "income": 250,
       "needs": "Second island"
     }
+  ],
+  "extra": [
+    {
+      "name": "Welcome gift",
+      "money": 50,
+      "at": 2
+    },
+    {
+      "name": "Playtime gift",
+      "money": 100,
+      "every": 15
+    },
+    {
+      "name": "Golden hour",
+      "multiply": 2,
+      "every": 60,
+      "lasts": 10
+    }
   ]
 }

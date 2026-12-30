@@ -811,10 +811,26 @@ class Studio(unittest.TestCase):
         self.assertEqual([(s["name"], s["minute"]) for s in got["steps"]], [("A", 4.0), ("B", 24.0)])
         self.assertTrue(any("wall" in h for h in economy.judge(plan, got)))
 
+    def test_economy_with_gifts_boosts_and_nothing_to_buy(self):
+        plan = {"income": 10, "active": 1, "minutes": 40, "items": [{"name": "A", "price": 100}, {"name": "B", "price": 10, "from": 20}],
+                "extra": [{"name": "Gift", "money": 30, "at": 2}, {"name": "Happy hour", "multiply": 3, "every": 4, "lasts": 1}]}
+        got = economy.play(plan)
+        # 20 at minute 2, 30 as a gift, 70 at minute 4, then 30 a minute: 100 at minute 5. B opens at 20
+        self.assertEqual([(s["name"], s["minute"]) for s in got["steps"]], [("A", 5.0), ("B", 20.0)])
+        # 15 minutes until B opens, 20 after it, of 40
+        self.assertEqual(got["nothing"], 0.875)
+        # normal play 400, gift 30, nine boosts of 20 more each (the tenth starts at the end)
+        self.assertEqual(got["extra"], round(210 / 610, 3))
+        self.assertEqual(got["money"], 500)
+        self.assertTrue(any("nothing left to buy" in h for h in economy.judge(plan, got)))
+        self.assertEqual(economy.play({**plan, "extra": []})["steps"][0]["minute"], 10.0)
+
     def test_economy_refuses_nonsense(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            for bad in ({"income": 0, "items": [{"name": "A", "price": 1}]}, {"income": 1, "items": []}, {"income": 1, "items": [{"name": "A", "price": 1, "needs": "C"}]}):
+            for bad in ({"income": 0, "items": [{"name": "A", "price": 1}]}, {"income": 1, "items": []}, {"income": 1, "items": [{"name": "A", "price": 1, "needs": "C"}]},
+                        {"income": 1, "items": [{"name": "A", "price": 1}], "extra": [{"name": "Boost", "multiply": 2, "every": 5}]},
+                        {"income": 1, "items": [{"name": "A", "price": 1}], "extra": [{"name": "Gift", "money": 2}]}):
                 (tmp / "p.json").write_text(json.dumps(bad))
                 with self.assertRaises(ValueError):
                     economy.read(tmp / "p.json")

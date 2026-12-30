@@ -71,6 +71,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Window titles lay under Roblox's own buttons on phones | Tested in a small window, not in the emulator | Emulator, `TopbarInset`, `UiCheck` |
 | Marks stood beside their target on notch phones | Two screens with different zero points | Add the offset of the safe part |
 | The main upgrade button had no controller key, for three versions | The controller test only looked at windows | A table of all HUD buttons with key, touch and controller |
+| Nobody saw a button in the world | Prompts of other things beside it took its place | Test it in the fullest scene, repeated actions go on the screen |
 | Clicks sounded a quarter second late | Roblox had unloaded the sound | Keep one silent copy (`Sounds.luau` does) |
 | Icons were blurry on the reward screen | A small cell of a sheet was stretched | Own picture of 1024 for each icon that is shown big |
 | Icons were sent back three times | "Similar" was judged by eye | Measure lines, tones and gradient of the reference first, compare enlarged side by side |
@@ -142,6 +143,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |
 | A match hung forever | "Waiting" was set **after** `task.spawn` of the function that ends the waiting. It finished at once, and the late line wrote "waiting" over the new state | Set the state first, then start what changes it |
 | Some players missed a step of the match | A state lasted less than a frame, the client waited to see it | React to the new state, never require that the one before was seen |
+| The price table looked fine, players had nothing to buy | Events, boosts and gifts were not in the simulation, and nobody measured the empty time | `extra` in `gamekit economy`, look at "nothing left to buy" |
 | Players were out of a minigame without knowing why | They ran off during the countdown, we had only tested patient ones | Test the impatient player, longer start field, one hint |
 | The broken tutorial was never noticed | A flag for Studio marked every tester as finished with it | Test as a brand new player, and search for such flags |
 | A vehicle lay in the sea and nobody helped | "In the water" was measured by the height of the driver, and a tall truck floats | Also cast a ray down and look at what is below |

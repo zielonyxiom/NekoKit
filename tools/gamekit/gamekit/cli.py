@@ -527,6 +527,8 @@ def cmd_economy(a: argparse.Namespace) -> int:
             for h in hints:
                 print(f"    ! {h}")
         rep.ok.append(a.plan)
+        if not plan.get("extra"):
+            rep.notes.append("the list has no extra: gifts, events, boosts and codes give money too. Without them this is too slow")
         rep.notes.append("this is arithmetic, not a player. Compare it with real times from a test")
     except (OSError, ValueError, KeyError, TypeError) as e:
         rep.fail(a.plan, str(e))
