@@ -58,6 +58,12 @@ afar, its own small game, its own reward, a sign that leads there. Hide two or t
 Don't choose round prices. Simulate the minutes a normal player needs per zone (`gamekit economy`) and let them grow evenly, for example 4, 6, 9, 13. One zone that takes three times as long as the one before feels like a wall.
 
 ## Economy on one page
+![Timeline of a price list with five things: long red walls between them and grey time with nothing left to buy](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/economy.webp)
+The same idea with more things and prices that fit together, [example-economy-better.json](https://github.com/zielonyxiom/NekoKit/blob/main/tools/gamekit/example-economy-better.json):
+![The better price list: something new every few minutes for all three kinds of players](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/economy-better.webp)
+
+Draw your own: `gamekit economy prices.json --picture prices.png`.
+
 Make a table before writing Config: earnings per minute at minute 1, 10, 60 and day 3, price of each unlock, minutes to reach it.
 - Early unlocks: 1 to 3 minutes. Later ones grow, but the next one is always visible.
 - Name every source and every sink. More sinks than you think you need.

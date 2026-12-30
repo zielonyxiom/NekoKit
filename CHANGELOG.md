@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.16.0 (December 30, 2026)
+Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
+- **Screenshots** of the menu, the sign and the checks, made from real commands by `brand/screens.py`.
+- **Wrong and right** for windows, rewards, phone buttons, colors and models, on the front page and in the guides that explain them.
+- **`gamekit economy --picture prices.png`** draws purchases, walls and time with nothing to buy for three kinds of players. A second example shows a price list without walls.
+- Fixed in `economy`: a long time without anything new at the end counts as a wall too, and "in the order of the list" buys everything once before it buys levels.
+- Fixed: `gamekit ... | head` no longer ends with an error.
+
 ## 2.15.0 (December 30, 2026)
 The price check now knows gifts, events and boosts, and tells you how long a player has nothing left to buy.
 - **`gamekit economy`:** a list `extra` for everything else that gives money, `from` for things that a level opens, the share of time with nothing to buy, and the share of money that doesn't come from playing. Old price lists work as before.

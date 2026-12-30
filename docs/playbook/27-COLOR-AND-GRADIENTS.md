@@ -23,6 +23,8 @@ Ready ones are in `Presets/Palettes.luau`, in the order lead, partner, accent, d
 | Warm against cold | warm light, cold shadow | depth, evening, film | don't tint everything orange and teal |
 
 ## Value beats hue
+![The same scene in color and in grey. Left, wrong: house, path and coin melt into the hill. Right: all three stay visible](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/value.webp)
+
 Turn the capture grey. If player, enemy, path and exit still differ, the colors can be anything. If not, no color will save it.
 Three planes: near dark or strong, middle in between, far light and pale. At night the other way round: things you need are lit.
 Phones are used in the sun: important steps need a clear difference in brightness.

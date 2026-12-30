@@ -5,6 +5,7 @@
 <p align="center">
   <a href="#start"><b>Start</b></a> &nbsp;·&nbsp;
   <a href="#what-it-can-make"><b>Showcase</b></a> &nbsp;·&nbsp;
+  <a href="#what-it-teaches-your-ai">Wrong and right</a> &nbsp;·&nbsp;
   <a href="#what-is-in-the-kit">What is in it</a> &nbsp;·&nbsp;
   <a href="#the-guides">Guides</a> &nbsp;·&nbsp;
   <a href="#the-skills">Skills</a> &nbsp;·&nbsp;
@@ -24,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.15.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 33 commands · 69 genre sheets
+**Version 2.16.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 33 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.16.0** Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
 - **2.15.0** The price check now knows gifts, events and boosts, and tells you how long a player has nothing left to buy.
 - **2.14.5** Explosions from a few drawn frames instead of round clouds, and they show up on time.
-- **2.14.4** Auras that stay beautiful when twenty of them stand side by side.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -52,6 +53,8 @@ You need Windows, Roblox Studio and one AI coding tool. No experience needed.
 3. Double click **`NekoKit.cmd`** and pick "make a new game" or "work on a game I already have". An old game gets a safety copy first.
 4. Start your AI in the game's folder and **say hello**. It tells you what it can do and asks what you want to make.
 
+<p align="center"><img src="docs/pictures/menu.webp" width="62%" alt="The menu of NekoKit.cmd: make a new game, work on a game I already have, my games, put something ready into a game, search, bye"></p>
+
 [START-HERE.md](START-HERE.md) explains each step. Do you like commands more?
 ```console
 gamekit.cmd new "My Game" ..\MyGame
@@ -63,8 +66,10 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.15.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.16.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
+<img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
+
 It is a test, not a sentence: the code at the end comes from today's date and the kit files in your game. `gamekit on` shows you the same code. If something is missing, it says what.
 
 **Rules that check themselves.** A small model forgets rules, so scripts look at the work: Luau traps, keys in files, unsafe network code, numbers you said you love. They cost nothing from your AI plan, and only what they find is read by the AI.
@@ -73,6 +78,10 @@ It is a test, not a sentence: the code at the end comes from today's date and th
 |---|---|
 | Claude Code, Codex, Gemini CLI, Cursor, Antigravity | Checked by itself while it works, before it stops, and at every commit. Codex needs your yes once: type `/hooks` |
 | Copilot, OpenCode, Windsurf, Cline, others | Asked to run the checks. Git refuses a commit with new mistakes |
+
+An example, a new file with three mistakes that AIs like to make. The kit names each one before you press Play:
+
+<img src="docs/pictures/check.webp" width="100%" alt="Terminal: gamekit check finds a loop that freezes the game, saving without pcall, and LocalPlayer on the server">
 
 Scripts can't check fun or taste. [How the checks work](docs/playbook/45-CHECKS-IN-EVERY-AI.md) · [How the studio works](docs/playbook/40-THE-STUDIO.md)
 
@@ -200,6 +209,24 @@ Whole sets of screens you can put into your game: code, icons and motion. Click 
 
 [How each picture was made, and who may use it](showcase/README.md)
 
+## What it teaches your AI
+
+An AI without rules often builds the left side. These are pictures from the guides, and your AI reads the reason behind each one.
+
+<img src="docs/pictures/window.webp" width="100%" alt="Left, wrong: the game shines through and twelve small cards touch. Right: dark and blurred behind, four big cards with gaps">
+<img src="docs/pictures/reward.webp" width="100%" alt="Left, wrong: eight messages around a new pet. Right: the pet large, one name, one number">
+
+<details>
+<summary><b>Three more</b>: phone, colors, models</summary>
+
+<img src="docs/pictures/phone.webp" width="100%" alt="Left, wrong: buttons under the walking thumb, the jump button and Roblox's own buttons. Right: all of them moved to free places">
+<img src="docs/pictures/value.webp" width="100%" alt="The same scene in color and in grey. Left, wrong: house, path and coin melt into the hill. Right: all three stay visible">
+<img src="docs/pictures/holes.webp" width="100%" alt="A small house looks finished from the front. From behind, with the inside painted pink, a whole wall is missing">
+
+</details>
+
+Read: [UI](docs/playbook/08-UI.md) · [game feel](docs/playbook/10-GAME-FEEL.md) · [color](docs/playbook/27-COLOR-AND-GRADIENTS.md) · [modeling](docs/playbook/06-MODELING.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-flow-dark.webp">
   <img src="brand/line-flow-light.webp" width="100%" alt="">
@@ -296,13 +323,26 @@ The rules of things that many games need, tested, without a look of their own. Y
 | Coming back | `Daily` · `Quests` · `Codes` · `Offline` · `Playtime` |
 | Getting better | `Upgrades` · `Inventory` · `Boosts` |
 | Luck, trade, fame | `Loot` · `Trade` · `Board` |
+| Big moments, live events, one goal for all | `Moments` · `Events` · `Together` · `Wishes` |
 | Action | `Waves` · `Rounds` · `Hits` · `Brain` |
 | Building, long rounds, vehicles | `Placement` · `Runs` · `Suspension` |
 
 ```console
 gamekit.cmd system Quests,Daily,Loot ..\MyGame
 ```
-[What each one does, and sets for your genre](docs/playbook/42-READY-SYSTEMS.md). With `gamekit economy` you see after how many minutes a player can buy what, before you build it.
+[What each one does, and sets for your genre](docs/playbook/42-READY-SYSTEMS.md). 
+
+## Prices you can see
+
+Write your prices into a small file, and `gamekit economy` plays them for three kinds of players, with gifts, events and boosts. Before:
+
+<img src="docs/pictures/economy.webp" width="100%" alt="Timeline of a price list with five things: long red walls between them and grey time with nothing left to buy">
+
+After more things and better prices:
+
+<img src="docs/pictures/economy-better.webp" width="100%" alt="The better price list: something new every few minutes for all three kinds of players">
+
+It is arithmetic and not a player, so compare it with a real test. **Say:** "are my prices good?" &nbsp;·&nbsp; Read: [game design](docs/playbook/04-GAME-DESIGN.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/line-memory-dark.webp">
@@ -532,7 +572,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `check` | mistakes in the files you changed |
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
 | `system` | lists the ready systems, or puts some into your game |
-| `economy` | plays a price list with gifts and events, shows walls and time with nothing to buy ([example](tools/gamekit/example-economy.json)) |
+| `economy` | plays a price list with gifts and events, shows walls and time with nothing to buy, `--picture` draws it ([example](tools/gamekit/example-economy.json)) |
 | `pick` | which skill fits these words? Your AI uses it, you don't have to |
 | `find` | searches the whole kit |
 | `frames` · `board` | video or screenshots become one sheet your AI can read |
@@ -604,6 +644,7 @@ tools/blender/    models by script
 showcase/         pictures of what we made with it
 setup/            installer and repo list
 brand/            pictures of this page
+docs/pictures/    screenshots of the kit, wrong and right
 ```
 
 </details>

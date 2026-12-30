@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -510,7 +511,7 @@ def _step(s: dict, every: bool) -> str:
 
 
 def cmd_economy(a: argparse.Namespace) -> int:
-    from .economy import WAYS, judge, play, read
+    from .economy import WAYS, judge, picture, play, read
     rep = Report("economy")
     try:
         plan = read(Path(a.plan))
@@ -527,6 +528,9 @@ def cmd_economy(a: argparse.Namespace) -> int:
             for h in hints:
                 print(f"    ! {h}")
         rep.ok.append(a.plan)
+        if a.picture:
+            picture(plan, list(rep.data.values()), Path(a.picture))
+            rep.ok.append(a.picture)
         if not plan.get("extra"):
             rep.notes.append("the list has no extra: gifts, events, boosts and codes give money too. Without them this is too slow")
         rep.notes.append("this is arithmetic, not a player. Compare it with real times from a test")
@@ -706,6 +710,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("plan")
     s.add_argument("--way", choices=["cheap", "clever", "order"], help="only one kind of player")
     s.add_argument("--every", action="store_true", help="every single purchase")
+    s.add_argument("--picture", metavar="FILE.png", help="draw it: purchases, walls and time with nothing to buy on one line")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_economy)
 
@@ -822,7 +827,14 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(words)
     if not getattr(args, "json", False) and args.cmd not in ("lint", "menu", "check") and not getattr(args, "short", False):
         print(banner())
-    return args.fn(args)
+    try:
+        code = args.fn(args)
+        sys.stdout.flush()
+        return code
+    except BrokenPipeError:
+        # somebody read only the first lines (| head). That is fine
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,28 @@
+{
+  "income": 35,
+  "active": 0.7,
+  "minutes": 120,
+  "wall": 12,
+  "items": [
+    {"name": "Tool 2", "price": 60, "income": 25},
+    {"name": "Bag", "price": 60, "growth": 2.6, "times": 9, "income": 12},
+    {"name": "Tool 3", "price": 280, "income": 60, "needs": "Tool 2"},
+    {"name": "Helper", "price": 500, "growth": 3, "times": 6, "income": 60},
+    {"name": "Second island", "price": 850, "needs": "Tool 3", "multiply": 1.4},
+    {"name": "Tool 4", "price": 1300, "income": 120, "needs": "Second island"},
+    {"name": "Cart", "price": 2000, "growth": 3.4, "times": 5, "income": 150, "needs": "Second island"},
+    {"name": "Third island", "price": 3300, "multiply": 1.4, "needs": "Tool 4"},
+    {"name": "Tool 5", "price": 5200, "income": 330, "needs": "Third island"},
+    {"name": "Boat", "price": 7600, "growth": 3.4, "times": 4, "income": 450, "needs": "Third island"},
+    {"name": "Fourth island", "price": 10500, "multiply": 1.4, "needs": "Tool 5"},
+    {"name": "Tool 6", "price": 15000, "income": 700, "needs": "Fourth island"},
+    {"name": "Fifth island", "price": 19000, "multiply": 1.4, "needs": "Tool 6"},
+    {"name": "Tool 7", "price": 30000, "income": 1500, "needs": "Fifth island"},
+    {"name": "Sky island", "price": 50000, "multiply": 1.5, "needs": "Tool 7"}
+  ],
+  "extra": [
+    {"name": "Welcome gift", "money": 50, "at": 2},
+    {"name": "Playtime gift", "money": 100, "every": 15},
+    {"name": "Golden hour", "multiply": 2, "every": 60, "lasts": 10}
+  ]
+}

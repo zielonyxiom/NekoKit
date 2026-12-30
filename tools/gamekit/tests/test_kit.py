@@ -825,6 +825,35 @@ class Studio(unittest.TestCase):
         self.assertTrue(any("nothing left to buy" in h for h in economy.judge(plan, got)))
         self.assertEqual(economy.play({**plan, "extra": []})["steps"][0]["minute"], 10.0)
 
+    def test_economy_sees_the_wall_at_the_end_and_draws(self):
+        plan = {"income": 10, "active": 1, "minutes": 60, "wall": 12,
+                "items": [{"name": "A", "price": 10, "growth": 1.5, "times": 20}, {"name": "B", "price": 5000}, {"name": "C", "price": 6000}]}
+        got = economy.play(plan)
+        self.assertEqual(economy.walls(plan, got)[-1], (1.0, 60, "A", ""))
+        self.assertTrue(any("until the end" in h for h in economy.judge(plan, got)))
+        # everything once, then the levels
+        plan["items"][1]["price"], plan["items"][2]["price"] = 20, 30
+        self.assertEqual([s["name"] for s in economy.play(plan, "order")["steps"]][:4], ["A", "B", "C", "A"])
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            economy.picture(plan, [economy.play(plan, w) for w in economy.WAYS], tmp / "new" / "p.png")
+            with Image.open(tmp / "new" / "p.png") as img:
+                self.assertEqual(img.size, (1800, 950))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_better_example_has_no_walls(self):
+        plan = economy.read(Path(__file__).resolve().parents[1] / "example-economy-better.json")
+        for way in economy.WAYS:
+            self.assertEqual(economy.judge(plan, economy.play(plan, way)), [], way)
+
+    def test_reading_only_the_first_lines_is_fine(self):
+        run = subprocess.Popen([sys.executable, str(Path(__file__).resolve().parents[1] / "run.py"), "system"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        run.stdout.close()
+        self.assertNotIn(b"Traceback", run.stderr.read())
+        run.stderr.close()
+        run.wait()
+
     def test_economy_refuses_nonsense(self):
         tmp = Path(tempfile.mkdtemp())
         try:

@@ -4,7 +4,7 @@ A rule in a text works as long as the model remembers it. A small model or a lon
 
 ## The sign
 ```text
-(=^.^=) NekoKit 2.15.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.16.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 The first answer of your AI starts with it. The four characters at the end come from today's date and all kit files in this game. Get them yourself:
 ```console
@@ -16,6 +16,8 @@ Same sign: it was really checked, today, with your files. Another sign or none: 
 It can't test whether a model follows a rule about taste, or whether Studio is connected. Your AI looks at Studio itself.
 
 ## What is checked
+![gamekit check finds three mistakes in a new file: a loop that freezes the game, saving without pcall, LocalPlayer on the server](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/check.webp)
+
 | When | What | What happens |
 |---|---|---|
 | Session starts | the kit | sign and short rules, also after a long chat was shortened |

@@ -55,6 +55,8 @@ end
 - Premium effects are bigger and special, not a white screen.
 
 ## The moment you get something
+![Left, wrong: eight messages around a new pet. Right: the pet large, one name, one number](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/reward.webp)
+
 Every gain, unlock and purchase goes through **one** system, not through a new popup per feature. `Moments` in the ready systems (`42-READY-SYSTEMS.md`) keeps the order, you draw it:
 
 | Size | For | Looks like |

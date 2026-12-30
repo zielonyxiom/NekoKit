@@ -86,6 +86,8 @@ Walk through every door with a real avatar.
 - Look at generated hair, hats and helmets from the front, side and back, **on the head**. They can bring a white head or loose crumbs along. Crumbs: read the mesh with `EditableMesh`, find the pieces that hang together, remove the small ones below the hair, save it as a new mesh.
 
 ### Read the file back before you upload
+![A small house. From the front it looks finished. From behind, with the inside painted pink, a whole wall is missing](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/holes.webp)
+
 `gamekit mesh model.glb --budget 3000` reads what was really exported, from any 3D program. A picture hides most of these.
 - **Open edges** must be 0 for every part: an edge with a face on one side only means a face is missing. Treat each one as a fault until it is measured, "that rim is hidden anyway" was wrong for two of three parts. Measure: paint the inside of the faces in a loud color and render the part alone from about 40 directions. `chunky.py` does the same with rays (`inside_seen`).
 - **Triangles per part**, not only the sum. The biggest four show where to save. Small round things need 5 to 8 sides, not 24. Save on round tubes and rings, not on thin curved shapes: those need small steps or the bend gets corners.
