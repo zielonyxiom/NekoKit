@@ -615,6 +615,71 @@ def cmd_plugin(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def _few(rows: list, say, most: int) -> None:
+    for r in rows[:most]:
+        print(f"    {say(r)}")
+    if len(rows) > most:
+        print(f"    and {len(rows) - most:,} more (--most {len(rows)} shows all)")
+
+
+def cmd_place(a: argparse.Namespace) -> int:
+    from . import place
+    rep = Report("place")
+    try:
+        top = place.read(Path(a.file))
+        code = place.scripts(top)
+        rep.data = {"file": a.file, **place.overview(top), "hidden": place.hidden(code), "idle": place.idle(code)}
+        if a.against:
+            rep.data["since"] = place.compare(place.read(Path(a.against)), top)
+        if a.scripts:
+            rep.data["written"] = place.write(top, Path(a.scripts))
+    except (OSError, ValueError) as e:
+        rep.fail(a.file, str(e))
+        return rep.emit(a.json)
+    if a.json:
+        return rep.emit(True)
+    d = rep.data
+    print(f"  {Path(a.file).name}: {d['things']:,} things, {d['parts']:,} parts, {d['scripts']} scripts with {d['lines']:,} lines\n")
+    if a.against:
+        s = d["since"]
+        print(f"  Since {Path(a.against).name}:")
+        for name, key, say in (
+            ("things gone", "gone", lambda r: f"{r['path']}  {'gone' if not r['after'] else str(r['before']) + ' -> ' + str(r['after'])}, {r['things']:,} things"),
+            ("scripts gone", "scripts_gone", lambda r: f"{r['path']}  {r['lines']} lines"),
+            ("scripts moved", "scripts_moved", lambda r: f"{r['path']}  ->  {r['to']}"),
+            ("scripts changed", "changed", lambda r: f"{r['path']}  +{r['plus']} -{r['minus']}{'  CUT OFF? ' + str(r['before']) + ' -> ' + str(r['after']) + ' lines' if r['cut'] else ''}"),
+            ("scripts new", "scripts_new", lambda r: f"{r['path']}  {r['lines']} lines"),
+            ("things new", "new", lambda r: f"{r['path']}  {r['things']:,} things"),
+        ):
+            if s[key]:
+                print(f"  {name}: {len(s[key]):,}")
+                _few(s[key], say, a.most)
+        if not any(s.values()):
+            print("  the same things and the same scripts")
+        if s["gone"] or s["scripts_gone"] or any(r["cut"] for r in s["changed"]):
+            rep.notes.append("lost something? Open the older file in a second Studio window, copy only that piece, paste it into the new one")
+        rep.notes.append("this compares names, numbers and scripts. It does not see a new color or a moved part")
+    else:
+        for p in d["places"][:10]:
+            print(f"  {p['name']:<22} {p['things']:>8,} things  {p['parts']:>8,} parts  {p['scripts']:>4} scripts")
+        if d["longest"]:
+            print("\n  longest scripts")
+            _few(d["longest"], lambda r: f"{r['path']}  {r['lines']:,} lines", 5)
+    print()
+    if d["hidden"]:
+        print(f"  strange code: {len(d['hidden'])}. Read these lines before you trust them")
+        _few(d["hidden"], lambda r: f"{r['path']}:{r['line']}  {r['why']}", a.most)
+    else:
+        rep.ok.append("no hidden or strange code found")
+    if d["idle"]:
+        print(f"  never start where they are: {len(d['idle'])}")
+        _few(d["idle"], lambda r: f"{r['path']}  {r['why']}", a.most)
+    if a.scripts:
+        gone = d["written"]["gone"]
+        rep.ok.append(f"{d['written']['files']} scripts in {a.scripts}{f', {gone} old ones removed' if gone else ''}. {place.LIST} says which file is which")
+    return rep.emit(False)
+
+
 def cmd_find(a: argparse.Namespace) -> int:
     from .find import search
     rep = Report("find")
@@ -802,6 +867,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--remove", action="store_true", help="takes it out again")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_plugin)
+
+    s = sub.add_parser("place", help="looks into a saved Studio file: what is in it, hidden code, all scripts as files, what got lost since an older save")
+    s.add_argument("file", help=".rbxl, .rbxm, .rbxlx or .rbxmx. In Studio: File, Save to File. It is only read, never changed")
+    s.add_argument("--against", metavar="OLD", help="an older save: shows what is gone, new or changed since then")
+    s.add_argument("--scripts", metavar="FOLDER", help="writes every script as a file, so your AI and git can read them")
+    s.add_argument("--most", type=int, default=12, help="how many rows of each list")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_place)
 
     s = sub.add_parser("errors", help="the Output window in plain words: what each error means, where it is, what to do")
     s.add_argument("file", nargs="?", help="a text file with the copied lines. Without it: what is piped in")

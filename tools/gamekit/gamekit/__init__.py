@@ -5,4 +5,4 @@
 #     |_|_|     |_|_|     github.com/zielonyxiom/NekoKit
 # ~ ~ ~
 """Gamekit: prep tools for Roblox games."""
-__version__ = "2.19.0"
+__version__ = "2.20.0"

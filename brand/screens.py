@@ -62,6 +62,26 @@ LOG = """17:04:12.310  ServerScriptService.Server.Services.CandyService:11: atte
 17:04:14.000  DataStore request was added to queue. If request queue fills, further requests will be dropped. Try sending fewer requests. Key = 1  -  Studio
 """
 
+# Two saves of an example place. The free cherry tree brought a script with it
+LONG = "\n".join(f"print({n})" for n in range(212))
+
+
+def thing(cls: str, name: str, inside: str = "", source: str = "") -> str:
+    code = f'<ProtectedString name="Source"><![CDATA[{source}]]></ProtectedString>' if source else ""
+    return f'<Item class="{cls}"><Properties><string name="Name">{name}</string>{code}</Properties>{inside}</Item>'
+
+
+def save(file: Path, new: bool) -> None:
+    table = thing("Model", "Table", thing("Part", "Top") + thing("Part", "Leg") * 4)
+    oven = thing("Model", "Kitchen", thing("Model", "Oven", thing("Part", "Plate") * 36) + thing("Part", "Tile") * 170)
+    spy = thing("Script", "Leaf", source="-- makes leaves move" + "\n" * 11 + "wait(5)" + " " * 240 + "require(4021337788)")
+    tree = thing("Model", "Cherry Tree", thing("MeshPart", "Trunk") + thing("MeshPart", "Crown") + spy)
+    world = thing("Folder", "Cafe", table * (9 if new else 12) + ("" if new else oven) + thing("Part", "Floor") * 48) + (tree if new else "")
+    code = thing("Script", "Main", source="print('start')\nprint('ready')") + thing("ModuleScript", "GuestService", source="\n".join(LONG.split("\n")[:96]) if new else LONG) \
+        + thing("ModuleScript", "MenuService", source="return 2\n-- cocoa" if new else "return 1")
+    file.write_text(f'<roblox version="4">{thing("Workspace", "Workspace", world)}{thing("ServerScriptService", "ServerScriptService", code)}</roblox>', encoding="utf-8")
+
+
 # An example game, for the page
 STATE = """# State of Cat Cafe
 
@@ -148,6 +168,9 @@ def main() -> None:
         shoot("check", "Cat Cafe", [("gamekit check", say("check", cwd=game).replace("src/server/Services/", ""))], 1000, tmp)
         (tmp / "out.txt").write_text(LOG, encoding="utf-8")
         shoot("errors", "Cat Cafe", [("gamekit errors output.txt", say("errors", str(tmp / "out.txt"), cwd=game))], 1000, tmp, 12)
+        save(game / "monday.rbxlx", False)
+        save(game / "today.rbxlx", True)
+        shoot("place", "Cat Cafe", [("gamekit place today.rbxlx --against monday.rbxlx", say("place", "today.rbxlx", "--against", "monday.rbxlx", cwd=game))], 1060, tmp)
         (game / "docs/STATE.md").write_text(STATE, encoding="utf-8")
         (game / "src/server/Services/CandyService.luau").write_text(BAD.replace("LocalPlayer.Name", "MaxPlayers").replace("\tend\nend\n\nreturn", "\t\ttask.wait(60)\n\tend\nend\n\nreturn"), encoding="utf-8")
         say("system", "Quests,Daily,Upgrades,Moments", cwd=game)

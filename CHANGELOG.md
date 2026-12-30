@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.20.0 (December 30, 2026)
+Look into a saved Studio file without Studio: what got lost, which script was cut off, and code that hides in free models.
+- **`gamekit place Game.rbxl`** says what is in the file, finds the usual tricks of bad free models (code from somebody else's account, code far to the right, texts written as numbers) and scripts that never start where they are.
+- **`--against older.rbxl`** lists what is gone, new, moved or changed since an older save, the largest piece first.
+- **`--scripts folder`** writes every script as a file, so your AI and git can read a game that lives only in Studio.
+- It reads and never changes the file, needs nothing but Python, and took under 7 seconds for a real game with 195,000 things.
+
 ## 2.19.0 (December 30, 2026)
 Buttons inside Roblox Studio: a NekoKit panel that finds world mistakes and changes light and colors with one click.
 - **`gamekit plugin`** puts the panel into Studio, `--remove` takes it out. It flies you to things that hang in the air or will fall, checks texts and buttons, and Ctrl+Z takes back what it changed. Tried button by button in Studio.

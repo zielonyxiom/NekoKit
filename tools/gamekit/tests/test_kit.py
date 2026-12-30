@@ -7,6 +7,8 @@
 """Run: python -m unittest discover -s tools/gamekit/tests   (needs Pillow, numpy; ffmpeg for the audio test)."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import importlib.util
 import json
 import math
@@ -31,8 +33,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gamekit import (  # noqa: E402
     errors,
     page,
+    place,
     plugin,
+    unpack,
     ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pick, pixelfix, scaffold, state, systems, video,
+)
+
+# 260 names of parts, packed by the real Zstandard tool
+ZSTD = (
+    "KLUv/WDkC2UWAEbXPR9QT9IGU9Z39D6mv5Z/I0bAsbI3t2TJjs0k+YjZenOQSQAuAC8AiTUgcGVgdTABwSwJ5xyBqoQUiaZp0MRoIhiKh3OOsiyQiCMDAlkmfo8l4pBoHBYXCgWuhWkiDuechIEsEe"
+    "axcM5RAJaKB0PACQ3N/a23dlX1amol3cS8tKyk1PyhsXD1+Nt9+hEknl0dnebtzFa2arRyN8wmbxKJSzcVn+bMxUMsQn3+v/v11cPb+eg2Dc2syBp5n+2y4q1cCFRLhVSNoyIwqiKFAnsn/m53na6X"
+    "9ztfnaLdzLZO9NlcJmvly+eq8iqSTzayyUTeXNzbXVrN62mA6agBSbekTnbGMERADINmGyEIQoBQMAkVKVgKkoIkjQFXR6UgZtP35DzwTru603HGsz0MBj0yotFlE/YkdJTrpqnmLuazF/Hziijocx"
+    "yKckB9DXcK6EskPf+kLqeqI/PPEhGxE9S5gYBP/EhJg3E38B4z1vwBcDMjhdOAnTr7d/TV0pNirhhLeYyEaip3tg7QI5dNkqfxjFNN7r2dBaSlAxRLp1cUQ/X5btYKAlJYq6WaHaiSXIQFgBB1/EsK"
+    "E0pYVRDxCaJ1X9zNXshxLRPv9L5JzaDmeCQspLl9IPTa1okvxidAh9Pz9pIzoN8LFOy9V0yM9AsAJ5dU0Jz4UsQn+wwCXmJeD9rtkI4A1rMhvdeihr+ucUj2ZA1aOkaz3XCVtX0RIdIt5Gbq6k6kai"
+    "JPW627gXuEWWPhEkeQeyjn0jC71K0p+aM48EB1cOpwDF4yS2tAcXz+ffUBZw7gZSUsdpHLnSop8wd9ekbX4hhS1KmJANANjdff/D0m0WysfAY5HoTL2TrjRbBZ8RFbZKFDgYJ4vTorCbmhX9RvTiq/"
+    "GG8T94fWB5f5jHeTnQ1ojBpBPUC7SU5oK7cyNTduJ57JmsW8vJCndwwGJJ6GLVscCABG"
 )
 
 
@@ -856,6 +871,136 @@ class Studio(unittest.TestCase):
         self.assertNotIn(b"Traceback", run.stderr.read())
         run.stderr.close()
         run.wait()
+
+    def _xml(self, where: Path, body: str) -> Path:
+        where.write_text(f'<roblox version="4">{body}</roblox>', encoding="utf-8")
+        return where
+
+    @staticmethod
+    def _item(cls: str, name: str, inside: str = "", source: str = "", more: str = "") -> str:
+        code = f'<ProtectedString name="Source"><![CDATA[{source}]]></ProtectedString>' if source else ""
+        return f'<Item class="{cls}"><Properties><string name="Name">{name}</string>{code}{more}</Properties>{inside}</Item>'
+
+    def test_place_reads_what_studio_packs(self):
+        self.assertEqual(unpack.lz4(b"\x35abc\x03\x00\x10!", 13), b"abcabcabcabc!")
+        with self.assertRaises(ValueError):
+            unpack.lz4(b"\x35abc\x09\x00\x10!", 13)
+        # 260 names, packed by the real Zstandard tool
+        packed = base64.b64decode(ZSTD)
+        names = unpack.slow_zstd(packed, 3300)
+        self.assertEqual(len(names), 3300)
+        self.assertEqual(hashlib.sha256(names).hexdigest()[:16], "20d2d6904c1c4ff2")
+        for bad in (packed[:300], packed[:200] + b"\0\0\0" + packed[203:]):
+            with self.assertRaises((ValueError, IndexError)):
+                if unpack.slow_zstd(bad, 3300) != names:
+                    raise ValueError("other data")
+
+        def rows(numbers: list[int]) -> bytes:
+            steps = [b - a for a, b in zip([0, *numbers], numbers)]
+            four = [(s << 1 ^ s >> 31) & 0xFFFFFFFF for s in steps]
+            return b"".join(bytes(v >> shift & 255 for v in four) for shift in (24, 16, 8, 0))
+
+        def text(s: str) -> bytes:
+            return struct.pack("<I", len(s.encode())) + s.encode()
+
+        def chunk(name: bytes, body: bytes, how: str = "") -> bytes:
+            size = len(body)
+            if how == "lz4":  # only letters, no repeats
+                left, head = size - 15, bytearray([0xF0])
+                while left >= 255:
+                    head.append(255)
+                    left -= 255
+                body = bytes(head) + bytes([left]) + body
+            return name + struct.pack("<III", len(body) if how else 0, 3300 if how == "zstd" else size, 0) + body
+
+        code = "print('Żółty kot')\r\nreturn 1"
+        data = (b"<roblox!\x89\xff\r\n\x1a\n" + struct.pack("<Hiiq", 0, 2, 262, 0)
+                + chunk(b"INST", struct.pack("<I", 0) + text("Part") + b"\0" + struct.pack("<I", 260) + rows(list(range(10, 270))))
+                + chunk(b"INST", struct.pack("<I", 1) + text("Workspace") + b"\1" + struct.pack("<I", 1) + rows([3]) + b"\1")
+                + chunk(b"INST", struct.pack("<I", 2) + text("ModuleScript") + b"\0" + struct.pack("<I", 1) + rows([-7]))
+                + chunk(b"PROP", packed, "zstd")
+                + chunk(b"PROP", struct.pack("<I", 0) + text("SomethingNew") + b"\x63" + b"??")
+                + chunk(b"PROP", struct.pack("<I", 1) + text("Name") + b"\1" + text("Workspace"))
+                + chunk(b"PROP", struct.pack("<I", 2) + text("Name") + b"\1" + text("Menu\x1b[2J"), "lz4")
+                + chunk(b"PROP", struct.pack("<I", 2) + text("Source") + b"\1" + text(code), "lz4")
+                + chunk(b"PRNT", b"\0" + struct.pack("<I", 262) + rows([*range(10, 270), 3, -7]) + rows([3] * 260 + [-1, 12]))
+                + chunk(b"END\0", b"</roblox>"))
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            file = tmp / "a.rbxl"
+            file.write_bytes(data)
+            top = place.read(file)
+            self.assertEqual(place.overview(top)["parts"], 260)
+            menu, = place.scripts(top)
+            self.assertEqual(menu.source, code.replace("\r", ""))
+            self.assertEqual(menu.path(), f"Workspace.{top.inside[0].inside[2].name}.Menu?[2J")
+            for cut in (len(data) - 40, 400, 20):
+                file.write_bytes(data[:cut])
+                with self.assertRaises(ValueError):
+                    place.read(file)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_place_finds_hidden_code_and_scripts_that_never_start(self):
+        i = self._item
+        bad = [
+            "require(4623941230)", "require( 0x1139a2fe )", "local a = require(tonumber('12'))", "getfenv()['x']()", "loadstring(x)()",
+            "game:GetService('InsertService'):LoadAsset(1)", "local s = '" + "\\104" * 14 + "'", "print('hi')" + " " * 200 + "evil()",
+            "local function a() local b = 1 return b end " * 60,
+        ]
+        fine = [
+            "require(script.Parent.Config)", "-- require(4623941230) was here", "--[[\nloadstring(x)()\n]]\nprint(1)", "local map = '" + "0123456789" * 900 + "'",
+            "local require2 = 5", "local words = 'local function return then'",
+        ]
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            body = "".join(i("ModuleScript", f"Bad{n}", source=s) for n, s in enumerate(bad)) + "".join(i("ModuleScript", f"Fine{n}", source=s) for n, s in enumerate(fine))
+            found = place.hidden(place.scripts(place.read(self._xml(tmp / "a.rbxmx", i("Folder", "All", body)))))
+            self.assertEqual({f["path"] for f in found}, {f"All.Bad{n}" for n in range(len(bad))})
+            client = '<token name="RunContext">2</token>'
+            top = place.read(self._xml(tmp / "b.rbxlx", i("Workspace", "Workspace", i("LocalScript", "No", source="a()") + i("LocalScript", "Off", source="a()", more='<bool name="Disabled">true</bool>')
+                             + i("Tool", "Axe", i("LocalScript", "Swing", source="a()")) + i("Script", "Yes", source="a()") + i("Script", "Mine", source="a()", more=client))
+                             + i("StarterGui", "StarterGui", i("ScreenGui", "Shop", i("Script", "Never", source="a()") + i("LocalScript", "Open", source="a()")))))
+            self.assertEqual([f["path"] for f in place.idle(place.scripts(top))], ["Workspace.No", "StarterGui.Shop.Never"])
+            self.assertIn("Workspace/Mine.client.luau", place.files(top))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_place_says_what_got_lost_since_an_older_save(self):
+        i = self._item
+        long = "\n".join(f"print({n})" for n in range(100))
+        tree = i("Model", "Tree", i("Part", "Trunk") + i("Part", "Crown"))
+        old = self._item("Workspace", "Workspace", i("Folder", "Map", i("Model", "Shop", i("Part", "Wall") * 9) + tree * 5)) \
+            + i("ServerScriptService", "ServerScriptService", i("Script", "Main", source=long) + i("Script", "Money", source="a()\nb()") + i("Script", "Old", source="old()"))
+        new = i("Workspace", "Workspace", i("Folder", "Map", tree * 3 + i("Part", "Sign"))) \
+            + i("ServerScriptService", "ServerScriptService", i("Script", "Main", source=long[:300]) + i("Folder", "Shop", i("Script", "Money", source="a()\nb()")))
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            before, after = place.read(self._xml(tmp / "old.rbxlx", old)), place.read(self._xml(tmp / "new.rbxlx", new))
+            r = place.compare(before, after)
+            self.assertEqual(r["gone"][0], {"path": "Workspace.Map.Shop", "before": 1, "after": 0, "things": 10})
+            self.assertIn({"path": "Workspace.Map.Tree", "before": 5, "after": 3, "things": 6}, r["gone"])
+            self.assertEqual([s["path"] for s in r["scripts_gone"]], ["ServerScriptService.Old"])
+            self.assertEqual(r["scripts_moved"], [{"path": "ServerScriptService.Money", "to": "ServerScriptService.Shop.Money"}])
+            self.assertTrue(r["changed"][0]["cut"])
+            same = place.compare(before, before)
+            self.assertFalse(any(same.values()))
+            # the files on the disk follow the newest save, but never over somebody's work
+            out = tmp / "scripts"
+            self.assertEqual(place.write(before, out), {"files": 3, "gone": 0})
+            self.assertEqual(place.write(after, out), {"files": 2, "gone": 2})
+            self.assertFalse((out / "ServerScriptService/Old.server.luau").exists())
+            (out / "ServerScriptService/Main.server.luau").write_text("mine", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                place.write(before, out)
+            with self.assertRaises(ValueError):
+                place.write(before, tmp)
+            evil = place.read(self._xml(tmp / "evil.rbxlx", i("Folder", "..", i("ModuleScript", "../../out", source="x") + i("ModuleScript", "con", source="x") + i("ModuleScript", "CON", source="y"))))
+            self.assertEqual(len(place.files(evil)), 3)
+            place.write(evil, tmp / "evil")
+            self.assertEqual({p.resolve().parent.parent for p in (tmp / "evil").rglob("*.luau")}, {(tmp / "evil").resolve()})
+        finally:
+            shutil.rmtree(tmp)
 
     def test_studio_panel_is_put_together(self):
         import xml.etree.ElementTree as ET

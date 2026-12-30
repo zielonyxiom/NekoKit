@@ -96,7 +96,7 @@ Everything a player writes and others see goes through `TextService:FilterString
 
 ## Free models, packages, plugins
 1. Search the model for `Script`, `LocalScript`, `ModuleScript`. A tree needs none.
-2. Look for `require(` with a number, `getfenv`, `setfenv`, `loadstring`, `HttpService`, `MarketplaceService`, very long lines, code far to the right behind spaces.
+2. Look for `require(` with a number, `getfenv`, `setfenv`, `loadstring`, `HttpService`, `MarketplaceService`, very long lines, code far to the right behind spaces. A script does it for you: right click the model, Save to File, then `gamekit place Model.rbxm`. It finds the usual tricks, not every trick.
 3. Better: take only the mesh and delete the rest. If scripts are needed, set `Sandboxed` on the model and give it only the capabilities it needs.
 4. Plugins can read and write your whole place. Few, from people you know, updated on purpose.
 5. Packages from Wally: fixed versions, read what changed before you update.

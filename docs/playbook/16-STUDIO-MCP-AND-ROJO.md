@@ -46,6 +46,16 @@ In the same settings, choose the balanced permission preset. File access for upl
 
 Uploads (`upload_image`, meshes), `generate_*`, products and publishing use the owner's account. Ask first.
 
+## What is in the file, and what got lost
+`File, Save to File` in Studio, then:
+```bash
+gamekit place Game.rbxl                                  # what is in it, strange code, scripts that never start
+gamekit place Game.rbxl --scripts scripts-from-studio    # every script as a file. Again later: the files follow
+gamekit place Game.rbxl --against Game-yesterday.rbxl    # what is gone, changed, cut off, new
+```
+It reads the file and never changes it. Save before each big edit and compare after it: an emptied folder or a script cut in half is in the first lines. **Bring back only the lost piece:** open the old file in a second Studio window, copy, paste. Put the scripts folder into git, and every save shows what changed.
+It compares names, numbers and scripts, not colors or places of parts.
+
 ## Code changes for a game that lives only in Studio
 No files, no git? Then deliver changes as a list, not as loose snippets:
 1. The list has the script, the old text and the new text of every change.

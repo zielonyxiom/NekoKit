@@ -81,13 +81,18 @@ def mine(run) -> None:
     if not game:
         return
     run(["on", str(game)])
-    n = choose(["newest rules, skills and tools for this game", "safety copy now", "open its folder", "one page about it: what works, what is next", "back"])
+    n = choose(["newest rules, skills and tools for this game", "safety copy now", "open its folder", "one page about it: what works, what is next", "look into a saved Studio file: what is in it, strange code", "back"])
     if n == 0:
         run(["update", str(game)])
     elif n == 1:
         run(["backup", str(game)])
     elif n == 3:
         run(["page", str(game)])
+    elif n == 4:
+        file = ask("The .rbxl file (you can drag it into this window)")
+        older = ask("An older save to compare with, or just Enter") if file else ""
+        if file:
+            run(["place", file, *(["--against", older] if older else [])])
     elif n == 2:
         if sys.platform == "win32":
             os.startfile(game)  # noqa: S606

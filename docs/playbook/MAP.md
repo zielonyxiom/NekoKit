@@ -176,6 +176,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `palette`: extract a 5-color palette (k-means) from reference images
 - `pick`: which skill fits these words? For the AI, so nobody has to know skill names
 - `pixel-fix`: fill transparent pixels with the nearest edge color (no fringes)
+- `place`: looks into a saved Studio file: what is in it, hidden code, all scripts as files, what got lost since an older save
 - `plugin`: puts the NekoKit panel into Roblox Studio: checks, light and colors as buttons
 - `sheet`: pack sprites into a ≤1024 sheet + Luau rect map
 - `swirl`: your colors -> a seamless swirl finish for blades, pets, cars, gems
