@@ -29,6 +29,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gamekit import (  # noqa: E402
+    errors,
     ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pick, pixelfix, scaffold, state, systems, video,
 )
 
@@ -853,6 +854,41 @@ class Studio(unittest.TestCase):
         self.assertNotIn(b"Traceback", run.stderr.read())
         run.stderr.close()
         run.wait()
+
+    def test_errors_in_plain_words(self):
+        # what Luau really says, word for word
+        for text in ("attempt to index nil with 'y'", "attempt to call a nil value", "attempt to call missing method 'foo' of table",
+                     "attempt to perform arithmetic (add) on number and nil", "attempt to compare number < string", "attempt to concatenate string with nil",
+                     "attempt to get length of a nil value", "missing argument #1", "attempt to modify a readonly table", "attempt to iterate over a nil value",
+                     "table index is NaN", "invalid argument #1 to 'insert' (table expected, got nil)", "stack overflow", "invalid value (table) at index 1 in table for 'concat'"):
+            got = errors.explain(text)
+            self.assertIsNotNone(got, text)
+            self.assertNotIn("{0", got["means"] + got["do"], text)
+        for look, means, do, guide in errors.KNOWN:
+            self.assertTrue(list((Path(__file__).resolve().parents[3] / "docs/playbook").glob(guide + "-*.md")), guide)
+
+    def test_errors_counts_and_finds_the_line(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "src/server").mkdir(parents=True)
+            (tmp / "src/server/Shop.luau").write_text("local a = nil\nprint(a.Name)\n")
+            log = "\n".join([
+                "  17:04:12.101  hello  -  Server - Shop:1",
+                "  17:04:12.310  ServerScriptService.Server.Shop:2: attempt to index nil with 'Name'  -  Server - Shop:2",
+                "  17:04:12.310  Stack Begin  -  Studio", "  17:04:12.310  Script 'ServerScriptService.Server.Shop', Line 2  -  Studio - Shop:2", "  17:04:12.310  Stack End  -  Studio",
+                "  17:04:13.1  Infinite yield possible on 'Players.A.PlayerGui:WaitForChild(\"Shop\")'  -  Studio",
+                "  17:04:13.2  Infinite yield possible on 'Players.B.PlayerGui:WaitForChild(\"Shop\")'  -  Studio",
+                "  17:04:14.0  ServerScriptService.Server.Shop:1: strange  -  Server - Shop:1"])
+            found, other = errors.read(log)
+            self.assertEqual([(p["times"], p["known"]) for p in found], [(1, True), (2, True), (1, False)])
+            self.assertEqual(other, 1)
+            self.assertEqual(errors.source(found[0]["at"], found[0]["line"], tmp), ("src/server/Shop.luau", "print(a.Name)"))
+            # no place in the message itself: the first line of the stack says it
+            bare = "17:00:01.0  Leaf is not a valid member of Folder  -  Server\n17:00:01.0  Stack Begin  -  Studio\n17:00:01.0  Script 'Workspace.Tree', Line 7  -  Studio - Tree:7\n"
+            self.assertEqual([(p["at"], p["line"]) for p in errors.read(bare)[0]], [("Workspace.Tree", 7)])
+            self.assertEqual(errors.read("all is well\n"), ([], 1))
+        finally:
+            shutil.rmtree(tmp)
 
     def test_economy_refuses_nonsense(self):
         tmp = Path(tempfile.mkdtemp())

@@ -540,6 +540,47 @@ def cmd_economy(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_errors(a: argparse.Namespace) -> int:
+    from .errors import read, source
+    rep = Report("errors")
+    try:
+        if not a.file and sys.stdin.isatty():
+            raise ValueError("copy the Output window into a file and name it here: gamekit errors output.txt")
+        text = Path(a.file).read_text(encoding="utf-8", errors="replace") if a.file else sys.stdin.read()
+    except (OSError, ValueError) as e:
+        rep.fail(a.file or "errors", str(e))
+        return rep.emit(a.json)
+    found, other = read(text)
+    for p in found:
+        code = source(p["at"], p["line"], Path(a.game))
+        if code:
+            p["file"], p["code"] = code
+    rep.data = {"problems": found, "other_lines": other}
+    if a.json:
+        return rep.emit(True)
+    for n, p in enumerate(found, 1):
+        times = f"  ({p['times']} times)" if p["times"] > 1 else ""
+        where = f"{p.get('file') or p['at']}:{p['line']}" if p["at"] else ""
+        print(f"  {n}. {p['message']}{times}")
+        if where:
+            print(f"     where  {where}{'  ' + p['side'] if p['side'] else ''}")
+        if p.get("code"):
+            print(f"     code   {p['code']}")
+        if p["known"]:
+            print(f"     means  {p['means']}")
+            print(f"     do     {p['do']} (guide {p['guide']})")
+        else:
+            print("     means  not in our list. Read the line of code, and tell your AI the whole message")
+        print()
+    if len(found) > 1:
+        rep.notes.append("start with number 1: the ones after it often come from it")
+    if not found:
+        rep.notes.append("no error that we know in here")
+    print("\n".join(f"  ! {n}" for n in rep.notes))
+    print(f"(={'x.x' if found else '^.^'}=) errors: {len(found)} different, {sum(p['times'] for p in found)} in all, {other} other lines")
+    return 0
+
+
 def cmd_find(a: argparse.Namespace) -> int:
     from .find import search
     rep = Report("find")
@@ -714,6 +755,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--picture", metavar="FILE.png", help="draw it: purchases, walls and time with nothing to buy on one line")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_economy)
+
+    s = sub.add_parser("errors", help="the Output window in plain words: what each error means, where it is, what to do")
+    s.add_argument("file", nargs="?", help="a text file with the copied lines. Without it: what is piped in")
+    s.add_argument("--game", default=".", help="game folder, to show the line of code")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_errors)
 
     s = sub.add_parser("find", help="where does the kit say something about this?")
     s.add_argument("words", nargs="+")

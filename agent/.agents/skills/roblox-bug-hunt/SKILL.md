@@ -3,7 +3,7 @@ name: roblox-bug-hunt
 description: "Find the real cause of a Roblox bug and fix it: errors, things not loading, stuck players, wrong values, desync, broken UI. Use when something does not work as expected."
 ---
 # Hunt a bug
-1. **Facts**: where, steps, how often, which device, since when. Red lines from server and client. What changed last?
+1. **Facts**: where, steps, how often, which device, since when. Red lines from server and client: `gamekit errors output.txt` (or piped in) counts them, shows the line of code and says what each one means. Begin with the first. What changed last?
 2. **Reproduce** it. Can't? Add short logs at the borders (server got it, client got it, shown) and try the special cases: late join, second round, after death, slow loading, two players, phone.
 3. **Look it up**: `docs/MISTAKES.md` and `docs/playbook/12-MISTAKES.md`. Many bugs are old friends: object not there yet, key listeners twice, simple collision, cached module, remote with wrong keys.
 4. **One theory at a time**, with a test that could prove it wrong. Say the cause in one sentence before you fix.

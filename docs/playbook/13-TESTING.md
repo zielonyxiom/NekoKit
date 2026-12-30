@@ -34,6 +34,7 @@ Use the delay for everything that hands over a body, a tool or a vehicle.
 The best test: somebody who has never seen it, no help, you say nothing. Write down each time they stop. Three people find most problems.
 
 ## Bugs
+Red lines first: copy the Output window (or F9 in the running game) into a file, then `gamekit errors output.txt`. It counts the same ones, shows the line of code and what to do.
 `docs/QA.md`: where, steps, expected, seen, how bad. Order: loses progress or money > can't play on > confusing > ugly.
 **A fault that comes and goes:** a few good runs prove nothing. Write how often it worked ("5 of 6"), not "fixed", and compare with an empty place and with the last good version.
 Fix the cause, then test the neighbours of the fix. Then run the first steps of the short test again.

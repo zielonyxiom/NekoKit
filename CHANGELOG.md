@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.17.0 (December 30, 2026)
+Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
+- **`gamekit errors output.txt`** knows about 40 kinds of Roblox errors. It counts the same ones, shows the line of code, and keeps the order, because the first error often causes the others. For your AI it works with `--json` or a pipe.
+
 ## 2.16.0 (December 30, 2026)
 Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
 - **Screenshots** of the menu, the sign and the checks, made from real commands by `brand/screens.py`.

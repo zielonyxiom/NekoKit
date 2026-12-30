@@ -43,7 +43,7 @@ local CandyService = { Name = "CandyService", Priority = 50 }
 function CandyService.Start(_self: typeof(CandyService))
 	Players.PlayerAdded:Connect(function(player)
 		local candy = store:GetAsync(player.UserId)
-		print(Players.LocalPlayer, candy)
+		print(Players.LocalPlayer.Name, candy)
 	end)
 	while true do
 		for _, player in Players:GetPlayers() do
@@ -54,6 +54,13 @@ end
 
 return CandyService
 '''
+
+# Lines as Studio writes them, for the file above
+LOG = """17:04:12.310  ServerScriptService.Server.Services.CandyService:11: attempt to index nil with 'Name'  -  Server - CandyService:11
+17:04:13.402  Infinite yield possible on 'Players.Ann.PlayerGui:WaitForChild("Shop")'  -  Studio
+17:04:13.402  Infinite yield possible on 'Players.Bob.PlayerGui:WaitForChild("Shop")'  -  Studio
+17:04:14.000  DataStore request was added to queue. If request queue fills, further requests will be dropped. Try sending fewer requests. Key = 1  -  Studio
+"""
 
 PAGE = """<!doctype html><meta charset=utf8><style>
 body{margin:0;background:transparent;font:500 17px/1.5 'JetBrains Mono','DejaVu Sans Mono',monospace;color:#DCE4F2;font-variant-ligatures:none}
@@ -115,6 +122,8 @@ def main() -> None:
             subprocess.run(["git", *do], cwd=game, check=True)
         (game / "src/server/Services/CandyService.luau").write_text(BAD, encoding="utf-8")
         shoot("check", "Cat Cafe", [("gamekit check", say("check", cwd=game).replace("src/server/Services/", ""))], 1000, tmp)
+        (tmp / "out.txt").write_text(LOG, encoding="utf-8")
+        shoot("errors", "Cat Cafe", [("gamekit errors output.txt", say("errors", str(tmp / "out.txt"), cwd=game))], 1000, tmp, 12)
         for name, file in (("economy", "example-economy"), ("economy-better", "example-economy-better")):
             say("economy", f"tools/gamekit/{file}.json", "--picture", str(tmp / "e.png"), cwd=KIT)
             Image.open(tmp / "e.png").save(OUT / f"{name}.webp", quality=90, method=6)

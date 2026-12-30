@@ -158,6 +158,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `contrast`: can this text be read on this background? (give both ends of a gradient)
 - `doctor`: check the toolchain on this machine
 - `economy`: price list (json) -> minutes until each thing, and where players hit a wall
+- `errors`: the Output window in plain words: what each error means, where it is, what to do
 - `faults`: hides small mistakes in a copy of your code and shows which ones no test notices
 - `find`: where does the kit say something about this?
 - `frames`: video -> numbered frames + one contact sheet the agent can look at (ffmpeg)

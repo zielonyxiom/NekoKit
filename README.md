@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.16.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 33 commands · 69 genre sheets
+**Version 2.17.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 34 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.17.0** Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
 - **2.16.0** Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
 - **2.15.0** The price check now knows gifts, events and boosts, and tells you how long a player has nothing left to buy.
-- **2.14.5** Explosions from a few drawn frames instead of round clouds, and they show up on time.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.16.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.17.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
@@ -82,6 +82,10 @@ It is a test, not a sentence: the code at the end comes from today's date and th
 An example, a new file with three mistakes that AIs like to make. The kit names each one before you press Play:
 
 <img src="docs/pictures/check.webp" width="100%" alt="Terminal: gamekit check finds a loop that freezes the game, saving without pcall, and LocalPlayer on the server">
+
+And when something is red in Studio's Output window, `gamekit errors` says it in plain words, with the line of code and what to do:
+
+<img src="docs/pictures/errors.webp" width="100%" alt="Terminal: gamekit errors explains attempt to index nil, Infinite yield possible and a full saving queue">
 
 Scripts can't check fun or taste. [How the checks work](docs/playbook/45-CHECKS-IN-EVERY-AI.md) · [How the studio works](docs/playbook/40-THE-STUDIO.md)
 
@@ -570,6 +574,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `new` · `add` | new game folder, or the kit for a game you have |
 | `on` | is NekoKit on and working? Shows the sign |
 | `check` | mistakes in the files you changed |
+| `errors` | the Output window in plain words: what an error means, which line, what to do |
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
 | `system` | lists the ready systems, or puts some into your game |
 | `economy` | plays a price list with gifts and events, shows walls and time with nothing to buy, `--picture` draws it ([example](tools/gamekit/example-economy.json)) |
