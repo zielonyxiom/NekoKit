@@ -32,6 +32,11 @@ end
 
 function GroundService.Init(_self: typeof(GroundService))
 	if #Lighting:GetChildren() == 0 then
+		-- a place built from files starts in the flat, retro look
+		Lighting.LightingStyle = Enum.LightingStyle.Realistic
+		local grading = Instance.new("ColorGradingEffect")
+		grading.TonemapperPreset = Enum.TonemapperPreset.Default
+		grading.Parent = Lighting
 		Presets.applyLighting("BrightSim")
 	end
 	if workspace:FindFirstChildWhichIsA("SpawnLocation", true) then

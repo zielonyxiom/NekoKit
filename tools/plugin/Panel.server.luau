@@ -145,9 +145,14 @@ local function rowOf(parent: Instance, across: number, high: number): Frame
 	make("UIGridLayout", grid, {
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		CellPadding = UDim2.fromOffset(6, 6),
-		CellSize = UDim2.new(1 / across, -6 * (across - 1) / across, 0, high),
+		-- the whole gap comes off each cell: shared out exactly, rounding pushes the last one into a new row
+		CellSize = UDim2.new(1 / across, -6, 0, high),
 	})
 	return grid
+end
+
+local function many(n: number): string
+	return if n == 1 then "1 part" else `{n} parts`
 end
 
 type Row = { text: string, thing: Instance?, color: Color3? }
@@ -238,7 +243,7 @@ do
 			then picked
 			else workspace
 		local r = WorldCheck.run(root)
-		local rows: { Row } = { { text = `{root.Name}: {r.parts} parts` } }
+		local rows: { Row } = { { text = `{root.Name}: {many(r.parts)}` } }
 		local function group(name: string, found: { any }, say: (any) -> (string, Instance))
 			table.insert(rows, {
 				text = `{if #found == 0 then "✓" else "!"} {name}: {#found}`,
@@ -260,7 +265,12 @@ do
 		end)
 		table.insert(rows, { text = "Most parts:" })
 		for i = 1, math.min(5, #r.heavy) do
-			table.insert(rows, { text = `{r.heavy[i].model.Name}, {r.heavy[i].parts} parts`, thing = r.heavy[i].model })
+			if r.heavy[i].parts > 0 then
+				table.insert(
+					rows,
+					{ text = `{r.heavy[i].model.Name}, {many(r.heavy[i].parts)}`, thing = r.heavy[i].model }
+				)
+			end
 		end
 		table.insert(rows, { text = "Birds, lamps and wall signs are listed too. Look before you change something." })
 		list.show(rows)
@@ -330,13 +340,13 @@ do
 			end
 		end
 		text.Text = string.format(
-			"%s\n%.1f wide, %.1f high, %.1f deep. A player is about 5 high, so this is %.1f players high\n%d parts, %d not anchored",
+			"%s\n%.1f wide, %.1f high, %.1f deep. A player is about 5 high, so this is %.1f players high\n%s, %d not anchored",
 			thing.Name,
 			size.X,
 			size.Y,
 			size.Z,
 			size.Y / 5,
-			parts,
+			many(parts),
 			free
 		)
 	end
@@ -361,6 +371,13 @@ do
 		local screen, full = UiCheck.screen(gui)
 		local items = UiCheck.items(gui, full)
 		local found = UiCheck.judge(items, screen)
+		if #items == 0 then
+			-- nothing to read is not the same as nothing wrong
+			list.show({
+				{ text = "No texts or buttons here. Press Play, open one window, then click again.", color = RED },
+			})
+			return
+		end
 		local rows: { Row } = {
 			{ text = `{#items} texts and buttons on {math.round(full.w)} x {math.round(full.h)}` },
 			{
@@ -427,7 +444,7 @@ do
 						part.Color = Presets.toColor(hex)
 					end
 				end)
-				about.Text = `{hex} from {palette.name}, on {#parts} parts`
+				about.Text = `{hex} from {palette.name}, on {many(#parts)}`
 			end)
 		end
 	end
