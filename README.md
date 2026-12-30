@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.17.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 34 commands · 69 genre sheets
+**Version 2.17.1** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 34 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.17.1** A rule for shops and gifts: test each one against what a player at every stage already owns.
 - **2.17.0** Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
 - **2.16.0** Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
-- **2.15.0** The price check now knows gifts, events and boosts, and tells you how long a player has nothing left to buy.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
