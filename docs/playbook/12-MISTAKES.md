@@ -66,6 +66,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | What happened | Why | Rule |
 |---|---|---|
 | "Sloppy", twice for the same model | We added detail each time | Take things away, better shape, better texture, then show it |
+| Testers pressed "shoot" to zoom | The button showed a crosshair | Picture of what it does, plus one word |
 | "Select all" could sell the rarest things too | It took every row | Rarest and favorites only by a single tap |
 | Turning 3D models in item cards looked buggy | Many `ViewportFrame`s with fake shadows | One still picture per model, shadow baked in |
 | Window titles lay under Roblox's own buttons on phones | Tested in a small window, not in the emulator | Emulator, `TopbarInset`, `UiCheck` |
@@ -135,6 +136,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 |---|---|---|
 | Server crashed at start | Line began with `(` | Assign to a local first |
 | A field was gone after rejoining | Added later, forgotten in one of save, load, migration | Fill all fields with other values, rejoin, compare by script |
+| One screen said keep it, the other said sell it | Two copies of the same question in two scripts | One shared function per question |
 | The aim helper pointed behind a locked wall | Each part had its own number for the limit | One shared function for camera, helper, markers and server |
 | A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |

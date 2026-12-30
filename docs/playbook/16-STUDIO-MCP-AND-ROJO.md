@@ -30,6 +30,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Problem | Do |
 |---|---|
 | Picture is black | Bring Studio to the front. Or `RayCam.shoot({{ from = ..., at = ... }}, 320, 200)` draws the scene with rays |
+| Signs or prompts are missing in the picture | A capture can leave out `BillboardGui`s with `AlwaysOnTop`, also in Edit (seen in December 2026). Turn it off inside the playtest for the picture, never in the saved place |
 | Hills cover a road after the camera jumped far | Far ground is rough until its detail has loaded. Wait about 5 seconds, then look again |
 | Connection gone | Wait, list the Studios again. Don't open a second Studio |
 | Long Luau call ends early | Smaller parts, `task.wait()` in loops, keep progress in an attribute |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.18.1 (December 30, 2026)
+Four more lessons from a running game: clear touch buttons, a calm tutorial, one answer per question, and signs missing in screenshots.
+- In the guides 08, 11 and 16 and the list of mistakes.
+
 ## 2.18.0 (December 30, 2026)
 Your whole game on one page: what works, what is next, mistakes in the code, prices, products and the last changes.
 - **`gamekit page`** reads the docs your AI keeps, the code and git, and opens one page in your browser. Nothing leaves the PC. It is also in the menu, under "my games".

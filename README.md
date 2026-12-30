@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.18.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 35 commands · 69 genre sheets
+**Version 2.18.1** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 35 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.18.1** Four more lessons from a running game: clear touch buttons, a calm tutorial, one answer per question, and signs missing in screenshots.
 - **2.18.0** Your whole game on one page: what works, what is next, mistakes in the code, prices, products and the last changes.
 - **2.17.1** A rule for shops and gifts: test each one against what a player at every stage already owns.
-- **2.17.0** Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.18.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.18.1 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
