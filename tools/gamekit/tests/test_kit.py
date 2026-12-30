@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gamekit import (  # noqa: E402
     errors,
+    page,
     ai, audio, brain, check, color, economy, find, frames, images, lint, on, pack, pick, pixelfix, scaffold, state, systems, video,
 )
 
@@ -854,6 +855,27 @@ class Studio(unittest.TestCase):
         self.assertNotIn(b"Traceback", run.stderr.read())
         run.stderr.close()
         run.wait()
+
+    def test_page_shows_the_game(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "docs").mkdir()
+            (tmp / "src").mkdir()
+            (tmp / "docs/STATE.md").write_text("# State of Cat Cafe\n\n## Works (seen running)\n- Shop with **four** cards <b>\n\n## Broken or half done\n\n## Next\n1. Second room\n\n## Not tested yet\nphones\n", encoding="utf-8")
+            (tmp / "docs/PRODUCTS.md").write_text("# P\n\n| Name | Robux |\n|---|---|\n| 2x coins | 99 |\n\n| Badge |\n|---|\n| x |\n", encoding="utf-8")
+            (tmp / "docs/prices.json").write_text((Path(__file__).resolve().parents[1] / "example-economy.json").read_text(encoding="utf-8"), encoding="utf-8")
+            (tmp / "src/A.luau").write_text("--!strict\nwhile true do\n\tprint(1)\nend\n", encoding="utf-8")
+            file = page.write(tmp)
+            text = file.read_text(encoding="utf-8")
+            for want in ("<h1>Cat Cafe</h1>", "<b>four</b> cards &lt;b&gt;", "<li>Second room</li>", "<td>2x coins</td>", "data:image/png;base64,", "src/A.luau:2"):
+                self.assertIn(want, text)
+            self.assertNotIn("<td>x</td>", text)
+            self.assertNotIn("http", text)
+            self.assertEqual((file.parent / ".gitignore").read_text(), "*\n")
+            # an empty form is no news
+            self.assertEqual(page.part("## Next\n1.\n<date>\n| a | b |\n", "Next"), [])
+        finally:
+            shutil.rmtree(tmp)
 
     def test_errors_in_plain_words(self):
         # what Luau really says, word for word

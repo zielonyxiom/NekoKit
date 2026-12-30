@@ -5,6 +5,7 @@
 #   /|   |\    github.com/zielonyxiom/NekoKit
 #  (_|   |_)
 # ~ ~ ~
+__pycache__/
 Packages/
 ServerPackages/
 sourcemap.json

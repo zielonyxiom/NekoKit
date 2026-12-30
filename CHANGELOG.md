@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.0 (December 30, 2026)
+Your whole game on one page: what works, what is next, mistakes in the code, prices, products and the last changes.
+- **`gamekit page`** reads the docs your AI keeps, the code and git, and opens one page in your browser. Nothing leaves the PC. It is also in the menu, under "my games".
+- A price list in the game's `docs/` gets drawn on it as a timeline.
+- New games no longer show Python's `__pycache__` files as changes in git.
+
 ## 2.17.1 (December 30, 2026)
 A rule for shops and gifts: test each one against what a player at every stage already owns.
 - In guide 14 and the list of mistakes. It comes from a money simulation and is marked as not confirmed in a running game yet.

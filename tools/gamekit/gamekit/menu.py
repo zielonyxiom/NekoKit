@@ -81,11 +81,13 @@ def mine(run) -> None:
     if not game:
         return
     run(["on", str(game)])
-    n = choose(["newest rules, skills and tools for this game", "safety copy now", "open its folder", "back"])
+    n = choose(["newest rules, skills and tools for this game", "safety copy now", "open its folder", "one page about it: what works, what is next", "back"])
     if n == 0:
         run(["update", str(game)])
     elif n == 1:
         run(["backup", str(game)])
+    elif n == 3:
+        run(["page", str(game)])
     elif n == 2:
         if sys.platform == "win32":
             os.startfile(game)  # noqa: S606
@@ -126,7 +128,7 @@ def talk(_run) -> None:
 ROWS = [
     ("make a new game", new),
     ("work on a game I already have", renovate),
-    ("my games: is NekoKit on? update, safety copy", mine),
+    ("my games: is NekoKit on? overview, update, safety copy", mine),
     ("put something ready into a game", part),
     ("is everything installed on this PC?", lambda run: run(["doctor"])),
     ("search the kit", lambda run: run(["find", ask("What do you look for") or "start"])),

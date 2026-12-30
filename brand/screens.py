@@ -62,6 +62,27 @@ LOG = """17:04:12.310  ServerScriptService.Server.Services.CandyService:11: atte
 17:04:14.000  DataStore request was added to queue. If request queue fills, further requests will be dropped. Try sending fewer requests. Key = 1  -  Studio
 """
 
+# An example game, for the page
+STATE = """# State of Cat Cafe
+
+## Works (seen running)
+- Guests come in, sit down and order. Tested with 12 guests
+- Coins, saving, leave and rejoin on the test store
+- Shop with **four** big cards, on PC and phone
+
+## Broken or half done
+- Guests get stuck behind the big plant
+- The oven has no sound yet
+
+## Next
+1. Path around the plant, then a test with 20 guests
+2. Second room for 2,500 coins
+3. Daily gift: connect `Daily` with the HUD
+
+## Not tested yet
+Two real players, a controller, real purchases
+"""
+
 PAGE = """<!doctype html><meta charset=utf8><style>
 body{margin:0;background:transparent;font:500 17px/1.5 'JetBrains Mono','DejaVu Sans Mono',monospace;color:#DCE4F2;font-variant-ligatures:none}
 .w{display:inline-block;min-width:%dpx;background:#111A2C;border:1px solid #2C4065;border-radius:12px;overflow:hidden}
@@ -89,12 +110,15 @@ def line(safe: str) -> str:
     return f'<div class=r>{safe}</div>'
 
 
+def browser(steps: str, sharp: float = 2) -> None:
+    js = ("const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({deviceScaleFactor:%s,viewport:{width:1500,height:900}});%s;await b.close()})()" % (sharp, steps))
+    subprocess.run(["node", "-e", js], check=True)
+
+
 def shoot(name: str, title: str, parts: list[tuple[str, str]], width: int, tmp: Path, hang: int = 4) -> None:
     body = line("").join(line(f"<span class=p>&gt;</span> <span class=c>{html.escape(cmd)}</span>") + paint(text) if cmd else paint(text) for cmd, text in parts)
     (tmp / "p.html").write_text(PAGE % (width, width, hang, hang, html.escape(title), body), encoding="utf-8")
-    js = ("const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({deviceScaleFactor:2,viewport:{width:1500,height:900}});"
-          f"await p.goto('file://{tmp}/p.html');await p.locator('.w').screenshot({{path:'{tmp}/p.png',omitBackground:true}});await b.close()}})()")
-    subprocess.run(["node", "-e", js], check=True)
+    browser(f"await p.goto('file://{tmp}/p.html');await p.locator('.w').screenshot({{path:'{tmp}/p.png',omitBackground:true}})")
     Image.open(tmp / "p.png").save(OUT / f"{name}.webp", quality=88, method=6)
     print(name, Image.open(tmp / "p.png").size)
 
@@ -124,6 +148,12 @@ def main() -> None:
         shoot("check", "Cat Cafe", [("gamekit check", say("check", cwd=game).replace("src/server/Services/", ""))], 1000, tmp)
         (tmp / "out.txt").write_text(LOG, encoding="utf-8")
         shoot("errors", "Cat Cafe", [("gamekit errors output.txt", say("errors", str(tmp / "out.txt"), cwd=game))], 1000, tmp, 12)
+        (game / "docs/STATE.md").write_text(STATE, encoding="utf-8")
+        (game / "src/server/Services/CandyService.luau").write_text(BAD.replace("LocalPlayer.Name", "MaxPlayers").replace("\tend\nend\n\nreturn", "\t\ttask.wait(60)\n\tend\nend\n\nreturn"), encoding="utf-8")
+        say("system", "Quests,Daily,Upgrades,Moments", cwd=game)
+        say("page", "--no-open", cwd=game)
+        browser(f"await p.setViewportSize({{width:1160,height:738}});await p.goto('file://{game}/.nekokit/page/index.html');await p.screenshot({{path:'{tmp}/p.png'}})", 1.5)
+        Image.open(tmp / "p.png").save(OUT / "page.webp", quality=88, method=6)
         for name, file in (("economy", "example-economy"), ("economy-better", "example-economy-better")):
             say("economy", f"tools/gamekit/{file}.json", "--picture", str(tmp / "e.png"), cwd=KIT)
             Image.open(tmp / "e.png").save(OUT / f"{name}.webp", quality=90, method=6)

@@ -581,6 +581,24 @@ def cmd_errors(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_page(a: argparse.Namespace) -> int:
+    import webbrowser
+
+    from .page import write
+    rep = Report("page")
+    game = Path(a.game)
+    try:
+        if not (game / "docs").is_dir() and not (game / "src").is_dir():
+            raise ValueError("no game here. Go into the game's folder, or name it: gamekit page ..\\MyGame")
+        file = write(game, Path(a.out) if a.out else None)
+        rep.ok.append(str(file))
+        if not a.no_open and not a.json:
+            webbrowser.open(file.resolve().as_uri())
+    except (OSError, ValueError) as e:
+        rep.fail(a.game, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_find(a: argparse.Namespace) -> int:
     from .find import search
     rep = Report("find")
@@ -755,6 +773,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--picture", metavar="FILE.png", help="draw it: purchases, walls and time with nothing to buy on one line")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_economy)
+
+    s = sub.add_parser("page", help="your whole game on one page: what works, what is next, mistakes, prices, last changes")
+    s.add_argument("game", nargs="?", default=".")
+    s.add_argument("--out", help="another file than .nekokit/page/index.html")
+    s.add_argument("--no-open", action="store_true", help="only write it")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_page)
 
     s = sub.add_parser("errors", help="the Output window in plain words: what each error means, where it is, what to do")
     s.add_argument("file", nargs="?", help="a text file with the copied lines. Without it: what is piped in")

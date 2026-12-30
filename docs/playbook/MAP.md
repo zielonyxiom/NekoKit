@@ -172,6 +172,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `new`: create a new game folder: code, rules, skills, agents, docs, tools
 - `on`: is NekoKit really working here? tests rules, skills, roles, self-checks, and shows the sign
 - `pack`: folders of model pictures -> art pack for a picture model: overview, readme, zip
+- `page`: your whole game on one page: what works, what is next, mistakes, prices, last changes
 - `palette`: extract a 5-color palette (k-means) from reference images
 - `pick`: which skill fits these words? For the AI, so nobody has to know skill names
 - `pixel-fix`: fill transparent pixels with the nearest edge color (no fringes)

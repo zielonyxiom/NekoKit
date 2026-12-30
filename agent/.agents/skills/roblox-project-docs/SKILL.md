@@ -12,6 +12,7 @@ Table of files and their purpose: `docs/playbook/03-WORKFLOW.md`, section 8.
 - `MISTAKES.md`: what happened, cause, rule. The rule must be something you can check.
 - `systems/<Name>.md` from `_TEMPLATE.md`, for systems with money, saving, enemies or more than one script.
 - `PRODUCTS.md`: id, name, price, effect, one-time or repeat, created on, tested on.
+- The owner wants to see where the game stands? `gamekit page` puts state, mistakes in the code, prices, products and last changes on one page in the browser. It reads these docs, so update them first. A price list in `docs/*.json` (format of `gamekit economy`) gets drawn.
 - No keys, passwords or private data of players.
 - Contradictions between docs and game: find out what is true, ask only if you can't.
 

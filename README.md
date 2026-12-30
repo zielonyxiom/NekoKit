@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.17.1** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 34 commands · 69 genre sheets
+**Version 2.18.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 35 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.18.0** Your whole game on one page: what works, what is next, mistakes in the code, prices, products and the last changes.
 - **2.17.1** A rule for shops and gifts: test each one against what a player at every stage already owns.
 - **2.17.0** Errors in plain words: paste Studio's Output window, and the kit says what each red line means and what to do.
-- **2.16.0** Pictures: the kit at work, wrong and right side by side in the guides, and your prices drawn as a timeline.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.17.1 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.18.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
@@ -244,6 +244,10 @@ Read: [UI](docs/playbook/08-UI.md) · [game feel](docs/playbook/10-GAME-FEEL.md)
 4. **Build.** One feature at a time, quick for small things, with a [deep analysis](docs/playbook/41-DEEP-ANALYSIS.md) before the expensive ones.
 5. **Prove.** Screenshots and tests, not only "done".
 6. **Learn.** A mistake becomes a rule in your game's docs.
+
+Your AI keeps the notes, and `gamekit page` puts them on one page in your browser. **Say:** "give me an overview of my game".
+
+<img src="docs/pictures/page.webp" width="100%" alt="A page about an example game: numbers, next steps, what is broken, what works, not tested yet, mistakes in the code">
 
 You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
@@ -574,6 +578,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `new` · `add` | new game folder, or the kit for a game you have |
 | `on` | is NekoKit on and working? Shows the sign |
 | `check` | mistakes in the files you changed |
+| `page` | your whole game on one page: what works, what is next, mistakes, prices, last changes |
 | `errors` | the Output window in plain words: what an error means, which line, what to do |
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
 | `system` | lists the ready systems, or puts some into your game |
