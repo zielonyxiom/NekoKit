@@ -16,7 +16,7 @@
 8. Block out with grey boxes and walk it. Then art.
 
 ## Terrain and props
-- After each terrain change: check trees, houses, paths, spawn points and enemies for floating or buried. `WorldCheck.report`.
+- After each terrain change: check trees, houses, paths, spawn points and enemies for floating or buried. `WorldCheck.report`, or the button in the NekoKit panel (`gamekit plugin`).
 - Raycasts see a terrain change about a second later.
 - No tree on a road, in a doorway, or between a vehicle camera and the vehicle.
 - Waterfalls need a source above, rock behind them and foam below. A sheet of water that begins in the air looks broken.

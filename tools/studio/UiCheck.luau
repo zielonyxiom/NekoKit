@@ -24,7 +24,7 @@ local UiCheck = {}
 export type Box = { x: number, y: number, w: number, h: number }
 export type Item = { name: string, kind: "text" | "button", box: Box, cut: boolean?, inside: { [any]: boolean }, id: any }
 export type Screen = { safe: Box, taken: { { name: string, box: Box } } }
-export type Finding = { rule: string, name: string, more: string }
+export type Finding = { rule: string, name: string, more: string, id: any? }
 
 local SMALL = 24
 
@@ -43,17 +43,17 @@ function UiCheck.judge(items: { Item }, screen: Screen): { Finding }
 		local out =
 			math.max(safe.x - box.x, safe.y - box.y, box.x + box.w - safe.x - safe.w, box.y + box.h - safe.y - safe.h)
 		if out > 1 and not item.cut then
-			table.insert(found, { rule = "outside", name = item.name, more = `by {math.ceil(out)}` })
+			table.insert(found, { rule = "outside", name = item.name, more = `by {math.ceil(out)}`, id = item.id })
 		end
 		for _, taken in screen.taken do
 			if shared(box, taken.box) > 4 then
-				table.insert(found, { rule = "under", name = item.name, more = taken.name })
+				table.insert(found, { rule = "under", name = item.name, more = taken.name, id = item.id })
 			end
 		end
 		if item.kind == "button" and not item.cut and math.min(box.w, box.h) < SMALL then
 			table.insert(
 				found,
-				{ rule = "small", name = item.name, more = `{math.round(box.w)} x {math.round(box.h)}` }
+				{ rule = "small", name = item.name, more = `{math.round(box.w)} x {math.round(box.h)}`, id = item.id }
 			)
 		end
 		for j = i + 1, #items do
@@ -62,7 +62,7 @@ function UiCheck.judge(items: { Item }, screen: Screen): { Finding }
 			if other.kind == item.kind and not item.inside[other.id] and not other.inside[item.id] then
 				local smaller = math.min(box.w * box.h, other.box.w * other.box.h)
 				if shared(box, other.box) > smaller * 0.15 then
-					table.insert(found, { rule = "overlap", name = item.name, more = other.name })
+					table.insert(found, { rule = "overlap", name = item.name, more = other.name, id = item.id })
 				end
 			end
 		end

@@ -43,20 +43,36 @@ local function lowest(model: Instance): (Vector3?, number)
 	return Vector3.new(cf.X, low, cf.Z), size.Magnitude
 end
 
+-- Studs of air between a thing and the ground under its middle. nil: nothing below it
+function WorldCheck.gap(thing: Instance): number?
+	local foot = lowest(thing)
+	if not foot then
+		return nil
+	end
+	local middle = (thing :: PVInstance):GetPivot().Position.Y
+	local from = Vector3.new(foot.X, math.max(foot.Y + 0.5, middle), foot.Z)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { thing }
+	local hit = workspace:Raycast(from, -Vector3.yAxis * 1000, params)
+	return if hit then foot.Y - hit.Position.Y else nil
+end
+
 -- root: the folder that holds the map. Its direct children count as things that stand on the ground.
 -- gap: how many studs of air are too much. Birds, lamps and signs on walls will be listed too: read, don't fix blindly.
 function WorldCheck.run(root: Instance, gap: number?): Result
 	local result: Result = { floating = {}, walls = {}, loose = {}, heavy = {}, parts = 0 }
 	local limit = gap or 0.35
 	for _, thing in root:GetChildren() do
-		local foot = lowest(thing)
-		if foot then
+		local foot, wide = lowest(thing)
+		if foot and not thing:IsA("Terrain") then
 			local params = RaycastParams.new()
 			params.FilterType = Enum.RaycastFilterType.Exclude
 			params.FilterDescendantsInstances = { thing }
 			local hit = workspace:Raycast(foot + Vector3.yAxis * 0.5, -Vector3.yAxis * 200, params)
 			local air = if hit then hit.Distance - 0.5 else 200
-			if air > limit then
+			-- the ground itself has nothing below it
+			if air > limit and (hit or wide < 150) then
 				table.insert(result.floating, { model = thing, gap = math.round(air * 100) / 100 })
 			end
 		end

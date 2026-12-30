@@ -60,7 +60,7 @@ end)
 
 Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `lune run tools/systems/run.luau`.
 
-**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events`, `Together` and `Wishes` were only tested outside of Studio. They have not been played inside a finished game with many players yet. Play yours before you believe it.
+**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events`, `Together` and `Wishes` ran on a server in Studio on December 30, 2026, `Together` with made-up players. They have not been played inside a finished game with many players yet. Play yours before you believe it.
 
 <!-- nekokit -->
 ```text

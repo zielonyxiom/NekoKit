@@ -38,6 +38,16 @@
 				}
 			}
 		},
+		"Lighting": {
+			"$className": "Lighting",
+			"$properties": {
+				"LightingStyle": {
+					"Enum": 0
+				},
+				"Technology": "Future",
+				"GlobalShadows": true
+			}
+		},
 		"TextChatService": {
 			"$className": "TextChatService",
 			"$properties": {

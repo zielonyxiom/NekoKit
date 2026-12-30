@@ -44,7 +44,7 @@ def kit_files(dest: Path) -> list[tuple[Path, str]]:
     """Every file the kit owns in a game: (where it is in the kit, where it goes). The game's own code and docs are not in here."""
     client = "src/client/Kit" if (dest / "src/client/Kit").is_dir() else "tools/client"
     parts = [("agent", ""), ("docs/playbook", "docs/playbook"), ("docs/genre-sheets", "docs/genre-sheets"), ("licenses", "docs/playbook/licenses"),
-             ("tools/gamekit", "tools/gamekit"), ("tools/studio", "tools/studio"), ("tools/blender", "tools/blender"), ("systems", "tools/systems"), ("tools/client", client)]
+             ("tools/gamekit", "tools/gamekit"), ("tools/studio", "tools/studio"), ("tools/plugin", "tools/plugin"), ("tools/blender", "tools/blender"), ("systems", "tools/systems"), ("tools/client", client)]
     out = []
     for src, where in parts:
         home = KIT / src

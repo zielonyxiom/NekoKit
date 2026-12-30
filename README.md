@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.18.1** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 35 commands · 69 genre sheets
+**Version 2.19.0** · changed December 30, 2026 · 48 guides · 37 skills · 14 agents · 36 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.19.0** Buttons inside Roblox Studio: a NekoKit panel that finds world mistakes and changes light and colors with one click.
 - **2.18.1** Four more lessons from a running game: clear touch buttons, a calm tutorial, one answer per question, and signs missing in screenshots.
 - **2.18.0** Your whole game on one page: what works, what is next, mistakes in the code, prices, products and the last changes.
-- **2.17.1** A rule for shops and gifts: test each one against what a player at every stage already owns.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.18.1 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.19.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
@@ -165,6 +165,21 @@ Built by an AI agent from our game's own models, posed, lit and rendered in Blen
     <td width="50%"><img src="showcase/ufo.webp" width="100%" alt="A green beam lifts a player over a frozen lake"></td>
   </tr>
 </table>
+
+The kit brings 16 kinds of light. One line of code, or one click in the panel below. The same small house in four of them:
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/pictures/light-bright-sim.webp" width="100%" alt="Bright Sim: a small tea house by day under a clear blue sky"><br><b>Bright Sim</b></td>
+    <td width="50%"><img src="docs/pictures/light-golden-hour.webp" width="100%" alt="Golden Hour: long shadows and a warm horizon"><br><b>Golden Hour</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/pictures/light-sunset.webp" width="100%" alt="Sunset: pink and orange sky, glowing windows"><br><b>Sunset</b></td>
+    <td width="50%"><img src="docs/pictures/light-moon-night.webp" width="100%" alt="Moon Night: dark blue sky, warm light from the windows"><br><b>Moon Night</b></td>
+  </tr>
+</table>
+
+[See all 16](docs/pictures/lights.webp)
 
 **Say:** "my map looks empty" &nbsp;·&nbsp; Read: [world and loading](docs/playbook/09-WORLD-AND-LOADING.md) · [style lab](docs/playbook/25-STYLES.md)
 
@@ -339,6 +354,14 @@ The rules of things that many games need, tested, without a look of their own. Y
 gamekit.cmd system Quests,Daily,Loot ..\MyGame
 ```
 [What each one does, and sets for your genre](docs/playbook/42-READY-SYSTEMS.md). 
+
+## Buttons inside Studio
+
+A small panel for Roblox Studio, for the things you want to click yourself. It finds what hangs in the air or will fall, and flies you there. It changes light and colors, and Ctrl+Z takes everything back.
+
+<img src="docs/pictures/panel.webp" width="100%" alt="The NekoKit panel beside a small tea house: it found a kite that hangs in the air and a barrel that will fall">
+
+`gamekit.cmd plugin` puts it in, then restart Studio and click NekoKit in the tab Plugins. It sends nothing anywhere and touches no scripts. **Say:** "put the NekoKit panel into my Studio"
 
 ## Prices you can see
 
@@ -581,6 +604,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | `page` | your whole game on one page: what works, what is next, mistakes, prices, last changes |
 | `errors` | the Output window in plain words: what an error means, which line, what to do |
 | `update` · `backup` | newest kit for a game, your own changes stay · safety copy |
+| `plugin` | puts the NekoKit panel into Roblox Studio, `--remove` takes it out |
 | `system` | lists the ready systems, or puts some into your game |
 | `economy` | plays a price list with gifts and events, shows walls and time with nothing to buy, `--picture` draws it ([example](tools/gamekit/example-economy.json)) |
 | `pick` | which skill fits these words? Your AI uses it, you don't have to |
@@ -610,6 +634,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 
 | File | What it does |
 |---|---|
+| [`plugin/Panel`](tools/plugin/Panel.server.luau) | the panel with buttons, `gamekit plugin` puts it into Studio |
 | [`studio/Forge`](tools/studio/Forge.luau) · [`Melt`](tools/studio/Melt.luau) | cut shapes from blocks, then join them. No upload needed |
 | [`studio/Audit`](tools/studio/Audit.luau) | finds flickering faces |
 | [`studio/UiCheck`](tools/studio/UiCheck.luau) | finds text under Roblox's buttons, tiny buttons and overlaps |

@@ -96,7 +96,7 @@ def mine(run) -> None:
 
 
 def part(run) -> None:
-    n = choose(["a game system: quests, daily rewards, loot, trading, waves ...", "a ready GUI: shop, HUD, daily login ..."])
+    n = choose(["a game system: quests, daily rewards, loot, trading, waves ...", "a ready GUI: shop, HUD, daily login ...", "the NekoKit panel: checks, light and colors as buttons inside Roblox Studio"])
     if n == 0:
         run(["system"])
         names = ask("Which ones? Several with a comma")
@@ -109,6 +109,8 @@ def part(run) -> None:
         game = pick_game(run) if name else None
         if game:
             run(["gui", name, str(game)])
+    elif n == 2:
+        run(["plugin"])
 
 
 def talk(_run) -> None:

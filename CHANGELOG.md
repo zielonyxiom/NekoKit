@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.19.0 (December 30, 2026)
+Buttons inside Roblox Studio: a NekoKit panel that finds world mistakes and changes light and colors with one click.
+- **`gamekit plugin`** puts the panel into Studio, `--remove` takes it out. It flies you to things that hang in the air or will fall, checks texts and buttons, and Ctrl+Z takes back what it changed. Tried button by button in Studio.
+- **Light presets fixed.** In a new game Roblox drew no haze, because there was no `Sky`: the presets now add one. Sunset is really pink and orange, the night can be read, and the other presets match their descriptions.
+- **The starter game no longer looks flat:** real shadows and colors from the first Play.
+- New pictures: all 16 kinds of light on the same small house, and the scene to try your own (`brand/scene.luau`).
+- `Events`, `Wishes` and `Together` ran on a server in Studio for the first time.
+
 ## 2.18.1 (December 30, 2026)
 Four more lessons from a running game: clear touch buttons, a calm tutorial, one answer per question, and signs missing in screenshots.
 - In the guides 08, 11 and 16 and the list of mistakes.

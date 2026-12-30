@@ -11,7 +11,7 @@ Pages: `docs/playbook/05-ART-DIRECTION.md`, `09-WORLD-AND-LOADING.md`.
 4. **Art**, area by area: ground, big shapes, focal point, light, medium things, few small ones. One area finished before the next.
 5. Every place has its own silhouette from afar, a reason to go in, and something to do.
 6. Scatter by script with a fixed seed: distance, slope, not on paths, not in doorways.
-7. **Checks**: `WorldCheck.report(folder)`, `Audit` on new models, walk in from outside, jump on edges, try to fall out, look at day and night.
+7. **Checks**: `WorldCheck.report(folder)`, `Audit` on new models, walk in from outside, jump on edges, try to fall out, look at day and night. The owner likes to click? `gamekit plugin` puts the same checks, light and colors as buttons into Studio.
 8. Streaming: what must arrive whole is Atomic. Client code waits for objects.
 9. Pictures from spawn, from the path, from above.
 
