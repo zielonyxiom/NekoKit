@@ -110,6 +110,8 @@ local function joint(model: Model, name: string): ((turn: CFrame) -> ())?
 	return nil
 end
 ```
+**A giant, a statue or a picture of a player's avatar:** a figure from `CreateHumanoidModelFromUserIdAsync` that was never in the world has its hair and hats somewhere else, up to 29 studs away in our case. `Avatar.assemble` in `tools/client` puts every part on its joint and every hat on its attachment. Do it before you scale and anchor, and test with an avatar that has hair.
+
 Read the angle over time in a playtest. One screenshot doesn't prove that something moves.
 
 Lines under 12 words. Each line gives a reason or a goal.

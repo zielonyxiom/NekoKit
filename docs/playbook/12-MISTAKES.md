@@ -128,6 +128,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | New players left on the drive to the first shop. In another game the first job could be a kilometer away | A long way with nothing to do or see | Measure the way to the first job. Shorten it, help steering, put something on the way |
 | Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
 | Players undid their own step | E loaded the box, and E again took it out | One key, one meaning. The next E does the next step |
+| The giant had no hair, it floated 29 studs beside the head | The avatar was never in the world, so nothing had moved its parts together | `Avatar.assemble` before anchoring, test with an avatar that has hair |
+| A big effect far away could not be seen | It was made of `Beam`s, and from about 200 studs on Studio did not draw them (seen there, reason not known) | Parts for big effects far away, and look from the real distance |
 | A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
 | Most new players left before the first danger | Too many errands on the first day | Teach the loop only, the rest on day two |
 | The guided car raced past its goal into a tree | Help ended with the text, not with the movement | Help until it stands still |

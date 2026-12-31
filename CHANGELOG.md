@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.22.0 (December 31, 2026)
+Gift rain, meteors and giants without the usual faults.
+- **New ready system `Falling`:** where each thing lands, the same on the server and on every device, never on top of another, never half in the ground, and a pay that gets smaller but never stops.
+- **New `client/Avatar`:** puts hair, hats and limbs of a player's avatar in place, for a giant, a statue or a picture. Works with the old and the new kind of joints. Tested by calculation, not yet with a real avatar in Studio.
+- `WorldCheck` also lists visible models at 0, 0, 0. Run it while an event is on.
+- Guides 10, 12 and 47: people who join in the middle, silent limits, beams far away.
+
 ## 2.21.2 (December 31, 2026)
 Three small lessons about looks, from a finished game.
 - Guides 06 and 12: a picture on a mesh covers its color, so look at all levels side by side once.

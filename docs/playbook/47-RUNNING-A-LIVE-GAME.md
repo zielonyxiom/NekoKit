@@ -45,6 +45,10 @@ the whole map changes its look, the maker appears in person as a giant, everybod
 
 - **Games of moving and stopping** ("red light, green light"): half a second of grace plus a short slide for slow connections, and gates on the way, so nobody jumps to the goal. Test with a simulated **fair** runner on a bad line, not only with a cheater. Compare the way to the goal at full speed with the time of the first danger: ours could be won before the first look.
 - **Test the impatient player.** Whoever ran off during the countdown was out, and nobody told them. Give a longer start field in the first seconds and one short hint for those who come from the side.
+- **Who comes in the middle never saw the start line.** Every rule needs an answer for them: put them on the field, let them watch, or let them join at the next round, and say it.
+- **A silent limit looks like a bug.** After the tenth gift nothing came any more, and players reported it as broken. Pay less after the limit, but never nothing (`Falling.pay`).
+- **Things that fall:** with the pivot at the bottom a turning gift dives into the ground, and random places lie on top of each other. `Falling` in the ready systems works out both, the same on the server and on every device.
+- **Look at 0, 0, 0 while each event runs.** Models that are made in advance stand there in a pile until somebody hides them. Hide them in the moment they are made. `WorldCheck.report(workspace)` lists them.
 - Look at big decoration from the **outermost** places where players stand, not only from the middle. It blocks the view and the shots of those at the sides.
 - **Add the rewards up** as minutes of normal play, usual and best case. One "small" pay per second turned out to be twenty minutes.
 - A chance says 70%? Count what is on the screen after three seconds. Old things that stayed had made it 30%.

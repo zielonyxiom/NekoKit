@@ -127,6 +127,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `Codes`: Codes players type in
 - `Daily`: Daily gift that counts days, not hours
 - `Events`: Live events with a promised end
+- `Falling`: Things that fall from the sky
 - `Hits`: The server's check of a hit
 - `Inventory`: A bag with slots, stacks and a limit
 - `Loot`: Weighted drops with a promise

@@ -13,6 +13,7 @@ local Brain = require("./src/Brain")
 local Codes = require("./src/Codes")
 local Daily = require("./src/Daily")
 local Events = require("./src/Events")
+local Falling = require("./src/Falling")
 local Hits = require("./src/Hits")
 local Inventory = require("./src/Inventory")
 local Loot = require("./src/Loot")
@@ -30,6 +31,7 @@ local Upgrades = require("./src/Upgrades")
 local Waves = require("./src/Waves")
 local Wishes = require("./src/Wishes")
 
+local CFrame, Vector3 = (require("@lune/roblox") :: any).CFrame, (require("@lune/roblox") :: any).Vector3
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -1132,6 +1134,66 @@ test("Moments: a tap ends one moment, not too early and never two", function()
 	Moments.step(s, 30, false)
 	eq((select(2, Moments.step(s, 32, false))), nil)
 	eq((select(2, Moments.step(s, 32.7, false)) :: Moments.Moment).key, "C")
+end)
+
+test("Falling: same places for everybody, nothing on top of anything", function()
+	local area = { x = 60, z = 40, apart = 8, lying = 20, blocked = { { x = 0, z = 0, r = 12 } } }
+	for seed = 1, 30 do
+		local server, client, late = Falling.new(seed, area), Falling.new(seed, area), Falling.new(seed, area)
+		Falling.skip(late, 50)
+		for n = 1, 80 do
+			local x, z, turn = Falling.next(server)
+			local cx, cz, cturn = Falling.next(client)
+			eq(cx, x)
+			eq(cz, z)
+			eq(cturn, turn)
+			if n > 50 then
+				eq((Falling.next(late)), x)
+			end
+			eq(math.abs(x) <= 60 and math.abs(z) <= 40 and turn >= 0 and turn <= math.pi * 2, true)
+			eq(x * x + z * z >= 16 * 16, true)
+			for i, a in server.spots do
+				for j = 1, i - 1 do
+					local b = server.spots[j]
+					eq((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2 >= 64, true)
+				end
+			end
+		end
+		eq(#server.spots, 20)
+		eq(server.tight, 0)
+	end
+	-- no room: still a place, and it says so
+	local full = Falling.new(1, { x = 5, z = 5, apart = 20, lying = 10 })
+	Falling.skip(full, 10)
+	eq(full.tight, 9)
+	-- seeds next to each other are not places next to each other
+	local a, b = Falling.next(Falling.new(100, area)), Falling.next(Falling.new(101, area))
+	eq(math.abs(a - b) > 1, true)
+end)
+
+test("Falling: the lowest corner touches the ground at every angle", function()
+	local size, box = Vector3.new(4, 2, 6), CFrame.new(0, 1, 0.5) -- the pivot is at the bottom
+	near(Falling.lift(size, box, CFrame.new()), 0, 1e-5)
+	near(Falling.lift(size, box, CFrame.Angles(math.pi, 0, 0)), 2, 1e-5)
+	for n = 1, 200 do
+		local turn = CFrame.new(50, 9, 3) * CFrame.Angles(n * 0.7, n * 1.3, n * 2.1)
+		local at = CFrame.new(0, Falling.lift(size, box, turn), 0) * turn.Rotation * box
+		local low = math.huge
+		for i = 0, 7 do
+			local corner =
+				Vector3.new(if i % 2 == 0 then 2 else -2, if i % 4 < 2 then 1 else -1, if i < 4 then 3 else -3)
+			low = math.min(low, (at * corner).Y)
+		end
+		near(low, 0, 1e-4)
+	end
+end)
+
+test("Falling: less pay after the limit, never nothing", function()
+	eq(Falling.pay(10, 100, 10, 5), 100)
+	eq(Falling.pay(11, 100, 10, 5), 50)
+	eq(Falling.pay(12, 100, 10, 5), 33)
+	eq(Falling.pay(500, 100, 10, 5), 5)
+	eq(Falling.pay(500, 3, 10, 5), 3)
 end)
 
 print(`{passed} passed, {failed} failed`)

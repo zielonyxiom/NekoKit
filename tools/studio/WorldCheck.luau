@@ -15,6 +15,8 @@
 	walls:    cut shapes players can touch whose collision is a box or hull, so they act as an invisible wall
 	loose:    parts that are not anchored and hang on nothing
 	heavy:    the models with the most parts
+	pile:     visible models at 0, 0, 0, usually made in advance and never hidden. Look while each event runs:
+	          print(WorldCheck.report(workspace))
 ]]
 local WorldCheck = {}
 
@@ -23,6 +25,7 @@ export type Result = {
 	walls: { BasePart },
 	loose: { BasePart },
 	heavy: { { model: Instance, parts: number } },
+	pile: { Model },
 	parts: number,
 }
 
@@ -58,10 +61,27 @@ function WorldCheck.gap(thing: Instance): number?
 	return if hit then foot.Y - hit.Position.Y else nil
 end
 
+-- Models that can be seen within 1 stud of 0, 0, 0
+function WorldCheck.pile(root: Instance): { Model }
+	local found: { Model } = {}
+	for _, d in root:GetDescendants() do
+		if d:IsA("Model") and d:FindFirstChildWhichIsA("BasePart", true) and d:GetPivot().Position.Magnitude < 1 then
+			for _, p in d:GetDescendants() do
+				if p:IsA("BasePart") and p.Transparency < 1 then
+					table.insert(found, d)
+					break
+				end
+			end
+		end
+	end
+	return found
+end
+
 -- root: the folder that holds the map. Its direct children count as things that stand on the ground.
 -- gap: how many studs of air are too much. Birds, lamps and signs on walls will be listed too: read, don't fix blindly.
 function WorldCheck.run(root: Instance, gap: number?): Result
-	local result: Result = { floating = {}, walls = {}, loose = {}, heavy = {}, parts = 0 }
+	local result: Result =
+		{ floating = {}, walls = {}, loose = {}, heavy = {}, pile = WorldCheck.pile(root), parts = 0 }
 	local limit = gap or 0.35
 	for _, thing in root:GetChildren() do
 		local foot, wide = lowest(thing)
@@ -110,7 +130,7 @@ end
 function WorldCheck.report(root: Instance, gap: number?): string
 	local r = WorldCheck.run(root, gap)
 	local lines = {
-		`parts {r.parts} | floating {#r.floating} | possible invisible walls {#r.walls} | loose {#r.loose}`,
+		`parts {r.parts} | floating {#r.floating} | possible invisible walls {#r.walls} | loose {#r.loose} | at 0, 0, 0 {#r.pile}`,
 	}
 	for i = 1, math.min(15, #r.floating) do
 		table.insert(lines, `  floating {r.floating[i].model:GetFullName()} gap {r.floating[i].gap}`)
@@ -120,6 +140,9 @@ function WorldCheck.report(root: Instance, gap: number?): string
 	end
 	for i = 1, math.min(15, #r.loose) do
 		table.insert(lines, `  loose {r.loose[i]:GetFullName()}`)
+	end
+	for i = 1, math.min(15, #r.pile) do
+		table.insert(lines, `  at 0, 0, 0 {r.pile[i]:GetFullName()}`)
 	end
 	for i = 1, math.min(5, #r.heavy) do
 		table.insert(lines, `  heavy {r.heavy[i].model:GetFullName()} {r.heavy[i].parts} parts`)

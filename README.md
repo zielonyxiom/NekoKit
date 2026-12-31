@@ -25,16 +25,16 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.21.2** · changed December 31, 2026 · 48 guides · 37 skills · 14 agents · 38 commands · 69 genre sheets
+**Version 2.22.0** · changed December 31, 2026 · 48 guides · 37 skills · 14 agents · 38 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
 
 **What is new**
 <!-- auto:news -->
+- **2.22.0** Gift rain, meteors and giants without the usual faults.
 - **2.21.2** Three small lessons about looks, from a finished game.
 - **2.21.1** A new check for clean-up that never runs.
-- **2.21.0** Big updates without broken scripts: many exact changes at once, all of them or none.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md)
@@ -66,7 +66,7 @@ On Mac and Linux the command is `./gamekit.sh`, and you install the tools yourse
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.21.2 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.22.0 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 <img src="docs/pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 
@@ -352,7 +352,7 @@ The rules of things that many games need, tested, without a look of their own. Y
 | Coming back | `Daily` · `Quests` · `Codes` · `Offline` · `Playtime` |
 | Getting better | `Upgrades` · `Inventory` · `Boosts` |
 | Luck, trade, fame | `Loot` · `Trade` · `Board` |
-| Big moments, live events, one goal for all | `Moments` · `Events` · `Together` · `Wishes` |
+| Big moments, live events, one goal for all | `Moments` · `Events` · `Falling` · `Together` · `Wishes` |
 | Action | `Waves` · `Rounds` · `Hits` · `Brain` |
 | Building, long rounds, vehicles | `Placement` · `Runs` · `Suspension` |
 
@@ -466,7 +466,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [11 Code, data, security](docs/playbook/11-CODE-DATA-SECURITY.md) | Structure, saving, network messages, receipts |
 | [28 Security](docs/playbook/28-SECURITY.md) | Attacks and defenses, from remotes to free models to your own account |
 | [38 Let a run go on](docs/playbook/38-CONTINUE-A-RUN.md) | Long rounds survive a restart or a lost connection |
-| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Twenty-two tested parts, and how to connect them |
+| [42 Ready systems](docs/playbook/42-READY-SYSTEMS.md) | Twenty-three tested parts, and how to connect them |
 | [39 GUI styles](docs/playbook/39-GUI-STYLES.md) | Rebuild a look from screenshots, with ready screens to take |
 | [13 Testing](docs/playbook/13-TESTING.md) | What to test, on what, and what counts as proof |
 | [16 Studio MCP and Rojo](docs/playbook/16-STUDIO-MCP-AND-ROJO.md) | Your AI sees and drives Studio, files sync into it |
@@ -654,6 +654,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | [`client/Drawn`](tools/client/Drawn.luau) | knows when a model is really visible |
 | [`client/Sounds`](tools/client/Sounds.luau) | every sound by name: variants, limits, sliders, music that fades over |
 | [`client/Mouse`](tools/client/Mouse.luau) | pop-ups can be clicked in first person |
+| [`client/Avatar`](tools/client/Avatar.luau) | puts hair, hats and limbs of a player's avatar in place, for a giant or a statue |
 | [`client/Safe`](tools/client/Safe.luau) | one broken effect doesn't stop the others |
 | [`client/Aura`](tools/client/Aura.luau) | things that circle around a rare item, with trails |
 | [`client/Film`](tools/client/Film.luau) | camera moves for trailers, written as data |
