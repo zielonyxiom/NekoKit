@@ -139,6 +139,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | One screen said keep it, the other said sell it | Two copies of the same question in two scripts | One shared function per question |
 | The aim helper pointed behind a locked wall | Each part had its own number for the limit | One shared function for camera, helper, markers and server |
 | A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
+| A tool window stayed open after the player had lost the right to it | The clean-up stood in a script inside the folder that was destroyed, on `Destroying`. Roblox cut its connections first (seen in a running two-player test, a mock did not show it) | A script that stays listens to `ChildRemoved` and cleans up. `gamekit lint` (V016) warns |
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |

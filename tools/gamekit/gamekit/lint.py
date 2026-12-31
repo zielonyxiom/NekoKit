@@ -45,6 +45,7 @@ RULES = {
     "V013": ("error", "a client script asks for something that exists only on the server"),
     "V014": ("error", "LocalPlayer is nil on the server: take the player from the event"),
     "V015": ("error", "used above the line that declares it, there it is an empty global (nil): move the 'local' up"),
+    "V016": ("warn", "a script listens to its own end: Roblox cuts its connections when it is destroyed, so this clean-up may never run. Let a script that stays do it (ChildRemoved)"),
 }
 
 # old name -> what to write today
@@ -86,6 +87,9 @@ RE_OLD_CALL = re.compile(r":(FindPartOnRay\w*|SetPrimaryPartCFrame|connect)\s*\(
 RE_SERVER_ONLY = re.compile(r'GetService\(\s*["\'](ServerStorage|ServerScriptService|DataStoreService|ConfigService|MemoryStoreService)["\']')
 RE_ATTR_MONEY = re.compile(r":GetAttribute\(\s*\"(Coins|Gems|Cash|Money|Level|Damage|Robux)\"", re.I)
 
+OWN = r"script(?:\.Parent)*"
+RE_OWN_NAME = re.compile(rf"\blocal\s+(\w+)\s*(?::[^=]+)?=\s*\(?\s*{OWN}\s*(?:::.*)?$")
+RE_OWN_END = re.compile(rf"(?<![\w.])({OWN}|\w+)\.(?:Destroying|AncestryChanged)\b")
 
 RE_BINDS = re.compile(r"\blocal\s+function\s+(\w+)|\blocal\s+([\w\s,:.?]+)|\bfor\s+([\w\s,:.?]+?)\s+in\b|\bfor\s+(\w+)|\bfunction\s+(\w+)\s*[(<]")
 RE_PARAMS = re.compile(r"\bfunction\b[^()]*\(([^)]*)")
@@ -185,6 +189,7 @@ def lint_text(text: str, rel: str) -> list[Finding]:
     in_block = False
     codes: list[str] = []
     old_calls: list[tuple[int, str]] = []
+    mine: set[str] = set()  # names for the script itself or a folder it stands in
     prev_code = ""  # last non-blank code line, to tell a new statement from a continued expression
     for idx, raw in enumerate(lines, 1):
         if re.search(r"--.*\b(TODO|FIXME)\b", raw):
@@ -222,6 +227,12 @@ def lint_text(text: str, rel: str) -> list[Finding]:
             add("V013", idx)
         if on_server and re.search(r"\bPlayers\.LocalPlayer\b", code):
             add("V014", idx)
+        named = RE_OWN_NAME.search(code)
+        if named:
+            mine.add(named.group(1))
+        ends = RE_OWN_END.search(code)
+        if ends and (ends.group(1).startswith("script") or ends.group(1) in mine):
+            add("V016", idx)
         if re.match(r"while\s+true\s+do\b", stripped):
             depth, body_yields = 1, False
             for j in range(idx, min(len(lines), idx + 200)):

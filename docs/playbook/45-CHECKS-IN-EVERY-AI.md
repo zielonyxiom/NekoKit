@@ -4,7 +4,7 @@ A rule in a text works as long as the model remembers it. A small model or a lon
 
 ## The sign
 ```text
-(=^.^=) NekoKit 2.21.0 is ON - 37 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.21.1 is ON - 37 skills, team of 14 - sign 7F3A
 ```
 The first answer of your AI starts with it. The four characters at the end come from today's date and all kit files in this game. Get them yourself:
 ```console

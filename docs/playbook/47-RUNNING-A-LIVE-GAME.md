@@ -50,6 +50,7 @@ the whole map changes its look, the maker appears in person as a giant, everybod
 - A chance says 70%? Count what is on the screen after three seconds. Old things that stayed had made it 30%.
 
 **The admin panel**
+- Give the panel's scripts only to people with the role, and take them away with it. What can be taken away must not clean up after itself: the panel registers a clean-up function with a client script that stays, and that one calls it when `PlayerGui.ChildRemoved` fires. Test taking it away in the running game, with the window open and in the middle of using it (a free camera freezes otherwise).
 - Admin actions are checked on the server like any other message, by user id, and written into a log.
 - **"Start this player over"** keeps everything that can be paid with Robux, and makes a safety copy of the save first.
 

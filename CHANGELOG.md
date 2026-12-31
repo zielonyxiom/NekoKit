@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.21.1 (December 31, 2026)
+A new check for clean-up that never runs.
+- **`gamekit lint` V016:** a script that listens to its own `Destroying` (or the one of its folder) gets a warning, because Roblox cuts its connections when it is destroyed. Tried on about 2,100 files, 4 hits, all of them this pattern.
+- Guides 12 and 47: a tool that can be taken away lets a script that stays do the clean-up.
+
 ## 2.21.0 (December 30, 2026)
 Big updates without broken scripts: many exact changes at once, all of them or none.
 - **`gamekit patch changes.md game`** reads a list of old and new lines, looks if every change fits, and only then writes. If the game has moved on, it names the line that is different. Run it again on a newer copy, and what is in already is left alone.
