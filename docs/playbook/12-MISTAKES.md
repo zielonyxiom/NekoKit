@@ -39,6 +39,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Models had good fronts and empty backs | Only one camera | Turnaround picture of every model |
 | 18 finished stands were gone after joining their parts | A script destroyed the originals, Undo didn't bring them back | Copy the original outside the place first |
 | A mesh would not take its picture ("No asset content representation found") | `MeshPart.TextureID` refused an id that works elsewhere | Put it into `SurfaceAppearance.ColorMap` |
+| Every level of an upgrade looked the same, although the code changed the color | The part was a mesh with a picture, and the picture covers `Color` | One picture per level, or no picture there. Look at all levels side by side |
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |

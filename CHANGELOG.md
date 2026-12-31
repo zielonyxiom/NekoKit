@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.21.2 (December 31, 2026)
+Three small lessons about looks, from a finished game.
+- Guides 06 and 12: a picture on a mesh covers its color, so look at all levels side by side once.
+- Guide 08: a special button is special in its fill only, and a card picture with text below keeps its subject in the upper half.
+
 ## 2.21.1 (December 31, 2026)
 A new check for clean-up that never runs.
 - **`gamekit lint` V016:** a script that listens to its own `Destroying` (or the one of its folder) gets a warning, because Roblox cuts its connections when it is destroyed. Tried on about 2,100 files, 4 hits, all of them this pattern.

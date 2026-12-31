@@ -56,6 +56,7 @@ Walk through every door with a real avatar.
 - Soft shade painted per vertex needs vertices. On one big flat face it turns into dark streaks: build flat ground pieces from rings.
 - **Neon turns pale colors white.** It pushes every color channel above about half to full. A glow color needs at least one channel at 0.2 or less (51 of 255): `#FF1F78` stays pink, `#FF7AA8` goes white. A pale shape gets another material.
 - Pure white glow and almost black base colors swallow the shape. Tint the glow, take a lighter dark and keep the darkest tone for the gaps.
+- **A picture on a mesh (`TextureID`) covers its `Color`.** If color should show the level or the rarity, give each level its own picture, or leave these parts without one. Then put all levels side by side once and look.
 - Neon only for things that glow. Glass only where you look through.
 - Transparent layers behind each other sort badly. Use few.
 - A joined part (union) keeps one color only if `UsePartColor` is on. Head and body meshes can ignore Material.
