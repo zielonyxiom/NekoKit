@@ -125,6 +125,7 @@ Run `gamekit economy` with `economy.json`, then change it. Your simulation needs
 - Watch two numbers: minutes per zone (they grow evenly) and the share of time with nothing to buy (under 10%).
 - Boosts multiply each other. Calculate the worst case: 2x pass, 2x boost, friends, event.
 - Tools open in order and by zone, not only by price. Else one lucky catch buys all of them.
+- A rarity that comes later goes to the end of the list and gets its own `Rank`. Saves store the place in the list, so renumbering turns old creatures into other ones.
 - Standing still pays little: about a fifth for training without moving the aim, a tenth for offline, with an end.
 - Check every paid thing against the **end** of the game. A fixed reward is worthless after zone 8.
 - Write for each event: how many minutes of playing is it worth? A walk beside a king once paid like 20 minutes.

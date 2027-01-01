@@ -14,13 +14,15 @@ Numbers.Players = 6 -- six pens in one row, the whole server can see each other
 Numbers.Gap = 6 -- a zone pays about six times the zone before it
 Numbers.Zones = 12
 
+-- The place in this list is what a save stores, so it never changes: a new rarity goes to the END, with a Rank between the others.
+-- Sort and compare with Numbers.rarer, never with the place in the list.
 -- Mult: income against a common one. Weight: how often. Speed: studs a second, rare ones are harder to hit
 Numbers.Rarities = {
-	{ Name = "Common", Mult = 1, Weight = 52, Speed = 5 },
-	{ Name = "Uncommon", Mult = 1.5, Weight = 27, Speed = 7 },
-	{ Name = "Rare", Mult = 3, Weight = 14, Speed = 9 },
-	{ Name = "Epic", Mult = 6, Weight = 5.5, Speed = 11 },
-	{ Name = "Legendary", Mult = 15, Weight = 1.5, Speed = 13 },
+	{ Name = "Common", Rank = 10, Mult = 1, Weight = 52, Speed = 5 },
+	{ Name = "Uncommon", Rank = 20, Mult = 1.5, Weight = 27, Speed = 7 },
+	{ Name = "Rare", Rank = 30, Mult = 3, Weight = 14, Speed = 9 },
+	{ Name = "Epic", Rank = 40, Mult = 6, Weight = 5.5, Speed = 11 },
+	{ Name = "Legendary", Rank = 50, Mult = 15, Weight = 1.5, Speed = 13 },
 }
 -- The giant swims alone, slowly, and everybody sees it. Chance for each new creature
 Numbers.Giant = { Mult = 75, Chance = 1 / 400, Speed = 4 }
@@ -43,6 +45,10 @@ Numbers.Idle = { After = 10, Share = 0.2 } -- who trains without moving the aim 
 
 function Numbers.base(zone: number): number
 	return Numbers.Gap ^ (zone - 1)
+end
+
+function Numbers.rarer(a: number, b: number): boolean
+	return Numbers.Rarities[a].Rank > Numbers.Rarities[b].Rank
 end
 
 -- Money a second of one creature

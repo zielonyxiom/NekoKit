@@ -224,6 +224,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
 | We wrote down a cure for a crash, and it came back | A few good runs were taken as proof | Count: "5 of 6", and name the cause or say that it is unknown |
 | A test stayed green on code that was gone | It read an old copy | Break the code once on purpose after writing a test |
+| A save test failed on six purchases that were fine | Its folder held an older copy of one script | Tests read the current export, never their own copy |
+| "The game got 14% faster" was wrong | 16 simulated players, and luck decided | The same large number for old and new, until a second run says the same |
 | A backup held old scripts | "The newest file" was the wrong one | Length and checksum of every script against the live one |
 | We hunted a camera bug that wasn't there | The test tool itself reset the camera after each command | Read the log for what the tool changes, before you search your own code |
 | Our own check stopped correct code | The rule was written from memory, never compared with the real compiler | Try each rule on code that is right too, and ask the real tool first. An alarm that is wrong twice gets ignored |

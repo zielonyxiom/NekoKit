@@ -117,5 +117,15 @@ for _, r in Numbers.Rarities do
 	assert(Theme.Rarity[r.Name], r.Name)
 end
 assert(weight == 100, "weights")
+-- a rarity that was added later stands last in the list and still sorts into the middle
+local ranks: { [number]: boolean } = {}
+for _, r in Numbers.Rarities do
+	assert(type(r.Rank) == "number" and not ranks[r.Rank], `{r.Name}: an own Rank`)
+	ranks[r.Rank] = true
+end
+table.insert(Numbers.Rarities, { Name = "Late", Rank = 35, Mult = 4, Weight = 9, Speed = 10 })
+local late = #Numbers.Rarities
+assert(Numbers.rarer(late, 3) and Numbers.rarer(4, late) and not Numbers.rarer(3, 3), "order by rank")
+table.remove(Numbers.Rarities)
 assert(Numbers.income(1, 1) == 1 and Numbers.income(2, 3, 1, 1) == 6 * 3 * 2 * 1.5, "income")
 print(`brainrot template: looks, overlapping changes, {n} colors and numbers are fine`)

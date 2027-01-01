@@ -68,6 +68,7 @@ Make a table before writing Config: earnings per minute at minute 1, 10, 60 and 
 - Early unlocks: 1 to 3 minutes. Later ones grow, but the next one is always visible.
 - Name every source and every sink. More sinks than you think you need.
 - **The simulation needs every source:** events, boosts, gifts, codes, time away. In `gamekit economy` they stand under `extra`. Leave them out and players are much faster than your table.
+- **Comparing two versions needs enough simulated players.** With luck in the game, 16 players said "14% faster", 60 players said "the same". Run the old and the new version with the same large number, and raise it until a second run gives the same answer. Only then tell somebody a result.
 - **Measure how much of the time there is nothing left to buy.** Minutes per zone can look fine while a normal player walks around with full pockets most of the time. The command shows that share. New things to buy help more than higher prices.
 - Never cut earnings after launch to push sales. Players notice.
 

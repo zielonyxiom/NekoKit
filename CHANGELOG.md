@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.26.1 (January 1, 2027)
+New rarities can come later without breaking old saves.
+
+- Guide 11 and the brainrot template: the place in the list stays what the save stores, a new tier goes to the end and gets its own `Rank` for the order.
+- Guide 04: how many simulated players a comparison of two money versions needs.
+- Guide 13: tests read the newest export of the scripts, never an old copy of their own.
+
 ## 2.26.0 (January 1, 2027)
 Several live events can now run together, and avatars with a broken neck are put together right.
 

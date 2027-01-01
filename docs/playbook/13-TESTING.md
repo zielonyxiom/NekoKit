@@ -63,7 +63,7 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 
 *Example:* in our own ready systems 129 of 473 were not noticed at first, among them that one yes is not enough for a trade. The code was right, but nothing would have warned us.
 
-- Fresh test? Break the code on purpose once and see it turn red. One of ours read an old copy and stayed green on code that no longer existed.
+- Fresh test? Break the code on purpose once and see it turn red. One of ours read an old copy and stayed green on code that no longer existed. Another one turned red on six purchases that were fine, for the same reason. A test reads the newest export of the game's scripts, never its own copy in the test folder.
 - For functions that take something away, check **which** item is left, not only how many.
 - "Random" that comes from a formula (seed, day, user id): check that the step from one to the next doesn't repeat. `seed + n * big number` puts things in rows. Mix the bits first. Our own daily quests had exactly this fault, 712 of 800 steps were the same.
 
