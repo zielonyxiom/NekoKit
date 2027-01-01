@@ -56,6 +56,8 @@ Not sure? `python tools/gamekit/run.py find <words>`
 - `45-CHECKS-IN-EVERY-AI.md`: the sign, self-checks, what each tool can enforce
 - `46-PLAYING-TOGETHER.md`: co-op, invites, strangers, trading
 - `47-RUNNING-A-LIVE-GAME.md`: running a live game
+- `48-BRAINROT-TEMPLATE.md`: a whole collecting game: light, colors, GUI, money, order, mistakes
+- `49-PROMPTING.md`: say what you want so the AI builds it, and what the AI does with a short wish
 
 What players expect, genre by genre: `docs/genre-sheets/README.md`, then one sheet.
 
@@ -71,6 +73,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `roblox-ads`: Plan and read Roblox Ads Manager campaigns: goal, audience, budget, picture tests, results, when to pause
 - `roblox-asset-prep`: Prepare pictures and sounds for Roblox before upload - fix dark fringes on icons, check sizes, make sounds equally loud, convert to ogg
 - `roblox-balance`: Check the numbers of a Roblox game: damage, prices, income, progress, drop chances, exploits of the economy
+- `roblox-brainrot-game`: Build a brainrot collecting game: catch funny creatures, fill a pen, earn money every second, open zones
 - `roblox-bug-hunt`: Find the real cause of a Roblox bug and fix it: errors, things not loading, stuck players, wrong values, desync, broken UI
 - `roblox-cut`: Finish a Roblox game: propose what to cut and what to polish, with reasons from the game itself, and set a freeze date
 - `roblox-deep-analysis`: Think a big or risky thing through before building: money, saving, a new game, a big change, a problem that came back

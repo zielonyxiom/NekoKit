@@ -21,7 +21,7 @@ Everything here is from our own game. An AI agent built it with the methods in t
 
 <!-- nekokit -->
 ```text
- /\_/\ ________
-( ^.^ )        \_/   NekoKit
- |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
 ```

@@ -387,7 +387,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
- /\_/\ ________
-( ^.^ )        \_/   NekoKit
- |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
 ```

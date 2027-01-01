@@ -73,6 +73,8 @@ WHEN = {
     "44": "ways, measures, tension, grey blocks",
     "45": "the sign, self-checks, what each tool can enforce",
     "46": "co-op, invites, strangers, trading",
+    "48": "a whole collecting game: light, colors, GUI, money, order, mistakes",
+    "49": "say what you want so the AI builds it, and what the AI does with a short wish",
 }
 
 

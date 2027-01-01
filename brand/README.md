@@ -21,7 +21,7 @@ Fonts: Dela Gothic One, Zen Kaku Gothic New, M PLUS 1 Code, JetBrains Mono, Fred
 
 <!-- nekokit -->
 ```text
-          z Z
- /\_/\___
-( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

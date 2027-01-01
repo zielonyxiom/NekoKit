@@ -21,6 +21,7 @@ from difflib import SequenceMatcher
 WORDS: dict[str, tuple[str, str]] = {
     "neko-hello": ("what is neko, what is this kit, what can you do, what can u do, who are you, co to jest neko, co umiesz, co potrafisz", "nekokit"),
     "roblox-start-game": ("new game, make a ~ game, build a ~ game, create a ~ game, make ~ a game, make ~ game about, create ~ game, build ~ game about, start a ~ game, i want a game, game from scratch, nowa gra, nowa gre, zrob gre, zrobic gre, stworz gre", "game about, simulator game, obby game, tycoon game"),
+    "roblox-brainrot-game": ("brainrot, brain rot, brainrots, steal a ~ game, creatures ~ passive, catch ~ fill a pen, collecting game, brainrot template, gra brainrot", "collect, creatures, catch, pen, rarity, mutations, passive income, hatch"),
     "roblox-prototype": ("prototype, first playable, quick test of, try out ~ mechanic, test ~ mechanic, test ~ idea, after playing, prototyp", "playable, mechanic"),
     "roblox-adopt-game": ("my old game, existing game, renovate, my game already, game i already have, take over ~ game, look at my game, learn my game, stara gra, moja stara gre, mam juz gre, odnow", "already have, understand the code"),
     "roblox-deep-research": ("game idea, what should ~ build, what should ~ make, what game should, no idea, ideas for, give me ideas, which game would, find ~ ideas, research ~ ideas, what is popular, what's popular, trending, pomysl na gre, pomysly na gre, jaka gre", "research, ideas, trend, viral"),
@@ -62,6 +63,7 @@ WORDS: dict[str, tuple[str, str]] = {
 SAY: dict[str, str] = {
     "neko-hello": "hey what can u do?",
     "roblox-start-game": "i want to make a fishing game where the fish are ghosts",
+    "roblox-brainrot-game": "make a brainrot game with frogs",
     "roblox-prototype": "can we do a quick prototype of a hook that pulls you",
     "roblox-adopt-game": "i already have a game, can you renovate it",
     "roblox-deep-research": "i have no idea what game to make",

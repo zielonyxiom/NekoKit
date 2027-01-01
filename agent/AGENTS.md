@@ -45,6 +45,7 @@ The owner writes normal words and never has to know a skill's name. For every jo
 | They want | Skill |
 |---|---|
 | a new game · an idea tried out · their old game improved | roblox-start-game · roblox-prototype · roblox-adopt-game |
+| brainrot: collect creatures, pen, passive money | roblox-brainrot-game |
 | ideas what to build · why a game is popular · "like this picture" | roblox-deep-research · roblox-game-teardown · roblox-references |
 | "should we ...?" · too easy, hard, grindy | roblox-deep-analysis · roblox-balance |
 | "what now?" · get it finished | roblox-gate · roblox-cut |

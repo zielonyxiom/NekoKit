@@ -12,6 +12,9 @@ Do you want to force one skill? Add "Use the roblox-ui skill", or type `/roblox-
 **First start, new game**
 > I want to make a new game: <one sentence>. Games I like: <two or three>, because <what>. Main device: <phone or PC>. Ask me only what you really need, then write the docs.
 
+**Brainrot collecting game**
+> Make a brainrot collecting game with the template. Creatures: <grumpy vegetables>. Verb: <fishing them out of soup>. What no other game has: <...>. Plan first, one page.
+
 **First start, existing game**
 > I already have a game, it is open in Studio. Look at my game. Read it, play it, take screenshots. Don't change anything. Write docs/STATE.md, docs/DESIGN.md and a list of the ten biggest problems for players.
 
@@ -142,6 +145,8 @@ Do you want to force one skill? Add "Use the roblox-ui skill", or type `/roblox-
 > Update STATE, DECISIONS, MISTAKES and BOARD. Then tell me in five lines: works, broken, not tested, next, what you need from me.
 
 ## Say it better
+How to write your own, and why it works: guide 49.
+
 | Weak | Strong |
 |---|---|
 | "make it better" | "the shop looks empty and all buttons are the same size. Make the axe big, one green button" |

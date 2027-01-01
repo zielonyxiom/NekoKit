@@ -68,9 +68,10 @@ jobs:
           lune run ../tests/uicheck.luau
           lune run ../tests/avatar.luau
           lune run ../tests/shots.luau
+          lune run ../tests/brainrot.luau
       - name: Format
         working-directory: base
-        run: stylua --check src tests ../tools ../systems ../tests
+        run: stylua --check src tests ../tools ../systems ../tests ../templates
       - name: The new game installs, builds and passes its tests
         working-directory: /tmp/game
         run: |
