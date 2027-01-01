@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.23.0 (December 31, 2026)
+Trailers like in the cinema, and the lessons of a long release day.
+- **`gamekit video`** now takes single sounds (`sounds`), music that begins later (`music_at`), cinema bars (`bars`) and soft cuts (`dissolve`). Recordings from Studio no longer stutter: each picture is taken once.
+- **New: `gamekit clip take.mp4`** finds doubled pictures, parts that stand still, black parts and broken files.
+- **`Film`** can fly behind a bullet and look through a scope that searches, rests and locks on. Calculated in the new `Shots`, tested outside of Studio, not yet seen in it.
+- Guides 31 and 32: what makes a scene look like cinema, a scene with sounds only, an icon out of a thumbnail, layered files.
+- Guides 08, 09, 10, 14 and 47: HUD places per device, haze and flat pictures, giant effects, a blast that takes others with it, a new weather, a clock that can be stopped, pay while nobody plays.
+
 ## 2.22.0 (December 31, 2026)
 Gift rain, meteors and giants without the usual faults.
 - **New ready system `Falling`:** where each thing lands, the same on the server and on every device, never on top of another, never half in the ground, and a pay that gets smaller but never stops.

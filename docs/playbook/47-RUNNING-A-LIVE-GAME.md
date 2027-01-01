@@ -37,6 +37,16 @@ Low gravity, golden hour, boss night: an event is easy to start and hard to end 
 - Hits are checked by the server: a direction of length 1, reach, a little slack for the network (`Hits`).
 - Test each: write down speed, gravity, light and boosts, start it, end it, compare. All must be as before. Also stop it in the middle, run the longest one from start to end, and let a player leave while the goal is open.
 
+**A new weather touches more places than you think.** Write the list once, as one table in Config that all of them read. In one game a single weather needed: sky (sides, top, below), haze, light, water color, falling things, sound, sign on the screen with picture and name, boost, color of the things you can get, its place in the day, the money simulation. Each one that is forgotten looks like a bug.
+**Two slow changes after each other:** a sky that swaps after 2 seconds compared the new one with the one that was **asked for** last, not with the one that hangs there. The next weather came sooner, and the green sky stayed for good. Remember what is really shown, set it in the moment it is shown, compare with that. Test: start two weathers within one second.
+**A clock that can be stopped:** a running clock is an end time, a stopped one is a fixed number. Who moves the end time forward every second instead makes it jump between 0:31 and 0:30 on every screen. One function answers both:
+```luau
+local function left(): number
+	local still = workspace:GetAttribute("Still") -- a number while it is stopped, otherwise nil
+	return if still then still else math.max(0, workspace:GetAttribute("Ends") - workspace:GetServerTimeNow())
+end
+```
+
 **What makes people talk about an event** (seen in popular games, not measured by us):
 the whole map changes its look, the maker appears in person as a giant, everybody breaks one thing together, a villain with a story, a concert, creatures that come only now, a gift for everyone who is there, a countdown.
 - **Worth building** when you can say in five words what the player **does**. Build-up, one shared task, a surprise, a reward. Only something to look at? Then it is the surprise inside another event.

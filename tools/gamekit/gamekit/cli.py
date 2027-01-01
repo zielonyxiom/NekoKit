@@ -323,6 +323,20 @@ def cmd_pack(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_clip(a: argparse.Namespace) -> int:
+    from .frames import clip
+    rep = Report("clip")
+    for name in a.files:
+        try:
+            info, wrong = clip(Path(name))
+            rep.data[name] = {k: v for k, v in info.items() if k != "black"} | {"black": len(info["black"])}
+            rep.ok.append(f"{Path(name).name}: {info['seconds']:.1f} s, {info['rate']:.1f} pictures per second" + ("" if wrong else ", smooth"))
+            rep.notes += [f"{Path(name).name}: {w}" for w in wrong]
+        except (OSError, RuntimeError) as e:
+            rep.fail(name, str(e))
+    return rep.emit(a.json)
+
+
 def cmd_video(a: argparse.Namespace) -> int:
     from .video import render
     rep = Report("video")
@@ -991,6 +1005,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_pack)
 
+    s = sub.add_parser("clip", help="is a recording smooth? finds doubled pictures, standing and black parts, broken files (ffmpeg)")
+    s.add_argument("files", nargs="+")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_clip)
     s = sub.add_parser("video", help="cut list (json) -> Short or trailer with captions, voice and music (ffmpeg)")
     s.add_argument("plan")
     s.add_argument("--out", default="export/video.mp4")

@@ -23,6 +23,7 @@ Decide in `GDD.md` whether the game sells anything, and what it never sells.
 - An offer on the HUD is small, sits at the edge and goes away while the main action runs.
 - Thanks for a purchase comes when the server has granted it, never when the Roblox window closes. The player may have cancelled, or it is still on its way.
 - **Test every gift and paid item against what a player already owns, at each stage:** first hour, middle, late. Tie rewards to the player's own income ("20 minutes of what you earn"), not to a fixed amount or multiple, or a late player pays and gets nothing useful. (From a money simulation, not confirmed in a running game yet.)
+- **Playing while away from the keyboard** (a held button, an auto clicker) must not beat real play. What worked: after 10 seconds without moving the aim only a fifth of the gain, and all of it again with the first move. A line says so. One formula for server and client.
 - One-time buys are hidden once bought. What was bought survives rejoin, death and updates.
 - A revive offer also has a free way: a friend, waiting, or a restart.
 

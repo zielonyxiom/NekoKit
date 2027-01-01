@@ -45,6 +45,9 @@ for i = 0, 15 do
 	task.wait(1 / 24)
 end
 ```
+- **A mushroom cloud or another giant effect:** drawn the same way, about 16 pictures: flash, cap that rolls up and out, stem, dust on the ground, then it cools down and fades. Smaller than you think: the whole cloud has to fit on a phone. It stands beside the place where people play, not in it.
+- **A blast that takes others with it:** the server decides who (distance, a limit in Config). The client shows the wave over the ground, and each thing flies up when the wave **reaches** it: distance divided by speed. All at once looks like a bug.
+  Decide before you build: who gets them (nobody?), what is safe (things that belong to players), what is too big to fall, and does a second bomb go off too. Is somebody watching a scene at that moment? Show the blast when the scene is over.
 - A picture that is shown for the first time can come about 0.2 seconds late, **even after preloading**. Keep each effect sheet on the screen beforehand, one point small and nearly clear.
 - An effect as large as its object washes out the whole screen when the camera is close. Fade it by distance.
 - `BillboardGui.DistanceLowerLimit` did nothing when we measured it. Set the size by script.

@@ -551,6 +551,57 @@ class Video(unittest.TestCase):
         self.assertFalse((self.tmp / "s.mp4").exists())
         self.assertEqual(len([n for n in info["notes"] if "Roblox" in n]), 2, info["notes"])
 
+    def make(self, name, rate, *more):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=640x360:r={rate}:d=2", *more, str(self.tmp / name)], check=True)
+        return self.tmp / name
+
+    def test_a_recording_that_is_almost_30_does_not_stutter(self):
+        good = self.make("studio.mp4", 29)
+        self.assertEqual(frames.clip(good)[1], [])
+        # saved again with 30: one picture a second is there twice
+        again = self.make("again.mp4", 29, "-vf", "fps=30")
+        self.assertEqual(len(frames.still(again)["doubles"]), 1 if frames._rate(again) < 30 else 2)
+        self.assertIn("doubled", frames.clip(again)[1][0])
+        out = self.tmp / "o.mp4"
+        info = video.render(self.plan(shots=[{"file": "studio.mp4", "length": 1.5, "zoom": [1, 1.1]}], captions=[], voice=None, bars=2.39, size=[640, 360]), out)
+        self.assertEqual(frames.still(out)["doubles"], [])
+        self.assertEqual(info["notes"], [])
+
+    def test_clip_names_what_is_wrong(self):
+        bad = self.make("bad.mp4", 30, "-vf", "loop=10:1:20,fade=out:st=1.9:d=0.05")
+        said = " ".join(frames.clip(bad)[1])
+        self.assertIn("stands still from 0.6", said)
+        self.assertIn("black", said)
+
+    def test_sounds_late_music_bars_and_dissolve(self):
+        import array
+        out = self.tmp / "o.mp4"
+        plan = self.plan(size=[320, 180], voice=None, captions=[], bars=2.39, music_at=1.4, music_db=0, sounds=[{"file": "music.wav", "at": 0.6, "length": 0.2, "db": 0, "pan": 1}],
+                         shots=[{"file": "clip.mp4", "length": 1}, {"file": "still.png", "length": 1, "dissolve": 0.5}])
+        video.render(plan, out)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "s16le", "-ar", "8000", "-ac", "2", "-"], capture_output=True, check=True).stdout
+        a = array.array("h", raw)
+
+        def loud(t0, t1, side):
+            return max(abs(v) for v in a[int(t0 * 8000) * 2 + side:int(t1 * 8000) * 2:2])
+        self.assertLess(loud(0.1, 0.5, 1), 300, "nothing before the first sound")
+        self.assertGreater(loud(0.62, 0.78, 1), 3000)
+        self.assertLess(loud(0.62, 0.78, 0), 300, "pan 1 is only on the right")
+        self.assertLess(loud(0.95, 1.3, 1), 300, "no music yet")
+        self.assertGreater(loud(1.5, 1.9, 0), 3000, "now the music")
+        for t, red in ((0.9, False), (1.25, None), (1.8, True)):
+            shot = self.tmp / "x.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(out), "-frames:v", "1", str(shot)], check=True)
+            with Image.open(shot) as im:
+                im = im.convert("RGB")
+                self.assertLess(max(im.getpixel((160, 8))), 20, "bar")
+                r, g, _ = im.getpixel((20, 90))
+                if red is not None:
+                    self.assertEqual(r > 180 and g < 70, red)
+        for wrong in ({"bars": 1.2}, {"sounds": [{"file": "no.wav", "at": 1}]}, {"shots": [{"file": "clip.mp4", "length": 1, "dissolve": 0.2}]}):
+            with self.assertRaises(ValueError):
+                video.load(self.plan(**{"size": [320, 180], **wrong}))
+
     def test_all_faults_at_once(self):
         with self.assertRaises(ValueError) as e:
             video.load(self.plan(shots=[{"file": "nope.mp4", "length": 1}, {"file": "clip.mp4", "start": 1.5, "length": 3}]))

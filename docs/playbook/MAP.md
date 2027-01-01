@@ -156,6 +156,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `brain`: second brain for Obsidian: copy the empty vault, or --check the links of yours
 - `bundle`: hundreds of pictures in a few uploads: packs PNGs into .glb files, Studio reads the ids
 - `check`: rules a script can prove, for the files you changed: Luau traps, keys, loved numbers
+- `clip`: is a recording smooth? finds doubled pictures, standing and black parts, broken files (ffmpeg)
 - `contrast`: can this text be read on this background? (give both ends of a gradient)
 - `doctor`: check the toolchain on this machine
 - `economy`: price list (json) -> minutes until each thing, and where players hit a wall

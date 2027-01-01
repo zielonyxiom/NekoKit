@@ -8,7 +8,7 @@ Page: `docs/playbook/32-TRAILERS-SHORTS-CLIPS.md`. Limits change: read Roblox's 
 1. Which of the three: page video (true game, up to 30 s, 16:9, no voice), Short (one story, 9:16), clip (one moment)?
 2. One sentence story, three first lines. The owner picks.
 3. Shot list with length, picture, camera, sound and **why**. For each shot check that it exists in the game.
-4. Film: `tools/client/Film.luau`, the free camera, or the owner records. One still per shot first. Nobody else is playing, light is put back afterwards. Check each file for length and sharpness.
+4. Film: `tools/client/Film.luau`, the free camera, or the owner records. One still per shot first. Nobody else is playing, light is put back afterwards. `gamekit clip <files>` finds stutter, standing and black parts.
 5. Cut list as json. `python tools/gamekit/run.py video cut.json --out export/x.mp4 --stills`, look at the board, fix, then render without `--stills`.
 6. Look at the finished video through `gamekit frames`: first frame, captions, names, chat, black pictures.
 7. Say plainly: you can't hear. You measured loudness, a person has to listen.

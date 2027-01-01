@@ -49,6 +49,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
 | Pale glowing parts were just white | Neon pushes color channels above about half to full | One channel at 0.2 or less, pale shapes without Neon |
 | Auras became a wall of light | Judged on one model alone | Judge in the fullest scene, one size and one strength number for all |
+| A cloud on the horizon was pale | Haze covers flat pictures too | In front of the haze, and smaller |
 | The first explosion had no picture | It was drawn for the first time in that moment, preloading was not enough | Keep the sheet on the screen before, one point small and nearly clear |
 | Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |
 | Uploaded models looked grey and dull | The importer set the part color to grey, it multiplies with the painted colors | Part color white, check one upload before the rest |
@@ -143,6 +144,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | The aim helper pointed behind a locked wall | Each part had its own number for the limit | One shared function for camera, helper, markers and server |
 | A value was nil although it was set in the same file | The `local` stood below its first use, up there the name is an empty global | `gamekit lint` (V015) stops it. Move the `local` up |
 | A tool window stayed open after the player had lost the right to it | The clean-up stood in a script inside the folder that was destroyed, on `Destroying`. Roblox cut its connections first (seen in a running two-player test, a mock did not show it) | A script that stays listens to `ChildRemoved` and cleans up. `gamekit lint` (V016) warns |
+| The green sky stayed after the weather had ended | A slow change compared with the sky that was asked for, not with the one on the screen | Remember what is really shown, start two changes within one second as a test |
+| A stopped timer jumped between 0:31 and 0:30 | The server pushed the end time forward once a second, every screen counted down by itself | Stopped is a fixed number, running is an end time. Watch it for some seconds, not once |
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
@@ -188,6 +191,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 ## Release and selling
 | What happened | Why | Rule |
 |---|---|---|
+| The trailer stuttered, the recordings were fine | Saved again with exactly 30 pictures a second, that doubled some | Take the recording picture by picture, check with `gamekit clip` |
+| "Sloppy", "not cinematic", three trailers long | Fast cuts with big words instead of one whole action | One action from start to end, then the world, almost no text (`32`) |
 | Second account got "restricted place" on teleport | Game not public, limited roles | Test with another account after publishing. Retry, message, way back |
 | Page promised a setting that didn't exist, and a wrong player count | Text written before the build | Check every claim against the live build |
 | Ad goal could not be changed | It is fixed after publishing | Read the summary twice before paying |

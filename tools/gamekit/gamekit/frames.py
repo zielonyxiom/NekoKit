@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 VIDEO_EXT = {".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v"}
 
@@ -25,6 +25,71 @@ def _duration(src: Path) -> float:
         return float(out.stdout.strip())
     except ValueError as e:
         raise RuntimeError(f"can't read the length of {src.name}: {out.stderr.strip()[:200]}") from e
+
+
+def _rate(src: Path) -> float:
+    """pictures per second, as an average over the whole file"""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(src)],
+                         capture_output=True, text=True).stdout.strip().strip(",")
+    try:
+        a, _, b = out.partition("/")
+        return float(a) / float(b or 1)
+    except (ValueError, ZeroDivisionError):
+        return 0.0
+
+
+def still(src: Path) -> dict:
+    """Where the picture does not move. doubles: one picture twice between moving ones, that is a stutter.
+    stops: three pictures or more the same. black: nothing to see. All in seconds."""
+    W, H, rate = 320, 180, _rate(src) or 30
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(src), "-an", "-vf", f"setpts=N/(30*TB),scale={W}:{H}", "-r", "30",
+                            "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    moved: list[float] = []
+    dark, count, last = [], 0, None
+    while len(raw := run.stdout.read(W * H)) == W * H:  # type: ignore[union-attr]
+        im = Image.frombytes("L", (W, H), raw)
+        if ImageStat.Stat(im).extrema[0][1] < 24:
+            dark.append(count / rate)
+        if last is not None:
+            moved.append(ImageStat.Stat(ImageChops.difference(im, last)).mean[0])
+        last, count = im, count + 1
+    run.stdout.close()  # type: ignore[union-attr]
+    run.wait()
+    doubles, stops, i = [], [], 0
+    while i < len(moved):
+        if moved[i] >= 0.12:
+            i += 1
+            continue
+        j = i
+        while j < len(moved) and moved[j] < 0.12:
+            j += 1
+        if j - i >= 2:
+            stops.append((i / rate, (j + 1) / rate))
+        elif 0 < i and j < len(moved) and min(moved[i - 1], moved[j]) > 0.5:  # it moves before and after
+            doubles.append((i + 1) / rate)
+        i = j
+    return {"pictures": count, "rate": rate, "doubles": doubles, "stops": stops, "black": dark}
+
+
+def clip(src: Path) -> tuple[dict, list[str]]:
+    """Is this recording good enough to cut with?"""
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        raise RuntimeError("ffmpeg is missing. Install it: winget install Gyan.FFmpeg")
+    length, got, wrong = _duration(src), still(src), []
+    if got["pictures"] < 2:
+        return {**got, "seconds": length}, ["broken: no moving picture in it, record it again"]
+    share = len(got["doubles"]) / got["pictures"]
+    if share > 0.02:
+        wrong.append(f"{len(got['doubles'])} of {got['pictures']} pictures are doubled, it stutters. Was it saved again with another number of pictures per second? Take the first file")
+    elif got["doubles"]:
+        wrong.append("doubled picture at " + ", ".join(f"{t:.2f} s" for t in got["doubles"][:8]))
+    for a, b in got["stops"][:6]:
+        wrong.append(f"stands still from {a:.2f} to {b:.2f} s")
+    if got["black"]:
+        wrong.append(f"{len(got['black'])} black pictures, the first at {got['black'][0]:.2f} s")
+    if got["rate"] < 24:
+        wrong.append(f"only {got['rate']:.1f} pictures per second")
+    return {**got, "seconds": length}, wrong
 
 
 def board(items: list[tuple[str, Path]], out: Path, cols: int, wide: int) -> dict:

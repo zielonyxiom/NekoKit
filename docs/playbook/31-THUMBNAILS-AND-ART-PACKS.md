@@ -107,6 +107,12 @@ After four or five edits quality falls. Start again with a better first message 
 ### Icon
 > Square game icon, readable at 100 pixels. Only the head of the character from image 1, exactly its shapes and colors, three-quarter view, one clear feeling: [shock]. Fills 80% of the square. Plain background with one soft gradient from [#22304F] to [#4A6FA5]. Bright outline from the top left. No text, no frame, no small details.
 
+**An icon out of a finished thumbnail is not a crop.** A square cut loses the hero or the monster. Take the layers and place them again:
+- the face of the big one near the middle, nothing in front of it, the hero small in a lower corner with the whole tool
+- outlines thicker than in the thumbnail, or they are gone at 100 pixels
+- leave out drops, small sparkles, far things: at that size they are dirt
+- look at it at 150, 100, 64 and 48 pixels. Still clear who is who?
+
 ### Logo
 > Logo for a game named "[NAME]", letters exactly: "[N-A-M-E]". Letters built from [the game's material]. Thick, readable at 200 pixels wide, two lines, one small idea inside one letter: [an axe as the T]. Dark outline all around. Transparent background. No other words.
 
@@ -128,6 +134,14 @@ Subject, look, light, camera, in that order, comma by comma, 40 to 60 words, pic
 ## Which model
 Names change every few months. What stays: choose one that takes **several reference pictures** and can **edit** without redrawing everything.
 As read in December 2026: OpenAI's image models take numbered inputs and exact edits, Gemini's image models take several objects and characters at once. Try the same scene in two, compare with your models, keep the better one for the whole series, so all pictures match.
+
+## It looks "too realistic"
+One owner's answer to sun rays, blur, dark corners and grass like a photo. Popular Roblox thumbnails are the opposite: flat bright light, plain cyan sky with simple clouds, clean ground in one color, white edge of light, thick black line, soft shadow. Look at ten of your genre before you choose the light.
+Take the place and the models from **your** game, not from a stock picture, then clean them up.
+
+## Layers, please
+Owners like to move things themselves. Give a layered file with each finished picture: background, each figure, its outline, its shadow, effects, text, each with a name. The Python library `psd-tools` writes PSD files. Say that the outlines are pixels and have no slider.
+Following somebody's picture? Take its **idea** (one animal, one golden thing, a clean sky) and build another scene with your own models. Never the same scene again.
 
 ## Before you use it
 Lay picture and model side by side (`gamekit board`).

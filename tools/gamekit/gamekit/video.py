@@ -16,7 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from .frames import _duration, board
+from .frames import _duration, _rate, board, still
 
 EFFECTS = {"punch", "flash", "shake", "fade"}
 FONTS = ["C:/Windows/Fonts/ariblk.ttf", "C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Black.ttf",
@@ -60,12 +60,26 @@ def load(file: Path) -> tuple[dict, list[str]]:
             wrong.append(f"shot {i}: effect must be one of {', '.join(sorted(EFFECTS))}")
         if min(_pair(s.get("zoom", 1))) < 1:
             wrong.append(f"shot {i}: zoom must be 1 or more")
+        if s.get("dissolve", 0) < 0 or s.get("dissolve", 0) > length:
+            wrong.append(f"shot {i}: dissolve must be between 0 and its length")
+        if i == 1 and s.get("dissolve"):
+            wrong.append("shot 1: nothing to dissolve from")
+    for i, s in enumerate(plan.get("sounds", []), 1):
+        if not s.get("file") or not (root / s["file"]).is_file():
+            wrong.append(f"sound {i}: {s.get('file')} not found")
+        elif not isinstance(s.get("at"), (int, float)) or s["at"] < 0:
+            wrong.append(f"sound {i}: 'at' must be a second of the video")
+    if plan.get("bars") and plan["bars"] < plan["size"][0] / plan["size"][1]:
+        wrong.append(f"bars: {plan['bars']} is the shape of the picture between them and must be wider than the video, 2.39 for example")
     for key in ("voice", "music", "font"):
         if plan.get(key) and not (root / plan[key]).is_file():
             wrong.append(f"{key}: {plan[key]} not found")
     if wrong:
         raise ValueError("; ".join(wrong))
     total = sum(s["length"] for s in shots)
+    for i, s in enumerate(plan.get("sounds", []), 1):
+        if s["at"] >= total:
+            notes.append(f"sound {i}: {s['file']} starts after the end")
     for c in plan.get("captions", []):
         if not 0 <= c["at"] < c["end"]:
             raise ValueError(f"caption '{c['text']}': end must be after at")
@@ -77,7 +91,7 @@ def load(file: Path) -> tuple[dict, list[str]]:
         if plan.get("voice"):
             notes.append("Roblox page videos may not have a voice-over")
         if total > 30:
-            notes.append(f"{total:.0f} s: Roblox page videos may be up to 30 s")
+            notes.append(f"{total:.0f} s: Roblox's help page says up to 30 s, the upload page shows the limit you really have")
         if plan["size"][0] * 9 != plan["size"][1] * 16:
             notes.append("Roblox page videos are 16:9")
     elif total > 180:
@@ -132,7 +146,12 @@ def _frames_of(shot: dict, root: Path, W: int, H: int, fps: int, count: int):
         w, h = h, w  # phone videos are stored lying down
     k = max(W / w, H / h) * z
     w, h = math.ceil(w * k / 2) * 2, math.ceil(h * k / 2) * 2
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(shot.get("start", 0)), "-i", str(f), "-vf", f"fps={fps},scale={w}:{h}",
+    # Screen recordings are almost never exactly 30 pictures a second. Making them fit doubles one every now and then, and
+    # the eye sees a stutter. So when the speed is close, every picture is taken once, as it is.
+    rate, left = _rate(f), _duration(f) - shot.get("start", 0)
+    close = abs(rate - fps) <= fps * 0.06 and left * rate >= count
+    pace = f"setpts=N/({fps}*TB)" if close else f"fps={fps}"
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(shot.get("start", 0)), "-i", str(f), "-vf", f"{pace},scale={w}:{h}",
                             "-frames:v", str(count), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     last = None
     try:
@@ -175,6 +194,15 @@ def _view(im: Image.Image, shot: dict, t: float, since: float, W: int, H: int, d
     return out
 
 
+def _bars(im: Image.Image, shape: float | None) -> Image.Image:
+    """Black above and below, so that the picture between has this shape"""
+    if shape:
+        high = round((im.height - im.width / shape) / 2)
+        im.paste((0, 0, 0), (0, 0, im.width, high))
+        im.paste((0, 0, 0), (0, im.height - high, im.width, im.height))
+    return im
+
+
 def _sound(plan: dict, root: Path, total: float) -> tuple[list[str], str]:
     """ffmpeg inputs and filter for the mix. Input 0 is the picture."""
     args: list[str] = []
@@ -188,6 +216,13 @@ def _sound(plan: dict, root: Path, total: float) -> tuple[list[str], str]:
             mix.append(f"[s{n}]")
             n += 1
         at += s["length"]
+    for s in plan.get("sounds", []):
+        args += (["-ss", str(s["start"])] if s.get("start") else []) + (["-t", str(s["length"])] if s.get("length") else []) + ["-i", str(root / s["file"])]
+        pan = max(-1.0, min(1.0, s.get("pan", 0)))
+        parts.append(f"[{n}:a]volume={s.get('db', -6)}dB,aresample=48000,aformat=channel_layouts=stereo,"
+                     f"pan=stereo|c0={min(1, 1 - pan):.3f}*c0|c1={min(1, 1 + pan):.3f}*c1,adelay={round(s['at'] * 1000)}:all=1[s{n}]")
+        mix.append(f"[s{n}]")
+        n += 1
     voice = None
     if plan.get("voice"):
         args += ["-i", str(root / plan["voice"])]
@@ -196,8 +231,9 @@ def _sound(plan: dict, root: Path, total: float) -> tuple[list[str], str]:
         voice = "[key]"
         n += 1
     if plan.get("music"):
-        args += ["-stream_loop", "-1", "-i", str(root / plan["music"])]
-        parts.append(f"[{n}:a]volume={plan.get('music_db', -18)}dB,aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total},"
+        late = min(plan.get("music_at", 0), total)  # before it only the sounds: a scene without music, then it starts on a cut
+        args += ["-stream_loop", "-1", "-ss", str(plan.get("music_start", 0)), "-i", str(root / plan["music"])]
+        parts.append(f"[{n}:a]volume={plan.get('music_db', -18)}dB,aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total - late},asetpts=PTS-STARTPTS,adelay={round(late * 1000)}:all=1,"
                      f"afade=t=out:st={max(0, total - 0.6)}:d=0.6[music]")
         if voice:
             parts.append(f"[music]{voice}sidechaincompress=threshold=0.03:ratio=6:attack=15:release=250[soft]")
@@ -252,7 +288,7 @@ def render(file: Path, out: Path, stills: bool = False) -> dict:
             one = {**s, "start": s.get("start", 0) + half}
             im = next(iter(_frames_of(one, root, W, H, fps, 1)))
             shot = folder / f"shot_{i + 1:02d}.jpg"
-            finish(_view(im, s, 0.5, half, W, H, dice), cuts[i] / fps + half).save(shot, quality=88)
+            finish(_bars(_view(im, s, 0.5, half, W, H, dice), plan.get("bars")), cuts[i] / fps + half).save(shot, quality=88)
             items.append((f"{cuts[i] / fps:.1f} s", shot))
         return {**board(items, folder / "board.png", 6 if H > W else 4, 220 if H > W else 420), "seconds": round(total, 2), "notes": notes}
 
@@ -262,11 +298,22 @@ def render(file: Path, out: Path, stills: bool = False) -> dict:
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(plan.get("crf", 19)), "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-t", str(total), str(out)]
     run = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
+        tail: list[Image.Image] = []
         for i, s in enumerate(plan["shots"]):
             count = cuts[i + 1] - cuts[i]
-            for n, im in enumerate(_frames_of(s, root, W, H, fps, count)):
-                frame = _view(im, s, n / max(1, count - 1), n / fps, W, H, dice)
-                run.stdin.write(finish(frame, (cuts[i] + n) / fps).tobytes())  # type: ignore[union-attr]
+            # the next shot melts into this one: a few pictures more of it, and they keep moving
+            more = round(plan["shots"][i + 1].get("dissolve", 0) * fps) if i + 1 < len(plan["shots"]) else 0
+            keep: list[Image.Image] = []
+            for n, im in enumerate(_frames_of(s, root, W, H, fps, count + more)):
+                frame = _view(im, s, min(1, n / max(1, count - 1)), n / fps, W, H, dice)
+                if n >= count:
+                    keep.append(frame)
+                    continue
+                if n < len(tail):
+                    k = (n + 1) / (len(tail) + 1)
+                    frame = Image.blend(tail[n], frame, k * k * (3 - 2 * k))
+                run.stdin.write(finish(_bars(frame, plan.get("bars")), (cuts[i] + n) / fps).tobytes())  # type: ignore[union-attr]
+            tail = keep
         run.stdin.close()  # type: ignore[union-attr]
     except BrokenPipeError:
         pass
@@ -278,6 +325,9 @@ def render(file: Path, out: Path, stills: bool = False) -> dict:
     mb = out.stat().st_size / 1e6
     if mb > 100:
         notes.append(f"{mb:.0f} MB: Roblox refused files over 100 MB when we tried. Raise crf in the plan")
+    doubles = still(out)["doubles"]
+    if len(doubles) > 2:
+        notes.append(f"{len(doubles)} doubled pictures, it stutters there: {', '.join(f'{t:.1f} s' for t in doubles[:6])}. Look at your clips with: gamekit clip")
     if not mix:
         notes.append("no sound: add voice, music, or sound_db to a shot")
     return {"file": str(out), "seconds": round(total, 2), "mb": round(mb, 1), "shots": len(plan["shots"]), "notes": notes}

@@ -61,6 +61,7 @@ One long chat that does everything gets forgetful. Split by **job**, not by habi
   pin one per role, their docs say how. Different tools and AIs together: `36-ANY-AI.md`.
 - A second pair of eyes is worth more than a second pair of hands: let `reviewer` read what `scripter` wrote.
 - Parallel only when the files don't overlap. Studio is one shared room: one agent plays, builds or captures at a time.
+- Several chats, one Studio: one writes "free" when its test is ended, the place is in Edit and nothing is half done. With it the list of changed scripts and their checksums. The next one compares them before it writes. What can be built outside of Studio is built outside, so the turn is short.
 - Every handoff carries: goal, files it may write, files to read, how to prove it, what is already ruled out.
 - 3D models too: one script or file per model, one folder per model, so each can be redone alone.
 

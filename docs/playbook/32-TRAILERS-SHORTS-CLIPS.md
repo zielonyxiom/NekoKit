@@ -68,6 +68,16 @@ Film.play({
 ```
 A shot is position, look point, field of view. `frame` measures the thing itself and fills the picture with it, so a giant and a mouse both fit.
 
+Two more kinds of shot (calculated in `Shots.luau`, tested outside of Studio):
+```luau
+Film.play({
+	-- fly behind a bullet: slow out of the barrel, fast, a breath before the hit
+	{ time = 3.5, path = { muzzle, Vector3.new(8, 3, -200), target }, thing = bulletModel, floor = 2 },
+	-- look through a scope: search, rest on one, go on, lock on the last
+	{ time = 6, eye = head, looks = { { 0, Vector3.new(-40, 2, -300), 16 }, { 1.2, deer, 9 }, { 2, deer, 9 }, { 4, boss, 4 } } },
+})
+```
+
 ## With the free camera
 `Left Shift + P` in a playtest, also in the live game for the owner and editors. WASD to fly, E and Q for up and down, wheel for zoom, Z and C to tilt, Shift for slow. `Ctrl+Shift+G`, `C`, `B`, `N` hide the different kinds of UI and names.
 
@@ -80,11 +90,26 @@ A shot is position, look point, field of view. `frame` measures the thing itself
 - Follow with a small delay. Perfect tracking looks like a machine.
 - Stay on one side of two people, or they seem to change places.
 
+## A scene like in the cinema
+What one owner sent back, again and again, until the trailer was right. Taste, but you will hear the same:
+- **A fast cut of 30 seconds with big words "looks sloppy".** Almost no text. Slow where the player should look at the world, fast where something happens.
+- **One action from start to end, without gaps:** walks up, looks at the weapon, eye to the scope, trigger, the bullet on its way, the hit. Then the reward, then the world, then a little real play, then the name.
+- **The walk is short.** Two seconds, nothing in the way, nothing covers the figure.
+- **Look for the prey.** A scope that stands on the target at once tells nothing. It searches, rests on something harmless, goes on, finds it, locks on.
+- The view through a scope looks like the one **in your game**. Same glass, same cross, same zoom number.
+- Hands never go through the thing they hold. Look at the hold from three sides before you film.
+- Switch off for the film: names over heads, hints, chance events, particles that belong to the normal game and not to this picture.
+- A normal sunny day first, the special weather as **one** part. Otherwise nobody knows what the game looks like.
+- Slow zoom (1.0 to 1.1) over normal play gives it life. Recordings that are made slower or faster bend particles, better film it again.
+- **Step through every cut,** picture by picture, three before and three after: jumps, an outline that flashes, a half finished effect.
+
 ## Recording
 - Real players or friends look alive, scripted figures don't. Give them a task, not a pose.
 - Record far more than you need: 5 to 10 tries per moment. Keep 2 s before and after.
 - OBS on the PC: 1920x1080, 60 pictures per second, quality before file size. For vertical film with room left and right.
 - Studio recording by tool gave us 1456x816 at 30 fps. Wait 3 to 5 s after the start, run nothing else, look at the file afterwards.
+- **Check every clip at once:** `gamekit clip take1.mp4 take2.mp4` names doubled pictures (stutter), parts that stand still, black parts and broken files.
+- Don't save a recording again "with 30". Studio's are a little over or under 30, and every correction doubles a picture or loses one. `gamekit video` takes such clips picture by picture.
 - First use up every window that opens only once (gift, tutorial, news), or it pops up in your best take. Look at the file size of each clip at once: almost nothing means the recording failed.
 - Highest graphics setting, no names, no chat, no admin buttons, no error text.
 - Record game sound alone as a second pass. It saves the mix.
@@ -104,6 +129,14 @@ Write the cut list as data, then one command:
 python tools/gamekit/run.py video cut.json --out export/short.mp4 --stills
 ```
 `x` is where the crop looks in a wide picture, 0 left and 1 right. Two values pan. `zoom` moves in. Effects: `punch`, `flash`, `shake`, `fade`. The music gets quieter under the voice, loudness lands near −14 LUFS.
+More for a film scene:
+```json
+{ "size": [1920, 1080], "bars": 2.39, "music": "song.wav", "music_at": 21.5, "music_start": 11.8,
+  "sounds": [ { "file": "sfx/step1.wav", "at": 0.3, "db": -20, "pan": -0.2 }, { "file": "sfx/shot.wav", "at": 12.02, "db": -3 } ],
+  "shots": [ { "file": "walk.mp4", "start": 0.9, "length": 2.3, "effect": "fade" }, { "file": "lake.mp4", "length": 4, "dissolve": 0.2 } ] }
+```
+`bars` are black bars for a picture of that shape. `sounds` lie at a second of the video. `music_at` is when the music begins, `music_start` which part of the song. So its big hit lands on your cut: start = second of the hit in the song minus (second of the cut minus `music_at`).
+`dissolve` lets a shot melt out of the one before, both keep moving.
 `--stills` writes one picture per cut and a contact sheet. **Look at that before you render the whole thing.** For hand work: DaVinci Resolve (free) or CapCut, check the license of its music and effects.
 
 ## Rhythm
@@ -123,6 +156,14 @@ Never copy the voice of a real person.
 
 ## Sound
 Order of loudness: voice, one hit per cut, music, room. Music 12 to 18 dB below the voice.
+**A scene without music, only with sounds, feels like cinema.** It needs many: our 20 seconds had about 200. Go through the picture and ask what moves:
+- feet on **this** ground (grass, then wood), cloth and strap with every step, hands on the tool, its small clicks
+- looking through the glass: the world gets dull and far, breath and heart get close. At the trigger everything goes quiet
+- a shot: crack, body, low push, then the echo from far away three times, each later, softer and duller. The shell falls a second later
+- flying with something: wind that rises, and a short whoosh for each thing it passes, left and right in turn
+- a big moment begins 0.8 s **before** it: a sound that grows, then the hit
+Quiet steps next to a loud shot: make the loud ones softer, not the quiet ones louder. The AI can only measure it, a person has to listen with headphones.
+
 A low hit under big cuts, a rise before them, the real sound of the thing you see. Music only with rights: Roblox's catalog **for Roblox**, YouTube's audio library for YouTube, or your own. A song from Roblox's catalog is not automatically allowed on TikTok.
 
 # Upload

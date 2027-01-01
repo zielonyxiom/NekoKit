@@ -42,6 +42,10 @@ Shadows draw everything a second time. In one game only parts of 4 studs and mor
 In a crowded scene, shadows only for what is near **and** in view brought 2.0 down to 1.2 million shadow triangles and 83 up to 103 frames a second.
 Measure before and after with the MicroProfiler or `Stats`, otherwise you are guessing.
 
+## Far away
+- Haze covers **flat pictures** too (a cloud, a moon, a sign on the horizon). Put them closer than the place where the haze begins, and make them smaller. They look the same size and stay clear.
+- Look at far things from the real distance, and through the strongest zoom of the game.
+
 ## Streaming
 `StreamingEnabled` is on in most games. Then:
 - On the client nothing far away exists. Use `WaitForChild` with a time limit, `ChildAdded`, or CollectionService tags. Never index once at start.
