@@ -12,3 +12,7 @@ wally.lock linguist-generated
 *.mp4 binary
 *.jpg binary
 *.glb binary
+# the videos are for the page, not for the download
+showcase/*.mp4 export-ignore
+showcase/*-preview.webp export-ignore
+showcase/intro.webp export-ignore
