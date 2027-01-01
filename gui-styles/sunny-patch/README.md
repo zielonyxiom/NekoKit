@@ -28,6 +28,8 @@ Pictures from Roblox Studio. Click one to see it big.
 </table>
 
 ## Use it
+**Say to your AI:** "put Sunny Patch into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 5 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
 2. Drag `SunnyPatch.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui sunny-patch ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Replace `Demo.luau` with your own data, and set `Live.on.Go`, `Buy`, `Gift`, `Upgrade`, `Item`, `Rebirth`, `Auto`, `Slot` and `Sound`. The screens never give anything themselves. Your server checks and decides, then you call `Live.bought(hexagon)`, `Live.got(row)` or `Live.reborn()`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.24.1 (January 1, 2027)
+A new NekoKit trailer, 35 seconds: from one sentence to two real games.
+
+- It shows the light presets, the tool that learns from other games, and both games.
+- Each GUI preset now begins with the one sentence you can say to your AI.
+
 ## 2.24.0 (January 1, 2027)
 A much simpler front page, a template for brainrot games, and a tool that learns from other games.
 

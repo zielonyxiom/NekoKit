@@ -3,7 +3,7 @@
 You don't have to read this. Your AI picks what it needs by itself. It is here so you can look something up.
 
 <!-- auto:status -->
-**Version 2.24.0** · changed January 1, 2027 · 51 guides · 38 skills · 14 agents · 40 commands · 69 genre sheets
+**Version 2.24.1** · changed January 1, 2027 · 51 guides · 38 skills · 14 agents · 40 commands · 69 genre sheets
 <!-- /auto -->
 
 [Guides](#the-guides) · [Skills](#the-skills) · [Agents](#the-helper-agents) · [Tools](#the-tools) · [Systems](#ready-systems) · [Checks](#is-it-really-on) · [Colors and light](#your-game-your-look) · [BlockForge](#blockforge-explained)
@@ -336,7 +336,7 @@ gamekit.cmd system Quests,Daily,Loot ..\MyGame
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.24.0 is ON - 38 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.24.1 is ON - 38 skills, team of 14 - sign 7F3A
 ```
 <img src="pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 

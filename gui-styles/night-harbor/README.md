@@ -24,6 +24,8 @@ Pictures from Roblox Studio. Click one to see it big.
 </table>
 
 ## Use it
+**Say to your AI:** "put Night Harbor into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 9 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
 2. Drag `NightHarbor.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui night-harbor ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Replace `Demo.luau` with your own data, and set `Live.on.Buy`, `Gift`, `Claim`, `Take`, `Crate`, `Look`, `Slot` and `Sound`. The screens never give anything themselves. Your server checks and decides, then you call `Live.claimed(day)` or `Live.taken(card, price)`.

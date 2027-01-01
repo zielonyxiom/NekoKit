@@ -41,6 +41,8 @@ Drawn from the code by `../preview/play.mjs`, without Studio. Click one to see i
 </table>
 
 ## Use it
+**Say to your AI:** "put Neon Arena into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 20 files that `src/Images.luau` names from `images/` to Roblox as images and write the ids there. `Hall.png` is only the room in the pictures above, your game doesn't need it.
 2. Drag `NeonArena.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui neon-arena ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Put your own words, prices, bundles and clans into `Demo.luau` and set `Demo.Example = false`. The example match stops then, and buttons you did not connect yet say NOT OPEN YET.

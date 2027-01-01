@@ -32,6 +32,8 @@ Drawn from the code by `../preview/play.mjs`, without Studio. Click one to see i
 </table>
 
 ## Use it
+**Say to your AI:** "put Pixel Keep into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 5 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
 2. Drag `PixelKeep.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui pixel-keep ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Replace `Demo.luau` with your own data, and set `Live.on.Go`, `LevelUp`, `Awaken`, `Team`, `Hatch`, `Use`, `Guild`, `Request`, `Setting` and `Sound`. The screens never give anything themselves. Your server checks and decides, then you call `Live.level(hero, 5)`, `Live.hatched(egg, pet)` or `Live.gems(900)`.

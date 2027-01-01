@@ -29,6 +29,8 @@ Pictures from Roblox Studio. Click one to see it big.
 </table>
 
 ## Use it
+**Say to your AI:** "put Jelly Pop into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 8 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
 2. Drag `JellyPop.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui jelly-pop ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Replace `Demo.luau` with your own data, and set `Live.on.Buy`, `Live.on.Claim`, `Live.on.Sell`, `Live.on.Setting` and `Live.on.Sound`. The screens never give anything themselves. Your server checks and decides.

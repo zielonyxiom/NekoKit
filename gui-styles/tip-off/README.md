@@ -41,6 +41,8 @@ Click one to see it big. Ten of them are screenshots from Roblox Studio: lobby, 
 </table>
 
 ## Use it
+**Say to your AI:** "put Tip Off into my game". It does the steps below and asks before it uploads the pictures.
+
 1. Upload the 20 files of `images/` to Roblox as images and write the ids into `src/Images.luau`.
 2. Drag `TipOff.rbxmx` into ReplicatedStorage and press Play. In a game folder: `gamekit gui tip-off ../MyGame`. Changed something in `src/`? `python art/pack.py` makes the file again.
 3. Put your own words, prices, teams and modes into `Demo.luau` and set `Demo.Example = false`. The clocks stop moving by themselves then, and buttons you did not connect yet say NOT OPEN YET.
