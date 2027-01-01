@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.25.0 (January 1, 2027)
+Item pictures that fill their slots, and parts that sit right on every body.
+
+- **`gamekit slot`** measures what you can see of a picture and says how big, where and how tilted it goes into its slot. `--tilt best` finds the tilt that shows it biggest.
+- Guide 06: eyes, hats and horns are placed by the joint they belong to, and how to check all models in one row.
+- Guide 08: items in slots. Guide 12: three new mistakes, also a ladder on a round wall.
+
 ## 2.24.1 (January 1, 2027)
 A new NekoKit trailer, 35 seconds: from one sentence to two real games.
 

@@ -186,6 +186,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `place`: looks into a saved Studio file: what is in it, hidden code, all scripts as files, what got lost since an older save
 - `plugin`: puts the NekoKit panel into Roblox Studio: checks, light and colors as buttons
 - `sheet`: pack sprites into a ≤1024 sheet + Luau rect map
+- `slot`: how big, where and how tilted an item picture fills its slot, from its visible pixels
 - `study`: learn from another game: measures a recording of it (first minute, sounds, numbers on screen, motion), or finds the rule behind --prices
 - `swirl`: your colors -> a seamless swirl finish for blades, pets, cars, gems
 - `system`: ready game systems: list them, or put some into a game (never overwrites)

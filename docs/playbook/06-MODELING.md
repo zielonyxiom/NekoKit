@@ -135,6 +135,7 @@ Go through every sign on a skin and ask what else it means. Real runes and symbo
 
 ## Characters and animals
 - Rig before detail: Motor6Ds or bones with names. Joints at hip, knee, shoulder, elbow, neck.
+- **Things put on later** (glowing eyes, hats, horns) hang on the joint they belong to, never at a fixed height above the feet: a taller body gets its eyes in the neck. Place = old place + (joint of this model - joint of the model it was made for). Then put **every** model in a row with it, one picture for each 15, and look.
 - The `PrimaryPart` of an R6 avatar can be the head. For place and direction always take `HumanoidRootPart`.
 - Look at a moved pose too, not only at rest: neck turned 40 degrees, wings or arms 60, one leg forward. Holes and collisions hide at rest.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.

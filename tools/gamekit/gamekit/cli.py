@@ -70,6 +70,29 @@ def cmd_icon(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_slot(a: argparse.Namespace) -> int:
+    from .images import slot
+    rep = Report("slot")
+    try:
+        wide, high = (float(v) for v in a.slot.lower().split("x"))
+        tilt = None if a.tilt == "best" else float(a.tilt)
+        if min(wide, high) <= 0 or not 0 < a.fill <= 1:
+            raise ValueError
+    except ValueError:
+        rep.fail("slot", "use --slot 96x96, --tilt with a number or best, --fill between 0 and 1")
+        return rep.emit(a.json)
+    for f in collect(a.paths, IMAGE_EXT, False):
+        try:
+            got = rep.data[f.name] = slot(f, (wide, high), tilt, a.fill)
+            (w, h), (x, y) = got["size"], got["shift"]
+            rep.ok.append(f"{f.name}: Size = UDim2.fromOffset({w:g}, {h:g}), Position = UDim2.new(0.5, {x:g}, 0.5, {y:g}), Rotation = {got['rotation']:g}"
+                          + (f"  ({got['bigger_than_untilted']:g} times the size without a tilt)" if got["rotation"] else ""))
+        except (OSError, ValueError) as e:
+            rep.fail(f, str(e))
+    rep.notes.append("AnchorPoint = Vector2.new(0.5, 0.5), and the slot needs ClipsDescendants off: empty edges of a picture may reach over it")
+    return rep.emit(a.json)
+
+
 def cmd_thumb(a: argparse.Namespace) -> int:
     from .images import thumbnail
     rep = Report("thumb")
@@ -813,6 +836,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--circle", action="store_true")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_icon)
+
+    s = sub.add_parser("slot", help="how big, where and how tilted an item picture fills its slot, from its visible pixels")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--slot", default="96x96", help="inside size of the slot in pixels")
+    s.add_argument("--tilt", default="0", help="ImageLabel.Rotation in degrees, or best")
+    s.add_argument("--fill", type=float, default=0.9)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_slot)
 
     s = sub.add_parser("thumb", help="1920x1080 thumbnail + safe-zone overlay + checks")
     s.add_argument("paths", nargs="+")

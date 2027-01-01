@@ -26,7 +26,7 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -103,6 +103,29 @@ class Images(unittest.TestCase):
         info = images.sheet(srcs, self.tmp / "sheet.png")
         self.assertEqual(info["sprites"], 5)
         self.assertIn('["s4"]', (self.tmp / "sheet.luau").read_text())
+
+    def test_slot_is_filled_and_centered_by_what_you_see(self):
+        from gamekit.images import slot
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "sword.png"
+            im = Image.new("RGBA", (400, 200))  # long thing, far from the middle of its picture
+            ImageDraw.Draw(im).rectangle((20, 30, 319, 59), fill="red")
+            im.save(f)
+            for tilt in (0, -35, 90, None):
+                got = slot(f, (100, 80), tilt, 0.9)
+                w, h = (round(v * 4) for v in got["size"])
+                big = im.resize((w, h)).rotate(-got["rotation"], expand=True, resample=Image.Resampling.BICUBIC)
+                page = Image.new("RGBA", (2000, 2000))
+                page.alpha_composite(big, (round(1000 + got["shift"][0] * 4 - big.width / 2), round(1000 + got["shift"][1] * 4 - big.height / 2)))
+                x0, y0, x1, y1 = page.getchannel("A").point(lambda v: 255 * (v > 128)).getbbox()
+                self.assertLess(abs(x0 + x1 - 2000), 12, tilt)
+                self.assertLess(abs(y0 + y1 - 2000), 12, tilt)
+                self.assertAlmostEqual(max((x1 - x0) / 400, (y1 - y0) / 320), 0.9, delta=0.02)
+            self.assertNotEqual(slot(f, (100, 100), None)["rotation"], 0)
+            self.assertGreater(slot(f, (100, 100), None)["bigger_than_untilted"], 1.15)
+            Image.new("RGBA", (9, 9)).save(f)
+            with self.assertRaises(ValueError):
+                slot(f, (9, 9))
 
 
 class Lint(unittest.TestCase):

@@ -161,3 +161,36 @@ def sheet(srcs: list[Path], dst: Path, cell: int | None = None, pad: int = 2) ->
     lines.append("}")
     dst.with_suffix(".luau").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {"size": [w, h], "sprites": len(rects)}
+
+
+def slot(src: Path, frame: tuple[float, float], tilt: float | None = 0, fill: float = 0.9) -> dict:
+    """How big and where a picture goes so that what you SEE of it fills a slot and sits in the middle.
+
+    tilt is ImageLabel.Rotation in degrees. None tries -45 to 45 and takes the one that shows the thing biggest.
+    """
+    with Image.open(src) as im:
+        seen = np.asarray(im.convert("RGBA"))[..., 3] > 24
+    if not seen.any():
+        raise ValueError("nothing to see in this picture")
+    high, wide = seen.shape
+    # the ends of every row are enough: nothing between them can stick out, however it is turned
+    rows = np.flatnonzero(seen.any(1))
+    left, right = seen[rows].argmax(1), wide - seen[rows][:, ::-1].argmax(1)
+    x = np.concatenate([left, right, left, right]) - wide / 2
+    y = np.concatenate([rows, rows, rows + 1, rows + 1]) - high / 2
+
+    def turned(deg: float) -> tuple[float, float, float]:
+        a = np.deg2rad(deg)
+        u, v = x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a)
+        size = min(frame[0] * fill / (u.max() - u.min()), frame[1] * fill / (v.max() - v.min()))
+        return size, -size * (u.max() + u.min()) / 2, -size * (v.max() + v.min()) / 2
+
+    if tilt is None:
+        tilt = max(range(-45, 46, 5), key=lambda d: (round(turned(d)[0], 4), -abs(d)))
+    size, dx, dy = turned(tilt)
+    return {
+        "rotation": tilt,
+        "size": [round(float(wide * size), 1), round(float(high * size), 1)],
+        "shift": [round(float(dx), 1) + 0.0, round(float(dy), 1) + 0.0],
+        "bigger_than_untilted": round(float(size / turned(0)[0]), 2),
+    }

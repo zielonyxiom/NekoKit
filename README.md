@@ -126,13 +126,13 @@ You don't have to learn any of this. Say the sentence, your AI does the rest.
   </tr>
 </table>
 
-And <!-- auto:guides -->51<!-- /auto --> guides, <!-- auto:skills -->38<!-- /auto --> skills, <!-- auto:agents -->14<!-- /auto --> helper agents and <!-- auto:commands -->40<!-- /auto --> commands. **[See the full list](docs/CONTENTS.md)**
+And <!-- auto:guides -->51<!-- /auto --> guides, <!-- auto:skills -->38<!-- /auto --> skills, <!-- auto:agents -->14<!-- /auto --> helper agents and <!-- auto:commands -->41<!-- /auto --> commands. **[See the full list](docs/CONTENTS.md)**
 
 ## Is it on?
 
 Your AI starts its first answer with this sign. No sign? Write: "Run the NekoKit check."
 ```text
-(=^.^=) NekoKit 2.24.1 is ON - 38 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.25.0 is ON - 38 skills, team of 14 - sign 7F3A
 ```
 
 ## Good to know
@@ -144,13 +144,13 @@ Your AI starts its first answer with this sign. No sign? Write: "Run the NekoKit
 ## What is new
 
 <!-- auto:status -->
-**Version 2.24.1** · changed January 1, 2027 · 51 guides · 38 skills · 14 agents · 40 commands · 69 genre sheets
+**Version 2.25.0** · changed January 1, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
 <!-- /auto -->
 
 <!-- auto:news -->
+- **2.25.0** Item pictures that fill their slots, and parts that sit right on every body.
 - **2.24.1** A new NekoKit trailer, 35 seconds: from one sentence to two real games.
 - **2.24.0** A much simpler front page, a template for brainrot games, and a tool that learns from other games.
-- **2.23.0** Trailers like in the cinema, and the lessons of a long release day.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md) · Something broken? [Open an issue](https://github.com/zielonyxiom/NekoKit/issues) with the error and what you typed.

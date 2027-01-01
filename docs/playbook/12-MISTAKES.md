@@ -42,6 +42,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Every level of an upgrade looked the same, although the code changed the color | The part was a mesh with a picture, and the picture covers `Color` | One picture per level, or no picture there. Look at all levels side by side |
 | Side faces were missing on many plates, the front picture looked fine | The soft edge was wider than the corner was round, the outline crossed itself | `gamekit mesh`: open edges per part must be 0 |
 | Drops and tools hung in the air next to 19 of 60 characters | Placed by guessed numbers, checked by picture | Place with a ray or nearest point, then `gamekit mesh --loose` |
+| Glowing eyes sat in the neck of some characters | Placed at a fixed height, and those bodies were taller | Place by the joint. One row with all models finds the misfits in a minute |
+| The round logs of a wall came through a ladder | It stood on the planned line of the wall, not on its real surface | Cast rays at the real wall, several along the ladder, and stand off by the nearest hit |
 | Wings cut through the chest, only while moving | Looked at in the resting pose only | Render every model in a moved pose too |
 | The far end of a long map was missing, things there seemed to float | Streaming sends only 1,024 studs around the player | Count the parts per area on the client from the spawn |
 | The finished map was empty | The script that builds it was damaged by an edit and ran again | Copy and checksum before the edit, build into a new folder, then swap |
@@ -94,6 +96,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A menu slid out and never came back | Its resting place was kept in a table with weak keys, and the entry vanished. Two of our own GUI presets had this | A normal table, cleared on `Destroying` |
 | Full pictures left a gap on phones with a notch | Sized by the camera's `ViewportSize` | Take the size from a ScreenGui that covers the screen |
 | Big titles were small in Studio, but right in our own preview | Roblox stops at `TextSize` 100, the preview did not | A `UIScale` on the label for bigger words, and the preview fails above 100 now |
+| Long items were tiny in their slots, others hung out | One guessed size for every picture | Measure the visible pixels, turned as shown (`gamekit slot`) |
 | A fine dot pattern came out as big blobs | `ScaleType.Tile` together with an `ImageRectSize`, even one as big as the whole picture | A pattern gets its own file and no `ImageRectSize` |
 | Menus were empty after a player got a new body | Setting `player.Character` again cleared the folders in PlayerGui | Screens sit directly in PlayerGui, or in a ScreenGui there, with `ResetOnSpawn` off. For old folders: `StarterGui.ResetPlayerGuiOnSpawn = false` |
 | The result of the last match opened over the next one | It waited for an animation, and nobody told it that the match had started | Give each waiting window a number, and drop it when the number is old |
