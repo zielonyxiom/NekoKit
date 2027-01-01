@@ -104,10 +104,12 @@ function Avatar.assemble(model: Model): { string }
 		return moved
 	end
 	repeat
-		while rig() do
+		local more = rig()
+		if not more then
+			follow() -- only when the attachments have nothing left to say: a broken joint must not win
+			more = rig()
 		end
-		follow()
-	until not rig()
+	until not more
 	-- hats and hair: the attachment in the handle sits on the one with the same name on the body
 	local body: { [string]: Attachment } = {}
 	for part in done do
