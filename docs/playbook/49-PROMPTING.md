@@ -1,7 +1,9 @@
 # 49 · Writing good prompts
 
-A prompt is an order to somebody who is fast, knows a lot, and has never seen your game through your eyes. What you don't say, it guesses.
-Ready sentences: guide 19. This page explains how to write your own. It comes from 360 real messages of one game build, and from the official pages at the end.
+What you don't say, the AI guesses. Ten seconds more writing saves whole rounds.
+Ready sentences: guide 19. This page explains how to write your own. It comes from 360 real messages of one game build.
+
+![A weak prompt and a strong one](../pictures/prompt.webp)
 
 ## 1. Five parts
 | Part | Ask yourself | Example |
@@ -88,12 +90,6 @@ People write short. That is normal, and the work is still yours to get right.
 - Say what "done" means and the command that proves it.
 - A rule a script can check belongs into a script.
 - The same mistake twice: add one rule. Not before.
-
-## 10. Before and after
-**Before:** "the arrow is weird fix it make it good"
-**After:** "Tutorial arrow, seen from behind the player. Now it is round and looks like red boxes. Wanted: flat red arrow, thick, thin black edge with the same width everywhere, like picture 2. It points at the next goal. Keep the text above it. Show me three pictures: goal ahead, left, behind."
-
-Ten seconds more to write. The first version of that arrow took five rounds.
 
 **Sources:** [Claude: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct) (be clear, say why, give examples, limit the scope), [Codex: best practices](https://learn.chatgpt.com/guides/best-practices.md) (goal, context, constraints, done when; lasting rules into AGENTS.md). Read January 2027.
 

@@ -1,18 +1,32 @@
 # Template: brainrot collecting game
 
 Catch funny creatures, fill your pen, earn every second, open the next zone. Everything one finished game of this kind taught us, ready to copy.
-It is a **starting kit, not a finished game**: light, colors, numbers, plan and mistakes. You bring the creatures, the verb and the twist.
+You bring the creatures, the verb and the twist. The rest is in here.
 
+## Light: seven looks in one file
+![The seven looks](pictures/light.webp)
+[`src/Sky.luau`](src/Sky.luau). One line changes the whole world: `Sky.set("Night", 6)`.
+
+## Colors: everything in one place
+![All colors](pictures/colors.webp)
+[`src/Theme.luau`](src/Theme.luau). World, 12 zones, rarities, buttons, text.
+
+## Screens: loud, round, easy to read
+![Shop, index, reward and phone](pictures/screens.webp)
+The ready style [Jelly Pop](../../gui-styles/jelly-pop/README.md), and the rules for it in [guide 48](../../docs/playbook/48-BRAINROT-TEMPLATE.md).
+
+## World: few things, well made
+![Pens, zones, giant and scope](pictures/world.webp)
+
+## What else is inside
 | File | What you get |
 |---|---|
-| [`PLAN.md`](PLAN.md) | one page to fill in before anybody builds |
-| [`src/Sky.luau`](src/Sky.luau) | the light: day, golden hour, night, blood moon, blizzard, storm, tornado |
-| [`src/Theme.luau`](src/Theme.luau) | every color: world, 12 zones, rarities, buttons, text |
-| [`src/Numbers.luau`](src/Numbers.luau) | rarities, variants, sizes, giant, offline and idle pay. Example values |
-| [`economy.json`](economy.json) | a price list that runs in `gamekit economy` without a wall for most players |
-| [`MISTAKES.md`](MISTAKES.md) | what went wrong for us, by topic, as rules |
-| [Guide 48](../../docs/playbook/48-BRAINROT-TEMPLATE.md) | the whole recipe: loop, order, light, GUI, first minutes, money |
-| [Guide 49](../../docs/playbook/49-PROMPTING.md) | how to ask your AI, so it builds what you mean |
+| [`PLAN.md`](PLAN.md) | one page to fill in before you build |
+| [`economy.json`](economy.json) | prices that work: new zones after about 14, 39 and 63 minutes, no long wall |
+| [`src/Numbers.luau`](src/Numbers.luau) | rarities, sizes, giants, pay while away |
+| [`MISTAKES.md`](MISTAKES.md) | everything that went wrong for us, as short rules |
+| [Guide 48](../../docs/playbook/48-BRAINROT-TEMPLATE.md) | the whole recipe, step by step |
+| [Guide 49](../../docs/playbook/49-PROMPTING.md) | how to tell your AI what you want |
 
 ## Start
 1. Make a game: `gamekit new "My Game" ../MyGame` (or `gamekit add` for one you have).
@@ -26,4 +40,4 @@ Sky.set("BloodMoon", 6) -- six seconds later the moon is red
 4. In Studio, once: Lighting > LightingStyle = Soft, PrioritizeLightingQuality on.
 5. Windows and buttons: `gamekit gui jelly-pop ../MyGame`.
 
-Sky pictures, models and sounds are not in here. Make your own or use free ones with a clear license (`CREDITS.md`, guide 43).
+**Pictures:** from our own finished game. They are not under the MIT license: look at them, don't use them in your game or ads. The code, colors and texts here are yours to use. Models, sky pictures and sounds are not included.
