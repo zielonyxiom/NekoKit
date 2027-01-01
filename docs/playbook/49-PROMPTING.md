@@ -3,7 +3,7 @@
 What you don't say, the AI guesses. Ten seconds more writing saves whole rounds.
 Ready sentences: guide 19. This page explains how to write your own. It comes from 360 real messages of one game build.
 
-![A weak prompt and a strong one](../pictures/prompt.webp)
+![A weak prompt and a strong one](https://raw.githubusercontent.com/zielonyxiom/NekoKit/main/docs/pictures/prompt.webp)
 
 ## 1. Five parts
 | Part | Ask yourself | Example |
