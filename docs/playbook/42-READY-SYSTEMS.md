@@ -22,7 +22,7 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Together` | a goal for the whole server | a goal that grows because of people who only watch |
 | `Wishes` | gravity, light, music that several things change | the low gravity that stays forever |
 | `Moments` | showing gains, unlocks and purchases | five popups at once, and thanks before the item is there |
-| `Boosts` | 2x for ten minutes | boosts that multiply each other until the economy breaks |
+| `Boosts` | 2x for ten minutes, bought or free | boosts that multiply each other until the economy breaks, a free one that ends a bought one |
 | `Loot` | drops and chances | the unlucky player who never gets it |
 | `Inventory` | bag, stacks, crafting | half a trade when the bag is full |
 | `Upgrades` | prices that grow, buy many | rounding that lets someone pay less |

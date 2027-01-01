@@ -175,6 +175,33 @@ test("Boosts: time adds, kinds stay apart, 2x and 3x are 4x", function()
 	eq(Boosts.of(s, "nothing"), 1)
 end)
 
+test("Boosts: a free one never touches the time of a bought one", function()
+	local s: Boosts.State = {}
+	local function left(id: string): number?
+		for _, b in s do
+			if b.id == id then
+				return b.left
+			end
+		end
+		return nil
+	end
+	Boosts.add(s, "cash:bought", "coins", 2, 600)
+	Boosts.add(s, "cash:event", "coins", 2, 60)
+	eq(Boosts.of(s, "coins"), 2) -- both together count once
+	eq(Boosts.of(s, "coins", "multiply"), 2)
+	eq(Boosts.drop(s, "cash:event"), true)
+	eq(Boosts.drop(s, "cash:event"), false)
+	eq(left("cash:bought"), 600)
+	eq(Boosts.of(s, "coins"), 2)
+	Boosts.add(s, "cash:event", "coins", 5, 60) -- again, stronger
+	eq(Boosts.of(s, "coins"), 5)
+	eq(table.concat(Boosts.tick(s, 60), " "), "cash:event")
+	eq(left("cash:bought"), 540)
+	eq(Boosts.of(s, "coins"), 2)
+	Boosts.add(s, "pass", "coins", 3, 10)
+	eq(Boosts.of(s, "coins"), 4)
+end)
+
 local ITEMS: Inventory.Items = { wood = { stack = 10 }, nail = { stack = 99 }, chair = {} }
 
 test("Inventory: all or nothing", function()

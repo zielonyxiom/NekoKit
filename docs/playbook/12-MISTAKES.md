@@ -153,6 +153,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A stopped timer jumped between 0:31 and 0:30 | The server pushed the end time forward once a second, every screen counted down by itself | Stopped is a fixed number, running is an end time. Watch it for some seconds, not once |
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
 | The end of one event also ended the boost of another | One value for "the current event" and one shared boost | A list, own entry per event, a cap on the sum (`Events.many`, `Wishes.sum`) |
+| Stopping a free boost cut short a bought one | Both wrote the same end time | One entry each (`Boosts`, "name:bought" and "name:event") |
+| The feet of a creature jumped | Step = time * speed, so each change of speed scaled the whole past | Own clock, add `dt * speed` each frame, smooth the speed |
+| "The event button is broken" | The event worked, but nothing was to be seen | Title, sign with the time left, something in the world |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |

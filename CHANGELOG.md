@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.26.2 (January 1, 2027)
+Bought boosts are safe from free ones, and creatures walk without jumps.
+
+- `Boosts`: the same boost can run bought and for free, each with its own end. Together they count once. New: `Boosts.drop`.
+- Guide 10: an own clock for legs, wings and wheels. Guide 47: what every event has to show. Guide 08: lists that keep their place, new signs tried in every mode.
+
 ## 2.26.1 (January 1, 2027)
 New rarities can come later without breaking old saves.
 

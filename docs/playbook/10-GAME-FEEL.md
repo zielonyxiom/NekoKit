@@ -51,6 +51,7 @@ end
 - A picture that is shown for the first time can come about 0.2 seconds late, **even after preloading**. Keep each effect sheet on the screen beforehand, one point small and nearly clear.
 - An effect as large as its object washes out the whole screen when the camera is close. Fade it by distance.
 - `BillboardGui.DistanceLowerLimit` did nothing when we measured it. Set the size by script.
+- A `ParticleEmitter` with an empty `Texture` draws nothing at all, and there is no error. Give it a picture.
 - Shape first: a few big readable pieces beat 300 dots.
 - Color from the palette. Alive for 0.3 to 1 s. Gravity on chips.
 - Nothing stays: emit a number, then clean up.
@@ -114,6 +115,14 @@ local function joint(model: Model, name: string): ((turn: CFrame) -> ())?
 end
 ```
 **A giant, a statue or a picture of a player's avatar:** a figure from `CreateHumanoidModelFromUserIdAsync` that was never in the world has its hair and hats somewhere else, up to 29 studs away in our case. The neck can lack a working joint too, then the head sits in the chest. `Avatar.assemble` in `tools/client` puts the body together by the attachments that two parts share, then the joints, then every hat. Do it before you scale and anchor, and test with several real avatars: a blocky one, a modern one, one with hair.
+
+**Walking by script (legs, wings, wheels):** never `time * speed`. When the speed changes a little, the whole past is scaled again and the feet jump. Keep an own clock and add to it:
+```luau
+speed += (wanted - speed) * (1 - math.exp(-8 * dt)) -- smooth, or the steps stutter
+phase += dt * speed -- each frame
+leg(CFrame.Angles(math.sin(phase) * 0.6, 0, 0))
+```
+Measured on one creature: the largest jump between two frames was 126 degrees before and 14 after.
 
 Read the angle over time in a playtest. One screenshot doesn't prove that something moves.
 
