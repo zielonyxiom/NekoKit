@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8">
+<!-- ~ nekokit ~
+           z  z
+   /\_/\  z _____
+  ( -.- )__/     \   @Zielonyziomek
+   \_________)_)__)  NekoKit
+                     github.com/zielonyxiom/NekoKit
+~ ~ ~ -->
+<style>
+@font-face{font-family:K;src:url(FONTS/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:K;src:url(FONTS/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:M;src:url(FONTS/m-plus-1-code/files/m-plus-1-code-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:960px;background:#fff;font:700 26px/1.35 K;color:#1b2a44}
+.c{position:relative;width:960px;height:540px;overflow:hidden;background:#22406f;margin-bottom:20px}
+.c img{display:block;object-fit:cover}.g{display:grid;gap:8px;width:100%;height:100%}.g img{width:100%;height:100%;min-height:0;min-width:0}
+.two{grid-template:1fr 1fr/1fr 1fr}.ai{background:radial-gradient(700px 480px at 50% 40%,#2a4c83,#1a325a)}
+.w{background:#f7f9fc;border-radius:18px;box-shadow:0 14px 34px #0a152b55}
+#video .play{position:absolute;left:50%;top:44%;width:116px;height:116px;margin:-58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0006}
+#video .play::after{content:"";border:26px solid transparent;border-left:42px solid #22406f;margin-left:38px}
+#video .bar{position:absolute;left:0;right:0;bottom:0;height:112px;background:#111f3a;display:flex;gap:5px;padding:14px}#video .bar img{height:84px;flex:var(--f);min-width:0;border-radius:6px}
+#systems .s{position:absolute;inset:26px;display:grid;grid-template:repeat(4,1fr)/repeat(6,1fr);gap:12px}
+#systems .s div{border-radius:14px;background:#f7f9fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:19px;line-height:1}#systems svg{width:42px;height:42px;stroke:#22406f;stroke-width:1.9}
+#systems .s div.n{background:none;color:#fff;font:600 17px/1.15 M;white-space:pre}
+#learn .shot{position:absolute;left:34px;top:60px;width:520px;height:420px;overflow:hidden;border-radius:14px;box-shadow:0 14px 34px #0a152b66}#learn .shot img{width:747px;height:420px}
+#learn .m{position:absolute;left:36px;bottom:28px;font:900 52px/1 K;color:#a8ff4a;-webkit-text-stroke:9px #10240a;paint-order:stroke fill}#learn .z{position:absolute;left:18px;bottom:14px;width:190px;height:82px;border:4px dashed #ff7a63;border-radius:8px}
+#learn .r{position:absolute;right:34px;top:60px;width:338px;height:420px;padding:24px 28px}
+#learn table{width:100%;border-collapse:collapse;font-size:25px}#learn td{padding:3px 0}#learn td+td{text-align:right;color:#1d8a3f;font-weight:900}#learn td:first-child{color:#5b6b86}
+#learn p{border-top:3px solid #dbe3f0;margin-top:16px;padding-top:14px;font-size:27px;line-height:1.25;font-weight:900}#learn p small{display:block;font-size:21px;font-weight:700;color:#5b6b86;margin-top:6px}
+#prompt .b{position:absolute;padding:24px 30px;font-size:28px}#prompt .x{left:48px;top:44px;width:560px;background:#fbe3df}#prompt .y{right:48px;top:172px;width:700px}
+#prompt .y b{display:inline-block;width:112px;color:#3d63a3;font-weight:900}#prompt .y p{margin:5px 0}#prompt i{position:absolute;font-style:normal;width:44px;height:44px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:27px;font-weight:900;top:-16px;left:-16px}
+#lost .t{position:absolute;top:96px;width:400px;height:388px;padding:24px 30px;font:600 25px/1.72 M}#lost h3{position:absolute;top:34px;color:#fff;font-size:32px;font-weight:900}
+#lost .no{background:#fbe3df;color:#b92f1d;border-radius:8px;margin:0 -12px;padding:0 12px;text-decoration:line-through}#lost .ch{background:#fff0c9;color:#7a5200;border-radius:8px;margin:0 -12px;padding:0 12px}
+#errors .o{position:absolute;left:48px;right:48px;top:48px;padding:26px 32px;background:#131c2e;border-radius:18px;font:600 25px/1.5 M;color:#ff8d7c}#errors .e{position:absolute;left:48px;right:48px;top:212px;height:280px;padding:28px 36px}
+#errors .e p{margin:0 0 12px;font-size:29px;line-height:1.35}#errors .e b{display:block;font-size:21px;color:#3d63a3;line-height:1.2}
+#check pre{position:absolute;inset:44px 48px;padding:30px 36px;background:#131c2e;border-radius:18px;font:600 25px/1.52 M;color:#dfe8f7;white-space:pre-wrap}#check em{font-style:normal;color:#ff8d7c}#check u{text-decoration:none;color:#8fd6a4}
+#gui .g{position:absolute;left:-60px;top:-50px;width:1090px;height:640px;grid-template:1fr 1fr/1fr 1fr 1fr;transform:rotate(-4deg);gap:14px}#gui img{border-radius:12px}
+#models{background:linear-gradient(#202e54,#3a5285)}#models img{position:absolute;left:0;top:-30px;width:960px;height:627px;-webkit-mask:linear-gradient(#000,#000)}
+#template .g{grid-template:1fr/1fr 1fr 1fr;gap:10px;transform:skewX(-7deg) scale(1.16)}#template .g div{overflow:hidden}#template .g img{transform:skewX(7deg) scale(1.3)}
+</style>
+<div class="c" id="template"><div class="g"><div><img src="ROOT/showcase/duck-candy.webp" style="object-position:48% 50%"></div><div><img src="ROOT/showcase/duck-lava.webp" style="object-position:53% 50%"></div><div><img src="ROOT/showcase/duck-moon.webp" style="object-position:92% 50%"></div></div></div>
+<div class="c" id="gui"><div class="g"><img src="ROOT/gui-styles/jelly-pop/preview/shop.webp"><img src="ROOT/gui-styles/neon-arena/preview/play.webp"><img src="ROOT/gui-styles/sunny-patch/preview/upgrades.webp"><img src="ROOT/gui-styles/pixel-keep/preview/heroes.webp"><img src="ROOT/gui-styles/night-harbor/preview/store.webp"><img src="ROOT/gui-styles/tip-off/preview/lobby.webp"></div></div>
+<div class="c" id="models"><img src="ROOT/showcase/epic-axes.webp"></div>
+<div class="c" id="thumbnails"><div class="g two"><img src="ROOT/showcase/thumbnail-1.webp"><img src="ROOT/showcase/thumbnail-2.webp"><img src="ROOT/showcase/thumbnail-3.webp"><img src="ROOT/showcase/thumbnail-4.webp"></div></div>
+<div class="c" id="video"><img src="ROOT/showcase/duck-bullet.webp" style="width:960px;height:430px;object-position:50% 50%"><div class="play"></div><div class="bar"><img style="--f:2" src="ROOT/showcase/duck-scope.webp"><img style="--f:3" src="ROOT/showcase/duck-bullet.webp"><img style="--f:2" src="ROOT/showcase/duck-rare.webp"><img style="--f:3" src="ROOT/showcase/duck-map.webp"><img style="--f:1.5" src="ROOT/showcase/duck-candy.webp"><img style="--f:1.5" src="ROOT/showcase/duck-lava.webp"><img style="--f:2" src="ROOT/showcase/duck-moon.webp"></div></div>
+<div class="c" id="light"><div class="g two"><img src="ROOT/docs/pictures/light-bright-sim.webp"><img src="ROOT/docs/pictures/light-golden-hour.webp"><img src="ROOT/docs/pictures/light-sunset.webp"><img src="ROOT/docs/pictures/light-moon-night.webp"></div></div>
+<div class="c ai" id="systems"><div class="s">SYSTEMS<div class="n"> /\_/\
+( ^.^ )
+ > # <</div></div></div>
+<div class="c" id="prices" style="background:#fff"><img src="ROOT/docs/pictures/economy-better.webp" style="position:absolute;left:12px;top:16px;width:936px;height:494px"></div>
+<div class="c ai" id="learn"><div class="shot"><img src="ROOT/showcase/duck-map.webp" style="object-position:20% 50%"><b class="m">$2.7K</b><div class="z"></div></div><div class="w r"><table><tr><td>0:10</td><td>$1.2K</td></tr><tr><td>0:20</td><td>$1.7K</td></tr><tr><td>0:30</td><td>$2.2K</td></tr><tr><td>0:40</td><td>$2.7K</td></tr></table><p>$50 each second<small>so $30K is ten minutes of waiting</small></p><p>Each tool costs 2.5 times the last one</p></div></div>
+<div class="c ai" id="prompt"><div class="w b x"><i style="background:#d8432f">×</i>fix the shop make it good</div><div class="w b y"><i style="background:#2c8a4b">✓</i><p><b>Where</b>Shop, on a phone</p><p><b>Now</b>the price lies on the picture</p><p><b>Wanted</b>the price below it</p><p><b>Keep</b>colors and card size</p><p><b>Done</b>I see a picture of the running game</p></div></div>
+<div class="c" id="panel"><img src="ROOT/docs/pictures/panel.webp" style="width:960px;height:540px"></div>
+<div class="c ai" id="check"><pre>> gamekit check
+<em>×</em> fix: CandyService.luau:13  this loop never waits: it freezes the game
+<em>×</em> fix: CandyService.luau:10  saving without pcall: one bad answer stops the script
+<em>×</em> fix: Shop.luau:4  LocalPlayer does not exist on the server
+
+after the fix:
+<u>(=^.^=) check: 3 ok, 0 failed</u></pre></div>
+<div class="c ai" id="errors"><div class="o">Shop:42: attempt to index nil with 'Price'</div><div class="w e"><b>What it means</b><p>Line 42 asks something for its Price, but that something isn't there.</p><b>What to do</b><p>Look where it comes from. Is the name spelled the same, and is it loaded already?</p></div></div>
+<div class="c ai" id="lost"><h3 style="left:60px">Old save</h3><h3 style="left:520px">Today</h3><div class="w t" style="left:60px">Workspace<br>&nbsp;├ Lobby<br>&nbsp;├ Shop<br>&nbsp;├ Trees<br>&nbsp;└ Spawn<br>Scripts<br>&nbsp;└ Saving</div><div class="w t" style="left:520px">Workspace<br>&nbsp;├ Lobby<br><div class="no">&nbsp;├ Shop</div>&nbsp;├ Trees<br>&nbsp;└ Spawn<br>Scripts<br><div class="ch">&nbsp;└ Saving, cut off</div></div></div>
+<div class="c" id="page"><img src="ROOT/docs/pictures/page.webp" style="width:960px;height:611px"></div>
+<div class="c ai" id="lessons"><img src="ROOT/docs/pictures/window.webp" style="position:absolute;left:96px;top:10px;width:768px;height:auto;border-radius:12px"><img src="ROOT/docs/pictures/reward.webp" style="position:absolute;left:96px;top:276px;width:768px;height:auto;border-radius:12px"></div>

@@ -10,7 +10,6 @@ from __future__ import annotations
 import math
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageStat

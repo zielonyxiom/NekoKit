@@ -15,7 +15,7 @@ Tested outside of the engine, and all but `Events`, `Together` and `Wishes` ran 
 
 <!-- nekokit -->
 ```text
- /\_/\
-( o.o )   NekoKit
- > ^ <    github.com/zielonyxiom/NekoKit
+ /\_/\ ________
+( ^.^ )        \_/   NekoKit
+ |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
 ```

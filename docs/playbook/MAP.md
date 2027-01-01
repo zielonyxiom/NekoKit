@@ -55,9 +55,10 @@ Not sure? `python tools/gamekit/run.py find <words>`
 - `44-LEVEL-DESIGN.md`: ways, measures, tension, grey blocks
 - `45-CHECKS-IN-EVERY-AI.md`: the sign, self-checks, what each tool can enforce
 - `46-PLAYING-TOGETHER.md`: co-op, invites, strangers, trading
-- `47-RUNNING-A-LIVE-GAME.md`: running a live game
+- `47-RUNNING-A-LIVE-GAME.md`: updates, events, testers, moderation, reading numbers
 - `48-BRAINROT-TEMPLATE.md`: a whole collecting game: light, colors, GUI, money, order, mistakes
 - `49-PROMPTING.md`: say what you want so the AI builds it, and what the AI does with a short wish
+- `50-LEARN-FROM-GAMES.md`: reverse engineering: money, waiting, motion and look out of a recording
 
 What players expect, genre by genre: `docs/genre-sheets/README.md`, then one sheet.
 
@@ -185,6 +186,7 @@ What players expect, genre by genre: `docs/genre-sheets/README.md`, then one she
 - `place`: looks into a saved Studio file: what is in it, hidden code, all scripts as files, what got lost since an older save
 - `plugin`: puts the NekoKit panel into Roblox Studio: checks, light and colors as buttons
 - `sheet`: pack sprites into a ≤1024 sheet + Luau rect map
+- `study`: learn from another game: measures a recording of it (first minute, sounds, numbers on screen, motion), or finds the rule behind --prices
 - `swirl`: your colors -> a seamless swirl finish for blades, pets, cars, gems
 - `system`: ready game systems: list them, or put some into a game (never overwrites)
 - `thumb`: 1920x1080 thumbnail + safe-zone overlay + checks

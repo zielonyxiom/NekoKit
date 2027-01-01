@@ -7,7 +7,7 @@ _/  >  <
 ```
 
 This kit makes your AI work like a small game studio, and like a friend. It has rules, guides, skills, 14 studio roles, ready systems, a starter project and tools.
-It fits any game. Our own games were a car crash game, a tree clicker and a co-op survival game. Your game can be completely different.
+It is for everybody and fits any game: your first one or your tenth, alone or as a team.
 
 You need: Windows, Roblox Studio and one AI coding tool: Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot, OpenCode, Windsurf, Cline or another that can read files. About 15 minutes.
 What each of them reads: `docs/playbook/36-ANY-AI.md`.
@@ -125,7 +125,7 @@ If something doesn't work, show your AI this folder and the error. It has its ow
 
 <!-- nekokit -->
 ```text
- /\_/\ ________
-( ^.^ )        \_/   NekoKit
- |_|_|----|_|_|      github.com/zielonyxiom/NekoKit
+          z Z
+ /\_/\___
+( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
 ```

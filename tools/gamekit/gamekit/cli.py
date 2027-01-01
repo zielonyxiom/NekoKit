@@ -337,6 +337,28 @@ def cmd_clip(a: argparse.Namespace) -> int:
     return rep.emit(a.json)
 
 
+def cmd_study(a: argparse.Namespace) -> int:
+    from .study import curve, study
+    rep = Report("study")
+
+    def numbers(text: str) -> list[float]:
+        return [float(v) for v in text.replace(" ", ",").split(",") if v]
+
+    try:
+        if not a.files and not a.prices:
+            raise ValueError("give a recording, or --prices 10,25,60,150")
+        if a.prices:
+            rep.data["prices"], said = curve(numbers(a.prices), numbers(a.minutes) if a.minutes else None)
+            rep.ok += said
+        for name in a.files:
+            src = Path(name)
+            rep.data[src.name], said = study(src, Path(a.out) / src.stem, a.start, a.end, tuple(numbers(a.zone)) if a.zone else None)
+            rep.ok += said
+    except (OSError, RuntimeError, ValueError) as e:
+        rep.fail("study", str(e))
+    return rep.emit(a.json)
+
+
 def cmd_video(a: argparse.Namespace) -> int:
     from .video import render
     rep = Report("video")
@@ -1009,6 +1031,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("files", nargs="+")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_clip)
+    s = sub.add_parser("study", help="learn from another game: measures a recording of it (first minute, sounds, numbers on screen, motion), or finds the rule behind --prices")
+    s.add_argument("files", nargs="*")
+    s.add_argument("--zone", help="x,y,width,height as shares of the picture: the money counter, a button, a window")
+    s.add_argument("--start", type=float, default=0)
+    s.add_argument("--end", type=float)
+    s.add_argument("--prices", help="in the order you buy them: 10,25,60,150")
+    s.add_argument("--minutes", help="when you could buy each of them: 0,2,5,11")
+    s.add_argument("--out", default="export/study")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_study)
     s = sub.add_parser("video", help="cut list (json) -> Short or trailer with captions, voice and music (ffmpeg)")
     s.add_argument("plan")
     s.add_argument("--out", default="export/video.mp4")

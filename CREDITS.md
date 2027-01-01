@@ -11,6 +11,8 @@ Inside the zip, made by others:
 | The method of the skill `neko-teacher`, adapted from [socratic-tutor](https://github.com/janestreet/agent_skills) | Jane Street Group, LLC | MIT, file next to it |
 | Letters in `gui-styles/neon-arena/images/Mvp.png` (the font file is not included) | Bangers, by Vernon Adams | SIL Open Font License 1.1 |
 | Fonts in the pictures of `brand/` (the font files are not included) | Dela Gothic One, Zen Kaku Gothic New, M PLUS 1 Code, by their authors | SIL Open Font License 1.1 |
+| Music in `showcase/duck-trailer.mp4`: [Hope](https://opengameart.org/content/hopeorchestral-battle-music), and its sounds from OpenGameArt | mintodog and others | CC0 |
+| Line icons in `docs/pictures/card-systems.webp` | [Lucide](https://lucide.dev) contributors | ISC |
 
 Downloaded by Wally or the installer, not in the zip: Vide and the other packages in `base/wally.toml`, and everything in `setup/repos.txt`. Each has its own license.
 
@@ -22,7 +24,7 @@ Not made by or connected with Roblox or OpenAI.
 
 <!-- nekokit -->
 ```text
-          z Z
- /\_/\___
-( -.- )__)___)~   NekoKit, github.com/zielonyxiom/NekoKit
+   /\_/\
+ _( o.o )_    NekoKit
+|__u___u__|   github.com/zielonyxiom/NekoKit
 ```

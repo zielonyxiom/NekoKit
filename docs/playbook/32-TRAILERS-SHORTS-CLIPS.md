@@ -165,6 +165,7 @@ Order of loudness: voice, one hit per cut, music, room. Music 12 to 18 dB below 
 Quiet steps next to a loud shot: make the loud ones softer, not the quiet ones louder. The AI can only measure it, a person has to listen with headphones.
 
 A low hit under big cuts, a rise before them, the real sound of the thing you see. Music only with rights: Roblox's catalog **for Roblox**, YouTube's audio library for YouTube, or your own. A song from Roblox's catalog is not automatically allowed on TikTok.
+**Same film, other song** (one version for Roblox, one for YouTube or GitHub): look for a free song whose bars fit your cuts. Cuts every 2.77 s, a song at 165 beats per minute has two bars in 2.91 s: play it 5% faster and every cut lands on a bar. Up to 8% nobody hears.
 
 # Upload
 

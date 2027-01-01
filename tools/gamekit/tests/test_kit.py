@@ -239,7 +239,7 @@ class Lint(unittest.TestCase):
     def test_sentences_on_the_front_page_are_understood(self):
         from gamekit import pick
         page = (Path(__file__).resolve().parents[3] / "README.md").read_text(encoding="utf-8")
-        said = re.findall(r'\*\*Say:\*\* "([^"]+)"', page)
+        said = re.findall(r'<b>Say:</b> "([^"]+)"', page)
         self.assertGreater(len(said), 6)
         self.assertEqual([x for x in said if not pick.pick(x)], [])
 
@@ -567,6 +567,33 @@ class Video(unittest.TestCase):
         self.assertEqual(frames.still(out)["doubles"], [])
         self.assertEqual(info["notes"], [])
 
+    def test_study_measures_cuts_sounds_and_the_zone(self):
+        from gamekit import study
+        src = self.tmp / "game.mp4"  # three scenes of two seconds, a beep each second, a counter that jumps at second 3
+        draw = ",".join(f"drawbox=x={20 + 40 * i}:y=150:w=30:h=20:color=white:t=fill:enable='gte(t,{3 + i * 0.5})'" for i in range(3))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=red:s=320x180:r=30:d=2", "-f", "lavfi", "-i", "color=blue:s=320x180:r=30:d=2",
+                        "-f", "lavfi", "-i", "color=green:s=320x180:r=30:d=2", "-f", "lavfi", "-i", "aevalsrc='0.6*sin(6000*t)*lt(mod(t,1),0.08)*gt(t,0.5)':d=6",
+                        "-filter_complex", f"[0][1][2]concat=n=3:v=1,{draw}[v]", "-map", "[v]", "-map", "3:a", "-pix_fmt", "yuv420p", str(src)], check=True)
+        info, said = study.study(src, self.tmp / "out", zone=(0, 0.75, 0.6, 0.25))
+        self.assertEqual([round(t) for t in info["cuts"]], [2, 4])
+        self.assertEqual([round(t) for t in info["sounds"]], [1, 2, 3, 4, 5])
+        self.assertTrue(Path(info["first"]).exists() and Path(info["zone"]).exists())
+        self.assertIn("gameplay in one piece", said[0])
+        with self.assertRaises(ValueError):
+            study.study(src, self.tmp / "out", zone=(0.5, 0.5, 0.6, 0.6))
+
+    def test_curve_finds_the_rule_behind_prices(self):
+        from gamekit import study
+        info, said = study.curve([10, 25, 60, 150, 375], [0, 1, 3, 7, 15])
+        self.assertEqual(info["rule"], "times")
+        self.assertEqual(info["waits"], [1, 2, 4, 8])
+        self.assertEqual(study.curve([100, 400, 900, 1600, 2500])[0]["rule"], "power")
+        self.assertEqual(study.curve([100, 150, 200, 250])[0]["rule"], "plus")
+        self.assertIn("a wall", " ".join(study.curve([10, 20, 40, 800, 1600])[1]))
+        for bad in ([5, 10], [0, 5, 10]):
+            with self.assertRaises(ValueError):
+                study.curve(bad)
+
     def test_clip_names_what_is_wrong(self):
         bad = self.make("bad.mp4", 30, "-vf", "loop=10:1:20,fade=out:st=1.9:d=0.05")
         said = " ".join(frames.clip(bad)[1])
@@ -639,7 +666,7 @@ class FrontPage(unittest.TestCase):
         readme = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(readme)
         readme._last_change = lambda: "January 1, 2027"
-        page = (path.parent.parent / "README.md").read_text(encoding="utf-8")
+        page = (path.parent.parent / "docs/CONTENTS.md").read_text(encoding="utf-8")
         page = "\n".join(line for line in page.split("\n") if "36-ANY-AI.md) |" not in line and not line.startswith("| `qa` |"))
         page = page.replace("| `keep` |", "| x |")
         fresh = readme.build(page)

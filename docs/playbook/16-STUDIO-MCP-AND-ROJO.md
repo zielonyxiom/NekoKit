@@ -53,6 +53,8 @@ gamekit place Game.rbxl                                  # what is in it, strang
 gamekit place Game.rbxl --scripts scripts-from-studio    # every script as a file. Again later: the files follow
 gamekit place Game.rbxl --against Game-yesterday.rbxl    # what is gone, changed, cut off, new
 ```
+<img src="../pictures/place.webp" width="100%" alt="gamekit place compares two saves: a shop is gone, a script was cut off, a free tree brought strange code">
+
 It reads the file and never changes it. Save before each big edit and compare after it: an emptied folder or a script cut in half is in the first lines. **Bring back only the lost piece:** open the old file in a second Studio window, copy, paste. Put the scripts folder into git, and every save shows what changed.
 It compares names, numbers and scripts, not colors or places of parts.
 

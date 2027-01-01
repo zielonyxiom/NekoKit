@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.24.0 (January 1, 2027)
+A much simpler front page, a template for brainrot games, and a tool that learns from other games.
+
+- **New front page.** Short text, and every part of the kit with a picture and one sentence you can say. The long lists moved to `docs/CONTENTS.md`.
+- **Snipe for Ducks trailer** and eight pictures from it, in `showcase/`. The whole showcase is a gallery now.
+- **Learn from other games** (guide 50): reverse engineering the fair way. What to record, how to read money, waiting times, motion and sizes, and what you may take.
+- **`gamekit study`** measures a recording: the first minute on one sheet, cuts, sounds, and a counter on the screen as a column of numbers with times. `--prices` finds the rule behind a row of prices.
+- **Template for a brainrot collecting game** (guide 48, skill `roblox-brainrot-game`, `templates/brainrot/`): light, colors, numbers, price list, plan, mistakes.
+- **Writing good prompts** (guide 49): five parts of a good wish, and the words that cost rounds.
+- Guide 32: how to give the same film another song.
+- Two leftovers in the tools removed, found with ruff.
+
 ## 2.23.0 (December 31, 2026)
 Trailers like in the cinema, and the lessons of a long release day.
 - **`gamekit video`** now takes single sounds (`sounds`), music that begins later (`music_at`), cinema bars (`bars`) and soft cuts (`dissolve`). Recordings from Studio no longer stutter: each picture is taken once.
@@ -387,7 +399,7 @@ First version: 24 guides, 20 skills, 10 agents, starter game, picture, sound, mo
 
 <!-- nekokit -->
 ```text
-   /\_/\
- _( o.o )_    NekoKit
-|__u___u__|   github.com/zielonyxiom/NekoKit
+ /\_/\ /\_/\ /\_/\
+( o.o | ^.^ | -.- )   NekoKit
+ > ^ < > ^ < > ^ <    github.com/zielonyxiom/NekoKit
 ```

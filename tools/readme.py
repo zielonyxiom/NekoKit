@@ -6,7 +6,7 @@
 # ~ ~ ~
 """Keeps the front page true: counts, version, what's new, date, and entries nobody wrote into the tables.
 
-    python tools/readme.py          writes README.md
+    python tools/readme.py          writes README.md and docs/CONTENTS.md
     python tools/readme.py --check  only looks, ends with 1 when the page is old
 
 GitHub runs it after every change (.github/workflows/readme.yml). It only touches text between
@@ -14,6 +14,7 @@ GitHub runs it after every change (.github/workflows/readme.yml). It only touche
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -21,6 +22,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PAGES = ("README.md", "docs/CONTENTS.md")
 AUTO = re.compile(r"(<!-- auto:([\w-]+) -->)(.*?)(<!-- /auto -->)", re.S)
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -62,7 +64,11 @@ def _short(text: str) -> str:
     return re.split(r"(?<=[.!?]) ", text, maxsplit=1)[0].replace("|", "\\|")
 
 
-def facts(page: str) -> dict[str, str]:
+def facts(page: str, rel: str = PAGES[1]) -> dict[str, str]:
+    """rel is where the page lies, its links start there"""
+    def link(p: Path) -> str:
+        return os.path.relpath(p, (ROOT / rel).parent).replace(os.sep, "/")
+
     guides = sorted((ROOT / "docs/playbook").glob("[0-9][0-9]-*.md"))
     skills = sorted((ROOT / "agent/.agents/skills").glob("*/SKILL.md"))
     agents = sorted((ROOT / "agent/.agents/agents").glob("*.md"))
@@ -91,15 +97,13 @@ def facts(page: str) -> dict[str, str]:
 
     new_guides, new_skills, new_agents = [], [], []
     for p in guides:
-        rel = p.relative_to(ROOT).as_posix()
-        if f"]({rel}) |" not in hand:
+        if f"]({link(p)}) |" not in hand:
             title = p.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").replace(" · ", " ", 1)
-            new_guides.append(f"| [{title}]({rel}) | new |")
+            new_guides.append(f"| [{title}]({link(p)}) | new |")
     for p in skills:
-        rel = p.relative_to(ROOT).as_posix()
-        if f"]({rel}) |" not in hand:
+        if f"]({link(p)}) |" not in hand:
             name, about = _front(p)
-            new_skills.append(f"| [`{name}`]({rel}) | {_short(about)} |")
+            new_skills.append(f"| [`{name}`]({link(p)}) | {_short(about)} |")
     for p in agents:
         name, about = _front(p)
         if f"| `{name}` |" not in hand:
@@ -120,25 +124,27 @@ def facts(page: str) -> dict[str, str]:
     }
 
 
-def build(page: str) -> str:
-    know = facts(page)
+def build(page: str, rel: str = PAGES[1]) -> str:
+    know = facts(page, rel)
     used = {m[2] for m in AUTO.finditer(page)}
     if used - know.keys():
-        raise SystemExit(f"README.md asks for something unknown: {', '.join(sorted(used - know.keys()))}")
+        raise SystemExit(f"{rel} asks for something unknown: {', '.join(sorted(used - know.keys()))}")
     return AUTO.sub(lambda m: m[1] + know[m[2]] + m[4], page)
 
 
 def main() -> int:
-    page = _text("README.md")
-    fresh = build(page)
-    if fresh == page:
-        print("(=^.^=) README.md is up to date")
-        return 0
-    if "--check" in sys.argv[1:]:
-        print("(=x.x=) README.md is old. Run: python tools/readme.py")
+    old = []
+    for rel in PAGES:
+        page = _text(rel)
+        fresh = build(page, rel)
+        if fresh != page:
+            old.append(rel)
+            if "--check" not in sys.argv[1:]:
+                (ROOT / rel).write_text(fresh, encoding="utf-8", newline="\n")
+    if old and "--check" in sys.argv[1:]:
+        print(f"(=x.x=) {' and '.join(old)} old. Run: python tools/readme.py")
         return 1
-    (ROOT / "README.md").write_text(fresh, encoding="utf-8", newline="\n")
-    print("(=^.^=) README.md updated")
+    print(f"(=^.^=) {' and '.join(old)} updated" if old else "(=^.^=) the pages are up to date")
     return 0
 
 
