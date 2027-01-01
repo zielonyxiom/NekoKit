@@ -25,7 +25,7 @@ NekoKit turns **your AI** into a small Roblox game studio on your PC. It works w
 It is for people who make Roblox games with an AI agent, alone or with friends, from the first game to a live one. It doesn't push one kind of game: before anything gets built, the agent asks what **your** game needs and leaves out the rest.
 
 <!-- auto:status -->
-**Version 2.23.0** · changed January 1, 2027 · 48 guides · 37 skills · 14 agents · 39 commands · 69 genre sheets
+**Version 2.23.0** · changed January 1, 2027 · 50 guides · 38 skills · 14 agents · 39 commands · 69 genre sheets
 <!-- /auto -->
 
 [![Tests](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/tests.yml) [![Installer](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/zielonyxiom/NekoKit/actions/workflows/install.yml) The kit on Windows and Linux, a new game made from it, and the installer on a fresh PC.
@@ -281,7 +281,7 @@ You publish, you pay, you decide. The rules forbid the agent to do that for you.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->48<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
+    <td width="50%" valign="top"><img src="brand/tile-guides.webp" width="72" alt=""><br><b><!-- auto:guides -->50<!-- /auto --> guides</b><br>Rules, design, looks, security, ads, videos. Your AI reads only the ones a task needs.<br><a href="#the-guides">See all</a></td>
     <td width="50%" valign="top"><img src="brand/tile-starter.webp" width="72" alt=""><br><b>Starter game</b><br>Saving, checked network messages, shop receipts, game passes, messages on screen, statistics, light and color presets, tests that GitHub runs by itself.<br><a href="base">Look inside</a></td>
   </tr>
   <tr>
@@ -401,7 +401,7 @@ gamekit.cmd brain "..\Second Brain"
 
 ## The guides
 
-There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, in any order.
+There are <!-- auto:guides -->50<!-- /auto --> short pages. Read what you need, in any order.
 
 <details open>
 <summary><b>Begin here</b>: how the kit works, rules, mistakes, prompts</summary>
@@ -498,7 +498,14 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 | [33 Second brain](docs/playbook/33-SECOND-BRAIN.md) | Obsidian and AI: notes that link, with an empty vault to copy |
 | [18 Repositories and tools](docs/playbook/18-REPOS.md) | <!-- auto:repos -->76<!-- /auto --> checked repositories with license and purpose |
 | [23 The project on GitHub](docs/playbook/23-GITHUB-REPO.md) | Your project on GitHub: commits, README, releases |
-<!-- auto:new-guides --><!-- /auto -->
+<!-- auto:new-guides -->
+
+| Guide | |
+|---|---|
+| [48 Template: brainrot collecting game](docs/playbook/48-BRAINROT-TEMPLATE.md) | new |
+| [49 Writing good prompts](docs/playbook/49-PROMPTING.md) | new |
+
+<!-- /auto -->
 
 </details>
 
@@ -512,7 +519,7 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 **You never have to type these names.** Write what you want in normal words, like "the shop overlaps on my phone" or "make me a cool sword", and your AI picks the right skill by itself. In most tools a small script on your PC helps it choose. The list is only here so you see what it can do. [Example wishes](docs/playbook/19-PROMPTS.md)
 
 <details>
-<summary><b>All <!-- auto:skills -->37<!-- /auto --> skills</b></summary>
+<summary><b>All <!-- auto:skills -->38<!-- /auto --> skills</b></summary>
 
 | | Skill | What it does |
 |---|---|---|
@@ -553,7 +560,13 @@ There are <!-- auto:guides -->48<!-- /auto --> short pages. Read what you need, 
 |  | [`neko-teacher`](agent/.agents/skills/neko-teacher/SKILL.md) | teaches you scripting with questions and small tasks, if you want to learn |
 |  | [`game-website`](agent/.agents/skills/game-website/SKILL.md) | a website for the game |
 |  | [`github-repo`](agent/.agents/skills/github-repo/SKILL.md) | a clean repository |
-<!-- auto:new-skills --><!-- /auto -->
+<!-- auto:new-skills -->
+
+| Skill | |
+|---|---|
+| [`roblox-brainrot-game`](agent/.agents/skills/roblox-brainrot-game/SKILL.md) | Build a brainrot collecting game: catch funny creatures, fill a pen, earn money every second, open zones. |
+
+<!-- /auto -->
 
 </details>
 
