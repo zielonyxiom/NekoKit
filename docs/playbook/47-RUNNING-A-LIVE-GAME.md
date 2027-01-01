@@ -31,7 +31,10 @@ local health = if ok then snapshot:GetValue("bossHealth") or BOSS_HEALTH else BO
 ## Live events and the admin panel
 Low gravity, golden hour, boss night: an event is easy to start and hard to end cleanly.
 - **One engine starts and ends all of them.** It promises the end, also when the event's own code breaks in the middle. `Events` in the ready systems does that: every change first says how to go back, and each step back runs on its own, so one error doesn't leave the rest behind.
-- Never "remember what I found, put it back later" when two things can change the same value (gravity, light, music). The second one finds the change of the first and brings that back forever. Either one event at a time, or `Wishes` in the ready systems: a list of who wants what, the strongest counts, the normal value comes from Config.
+- Never "remember what I found, put it back later" when two things can change the same value (gravity, light, music). The second one finds the change of the first and brings that back forever. Either one event at a time, or set it through `Wishes` in the ready systems: a list of who wants what, the strongest counts, the normal value comes from Config.
+- **Events that run together** need a list, not one "current event". `Events.many` keeps it: each has its own end, and its own entry in `Wishes`, so the end of one never ends another. Put a cap on the sum of their boosts (`Wishes.sum`), or three events together break the economy. Is there older code that reads one "current event"? Keep that value as the newest of the list, and move the code over piece by piece.
+- Many at once on the screen: a big title only for the first one and when the last one ends. All others get a small sign with a picture and a clock.
+- **Big things in the sky** (a moon, a ship, a giant): look at them from where players stand, at phone size, with every sign on. Ours looked great in the empty picture, and on the phone its face was behind a sign.
 - One queue for all titles and one sign at the top. A show that was started by another show stays silent.
 - Places come from Config, never from numbers of the first map.
 - Hits are checked by the server: a direction of length 1, reach, a little slack for the network (`Hits`).

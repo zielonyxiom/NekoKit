@@ -15,7 +15,10 @@
 --	Avatar.freeze(model)
 --	model.Parent = workspace
 --
--- Test it with an avatar that wears hair. A bald one looks right with and without it.
+-- The neck can come without a working joint too. Body parts are put together by the attachments that have the same name on both
+-- ("NeckRigAttachment" on the head and on the chest), from the middle outwards. Joints do the rest, then come the hats.
+--
+-- Test it with several real avatars: a blocky one, a modern one, and one that wears hair. A bald one looks right with and without it.
 
 local Avatar = {}
 
@@ -70,7 +73,41 @@ function Avatar.assemble(model: Model): { string }
 			end
 		end
 	end
-	follow()
+	-- the body: a rig attachment with the same name on a part that stands and on one that doesn't
+	local function rig(): boolean
+		local spots: { [string]: Attachment } = {}
+		for part in done do
+			if part.Parent == model then
+				for _, a in part:GetChildren() do
+					if a:IsA("Attachment") and a.Name:match("RigAttachment$") then
+						spots[a.Name] = a
+					end
+				end
+			end
+		end
+		local moved = false
+		for _, part in model:GetChildren() do
+			if part:IsA("BasePart") and not done[part] then
+				for _, a in part:GetChildren() do
+					local spot = if a:IsA("Attachment") then spots[a.Name] else nil
+					if spot then
+						part.CFrame = (spot.Parent :: BasePart).CFrame
+							* spot.CFrame
+							* (a :: Attachment).CFrame:Inverse()
+						done[part] = true
+						moved = true
+						break
+					end
+				end
+			end
+		end
+		return moved
+	end
+	repeat
+		while rig() do
+		end
+		follow()
+	until not rig()
 	-- hats and hair: the attachment in the handle sits on the one with the same name on the body
 	local body: { [string]: Attachment } = {}
 	for part in done do

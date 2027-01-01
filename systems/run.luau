@@ -1008,6 +1008,58 @@ test("Events: everything goes back, in the opposite order, also when the event b
 	eq(Events.stop(s), nil)
 end)
 
+test("Events: several together, the end of one never ends another", function()
+	local w = Wishes.new({ Gravity = 196, Cash = 1 })
+	local function event(id: string, seconds: number, wants: { [string]: number }): Events.Def
+		return {
+			seconds = seconds,
+			start = function(undo)
+				undo(function()
+					Wishes.drop(w, id)
+				end)
+				for key, value in wants do
+					Wishes.want(w, key, id, value)
+				end
+				if id == "Broken" then
+					error("oh no")
+				end
+			end,
+		}
+	end
+	local defs: Events.Defs = {
+		Moon = event("Moon", 60, { Gravity = 60, Cash = 2 }),
+		Gold = event("Gold", 30, { Cash = 3 }),
+		Rush = event("Rush", 30, { Cash = 9 }),
+		Broken = event("Broken", 30, { Cash = 50 }),
+	}
+	local all = Events.many(3)
+	eq(Events.add(all, defs, "Nothing", 0), "unknown")
+	eq(Events.add(all, defs, "Moon", 0), "ok")
+	eq(Events.add(all, defs, "Moon", 1), "busy")
+	eq(Events.add(all, defs, "Gold", 10), "ok")
+	eq(Wishes.sum(w, "Cash", 5), 4)
+	eq(Events.add(all, defs, "Broken", 10), "broken")
+	eq(#all.errors, 1)
+	eq(Wishes.sum(w, "Cash", 5), 4)
+	eq(Events.add(all, defs, "Rush", 10), "ok")
+	eq(Wishes.sum(w, "Cash", 5), 5)
+	eq(table.concat(Events.running(all), " "), "Moon Gold Rush")
+	defs.More = event("More", 5, {})
+	eq(Events.add(all, defs, "More", 11), "busy") -- three run
+	eq(#Events.stepAll(all, 39), 0)
+	eq(table.concat(Events.stepAll(all, 40), " "), "Gold Rush") -- both in the same second
+	eq(Wishes.of(w, "Gravity"), 60)
+	eq(Wishes.sum(w, "Cash", 5), 2)
+	eq(Events.add(all, defs, "Gold", 41), "ok")
+	eq(Events.drop(all, "Moon"), true)
+	eq(Events.drop(all, "Moon"), false)
+	eq(Wishes.of(w, "Gravity"), 196)
+	eq(Wishes.sum(w, "Cash", 5), 3)
+	Events.stopAll(all)
+	eq(#Events.running(all), 0)
+	eq(Wishes.sum(w, "Cash", 5), 1)
+end)
+
 test("Wishes: the strongest counts, any order of leaving ends at the normal value", function()
 	local normal = { Gravity = 196, Music = 0.5 }
 	for _, order in { { "a", "b", "c" }, { "c", "b", "a" }, { "b", "c", "a" } } do

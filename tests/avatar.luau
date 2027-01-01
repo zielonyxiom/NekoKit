@@ -110,6 +110,35 @@ for _, modern in { false, true } do
 	assert(handle.Anchored and not handle.CanCollide, "frozen")
 end
 
+-- a neck without a joint, and one whose joint knows no distance: the attachments with the same name on both parts count
+for _, neck in { "none", "empty", "zero" } do
+	local model = new("Model", "Figure", nil)
+	local head, arm = part("Head", model), part("LeftUpperArm", model)
+	local root, hips, chest = part("HumanoidRootPart", model), part("LowerTorso", model), part("UpperTorso", model)
+	local function both(name: string, a: any, b: any, c0: any, c1: any)
+		spot(name, a, c0)
+		spot(name, b, c1)
+	end
+	both("NeckRigAttachment", chest, head, CFrame.new(0, 0.8, 0), CFrame.new(0, -0.5, 0))
+	both("LeftShoulderRigAttachment", chest, arm, CFrame.new(-1, 0.5, 0), CFrame.new(0.5, 0.4, 0))
+	both("WaistRigAttachment", hips, chest, CFrame.new(0, 0.2, 0), CFrame.new(0, -0.8, 0))
+	both("RootRigAttachment", root, hips, CFrame.new(0, -1, 0), CFrame.new(0, -0.2, 0))
+	if neck ~= "none" then
+		local j = new("Motor6D", "Neck", head)
+		j.Part0, j.Part1, j.C0, j.C1 = if neck == "zero" then chest else nil, head, CFrame.new(), CFrame.new()
+	end
+	spot("HatAttachment", head, CFrame.new(0, 0.6, 0))
+	local hat = part("Handle", new("Accessory", "Hat", model))
+	spot("HatAttachment", hat, CFrame.new(0, -0.1, 0))
+	local at = root.CFrame
+	assert(#Avatar.assemble(model) == 0, `{neck}: nothing is lost`)
+	close(root.CFrame, at, "the root stays")
+	close(chest.CFrame, at * CFrame.new(0, 0.2, 0), `{neck}: chest`)
+	close(head.CFrame, at * CFrame.new(0, 1.5, 0), `{neck}: head`)
+	close(arm.CFrame, at * CFrame.new(-1.5, 0.3, 0), `{neck}: arm`)
+	close(hat.CFrame, at * CFrame.new(0, 2.2, 0), `{neck}: hat`)
+end
+
 -- models that were made and never placed stand on 0, 0, 0
 local world = new("Folder", "World", nil)
 local function put(name: string, where: any, clear: number)

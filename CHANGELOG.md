@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.26.0 (January 1, 2027)
+Several live events can now run together, and avatars with a broken neck are put together right.
+
+- `Events.many`: a list of running events. Each has its own end and its own way back, so the end of one never ends another.
+- `Wishes.sum`: boosts of several events add up, with a cap.
+- `Avatar.assemble` joins body parts by the attachments they share, so a missing or empty neck joint no longer puts the head into the chest.
+- Guide 47: titles and small signs when many events run, and big things in the sky at phone size. Three new rows in the list of mistakes.
+
 ## 2.25.0 (January 1, 2027)
 Item pictures that fill their slots, and parts that sit right on every body.
 

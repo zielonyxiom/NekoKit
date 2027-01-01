@@ -17,7 +17,7 @@ python tools/gamekit/run.py system tycoon             a set for a genre
 | `Offline` | coins for the time away | a clock on the player's PC that gets turned forward |
 | `Playtime` | gifts for minutes played | gifts that start again on a rejoin |
 | `Board` | the best players of all servers | too many saves, and then none works |
-| `Events` | live events, golden hour, boss night | an event that breaks and leaves low gravity behind |
+| `Events` | live events, golden hour, boss night, one or several together | an event that breaks and leaves low gravity behind, or that ends another one |
 | `Falling` | gift rain, meteors, coins after a boss | gifts on top of each other, or half in the ground |
 | `Together` | a goal for the whole server | a goal that grows because of people who only watch |
 | `Wishes` | gravity, light, music that several things change | the low gravity that stays forever |
@@ -61,7 +61,7 @@ end)
 
 Changed one? Copy its test from `tools/systems/run.luau`, change it too, and run `lune run tools/systems/run.luau`.
 
-**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events`, `Together` and `Wishes` ran on a server in Studio on December 30, 2026, `Together` with made-up players. They have not been played inside a finished game with many players yet. Play yours before you believe it.
+**State of proof:** all rules are tested outside of the engine. On December 26, 2026 they also ran in Studio, one by one (`Runs` and `Board` with a table instead of the real store). `Moments` came later and its queue was then used in Studio in a real game. `Events`, `Together` and `Wishes` ran on a server in Studio on December 30, 2026, `Together` with made-up players. `Events.many` and `Wishes.sum` came on January 1, 2027 and have only run in the tests so far. They have not been played inside a finished game with many players yet. Play yours before you believe it.
 
 <!-- nekokit -->
 ```text

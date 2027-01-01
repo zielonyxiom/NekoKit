@@ -133,6 +133,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Nobody started a second round | The end screen had no next step | A big PLAY AGAIN and a reason: rank, item, harder round |
 | Players undid their own step | E loaded the box, and E again took it out | One key, one meaning. The next E does the next step |
 | The giant had no hair, it floated 29 studs beside the head | The avatar was never in the world, so nothing had moved its parts together | `Avatar.assemble` before anchoring, test with an avatar that has hair |
+| The head of an avatar sat in its chest | The neck came without a working joint, and the parts were placed by hand | Join parts by the attachments with the same name on both, from the middle outwards (`Avatar.assemble`) |
+| The face of a big thing in the sky was behind a sign on the phone | It was only looked at in an empty picture | Look from where players stand, phone size, every sign on |
 | A big effect far away could not be seen | It was made of `Beam`s, and from about 200 studs on Studio did not draw them (seen there, reason not known) | Parts for big effects far away, and look from the real distance |
 | A copied player figure stood stiff | Avatars move with `Motor6D` or with `AnimationConstraint`, the script knew one | Handle both |
 | Most new players left before the first danger | Too many errands on the first day | Teach the loop only, the rest on day two |
@@ -150,6 +152,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | The green sky stayed after the weather had ended | A slow change compared with the sky that was asked for, not with the one on the screen | Remember what is really shown, start two changes within one second as a test |
 | A stopped timer jumped between 0:31 and 0:30 | The server pushed the end time forward once a second, every screen counted down by itself | Stopped is a fixed number, running is an end time. Watch it for some seconds, not once |
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
+| The end of one event also ended the boost of another | One value for "the current event" and one shared boost | A list, own entry per event, a cap on the sum (`Events.many`, `Wishes.sum`) |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |
 | A table arrived empty | Player objects as keys in a remote | Arrays or string keys |
 | Client missed its data | It asked before the server had subscribed it | Ready handshake, handle both orders |

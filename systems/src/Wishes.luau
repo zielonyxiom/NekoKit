@@ -15,6 +15,9 @@
 --		apply(key, Wishes.of(state, key))                             -- 60 again, not whatever was there before the boss
 --	end
 --
+-- Boosts that add up: normal 1, two events that want 2 and 3 make 4, and never more than the cap. One that ends takes only its own part:
+--	local cash = Wishes.sum(state, "Cash", 5)
+--
 -- Never "remember what I found": the second show finds the value of the first and brings that back forever.
 
 local Wishes = {}
@@ -65,6 +68,15 @@ function Wishes.of(state: State, key: string): any
 		end
 	end
 	return if best then best.value else state.normal[key]
+end
+
+-- For numbers: what each wish adds to the normal value, all together, at most cap. "strong" plays no role here
+function Wishes.sum(state: State, key: string, cap: number): number
+	local all = state.normal[key]
+	for _, wish in state.wishes[key] or {} do
+		all += wish.value - state.normal[key]
+	end
+	return math.min(all, cap)
 end
 
 return Wishes
