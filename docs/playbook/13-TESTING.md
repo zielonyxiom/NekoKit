@@ -68,6 +68,16 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 - For functions that take something away, check **which** item is left, not only how many.
 - "Random" that comes from a formula (seed, day, user id): check that the step from one to the next doesn't repeat. `seed + n * big number` puts things in rows. Mix the bits first. Our own daily quests had exactly this fault, 712 of 800 steps were the same.
 
+**"Always" and "never" are counted, not looked at.** A name must always stand over its creature? Count in every frame while a playtest goes through tutorial, boss, death and film:
+```luau
+local frames, bad = 0, 0
+RunService.PostSimulation:Connect(function()
+	frames += 1
+	bad += if creature.Parent and not label.Visible then 1 else 0
+end)
+```
+Then print both. We went from many to 0 of 15,171.
+
 **Prices and limits are written exactly.** A price of 1,234,567 shows as 1.23M, and the player stands there with 1.23M and can't buy. Choose prices the short text can say, and let a test look at all of them:
 ```luau
 for name, item in Config.Shop do

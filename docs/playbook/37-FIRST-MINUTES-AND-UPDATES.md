@@ -64,6 +64,18 @@ Joining a group that already plays beats waiting for a new one: show groups with
 - Unfinished parts of the next update stay switched off or outside the place.
 - After it is live: error report after an hour, the numbers from part 2 after a day.
 
+**A new area in a game that is live:**
+1. Search for every list with one entry per area: pictures, music, weather, drops, camera views, tips. One forgotten entry stopped our opening film with an error. Let a test count them, and run the opening itself once:
+```luau
+for name, list in { Pictures = Pictures, Music = Music, Views = Views } do
+	for area = 1, #Areas do
+		assert(list[area] ~= nil, `{name} has nothing for area {area}`)
+	end
+end
+```
+2. Compare every upper limit with the new top numbers: gifts from admins, codes, trades, the longest price on a button. Ours capped gifts below what the new area costs.
+3. New kinds, tiers and sizes go to the end of their lists and get their own rank (guide 11), so old saves stay right.
+
 ## 6. Lessons go back to the kit
 The next game should start where this one ended.
 1. Something went wrong or got clearly better? Row in `docs/MISTAKES.md` the same day.

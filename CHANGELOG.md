@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.28.1 (January 2, 2027)
+How to add a new area to a game that is already live.
+
+- Guide 37: count every list with one entry per area, compare the upper limits, keep old saves right.
+- Guide 13: "always" and "never" are counted in every frame. Guide 08: one picture inside its window before the whole set, and no text that hides on purpose.
+
 ## 2.28.0 (January 2, 2027)
 Game passes are safer: a faked purchase gives nothing, and free trials work right.
 

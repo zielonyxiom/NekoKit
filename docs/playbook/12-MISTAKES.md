@@ -241,6 +241,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Players with the storage pass lost items at every join | The limit was applied before Roblox had answered who owns the pass | Bought passes from the save first, then sort and trim |
 | A faked "bought" event opened a pass (found in a test) | The event itself gave the pass | Only Roblox's answer gives it (`PassService`, `gamekit lint` V017) |
 | Names on a phone were 4 points high | Text that shrinks to fit has no floor | Longest name, phone size, `UiCheck`, two lines |
+| The opening film stopped with an error after an update | The new area had no entry in one list of camera views | Count all lists against the number of areas, run the opening |
+| Admins could not give enough for the new area | An old upper limit | Compare every limit with the new top numbers |
+| Players reported a missing name | It was hidden on purpose while aiming | Move or shrink it, count the frames without it |
 | "Everything has started" came after the first part | The counter was checked while parts were still being added | Count first, start then. Test the order with one slow part |
 | Tests were green at home and red on Windows | Other line ends, and a clock that ticks in bigger steps | Let a server test on every system people use, and never depend on milliseconds |
 | Long music stopped after 20 seconds | A safety timer for broken sounds also hit the good ones | A safety timer asks first: is it really broken? |
