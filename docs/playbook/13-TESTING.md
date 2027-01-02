@@ -76,7 +76,7 @@ RunService.PostSimulation:Connect(function()
 	bad += if creature.Parent and not label.Visible then 1 else 0
 end)
 ```
-Then print both. We went from many to 0 of 15,171.
+Then print both. In one game it ended at 0 of 15,171 frames.
 
 **Prices and limits are written exactly.** A price of 1,234,567 shows as 1.23M, and the player stands there with 1.23M and can't buy. Choose prices the short text can say, and let a test look at all of them:
 ```luau
