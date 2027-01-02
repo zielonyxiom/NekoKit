@@ -171,8 +171,11 @@ test("Boosts: time adds, kinds stay apart, 2x and 3x are 4x", function()
 	eq(Boosts.of(s, "coins"), 4)
 	eq(Boosts.of(s, "coins", "multiply"), 6)
 	eq(#Boosts.tick(s, 6), 1)
+	eq(#s, 2) -- what is over goes out of the save
 	eq(Boosts.of(s, "coins"), 2)
 	eq(Boosts.of(s, "nothing"), 1)
+	Boosts.add(s, "a", "coins", 3, 10) -- the same one, but better now
+	eq(Boosts.of(s, "coins"), 3)
 end)
 
 test("Boosts: a free one never touches the time of a bought one", function()
@@ -206,6 +209,8 @@ local ITEMS: Inventory.Items = { wood = { stack = 10 }, nail = { stack = 99 }, c
 
 test("Inventory: all or nothing", function()
 	local bag = Inventory.new(3)
+	eq(#bag.slots, 3)
+	eq(bag.slots[3].n, 0) -- a free slot is there, or the save gets holes
 	eq(Inventory.add(bag, ITEMS, "wood", 25), true)
 	eq(Inventory.count(bag, "wood"), 25)
 	eq(Inventory.add(bag, ITEMS, "wood", 6), false)
@@ -338,6 +343,11 @@ test("Waves: inside the budget, new kinds show up, limits hold", function()
 		end
 	end
 	assert(Waves.budget(5, 1) > Waves.budget(6, 1))
+	local first = 0
+	for _ = 1, 100 do
+		first += if Waves.make(KINDS, 3, 4, math.random)[1] == "runner" then 1 else 0
+	end
+	assert(first < 90, "mixed, the new kind doesn't always come first")
 end)
 
 local WOLF: Brain.Rules = { see = 60, lose = 90, reach = 6, notice = 0.8, windup = 0.5, rest = 1.2, home = 150 }
@@ -421,6 +431,7 @@ test("Placement: edges, turning, moving, saving", function()
 	eq(Placement.put(plot, SIZES, "lamp", 1, 3, 0), nil)
 	eq(Placement.move(plot, SIZES, sofa, 2, 5, 0), true)
 	eq(Placement.move(plot, SIZES, sofa, 1, 3, 0), false)
+	eq(Placement.put(plot, SIZES, "lamp", 2, 5, 0), nil) -- the new place is taken
 	eq(Placement.fits(plot, SIZES, "lamp", 5, 5, 0), true)
 	eq(Placement.fits(plot, SIZES, "lamp", 0 / 0, 1, 0), false)
 	eq(Placement.fits(plot, SIZES, "lamp", 1.5, 1, 0), false)
@@ -434,6 +445,8 @@ test("Placement: edges, turning, moving, saving", function()
 	eq(#gone, 2)
 	Placement.take(plot, SIZES, sofa)
 	eq(Placement.fits(plot, SIZES, "sofa", 2, 5, 0), true)
+	eq(#Placement.save(plot), 1)
+	eq(Placement.take(plot, SIZES, sofa), nil) -- nobody gets it back twice
 end)
 
 test("Trade: every change takes the yes away", function()
@@ -475,12 +488,13 @@ test("Suspension: a parked car stands still at every frame rate", function()
 			local up, pitch, roll = 0, 0, 0
 			local h, a, b = 0.3, 0.03, -0.04 -- height above rest, nose up, right side up
 			local dt, moved = 1 / fps, 0
+			local push: { number } = {}
 			for i = 1, fps * 8 do
 				local wheels = {}
 				for _, w in { { 3, 6 + load }, { -3, 6 + load }, { 3, -6 }, { -3, -6 } } do
 					table.insert(wheels, { x = w[1], z = w[2], press = 0.4 - h - a * w[2] - b * w[1] })
 				end
-				up, pitch, roll = Suspension.step(wheels, up, pitch, roll, dt, setup)
+				up, pitch, roll, push = Suspension.step(wheels, up, pitch, roll, dt, setup)
 				h += up * dt
 				a += pitch * dt
 				b += roll * dt
@@ -489,6 +503,7 @@ test("Suspension: a parked car stands still at every frame rate", function()
 				end
 			end
 			assert(moved < 0.02, `{fps} fps still moves {moved}`)
+			near(push[1] + push[2] + push[3] + push[4], 196.2, 0.5) -- together the wheels carry the car
 			assert(math.abs(b) < 0.01 and math.abs(h) < 0.5, `{fps} fps stands wrong: {h} {b}`)
 		end
 	end
@@ -590,6 +605,7 @@ test("Runs: store down, broken part, finished run", function()
 	eq(data.rx.parts.wood, 7)
 	eq(data.rx.parts.night, 5)
 	eq(a:finish(), "ok")
+	eq(a:save({}), "down") -- no run any more
 	eq(a:open("x"), "over")
 	eq(a:quiet(), true)
 end)
@@ -687,7 +703,7 @@ test("Board: a player leaves, or gets a new number, while the store is still wri
 	Board.step(board)
 	eq(#board.queue, 0)
 	eq(next(board.want), nil)
-	eq(next(board.sent), nil)
+	eq(next(board.left), nil)
 	-- a new number during the write, then leaves
 	Board.set(board, 2, 10)
 	during = function()
@@ -700,7 +716,7 @@ test("Board: a player leaves, or gets a new number, while the store is still wri
 	eq(saved["2"], 11)
 	eq(#board.queue, 0)
 	eq(next(board.want), nil)
-	eq(next(board.sent), nil)
+	eq(next(board.left), nil)
 	-- leaves with a waiting number and comes back with a better one
 	Board.set(board, 3, 1)
 	Board.gone(board, 3)
@@ -713,6 +729,44 @@ test("Board: a player leaves, or gets a new number, while the store is still wri
 	Board.step(board)
 	eq(saved["3"], 5)
 	eq(#board.queue, 0)
+	eq(board.want[3], 5) -- came back, so not forgotten
+	Board.gone(board, 3)
+	eq(next(board.want), nil)
+end)
+
+test("Board: shows the best, the same number is the same place", function()
+	local page = { { key = "7", value = 30 }, { key = "8", value = 30 }, { key = "9", value = 5 } }
+	local store: any = {}
+	function store.GetSortedAsync()
+		return {
+			GetCurrentPage = function()
+				return page
+			end,
+		}
+	end
+	local board = Board.new({ store = store, clock = os.clock, every = 60, top = 3 })
+	local rows = Board.step(board) :: { Board.Row }
+	eq(#rows, 3)
+	eq(rows[2].id, 8)
+	eq(rows[2].place, 1)
+	eq(rows[3].place, 3)
+	eq(board.rows, rows) -- who joins later gets the last list
+end)
+
+test("Trade: what was put in is what the other one sees", function()
+	local t = Trade.new(1, 2)
+	local things = { sword = 1, gold = 50 }
+	eq(Trade.offer(t, 1, things), true)
+	things.gold = 1 -- changed afterwards, doesn't count
+	eq(t.offers[1].gold, 50)
+	eq(t.offers[1].sword, 1)
+	eq(next(t.offers[2]), nil)
+	eq(Trade.offer(t, 2, { pet = 2 }), true)
+	eq(t.offers[2].pet, 2)
+	eq(Trade.offer(t, 2, { pet = -2 }), false)
+	eq(t.offers[2].pet, 2) -- a refused one leaves the old one
+	eq(Trade.offer(t, 1, { gold = 5 }), true)
+	eq(t.offers[1].sword, nil) -- taken out again
 end)
 
 -- The tests below close holes that `gamekit faults` found: small mistakes that no other test noticed

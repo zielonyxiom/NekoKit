@@ -161,7 +161,7 @@ def cmd_faults(a: argparse.Namespace) -> int:
     for p in map(Path, a.paths):
         files += sorted(p.rglob("*.luau")) if p.is_dir() else [p]
     try:
-        info = probe(Path(a.root), files, a.run, a.most, a.seed)
+        info = probe(Path(a.root), files, a.run, a.most, a.seed, a.writes)
     except (OSError, ValueError) as e:
         rep.fail(", ".join(a.paths), str(e))
         return rep.emit(a.json)
@@ -893,6 +893,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--root", default=".", help="the folder in which that command works")
     s.add_argument("--most", type=int, default=60, help="how many mistakes to try at most (default 60)")
     s.add_argument("--seed", type=int, default=1, help="another number picks other mistakes")
+    s.add_argument("--writes", action="store_true", help="only lines that change a save or a state: each one is left out once, or gets a small mistake")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_faults)
 

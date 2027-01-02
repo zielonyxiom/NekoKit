@@ -231,6 +231,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | A deep process for a small wish, the owner lost patience | Every job was treated the same | Choose the depth first: quick, normal, deep |
 | The same check stopped the AI again and again | It could not solve it, and nobody counted | After two tries a person looks |
 | Our tests were green, but 129 of 473 hidden mistakes got through | Tests were written for the normal way, not for the limits | `gamekit faults` on everything with money, saving and trading |
+| A wrong reward line went unnoticed | No test ever let a player win that reward | `gamekit faults --writes`: each line that changes a save is left out once |
+| A new level in the middle would have moved every saved reward by one | Saves named a level by its place in the list | A fixed Id per level, saves know only the Id |
 | We wrote down a cure for a crash, and it came back | A few good runs were taken as proof | Count: "5 of 6", and name the cause or say that it is unknown |
 | A test stayed green on code that was gone | It read an old copy | Break the code once on purpose after writing a test |
 | A save test failed on six purchases that were fine | Its folder held an older copy of one script | Tests read the current export, never their own copy |

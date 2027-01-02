@@ -57,11 +57,12 @@ A green test only helps if it can turn red.
 python tools/gamekit/run.py faults src/shared/Util/Format.luau
 ```
 It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes minus, yes becomes no), runs your tests and lists every mistake that nobody noticed. Your files stay as they are. Another test command: `--run "..."`. More than 60 tries: `--most 300`.
+- **Short of time? `--writes`.** It takes only the lines that change a save or a state, and also leaves each one out once. In one game a wrong reward line went unnoticed, because no test ever let a player win that reward.
 - Write tests for the ones that hurt first: money, saving, trading, limits, who may do what.
 - Some changes make no difference in the game. They need no test, so don't chase 100%.
 - Works for modules without Roblox objects. The rest is tested in Studio.
 
-*Example:* in our own ready systems 129 of 473 were not noticed at first, among them that one yes is not enough for a trade. The code was right, but nothing would have warned us.
+*Example:* in our own ready systems 129 of 473 were not noticed at first, among them that one yes is not enough for a trade. The code was right, but nothing would have warned us. Later `--writes` found 14 more, among them that no test looked at **what** lies in a trade.
 
 - Fresh test? Break the code on purpose once and see it turn red. One of ours read an old copy and stayed green on code that no longer existed. Another one turned red on six purchases that were fine, for the same reason. A test reads the newest export of the game's scripts, never its own copy in the test folder.
 - **Red right after a fix?** First look whether the test reads the current file, and whether the stand-ins have the same start values as the real game. Both have sent us looking for faults that weren't there.

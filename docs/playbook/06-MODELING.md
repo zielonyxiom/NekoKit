@@ -140,6 +140,7 @@ Go through every sign on a skin and ask what else it means. Real runes and symbo
 - Look at a moved pose too, not only at rest: neck turned 40 degrees, wings or arms 60, one leg forward. Holes and collisions hide at rest.
 - They need idle, walk, run, act, hurt. A model that glides is worse than no model.
 - A crowd that only stands and cheers from afar needs no joints and no attachments. Taking them out cut our instances about in half.
+- **A new model of a known kind:** measure it against the others of its kind in every place it is shown (world, hand, storage, picture), and compare its attributes with the last good one, before the first playtest. Ours looked right in the world and was half again as tall as the others in the hand, so its name left the screen.
 - Try each model in every place where it will stand or move: ground, slope, water, a stand, a hand. One height doesn't fit all of them.
 - Thick clothes swallow arms and wings. Move the limbs out by the thickness of the clothes, then look at the moved pose again.
 - A see-through body (glass, slime, ghost) shows the neck of the head inside it. Cut the neck off at the body and hide the edge with a collar.

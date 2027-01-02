@@ -38,6 +38,15 @@ Too much for a one-room obby? Then use less. A small game may be five scripts. T
 - Badges and other one-time things: decide from the saved numbers ("has 100 or more"), not from the moment it happens. Old players get them on the next visit, and a failed call to Roblox just tries again.
 - A new rarity, zone or currency: search for **every** table that uses the old ones as keys (colors, prices, sounds, sorting, odds). The one you miss is nil only when the first player gets it.
 - **A new tier between old ones:** saves store the number of the tier or item, so never renumber. The new one goes to the end of the list, and every tier gets its own `Rank` for the order (10, 20, 30 leaves room between). Sort and compare by rank, never by number. Test with a save made before the change: every old item must still be what it was.
+- **Or give every level, page or item an Id that never changes and is never used again.** Saves, models and pictures know only the Id, the list may be in any order, and one table turns an Id into its place. Then something new can stand in the middle:
+```luau
+local Levels = { { Id = 1, Name = "Lake" }, { Id = 3, Name = "Cave" }, { Id = 2, Name = "City" } } -- 3 came later
+local Place = {}
+for place, level in Levels do
+	Place[level.Id] = place
+end
+```
+  Proof before publishing: saves written by the live scripts, opened by the new ones, compared field by field. 0 differences.
 - `WaitForChild` without a time limit hides bugs. Give it one and handle nil.
 
 ## Security

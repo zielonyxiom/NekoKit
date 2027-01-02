@@ -241,6 +241,14 @@ class Lint(unittest.TestCase):
             faults.probe(tmp, [tmp / "logic.lua"], f'"{sys.executable}" -c "raise SystemExit(1)"')
         shutil.rmtree(tmp)
 
+    def test_faults_leaves_out_lines_that_write(self):
+        from gamekit import faults
+        text = ("local a = 1\ndata.Coins += 5\nstate.list[id], b.c = nil, nil\ntable.insert(list, x)\nData:Set(player, { \"A\" }, true)\n"
+                "part.Color = if x\n\tthen y\n\telse z\nx.fn = function()\nend\nlocal t = {\n\ta = 1,\n}\nif a.b == c then\nend\nx.y = z -- gone\n")
+        left = [(f.line, f.old) for f in faults.find(text) if not f.new]
+        self.assertEqual(left, [(2, "data.Coins += 5"), (3, "state.list[id], b.c = nil, nil"), (4, "table.insert(list, x)"), (5, 'Data:Set(player, { "A" }, true)'), (16, "x.y = z")])
+        self.assertEqual({f.line for f in faults.find(text, writes=True)}, {2, 3, 4, 5, 16})
+
     def test_open_bracket_like_luau_reads_it(self):
         def bad(before):
             return "V002" in [f.rule for f in lint.lint_text(f"--!strict\n{before}\n(x :: any).y = 1\n", "A.luau")]

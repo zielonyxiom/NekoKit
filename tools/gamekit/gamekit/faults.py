@@ -30,7 +30,13 @@ SWAPS = [
 HEAVY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".psd", ".mp3", ".ogg", ".wav", ".mp4", ".mov", ".webm", ".glb", ".gltf", ".fbx", ".obj", ".blend", ".rbxl", ".rbxlx",
          ".rbxm", ".rbxmx", ".zip", ".7z", ".exe", ".dll", ".pdf", ".ttf", ".otf"}
 SKIP = {".git", "node_modules", "Packages", "ServerPackages", ".nekokit", "__pycache__"}
-RE_TYPES = re.compile(r"^\s*(export\s+)?type\s|^\s*(local\s+)?function\b|^\s*\w+\s*:\s*[^=]*,?$")
+RE_TYPES = re.compile(r"^\s*(export\s+)?type\s|^\s*(local\s+)?function\b|^\s*\w+\s*:(?!\w+\()\s*[^=]*,?$")
+
+# `data.Coins += 5`, `state.list[id] = nil`: what ends up in a save or is seen by others. Not `local x = 1`
+RE_WRITE = re.compile(r"^\s*(?P<all>(?:[A-Za-z_]\w*(?:\.\w+|\[[^\]]*\])+(?:\s*,\s*[\w.\[\] ]+)*\s*(?:\.\.|[-+*/%^])?=(?!=).*\S"
+                      r"|table\.(?:insert|remove|clear)\(.*\)|[\w.]+:(?:Set|Add|Give|Grant|Remove|Update)\w*\(.*\)))\s*$")
+RE_GOES_ON = re.compile(r"^\s*(and|or|then|else|elseif|\.\.|[-+*/%^=<>~.:)}\]])(?!\w)")
+FORGOT = "line left out"
 
 
 @dataclass
@@ -48,10 +54,19 @@ def _blank(text: str) -> str:
     return gone.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), text)
 
 
-def find(text: str) -> list[Fault]:
+def _writes(code: str) -> re.Match | None:
+    """A whole statement on one line that changes something outside of this function"""
+    m = RE_WRITE.match(code)
+    if not m or any(code.count(a) != code.count(b) for a, b in ("()", "{}", "[]")) or re.search(r"\bfunction\b|([-+*/%^=,]|\.\.|\b(and|or|not|then|else|if))\s*$", code):
+        return None
+    return m
+
+
+def find(text: str, writes: bool = False) -> list[Fault]:
     lines, out, at = text.split("\n"), [], 0
+    codes = _blank(text).split("\n")
     depth = 0  # inside `type X = { ... }`
-    for n, code in enumerate(_blank(text).split("\n"), 1):
+    for n, code in enumerate(codes, 1):
         types = depth > 0 or bool(re.match(r"\s*(export\s+)?type\s", code))
         if types:
             depth += code.count("{") + code.count("(") - code.count("}") - code.count(")")
@@ -59,7 +74,13 @@ def find(text: str) -> list[Fault]:
             for rule, new in SWAPS:
                 for m in re.finditer(rule, code):
                     out.append(Fault(n, at + m.start(), m[0], new, lines[n - 1].strip()))
+            m = _writes(code)
+            if m and not RE_GOES_ON.match(next((c for c in codes[n:] if c.strip()), "")):
+                out.append(Fault(n, at + m.start("all"), lines[n - 1][m.start("all"):m.end("all")], "", lines[n - 1].strip()))
         at += len(code) + 1
+    if writes:
+        changing = {n for n, code in enumerate(codes, 1) if _writes(code)}
+        out = [f for f in out if f.line in changing]
     return sorted(out, key=lambda f: f.at)
 
 
@@ -71,7 +92,7 @@ def _run(command: str, where: Path, seconds: float) -> tuple[int, str]:
         return -1, "ran forever"
 
 
-def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int = 1) -> dict:
+def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int = 1, writes: bool = False) -> dict:
     root = root.resolve()
     work = Path(tempfile.mkdtemp(prefix="gamekit-faults-"))
     try:
@@ -93,7 +114,7 @@ def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int
         for f in files:
             rel = f.resolve().relative_to(root)
             text = (copy / rel).read_bytes().decode("utf-8")
-            todo += [(rel, text, x) for x in find(text)]
+            todo += [(rel, text, x) for x in find(text, writes)]
         total = len(todo)
         if total > most:
             todo = random.Random(seed).sample(todo, most)
@@ -109,7 +130,7 @@ def probe(root: Path, files: list[Path], command: str, most: int = 60, seed: int
             elif code != 0:
                 caught += 1
             else:
-                missed.append({"file": rel.as_posix(), "line": x.line, "change": f"{x.old} to {x.new}", "code": x.text})
+                missed.append({"file": rel.as_posix(), "line": x.line, "change": f"{x.old} to {x.new}" if x.new else FORGOT, "code": x.text})
         return {"possible": total, "tried": caught + len(missed), "caught": caught, "missed": missed, "void": void}
     finally:
         shutil.rmtree(work, ignore_errors=True)

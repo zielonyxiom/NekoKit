@@ -22,7 +22,6 @@ export type Setup = { store: any, clock: () -> number, every: number, top: numbe
 export type State = {
 	setup: Setup,
 	want: { [number]: number }, -- newest number
-	sent: { [number]: number }, -- number the store has
 	left: { [number]: boolean }, -- not here any more: forget after the last write
 	queue: { number },
 	writing: number?,
@@ -31,7 +30,7 @@ export type State = {
 }
 
 function Board.new(setup: Setup): State
-	return { setup = setup, want = {}, sent = {}, left = {}, queue = {}, nextRead = 0, rows = {} }
+	return { setup = setup, want = {}, left = {}, queue = {}, nextRead = 0, rows = {} }
 end
 
 local function lineUp(state: State, id: number)
@@ -41,7 +40,7 @@ local function lineUp(state: State, id: number)
 end
 
 local function forget(state: State, id: number)
-	state.want[id], state.sent[id], state.left[id] = nil, nil, nil
+	state.want[id], state.left[id] = nil, nil
 end
 
 function Board.set(state: State, id: number, value: number)
@@ -52,9 +51,7 @@ function Board.set(state: State, id: number, value: number)
 	state.left[id] = nil
 	if state.want[id] ~= whole then
 		state.want[id] = whole
-		if state.sent[id] ~= whole then
-			lineUp(state, id)
-		end
+		lineUp(state, id)
 	end
 end
 
@@ -99,9 +96,6 @@ function Board.step(state: State): { Row }?
 			state.setup.store:SetAsync(tostring(id), value)
 		end)
 		state.writing = nil
-		if ok then
-			state.sent[id] = value
-		end
 		if not ok or state.want[id] ~= value then -- again later: it failed, or changed while we were writing
 			lineUp(state, id)
 		elseif state.left[id] then

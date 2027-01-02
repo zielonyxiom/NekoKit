@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.30.0 (January 2, 2027)
+`gamekit faults --writes` checks every line that changes a save.
+
+- New mistake in `gamekit faults`: a line that writes is left out once. `--writes` tries only such lines. In our own ready systems it found 14 that no test noticed, and all have a test now.
+- `Board` got simpler: one list less, the same result.
+- Guide 11: fixed Ids, so a new level can stand in the middle of a live game. Guide 06: a new model against the others of its kind.
+
 ## 2.29.0 (January 2, 2027)
 New tool: `Effects` says what particles cost a phone.
 

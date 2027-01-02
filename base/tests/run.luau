@@ -163,8 +163,10 @@ test("WeightedRandom.pickWithPity forces the tier", function()
 	local v, _, misses = WeightedRandom.pickWithPity(entries, low, 8, 10, 3)
 	eq(v, "common")
 	eq(misses, 9)
-	v, _, misses = WeightedRandom.pickWithPity(entries, low, 9, 10, 3)
+	local place
+	v, place, misses = WeightedRandom.pickWithPity(entries, low, 9, 10, 3)
 	eq(v, "mythic")
+	eq(place, 3) -- its place in the whole list, not among the rare ones
 	eq(misses, 0)
 end)
 
@@ -178,6 +180,17 @@ test("RateLimiter burst then refill", function()
 	eq(r:take("p"), false)
 	t = 1
 	eq(r:take("p"), true)
+	eq(r:take("p"), false) -- the same second counts once
+	r:forget("p")
+	eq(r:take("p", 2), true) -- new, so full
+	local slow = RateLimiter.new(1, 0.1, function()
+		return t
+	end)
+	eq(slow:take("p"), true)
+	t += 5
+	eq(slow:take("p"), false) -- half a token
+	t += 5
+	eq(slow:take("p"), true)
 end)
 
 test("Presets: every palette has 5 valid colors", function()

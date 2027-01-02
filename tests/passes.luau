@@ -220,6 +220,12 @@ w = server(true, { { active = true, blind = true } })
 w.join()
 same(w.state(), "has true paid true sign true", "half an answer keeps the save")
 
+w = server(false, { YES })
+w.join()
+w.data.Purchases.Passes.Double = nil
+w.leave()
+same(w.pass:Owns(w.player, "Double"), false, "nothing stays behind after leaving")
+
 -- leaves while we ask
 w = server(false, { NO, YES })
 w.join()
