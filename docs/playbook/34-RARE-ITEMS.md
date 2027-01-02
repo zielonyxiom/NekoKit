@@ -84,7 +84,36 @@ local stop = Aura.attach(axe, {
 - Big versions: let the effect grow less than the model. Size to the power of 0.6 worked, but never under 80% of the full growth.
 - Emitters run only while they are on the screen. For a picture in the editor aim the camera first, then wait about 8 seconds. Fresh uploads can fail to load for a minute, even when they are approved.
 
-## 5. Selling them
+### Flames and light on a held weapon
+- One big faint picture is nearly invisible. **One big flame behind the player plus many small ones along the barrel or blade** reads from the front and from behind.
+- Effects off in three cases: a low graphics setting (`UserSettings():GetService("UserGameSettings").SavedQualityLevel`), far away, and while the own weapon is hidden in first person.
+- An effect is gone in a playtest? Put a plain block with the same effect beside it first. In one test nothing showed any particles after switching the simulated device, and a fresh start was fine.
+
+## 5. Skins: new looks for items people have
+What made them look worth buying in one shooting game:
+- The pattern covers the **whole** item, not one stripe.
+- An own small 3D figure on it.
+- A ladder where each rarity adds **one thing you can see**: shining lamps, then particles, then light and an own shot color, then flames and lamps that change.
+
+**The preview shows the skin on the item the player has equipped**, not on a sample. One function decides the picture, every open picture registers, one watcher refreshes them. Shop, offers and bag then need no code of their own:
+```luau
+local open: { [ImageLabel]: string } = {} -- a normal table, never weak keys: those lost labels that were still on the screen
+local function follow(label: ImageLabel, skin: string)
+	open[label] = skin
+	label.Image = pictureOf(skin, equipped())
+	label.Destroying:Once(function()
+		open[label] = nil
+	end)
+end
+equippedChanged:Connect(function()
+	for label, skin in open do
+		label.Image = pictureOf(skin, equipped())
+	end
+end)
+```
+Test: change the equipped item **while** the window is open.
+
+## 6. Selling them
 Show the exact item, from every side, with its aura. Say what it does. Nothing random, unless you follow Roblox's rules for random items and show the odds. A strong paid item in a competitive game makes everybody else leave: sell looks there. More: `14-MONETIZATION.md`.
 
 ## Check
@@ -94,7 +123,7 @@ Show the exact item, from every side, with its aura. Say what it does. Nothing r
 - [ ] In the hand it hides neither the aim nor the enemy
 - [ ] The fullest scene of the game: still a picture, not a wall of light
 - [ ] Phone with eight players and eight auras still runs well
-- [ ] Aura gone after putting it away, dying and leaving
+- [ ] Aura gone after putting it away, dying and leaving, in a low graphics setting and with a hidden own weapon
 - [ ] Icon made from the real model
 
 Tested by us: the swirl tool, the example axe with its baked export, and the pictures. `Aura.luau` passed the type check, and was not played in Studio yet.

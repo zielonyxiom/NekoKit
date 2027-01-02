@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.28.2 (January 2, 2027)
+Skins that look worth buying, and previews that stay right.
+
+- Guide 34: skins for items people already have, a ladder where each rarity adds one visible thing, flames on a held weapon, when to switch effects off, and a preview that always shows the equipped item.
+- `Aura.luau` is off in a low graphics setting and while the own weapon is hidden. Far away its light goes off too, before only the rest did.
+
 ## 2.28.1 (January 2, 2027)
 How to add a new area to a game that is already live.
 

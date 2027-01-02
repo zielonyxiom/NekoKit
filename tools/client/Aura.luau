@@ -20,6 +20,7 @@
 	Own = true for the item in your own hands in first person: fewer and closer, so nothing hides the aim.
 ]]
 local RunService = game:GetService("RunService")
+local graphics = UserSettings():GetService("UserGameSettings")
 
 local Aura = {}
 local TAU = math.pi * 2
@@ -27,6 +28,7 @@ local TAU = math.pi * 2
 Aura.Size = 1 -- of the circle, the sparkles and the reach of the light
 Aura.Strong = 1 -- 0 to 1: how clearly trails, sparkles and light are seen
 Aura.Far = 110 -- further away it is switched off
+Aura.Low = 3 -- graphics set by hand to this level or lower: auras off. Automatic counts as fine
 Aura.Most = 8 -- never more than this many at once, your own always works
 
 export type Look = {
@@ -50,6 +52,8 @@ type One = {
 	bits: { PVInstance },
 	trails: { Trail },
 	dots: ParticleEmitter,
+	light: PointLight,
+	body: BasePart,
 	head: Attachment,
 	folder: Folder,
 	last: Vector3,
@@ -103,17 +107,22 @@ local function step(dt: number)
 		return
 	end
 	local now, eye = os.clock(), camera.CFrame.Position
+	local level = graphics.SavedQualityLevel.Value
+	local low = level > 0 and level <= Aura.Low
 	for host, one in all do
 		if not host.Parent then
 			remove(host)
 			continue
 		end
 		local pivot, look = host:GetPivot(), one.look
-		local shown = host:IsDescendantOf(workspace) and (pivot.Position - eye).Magnitude < Aura.Far
+		local shown = not low
+			and host:IsDescendantOf(workspace)
+			and (pivot.Position - eye).Magnitude < Aura.Far
+			and one.body.LocalTransparencyModifier < 0.95 -- your own weapon, hidden in first person
 		if shown ~= one.shown then
 			one.shown = shown
 			one.folder.Parent = if shown then workspace else nil
-			one.dots.Enabled = shown
+			one.dots.Enabled, one.light.Enabled = shown, shown
 			for _, trail in one.trails do
 				trail:Clear()
 			end
@@ -203,6 +212,8 @@ function Aura.attach(host: PVInstance, look: Look): () -> ()
 		bits = bits,
 		trails = trails,
 		dots = dots,
+		light = light,
+		body = body,
 		head = head,
 		folder = folder,
 		last = head.WorldPosition,

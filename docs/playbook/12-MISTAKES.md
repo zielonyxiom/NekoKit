@@ -94,6 +94,7 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Loading screen ended, the world was missing | "Loaded" is not "drawn" | Wait for drawn triangles, with a time limit |
 | UI sometimes didn't appear at all | One late object stopped the start | `Safe.start` for each part |
 | A menu slid out and never came back | Its resting place was kept in a table with weak keys, and the entry vanished. Two of our own GUI presets had this | A normal table, cleared on `Destroying` |
+| Previews stopped following the equipped item | The open pictures were kept in a table with weak keys too | A normal table, cleared on `Destroying`. Test by changing the value while the window is open |
 | Full pictures left a gap on phones with a notch | Sized by the camera's `ViewportSize` | Take the size from a ScreenGui that covers the screen |
 | Big titles were small in Studio, but right in our own preview | Roblox stops at `TextSize` 100, the preview did not | A `UIScale` on the label for bigger words, and the preview fails above 100 now |
 | Long items were tiny in their slots, others hung out | One guessed size for every picture | Measure the visible pixels, turned as shown (`gamekit slot`) |
