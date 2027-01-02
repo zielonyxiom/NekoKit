@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.29.0 (January 2, 2027)
+New tool: `Effects` says what particles cost a phone.
+
+- `tools/studio/Effects.luau`: painted area of every emitter, the dearest first, what looks wrong (no picture, fully clear, lost before a bright sky), and old against new.
+- Guide 10: shape before amount, flipbooks, a band around a character. Guide 27: beams by day. Guide 16: two players started by script, and why a setting changed from a tool can do nothing.
+
 ## 2.28.2 (January 2, 2027)
 Skins that look worth buying, and previews that stay right.
 

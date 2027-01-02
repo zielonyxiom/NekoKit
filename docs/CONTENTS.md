@@ -3,7 +3,7 @@
 You don't have to read this. Your AI picks what it needs by itself. It is here so you can look something up.
 
 <!-- auto:status -->
-**Version 2.28.2** · changed January 2, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
+**Version 2.29.0** · changed January 2, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
 <!-- /auto -->
 
 [Guides](#the-guides) · [Skills](#the-skills) · [Agents](#the-helper-agents) · [Tools](#the-tools) · [Systems](#ready-systems) · [Checks](#is-it-really-on) · [Colors and light](#your-game-your-look) · [BlockForge](#blockforge-explained)
@@ -268,6 +268,7 @@ For big jobs, say: "Use separate agents: modeler, ui_engineer, scripter. Then re
 | [`studio/Audit`](../tools/studio/Audit.luau) | finds flickering faces |
 | [`studio/UiCheck`](../tools/studio/UiCheck.luau) | finds text under Roblox's buttons, tiny buttons and overlaps |
 | [`studio/WorldCheck`](../tools/studio/WorldCheck.luau) | finds floating models and other world mistakes |
+| [`studio/Effects`](../tools/studio/Effects.luau) | says what particles cost a phone, and compares old with new |
 | [`studio/Outline`](../tools/studio/Outline.luau) · [`client/Icon`](../tools/client/Icon.luau) | real models as centered icons |
 | [`studio/RayCam`](../tools/studio/RayCam.luau) | draws a picture of the place from any spot |
 | [`client/Stage`](../tools/client/Stage.luau) | decides what may be on the screen, so popups never pile up |
@@ -337,7 +338,7 @@ gamekit.cmd system Quests,Daily,Loot ..\MyGame
 
 Your AI starts its first answer with a sign like this:
 ```text
-(=^.^=) NekoKit 2.28.2 is ON - 38 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.29.0 is ON - 38 skills, team of 14 - sign 7F3A
 ```
 <img src="pictures/on.webp" width="100%" alt="Terminal: gamekit on checks rules, skills, team, guides, code check, your AI and self-checks">
 

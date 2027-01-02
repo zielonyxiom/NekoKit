@@ -53,10 +53,14 @@ end
 - An effect as large as its object washes out the whole screen when the camera is close. Fade it by distance.
 - `BillboardGui.DistanceLowerLimit` did nothing when we measured it. Set the size by script.
 - A `ParticleEmitter` with an empty `Texture` draws nothing at all, and there is no error. Give it a picture.
-- Shape first: a few big readable pieces beat 300 dots.
+- **Shape before amount.** Effects look cheap when all share one shape and differ only in color. Each family gets its own silhouette with a solid edge, and an empty middle where the character stands.
+- Look at the picture on its **real background** before the upload. Tall thin spikes look like grass on a lawn. A shape needs a body, different heights and round ends.
+- **Flipbooks:** one sheet of 1024 with 4 x 4 pictures. `OneShot` for splashes and smoke, `Loop` for auras. Lightning and other strikes look better with `FlipbookBlendFrames` off.
+- **A band around a character:** a thin, invisible part with a ring picture on top and bottom, tilted and turning. It goes in front of the body and behind it, flat particles can't.
 - Color from the palette. Alive for 0.3 to 1 s. Gravity on chips.
 - Nothing stays: emit a number, then clean up.
-- Limits on phones: about 200 living particles, few lights.
+- **A phone pays for the painted area, not for the number.** Area = Rate x average Lifetime x Size squared, added up over all emitters. Three times as many small sparks cost nearly nothing, one big soft cloud costs a lot. `Effects.report(model)` in `tools/studio` lists it, `Effects.compare(old, new)` says whether the new look got dearer.
+- Start value for phones, if you don't measure: about 200 living particles, few lights.
 - Premium effects are bigger and special, not a white screen.
 
 ## The moment you get something

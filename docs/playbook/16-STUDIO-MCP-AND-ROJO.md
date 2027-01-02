@@ -35,6 +35,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Connection gone | Wait, list the Studios again. Don't open a second Studio |
 | Long Luau call ends early | Smaller parts, `task.wait()` in loops, keep progress in an attribute |
 | Script change has no effect | Modules are cached during play. Stop and start again. In a command, require a fresh clone (with a parent) |
+| A setting changed from a command does nothing in the running game | `require` from a tool can give its own copy of the module. Press the real button, or build a test handle into the game |
 | The camera jumps back in a playtest, but only while you test | The command tool resets the camera type after each command. Look for "changed camera type" in the log before you hunt a bug in your camera |
 | A click lands on nothing | Click by the path of the button, not by screen coordinates you guessed |
 | Long output or a long script comes back cut (seen at about 100,000 letters) | Read and write in parts, then compare the length with the file |
@@ -42,6 +43,7 @@ In the same settings, choose the balanced permission preset. File access for upl
 | Settings can't be written | Some properties need the owner's hand. Ask for exactly that one click |
 | Studio freezes or crashes when a test starts, but not always | Save first. Then compare: an empty place, and the last good version of yours. Waiting a few minutes looked like a cure for us and wasn't, the cause is still unknown |
 | In a test with two players a window is "not responsive" | It can say so for minutes and still answer. Ask each window directly before you give up |
+| Starting a test with two players by script | `StudioTestService:ExecuteMultiplayerTestAsync(2, {})` inside `task.spawn`, because it waits until the test is over. Then speak to each window by its own id, and end it with `EndTest` from the server |
 | Studio is slow | Fewer windows, no big joins, save, restart it only after the owner agrees |
 
 Uploads (`upload_image`, meshes), `generate_*`, products and publishing use the owner's account. Ask first.

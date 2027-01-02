@@ -85,7 +85,7 @@ It prints a line for `Presets/Gradients.luau` and draws the plain mix above the 
 - **Sky**: `Atmosphere.Color` and `Decay` are your gradient from near to far. A skybox must fit both.
 - **Light over the day**: keep a table of 5 to 7 moments (dawn, noon, evening, dusk, night) with `ClockTime`, ambient colors, exposure and fog, and blend between neighbors. Blending all at once at 18:00 looks like a switch.
 - **Particles**: born light, dies dark and transparent. Fire: white-yellow → orange → dark red → smoke grey.
-- **Trails and beams**: strong at the tool, clear at the end. `LightEmission` near 1 for energy in the dark, near 0 for dust. In front of a bright sky 1 loses its color, take about 0.4 by day.
+- **Trails and beams**: strong at the tool, clear at the end. `LightEmission` near 1 for energy in the dark, near 0 for dust. In front of a bright sky 1 shows nothing, because light added to white stays white. By day take 0.1 to 0.4, a solid edge, and a color instead of white.
 - **Meshes**: a small palette texture with vertical ramps gives every face a gradient for one draw call. Light top, darker foot, and things stand better on the ground.
 - **Terrain**: material colors 5 to 10% apart, never the default green.
 - A tint on top of a dark night turns water black. The darker the light already is, the weaker the tint.

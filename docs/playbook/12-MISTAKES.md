@@ -51,6 +51,8 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Props hung in the air when the model opened | Looked at closed only | Each prop touches its own piece, look at it open |
 | Pale glowing parts were just white | Neon pushes color channels above about half to full | One channel at 0.2 or less, pale shapes without Neon |
 | Auras became a wall of light | Judged on one model alone | Judge in the fullest scene, one size and one strength number for all |
+| New effects looked cheap next to each other | One shape in many colors | An own silhouette for each family, judged on the real background |
+| A light beam was not to be seen by day | High `LightEmission` in front of a bright sky | 0.1 to 0.4, solid edge, color instead of white |
 | A cloud on the horizon was pale | Haze covers flat pictures too | In front of the haze, and smaller |
 | The first explosion had no picture | It was drawn for the first time in that moment, preloading was not enough | Keep the sheet on the screen before, one point small and nearly clear |
 | Painted models looked washed out | Shiny parts mirrored a bright sky | `Reflectance` 0, light grey part color |
