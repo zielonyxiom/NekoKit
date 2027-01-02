@@ -82,13 +82,52 @@ test("Format.abbreviate", function()
 	eq(Format.abbreviate(-2500), "-2.5K")
 	eq(Format.abbreviate(1150), "1.15K")
 	eq(Format.abbreviate(999999), "999K")
+	eq(Format.abbreviate(21950), "21.9K")
+	eq(Format.abbreviate(999.9999), "999")
+	eq(Format.abbreviate(0.29 * 100), "29")
+	eq(Format.abbreviate(-0.4), "0")
+	eq(Format.abbreviate(0 / 0), "0")
+	eq(Format.abbreviate(5e36), "5000Dc") -- the last suffix has no next one
+end)
+
+test("Format: short numbers never promise too much and never start with 1000", function()
+	local value = { [""] = 1, K = 1e3, M = 1e6, B = 1e9, T = 1e12, Qa = 1e15 }
+	for power = 0, 16 do
+		for _, head in { 1, 1.005, 1.15, 2.2, 4.35, 9.99, 9.995, 9.9999 } do
+			for _, n in { math.floor(head * 10 ^ power), math.floor(head * 10 ^ power) + 1 } do
+				local text = Format.abbreviate(n)
+				local digits, suffix = text:match("^([%d%.]+)(%a*)$")
+				local shown = tonumber(digits) :: number
+				assert(shown < 1000, text)
+				shown *= value[suffix]
+				assert(shown <= n * (1 + 1e-9), `{text} is more than {n}`)
+				assert(n - shown <= n * 0.01, `{text} is far from {n}`)
+				eq(Format.exact(n), math.abs(shown - n) <= n * 1e-9)
+			end
+		end
+	end
+	eq(Format.exact(1250000), true)
+	eq(Format.exact(1234567), false)
+	eq(Format.exact(0), true)
+end)
+
+test("Format.plain", function()
+	eq(Format.plain(3 * 0.1 * 100), "30")
+	eq(Format.plain(1.25), "1.25")
+	eq(Format.plain(1 / 3), "0.33")
+	eq(Format.plain(1 / 3, 0), "0")
+	eq(Format.plain(100, 0), "100")
+	eq(Format.plain(-0.001), "0")
 end)
 
 test("Format.commas / clock / chance", function()
 	eq(Format.commas(1234567), "1,234,567")
 	eq(Format.commas(100), "100")
+	eq(Format.commas(0.29 * 100), "29")
 	eq(Format.commas(1e21), "1,000,000,000,000,000,000,000")
+	eq(Format.commas(-0.4), "0")
 	eq(Format.clock(75), "1:15")
+	eq(Format.clock(59.9), "0:59")
 	eq(Format.clock(3725), "1:02:05")
 	eq(Format.chance(0.5), "50%")
 	eq(Format.chance(0.0123), "1.23%")

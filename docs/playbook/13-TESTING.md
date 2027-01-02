@@ -67,6 +67,13 @@ It hides one small mistake at a time in a copy (`<` becomes `<=`, plus becomes m
 - For functions that take something away, check **which** item is left, not only how many.
 - "Random" that comes from a formula (seed, day, user id): check that the step from one to the next doesn't repeat. `seed + n * big number` puts things in rows. Mix the bits first. Our own daily quests had exactly this fault, 712 of 800 steps were the same.
 
+**Prices and limits are written exactly.** A price of 1,234,567 shows as 1.23M, and the player stands there with 1.23M and can't buy. Choose prices the short text can say, and let a test look at all of them:
+```luau
+for name, item in Config.Shop do
+	assert(Format.exact(item.Price), `{name} shows as {Format.abbreviate(item.Price)}`)
+end
+```
+
 ## Test the real server script
 Modules can all be right and still not fit together. Put the real server script into a mock outside of Studio: small stand-ins for the services it asks for and a fake save library, a table is enough. Then let a player join, do the main thing, leave and come back. It runs in about a second and finds mistakes **between** modules.
 Use it for what is slow to try by hand: a player leaves between two hits, midnight, two servers on the same day, a boss that interrupts, a save from last month.

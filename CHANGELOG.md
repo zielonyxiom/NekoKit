@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.27.0 (January 2, 2027)
+Numbers on the screen now tell the truth.
+
+- Starter game: short numbers always round down, also at the edges, and never say "1000K". New `Format.exact` (is this price written exactly?) and `Format.plain` (no more 30.000000000000004).
+- `UiCheck` also finds broken numbers on a screen: long tails, 1000K, nan, inf, nil.
+- Guide 11: the sign asks the function that pays, the client counts what the server counts. Guides 08, 12 and 13 to match.
+
 ## 2.26.2 (January 1, 2027)
 Bought boosts are safe from free ones, and creatures walk without jumps.
 

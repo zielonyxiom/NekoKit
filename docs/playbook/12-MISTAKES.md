@@ -154,6 +154,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | Gravity stayed low after two events | The second one saved the value of the first as "normal" | Wishes per value, normal comes from Config (`Wishes`) |
 | The end of one event also ended the boost of another | One value for "the current event" and one shared boost | A list, own entry per event, a cap on the sum (`Events.many`, `Wishes.sum`) |
 | Stopping a free boost cut short a bought one | Both wrote the same end time | One entry each (`Boosts`, "name:bought" and "name:event") |
+| A player had "22K" and could not buy for 22K | The short number was rounded up | Round down, choose prices the short text can say, test all of them (`Format.exact`) |
+| The screen showed 50% more money than was paid | The server limits hits per second, the client counted every tap | One shared limit, add up what is shown and compare with what came |
+| Fair hits on a bonus were refused | Client and server started their timers at different moments | The server allows the whole visible time and a little more |
 | The feet of a creature jumped | Step = time * speed, so each change of speed scaled the whole past | Own clock, add `dt * speed` each frame, smooth the speed |
 | "The event button is broken" | The event worked, but nothing was to be seen | Title, sign with the time left, something in the world |
 | Daily quests came in the same order for everybody, one step further each day | "Random" from a straight formula of day and user id | Mix the bits, and test that the step doesn't repeat |

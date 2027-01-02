@@ -16,13 +16,22 @@
 	under:   it lies under Roblox's own buttons at the top left, under the stick or under the jump button
 	small:   a button lower or narrower than 24 points. An unseen larger button around it fixes that without a new look
 	overlap: two buttons or two texts on each other
+	number:  a text with 30.000000000000004, 1000K, nan, inf, nil or 1e+21 in it
 
 	Read the list, don't fix blindly: a badge on an icon is listed too.
 ]]
 local UiCheck = {}
 
 export type Box = { x: number, y: number, w: number, h: number }
-export type Item = { name: string, kind: "text" | "button", box: Box, cut: boolean?, inside: { [any]: boolean }, id: any }
+export type Item = {
+	name: string,
+	kind: "text" | "button",
+	box: Box,
+	cut: boolean?,
+	inside: { [any]: boolean },
+	id: any,
+	words: string?,
+}
 export type Screen = { safe: Box, taken: { { name: string, box: Box } } }
 export type Finding = { rule: string, name: string, more: string, id: any? }
 
@@ -32,6 +41,27 @@ local function shared(a: Box, b: Box): number
 	local w = math.min(a.x + a.w, b.x + b.w) - math.max(a.x, b.x)
 	local h = math.min(a.y + a.h, b.y + b.h) - math.max(a.y, b.y)
 	return if w > 0 and h > 0 then w * h else 0
+end
+
+-- What a player must never read. Returns the piece
+local NEVER = {
+	"%d+%.%d%d%d%d+", -- a long tail
+	"%f[%d]%d%d%d%d+[KMBTQ][ai]?%f[%W]", -- 1000K
+	"%d%.?%d*e%+%d+",
+	"%f[%w]nan%f[%W]",
+	"%f[%w]inf%f[%W]",
+	"%f[%w]nil%f[%W]",
+	"table: 0x%x+",
+}
+local function odd(words: string): string?
+	local plain = words:gsub("<[^>]*>", "") -- RichText has colors with digits in them
+	for _, pattern in NEVER do
+		local piece = plain:match(pattern)
+		if piece then
+			return piece
+		end
+	end
+	return nil
 end
 
 -- Only numbers in, only findings out, so the rules can be tested without Studio
@@ -49,6 +79,10 @@ function UiCheck.judge(items: { Item }, screen: Screen): { Finding }
 			if shared(box, taken.box) > 4 then
 				table.insert(found, { rule = "under", name = item.name, more = taken.name, id = item.id })
 			end
+		end
+		local piece = if item.words then odd(item.words) else nil
+		if piece then
+			table.insert(found, { rule = "number", name = item.name, more = piece, id = item.id })
 		end
 		if item.kind == "button" and not item.cut and math.min(box.w, box.h) < SMALL then
 			table.insert(
@@ -116,6 +150,7 @@ function UiCheck.items(root: Instance, screen: Box): { Item }
 						cut = part < box.w * box.h * 0.99,
 						inside = inside,
 						id = thing,
+						words = if kind == "text" then gui.Text else nil,
 					})
 				end
 			end

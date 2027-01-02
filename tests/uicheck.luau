@@ -84,6 +84,23 @@ same(look({ make("TextButton", "A", { 30, 100, 60, 40 }) }), "outside A by 17")
 same(look({ make("TextButton", "A", { 100, 20, 60, 60 }) }), "under A Roblox's buttons")
 same(look({ make("TextLabel", "Coins", { 690, 300, 60, 20 }, { Text = "12" }) }), "under Coins jump button")
 same(look({ make("TextButton", "X", { 400, 100, 60, 20 }) }), "small X 60 x 20")
+local WORDS = {
+	["30.000000000000004%"] = "30.000000000000004",
+	["Costs 1000K"] = "1000K",
+	["2500Qa!"] = "2500Qa",
+	["1e+21"] = "1e+21",
+	["nan coins"] = "nan",
+	["Level nil"] = "nil",
+	["+inf"] = "inf",
+	["21.9K of 1,000,000"] = "",
+	["1000 Kills in 2026"] = "",
+	["Info for Nancy, x1.25"] = "",
+	['<font color="#11000B">3</font>'] = "",
+}
+for words, piece in WORDS do
+	local found = look({ make("TextLabel", "T", { 400, 100, 60, 20 }, { Text = words }) })
+	same(found, if piece == "" then "" else `number T {piece}`)
+end
 same(
 	look({ make("TextButton", "A", { 400, 100, 60, 60 }), make("TextButton", "B", { 440, 100, 60, 60 }) }),
 	"overlap A B"
