@@ -84,6 +84,13 @@ same(look({ make("TextButton", "A", { 30, 100, 60, 40 }) }), "outside A by 17")
 same(look({ make("TextButton", "A", { 100, 20, 60, 60 }) }), "under A Roblox's buttons")
 same(look({ make("TextLabel", "Coins", { 690, 300, 60, 20 }, { Text = "12" }) }), "under Coins jump button")
 same(look({ make("TextButton", "X", { 400, 100, 60, 20 }) }), "small X 60 x 20")
+same(
+	look({
+		make("TextLabel", "Name", { 400, 100, 60, 20 }, { Text = "Crystal Rainbow", TextBounds = { X = 60, Y = 4 } }),
+		make("TextLabel", "Fine", { 500, 100, 60, 20 }, { Text = "Crystal", TextBounds = { X = 60, Y = 9 } }),
+	}),
+	"tiny Name 4 high"
+)
 local WORDS = {
 	["30.000000000000004%"] = "30.000000000000004",
 	["Costs 1000K"] = "1000K",
@@ -125,4 +132,4 @@ same(
 	}),
 	""
 )
-print("UiCheck: 8 screens judged right")
+print("UiCheck: 9 screens judged right")

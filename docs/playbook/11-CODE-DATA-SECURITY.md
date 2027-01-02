@@ -72,7 +72,11 @@ Test it: call the remote with wrong types, negative numbers, 50 times in a secon
 3. This `PurchaseId` already in the save? Then `PurchaseGranted`, nothing more.
 4. Grant, remember the id in the same save, save, wait for success.
 5. Only then `PurchaseGranted`.
-Passes: check with `UserOwnsGamePassAsync` on the server on join, and listen for the purchase in the session.
+**Passes** (`PassService` in the starter game does all of this):
+- Ask `UserOwnsGamePassAsync` on the server on join and after a purchase.
+- **The "purchase finished" event gives nothing by itself.** It also comes when somebody starts a free trial, and in a test a faked one opened our pass. Ask Roblox, again with longer waits until the answer is yes, then give.
+- **Free trials** (since December 2026, off until you switch them on for a pass): `UserOwnsGamePassAsync` says yes during a trial too. What stays for good (items, currency, anything saved) needs `GetPassOwnershipAsync(player, id).Owned`. What a pass does is worked out fresh each visit, never written into the save ([Roblox docs](https://create.roblox.com/docs/production/monetization/passes)).
+- **A limit that a pass makes larger** (storage, team, slots): read the bought passes from the save **before** anything is sorted or trimmed to that limit. Roblox answers later, and until then paying players would lose items at every join. Test: full storage with the pass, rejoin, compare items and income before and after.
 Show prices from `GetProductInfoAsync`, they can differ per player.
 
 ## Admin tools

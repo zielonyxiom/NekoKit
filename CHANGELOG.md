@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.28.0 (January 2, 2027)
+Game passes are safer: a faked purchase gives nothing, and free trials work right.
+
+- Starter game, `PassService`: the "purchase finished" event only makes the server ask Roblox. Free trials (new since December 2026) work but are never saved. New: `PassService:Bought` for things that stay, `Changed` now also says when a pass is gone.
+- **Your game has an older starter game?** Take the new `PassService.luau`. Its `Changed` event has a third value now, `has`.
+- `gamekit lint` and `check` warn when a script trusts the purchase event (V017). `UiCheck` finds text under 9 points.
+- Guide 11: passes, trials and limits that a pass makes larger. Guides 08, 10, 12, 13 and 47 to match.
+
 ## 2.27.0 (January 2, 2027)
 Numbers on the screen now tell the truth.
 

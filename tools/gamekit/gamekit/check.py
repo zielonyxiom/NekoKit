@@ -21,7 +21,7 @@ from .lint import Finding, lint_text
 
 SKIP = {"Packages", "ServerPackages", "vendor", "node_modules", ".git", ".nekokit", "tools"}
 STARTER = {"V001", "V003", "V006"}  # only true for the structure of the starter game
-NEW_CODE = {"V004", "V012"}  # only a warning in old code, but nobody has to write it today
+NEW_CODE = {"V004", "V012", "V017"}  # only a warning in old code, but nobody has to write it today
 TEXT = {".luau", ".lua", ".json", ".md", ".toml", ".txt", ".py", ".js", ".ts", ".yml", ".yaml", ".env", ".ps1", ".sh", ".cmd"}
 SECRETS = [
     ("a Roblox login cookie", re.compile(r"_\|WARNING:-DO-NOT-SHARE-THIS|\.ROBLOSECURITY\s*[=:]\s*[\"']?[\w|-]{40,}")),

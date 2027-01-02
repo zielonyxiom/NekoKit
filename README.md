@@ -132,7 +132,7 @@ And <!-- auto:guides -->51<!-- /auto --> guides, <!-- auto:skills -->38<!-- /aut
 
 Your AI starts its first answer with this sign. No sign? Write: "Run the NekoKit check."
 ```text
-(=^.^=) NekoKit 2.27.0 is ON - 38 skills, team of 14 - sign 7F3A
+(=^.^=) NekoKit 2.28.0 is ON - 38 skills, team of 14 - sign 7F3A
 ```
 
 ## Good to know
@@ -144,13 +144,13 @@ Your AI starts its first answer with this sign. No sign? Write: "Run the NekoKit
 ## What is new
 
 <!-- auto:status -->
-**Version 2.27.0** · changed January 2, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
+**Version 2.28.0** · changed January 2, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
 <!-- /auto -->
 
 <!-- auto:news -->
+- **2.28.0** Game passes are safer: a faked purchase gives nothing, and free trials work right.
 - **2.27.0** Numbers on the screen now tell the truth.
 - **2.26.2** Bought boosts are safe from free ones, and creatures walk without jumps.
-- **2.26.1** New rarities can come later without breaking old saves.
 <!-- /auto -->
 
 [All changes](CHANGELOG.md) · Something broken? [Open an issue](https://github.com/zielonyxiom/NekoKit/issues) with the error and what you typed.

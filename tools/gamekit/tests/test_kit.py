@@ -280,6 +280,12 @@ class Lint(unittest.TestCase):
         # a script that waits for its own end
         self.assertEqual(rules("script.Parent.Destroying:Connect(f)\nlocal gui = script.Parent :: ScreenGui\ngui.AncestryChanged:Connect(f)\n", "src/client/A.luau"), ["V016", "V016"])
         self.assertEqual(rules("local gui = script.Parent.Window\ngui.Destroying:Connect(f)\npart.Destroying:Once(f)\nplayerGui.ChildRemoved:Connect(f)\n", "src/client/A.luau"), [])
+        # a closed purchase window is no purchase
+        window = "MarketplaceService.PromptGamePassPurchaseFinished:Connect(give)\n"
+        self.assertEqual(rules(window, "src/server/A.luau"), ["V017"])
+        self.assertEqual(rules(window.replace("GamePass", "Product"), "src/server/A.luau"), ["V017"])
+        self.assertEqual(rules(window, "src/client/A.luau"), [])
+        self.assertEqual(rules(window + "local ok = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, 1, 2)\n", "src/server/A.luau"), [])
         # a variable below its first use
         self.assertEqual(rules("local function show()\n\tprint(coins)\nend\nlocal coins = 0\nshow()\n", "src/A.luau"), ["V015"])
         self.assertEqual(rules("local function a()\n\tb()\nend\nlocal function b() end\na()\n", "src/A.luau"), ["V015"])

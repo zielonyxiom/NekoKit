@@ -69,6 +69,7 @@ jobs:
           lune run ../tests/avatar.luau
           lune run ../tests/shots.luau
           lune run ../tests/brainrot.luau
+          lune run ../tests/passes.luau
       - name: Format
         working-directory: base
         run: stylua --check src tests ../tools ../systems ../tests ../templates

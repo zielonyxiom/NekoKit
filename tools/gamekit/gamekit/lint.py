@@ -46,6 +46,7 @@ RULES = {
     "V014": ("error", "LocalPlayer is nil on the server: take the player from the event"),
     "V015": ("error", "used above the line that declares it, there it is an empty global (nil): move the 'local' up"),
     "V016": ("warn", "a script listens to its own end: Roblox cuts its connections when it is destroyed, so this clean-up may never run. Let a script that stays do it (ChildRemoved)"),
+    "V017": ("warn", "the 'purchase finished' event is no proof: it also comes for a free trial, and cheaters may fake it"),
 }
 
 # old name -> what to write today
@@ -85,6 +86,7 @@ RE_ASYNC = re.compile(r":(GetAsync|SetAsync|UpdateAsync|IncrementAsync|RemoveAsy
 RE_OLD_NEW = re.compile(r'Instance\.new\(\s*["\'](Body\w+)["\']')
 RE_OLD_CALL = re.compile(r":(FindPartOnRay\w*|SetPrimaryPartCFrame|connect)\s*\(")
 RE_SERVER_ONLY = re.compile(r'GetService\(\s*["\'](ServerStorage|ServerScriptService|DataStoreService|ConfigService|MemoryStoreService)["\']')
+RE_BOUGHT = re.compile(r"\.Prompt(GamePass|Product)PurchaseFinished\b")
 RE_ATTR_MONEY = re.compile(r":GetAttribute\(\s*\"(Coins|Gems|Cash|Money|Level|Damage|Robux)\"", re.I)
 
 OWN = r"script(?:\.Parent)*"
@@ -218,6 +220,11 @@ def lint_text(text: str, rel: str) -> list[Finding]:
             add("V009", idx)
         if RE_ATTR_MONEY.search(raw) and "/server/" in "/" + rel.replace("\\", "/"):
             add("V010", idx)
+        bought = None if on_client else RE_BOUGHT.search(code)
+        if bought and bought.group(1) == "GamePass" and not re.search(r"UserOwnsGamePassAsync|GetPassOwnershipAsync", text):
+            add("V017", idx, ". Ask UserOwnsGamePassAsync on the server before you give anything")
+        elif bought and bought.group(1) == "Product" and not re.search(r"ProcessReceipt|BindReceiptHandler", text):
+            add("V017", idx, ". Products are given in ProcessReceipt only")
         if not has_pcall and RE_ASYNC.search(code):
             add("V011", idx)
         old = RE_OLD_CALL.search(code) or ("Instance.new" in code and RE_OLD_NEW.search(raw))

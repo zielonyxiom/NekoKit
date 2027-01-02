@@ -15,6 +15,7 @@
 	outside: text or button that leaves the safe part of the screen (camera hole, round corners)
 	under:   it lies under Roblox's own buttons at the top left, under the stick or under the jump button
 	small:   a button lower or narrower than 24 points. An unseen larger button around it fixes that without a new look
+	tiny:    a text lower than 9 points. Text that shrinks to fit (TextScaled) can end at 4 with a long name
 	overlap: two buttons or two texts on each other
 	number:  a text with 30.000000000000004, 1000K, nan, inf, nil or 1e+21 in it
 
@@ -36,6 +37,7 @@ export type Screen = { safe: Box, taken: { { name: string, box: Box } } }
 export type Finding = { rule: string, name: string, more: string, id: any? }
 
 local SMALL = 24
+local TINY = 9 -- height of one line of letters
 
 local function shared(a: Box, b: Box): number
 	local w = math.min(a.x + a.w, b.x + b.w) - math.max(a.x, b.x)
@@ -79,6 +81,9 @@ function UiCheck.judge(items: { Item }, screen: Screen): { Finding }
 			if shared(box, taken.box) > 4 then
 				table.insert(found, { rule = "under", name = item.name, more = taken.name, id = item.id })
 			end
+		end
+		if item.kind == "text" and box.h > 0 and box.h < TINY then
+			table.insert(found, { rule = "tiny", name = item.name, more = `{math.round(box.h)} high`, id = item.id })
 		end
 		local piece = if item.words then odd(item.words) else nil
 		if piece then

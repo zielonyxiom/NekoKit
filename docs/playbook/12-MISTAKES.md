@@ -238,6 +238,9 @@ in `docs/MISTAKES.md`. Add a row the moment something goes wrong.
 | An update of the kit nearly removed the owner's own changes | Files were compared by name only | Remember how each file looked, never overwrite a changed one |
 | The starter game had no floor. Every new player fell forever, and nobody knew for days | Tests, types and builds were green, but nobody had pressed Play in an empty place | Play the empty starter after each change to it. A green test is not a game |
 | A purchase could be confirmed before it was saved | "Gave it" and "saved it" were treated as one thing | Tell Roblox "done" only after the save came back |
+| Players with the storage pass lost items at every join | The limit was applied before Roblox had answered who owns the pass | Bought passes from the save first, then sort and trim |
+| A faked "bought" event opened a pass (found in a test) | The event itself gave the pass | Only Roblox's answer gives it (`PassService`, `gamekit lint` V017) |
+| Names on a phone were 4 points high | Text that shrinks to fit has no floor | Longest name, phone size, `UiCheck`, two lines |
 | "Everything has started" came after the first part | The counter was checked while parts were still being added | Count first, start then. Test the order with one slow part |
 | Tests were green at home and red on Windows | Other line ends, and a clock that ticks in bigger steps | Let a server test on every system people use, and never depend on milliseconds |
 | Long music stopped after 20 seconds | A safety timer for broken sounds also hit the good ones | A safety timer asks first: is it really broken? |

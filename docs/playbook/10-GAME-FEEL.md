@@ -23,6 +23,7 @@ Client shows it at once, server confirms the result. Never wait for the server t
 - Cutscenes: check the camera path against houses and trees. Always skippable. Give control back exactly where it was.
 - Held items stay in the lower third and never hide the center.
 - Every mode that takes the camera (scope, drone, photo, build) has a visible way out for keyboard, controller and touch, and the tutorial says it once.
+- Test every scene with a reset: die in the middle of it, then check place, camera and mode.
 - One tidy-up function per scene: camera, HUD, hidden bodies, sound. It also runs when the player resets, dies or leaves, and when the scene breaks with an error.
 - **Fixed camera behind the player:** hide the player's own body on their own screen and keep the tool. Avatars differ too much in size to leave the view free.
 
