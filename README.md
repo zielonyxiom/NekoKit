@@ -144,7 +144,7 @@ Your AI starts its first answer with this sign. No sign? Write: "Run the NekoKit
 ## What is new
 
 <!-- auto:status -->
-**Version 2.27.0** · changed January 1, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
+**Version 2.27.0** · changed January 2, 2027 · 51 guides · 38 skills · 14 agents · 41 commands · 69 genre sheets
 <!-- /auto -->
 
 <!-- auto:news -->
